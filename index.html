@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐴 DQB Builders — three.js 移植</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; font-family: 'Courier New', monospace; background: #000; }
+    canvas#game { display: block; width: 100vw; height: 100vh; }
+    
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    #info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #fff;
+      font-size: 14px;
+      text-shadow: 1px 1px 2px #000;
+    }
+    
+    #debug {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #0f0;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px #000;
+    }
+    
+    #hotbar {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+    
+    .slot {
+      width: 48px;
+      height: 48px;
+      border: 2px solid #888;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+    }
+    
+    .slot.selected {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    #controls-hint {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #aaa;
+      font-size: 11px;
+      text-shadow: 1px 1px 2px #000;
+    }
+    
+    #dialogue {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      max-width: 90%;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #888;
+      padding: 16px;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.6;
+      display: none;
+    }
+    
+    #portrait {
+      position: absolute;
+      bottom: 120px;
+      left: 20px;
+      width: 64px;
+      height: 64px;
+      border: 2px solid #888;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  
+  <div id="hud">
+    <div id="info">坐标: 0, 0, 0</div>
+    <div id="debug">FPS: 0</div>
+    
+    <div id="hotbar"></div>
+    
+    <div id="controls-hint">
+      WASD 移动 · 空格 跳跃 · 鼠标 视角 · 左键 挖掘 · 右键 放置 · 1-9 选格 · 滚轮 切换
+    </div>
+    
+    <div id="dialogue"></div>
+    <div id="portrait"></div>
+  </div>
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
