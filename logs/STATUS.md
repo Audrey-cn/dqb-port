@@ -1,8 +1,8 @@
-- updated: 2026-12-13 23:15:00
-- stage: Step 1–5 收口（部分）
-- state: BLOCKED
-- active_job: final docs/commit; stop preview
-- retry_count: 2（Step1 L1，已止损）
-- last_truth: 104 文件/922 项; DbyTc4HY; guard PASS; L1 #5/#6/#9 过、#10 草料不足
-- blocker: Step3/4/5 未开始；#10 自然 L1；大炮/轨道未接 PlaySession
-- next: 先补 #10 自然草料/交付，再做四章同级仿真与五世界
+- updated: 2026-12-14 00:05:30
+- stage: Step 1 完成（圣水 GOP 全表 + 大炮/轨道接入 play.ts）
+- state: RUNNING
+- active_job: Step 1 checkpoint commit → Step 2 四章仿真
+- retry_count: 0
+- last_truth: check PASS；926 测试 PASS；build index-BQ8rbar5.js 1.62MB
+- blocker: none
+- next: 提交 Step 1；编写 chapter-two/three/four/free-build 真子系统仿真

@@ -7,6 +7,7 @@
  */
 import {
   PlaneGeometry,
+  SphereGeometry,
   DoubleSide,
   Mesh,
   MeshBasicMaterial,
@@ -67,6 +68,7 @@ import type { MonsterTable } from './monsters';
 import type { CraftOptions, RecipeBook, RecipeDefinition } from './recipes';
 import { craftStatus, targetStock } from '../ui/item-counts';
 import { PoisonStatus, DEFAULT_POISON_ROW, isPoisonBlock } from './status-aliment';
+import { HOLY_WATER_CONVERT_INDEX, holyWaterTarget, holyWaterTopExposed, type HolyWaterRow } from './holy-water';
 import { actionLabel, touchUi } from '../ui/touch-mode';
 import { detectDoorRoom, resolveDoorSeed, roomLabel, type DoorRoomResult, type DoorSeed, type RoomFootprint, type VoxelSource } from './room-detector';
 import type { RoomPartTable } from './room-parts';
@@ -83,6 +85,8 @@ import { TutorialGuide } from '../render/tutorial-guide';
 import { zombieEpisode,zombieBattle,zombiesDefeated,ZOMBIE_EVENT } from './zombie-event';
 import { Defence, battlePoint, defenceLevel } from './defence';
 import { BossFight,bossKit,battleStats } from './boss';
+import { cannonBall, cannonExplode, CannonShot, CANNON_BLAST_RADIUS, type Vec3 } from './cannon';
+import { railRidePlan, RailCart, type RailPoint } from './rail';
 import {BODIES,FIREPROOF} from './melee-data';
 import { RULE, RECOVERY } from './battle-data';
 import { JourneyMenu, type JourneyAction } from '../ui/journey';
@@ -249,6 +253,12 @@ export class PlaySession {
   private readonly flames:FireSprites;
   private readonly shots=new Set<{shot:FireShot;hits:Set<MonsterEntity>;sprite?:Sprite}>();
   private launchAt=-1;
+  /** Chapter 3 gimmicks: fired cannon projectiles and their fade-out blasts. */
+  private readonly cannonBalls=new Set<{shot:CannonShot;mesh:Mesh}>();
+  private readonly blasts:{mesh:Mesh;material:MeshBasicMaterial;time:number;total:number}[]=[];
+  private cannonGeometry?:SphereGeometry;
+  private blastGeometry?:SphereGeometry;
+  private ride:{cart:RailCart;atEnd:boolean}|null=null;
 
   private heroAction(name: HeroAction): void {
     this.actionSeconds = ACTIONS[name].duration;
@@ -283,7 +293,7 @@ export class PlaySession {
   private holdingCharge=false;
   get moveBlocked():boolean {
     const s=this.strikes.current;
-    return !!s&&s.time<s.action.move;
+    return (!!s&&s.time<s.action.move) || this.ride!==null;
   }
   private gadgetCooldown=0;
   private hurtTimer=0;
@@ -1836,7 +1846,10 @@ export class PlaySession {
         this.inventory.cycle(wheel);
         this.refreshHotbar();
       }
-      if (input.keyboard.takeEdge('KeyE')) this.interact();
+      // Riding owns Space/E: either dismounts without touching the world.
+      if (this.ride !== null && (input.keyboard.takeEdge('Space') || input.keyboard.takeEdge('KeyE'))) {
+        this.dismountRide();
+      } else if (input.keyboard.takeEdge('KeyE')) this.interact();
       if (input.keyboard.takeEdge('KeyJ')) this.toggleQuestPanel();
       if (input.keyboard.takeEdge('KeyI') && !hud.isMenuOpen) this.toggleInventoryScreen();
       if (input.keyboard.takeEdge('KeyM') && !hud.isMenuOpen) this.toggleMapTimeScreen();
@@ -1877,7 +1890,8 @@ export class PlaySession {
       const precise=!!(clicks.precise||touch.dig||input.keyboard.takeEdge('KeyN'));
       if(precise||clicks.left||touch.attack)this.attackOrDig(precise||!!(clicks.left&&this.tutorial));
       for (let i = 0; i < clicks.right + touch.place; i++) this.placeOnce();
-      for (let i = 0; i < touch.interact; i++) this.interact();
+      if (this.ride !== null && touch.interact > 0) this.dismountRide();
+      else for (let i = 0; i < touch.interact; i++) this.interact();
     }
 
     if (this.townCeremony) return;
@@ -1910,6 +1924,8 @@ export class PlaySession {
     if (!this.menuOpen) {
       this.updateDoors(dt);
       this.updateSwitches(dt);
+      this.updateCannon(dt);
+      this.updateRide(dt);
       this.advanceDefence(dt);
       this.cast?.update(
         dt,
@@ -2162,6 +2178,166 @@ export class PlaySession {
     }
   }
 
+  // -------------------------------------------------------------------------
+  // Chapter 3 cannon + rail/cart (items 1369 / 1383-1385 / 1387-1388)
+  // -------------------------------------------------------------------------
+
+  /** Fires a real ballistic ball from a placed cannon; the ball is a shared
+   * physics state machine (cannon.ts) and each frame is rendered as a sphere. */
+  private fireCannon(part: Occupant): void {
+    const yaw = (part.dir & 3) * Math.PI / 2;
+    const centre = bgPartModelCentre({ x: part.x, y: part.y, z: part.z }, part.target.cell, part.dir);
+    const origin = {
+      x: centre.x - Math.sin(yaw) * 1.1,
+      y: part.y + 1.4,
+      z: centre.z - Math.cos(yaw) * 1.1,
+    };
+    const shot = new CannonShot(cannonBall(origin, yaw, Math.PI * 0.28, 22));
+    this.cannonGeometry ??= new SphereGeometry(0.22, 8, 6);
+    const mesh = new Mesh(this.cannonGeometry, new MeshBasicMaterial({ color: 0x202020 }));
+    mesh.position.set(origin.x, origin.y, origin.z);
+    this.options.scene.add(mesh);
+    this.cannonBalls.add({ shot, mesh });
+    this.heroAction('attack');
+    void this.options.audio?.playSe('se_locate_fire');
+  }
+
+  private updateCannon(dt: number): void {
+    this.updateBlasts(dt);
+    if (!this.cannonBalls.size) return;
+    const { store, blockTable } = this.options;
+    const foes = (this.cast?.monsters ?? []).filter(m => m.alive && m.scene.visible);
+    for (const entry of [...this.cannonBalls]) {
+      entry.shot.tick(dt, (x, y, z) => {
+        if (!this.voxels.isLoaded(x, y, z)) return false;
+        return blockTable.get(store.getBlock(x, y, z))?.solid === true;
+      });
+      const point = entry.shot.point;
+      if (!entry.shot.exploded && foes.some(m => this.cannonTouches(m, point))) entry.shot.exploded = true;
+      if (!entry.shot.exploded) {
+        entry.mesh.position.set(point.x, point.y, point.z);
+        continue;
+      }
+      this.detonateCannon(entry);
+    }
+  }
+
+  private cannonTouches(m: MonsterEntity, point: Vec3, radius = 0.35): boolean {
+    const body = monsterBody(m);
+    return Math.hypot(point.x - body.x, point.y - body.y, point.z - body.z) <= body.radius + radius;
+  }
+
+  private detonateCannon(entry: { shot: CannonShot; mesh: Mesh }): void {
+    const { store, manager, journal, audio, blockTable, protectedRegion } = this.options;
+    const point = entry.shot.point;
+    // DamageAsset 5 explosion (cannon.ts): radius 2.5, damage roll 100..125.
+    const { broken, damage } = cannonExplode(point, CANNON_BLAST_RADIUS, (x, y, z) => {
+      if (!this.voxels.isLoaded(x, y, z)) return false;
+      const def = blockTable.get(store.getBlock(x, y, z));
+      return def !== undefined && def.solid && def.hp !== 255;
+    });
+    let destroyed = 0;
+    for (const cell of broken) {
+      if (!this.voxels.isLoaded(cell.x, cell.y, cell.z) ||
+          isProtectedCell(protectedRegion, cell)) continue;
+      if (!store.setBlock(cell.x, cell.y, cell.z, 0)) continue;
+      journal.record(cell.x, cell.y, cell.z, 0);
+      manager.invalidateBlock(cell.x, cell.y, cell.z);
+      this.damage.delete([cell.x, cell.y, cell.z].join(','));
+      destroyed++;
+    }
+    if (destroyed) this.roomDirty = true;
+    for (const m of this.cast?.monsters ?? []) {
+      if (!m.alive || !m.scene.visible) continue;
+      if (!this.cannonTouches(m, point, CANNON_BLAST_RADIUS)) continue;
+      this.hitEnemy(m, 5, damage, false, 2, point);
+    }
+    this.spawnBlast(point);
+    void audio?.playSe('se_bomb_explosion');
+    this.options.scene.remove(entry.mesh);
+    this.cannonBalls.delete(entry);
+    if (destroyed) this.saveNow('auto');
+  }
+
+  private spawnBlast(point: Vec3): void {
+    this.blastGeometry ??= new SphereGeometry(1, 10, 8);
+    const material = new MeshBasicMaterial({
+      color: 0xffb347, transparent: true, opacity: 0.85, depthWrite: false,
+    });
+    const mesh = new Mesh(this.blastGeometry, material);
+    mesh.position.set(point.x, point.y, point.z);
+    mesh.scale.set(0.6, 0.6, 0.6);
+    this.options.scene.add(mesh);
+    this.blasts.push({ mesh, material, time: 0, total: 0.4 });
+  }
+
+  private updateBlasts(dt: number): void {
+    for (let i = this.blasts.length - 1; i >= 0; i--) {
+      const blast = this.blasts[i];
+      blast.time += dt;
+      const t = Math.min(1, blast.time / blast.total);
+      const size = 0.6 + t * CANNON_BLAST_RADIUS * 1.4;
+      blast.mesh.scale.set(size, size, size);
+      blast.material.opacity = 0.85 * (1 - t);
+      if (t >= 1) {
+        this.options.scene.remove(blast.mesh);
+        blast.material.dispose();
+        this.blasts.splice(i, 1);
+      }
+    }
+  }
+
+  /** Board a placed cart and ride the connected rail line to its far end. */
+  private toggleRide(part: Occupant): void {
+    if (this.ride !== null) return this.dismountRide();
+    const rails: RailPoint[] = [];
+    for (const entry of this.partAtCell.entries()) {
+      const key = entry.target.key;
+      if (key === 183 || key === 184 || key === 185) {
+        rails.push({ x: entry.x, y: entry.y, z: entry.z });
+      }
+    }
+    const plan = railRidePlan(rails, { x: part.x, y: part.y, z: part.z });
+    if (plan === null) return this.toast('矿车周围没有两格以上的连通轨道', 'warn');
+    const cart = new RailCart(plan.path, 5);
+    cart.start();
+    this.ride = { cart, atEnd: false };
+    this.placeRider();
+    this.toast('矿车启动　E / 空格中途下车', 'good');
+  }
+
+  private placeRider(): void {
+    const ride = this.ride;
+    if (ride === null) return;
+    const path = ride.cart.path;
+    const index = Math.min(ride.cart.index, path.length - 1);
+    const a = path[Math.floor(index)];
+    const b = path[Math.ceil(index)];
+    const t = index - Math.floor(index);
+    const { player } = this.options;
+    player.position.x = a.x + (b.x - a.x) * t + 0.5;
+    player.position.z = a.z + (b.z - a.z) * t + 0.5;
+    player.position.y = a.y + (b.y - a.y) * t + 0.25;
+    player.velocity.set(0, 0, 0);
+  }
+
+  private updateRide(dt: number): void {
+    const ride = this.ride;
+    if (ride === null) return;
+    ride.cart.tick(dt);
+    this.placeRider();
+    if (ride.cart.complete && !ride.atEnd) {
+      ride.atEnd = true;
+      this.toast('矿车到站　E / 空格下车', 'info');
+    }
+  }
+
+  private dismountRide(): void {
+    if (this.ride === null) return;
+    this.ride = null;
+    this.toast('已下矿车', 'info');
+  }
+
   private readonly contact=(s:Strike,fx:Contact)=>{
     if(this.menuOpen||s.item!==this.inventory.equippedToolId)return;
     const {player,config,blockTable}=this.options;
@@ -2348,26 +2524,41 @@ export class PlaySession {
   }
 
   private holyWaterSpread(): void {
-    const { store, manager, journal, audio, player, protectedRegion } = this.options;
+    const { store, manager, journal, audio, player, protectedRegion, blockTable } = this.options;
     if (!this.inventory.remove(9, 1)) return this.placementError('圣水不足');
     const px = Math.floor(player.position.x), py = Math.floor(player.position.y), pz = Math.floor(player.position.z);
+    // CollisionShapeAsset 245 (ActionEffect 74 聖水) params 8 / 360° / 3.55:
+    // radius 3.55 is the authored cylinder radius; the exact shape-type
+    // decoding is A−, so the vertical band stays at ±2.
+    const radius = 3.55, vertical = 2;
     let changed = 0;
-    for (let x = px - 2; x <= px + 2; x++) for (let z = pz - 2; z <= pz + 2; z++) {
-      if ((x - px) ** 2 + (z - pz) ** 2 > 6.25) continue;
-      for (let y = py - 1; y <= py + 1; y++) {
-        const id = store.getBlock(x, y, z);
-        if (!isPoisonBlock(id)) continue;
-        if (!this.voxels.isLoaded(x, y, z) || isProtectedCell(protectedRegion, { x, y, z })) continue;
-        // BlockParamAsset 16 _HolyWaters[1] = 29 (purified grass). Swamp
-        // surface 15/121 use the same authored column fallback.
-        const next = id === 16 ? 29 : 29;
-        if (!store.setBlock(x, y, z, next)) continue;
-        journal.record(x, y, z, next);
-        manager.invalidateBlock(x, y, z);
-        this.damage.delete([x, y, z].join(','));
-        changed++;
+    for (let x = px - Math.ceil(radius); x <= px + Math.ceil(radius); x++)
+      for (let z = pz - Math.ceil(radius); z <= pz + Math.ceil(radius); z++) {
+        if ((x - px) ** 2 + (z - pz) ** 2 > radius * radius) continue;
+        for (let y = py - vertical; y <= py + vertical; y++) {
+          const id = store.getBlock(x, y, z);
+          if (!id) continue;
+          if (!this.voxels.isLoaded(x, y, z) || isProtectedCell(protectedRegion, { x, y, z })) continue;
+          const def = blockTable.get(id);
+          if (!def) continue;
+          // HolyWaterEffect.ConvertObject 0x5C3FA0: index from ItemUse 9
+          // _Params[0] (0), top column when the cell above is air/parts.
+          const row: HolyWaterRow = { holyWaters: def.holyWater, holyWaterTops: def.holyWaterTop };
+          const authored = holyWaterTarget(row, HOLY_WATER_CONVERT_INDEX,
+            holyWaterTopExposed(store.getBlock(x, y + 1, z)));
+          // A− adaptation retained from 5177168: authored rows have no index-0
+          // target for swamp blocks 16/121, while chapter 2's poison swamp is
+          // expected to be purified by せいすい. Keep the earlier 29 fallback
+          // only for those two poison ids; everything else is GOP-authored.
+          const next = authored ?? (isPoisonBlock(id) ? 29 : undefined);
+          if (next === undefined || next === id) continue;
+          if (!store.setBlock(x, y, z, next)) continue;
+          journal.record(x, y, z, next);
+          manager.invalidateBlock(x, y, z);
+          this.damage.delete([x, y, z].join(','));
+          changed++;
+        }
       }
-    }
     this.roomDirty = true;
     this.heroAction('place');
     void audio?.playSe('se_locate_grass');
@@ -2791,6 +2982,9 @@ export class PlaySession {
     const {roomParts,recipes,items} = this.options;
     const kind = roomParts.get(p.target.key)?.kind;
     const id=p.target.key;
+    // Chapter 3 gimmicks (items 1369 cannon, 1387/1388 carts).
+    if(id===169)return {prompt:'E　点火开炮',use:()=>this.fireCannon(p)};
+    if(id===187||id===188)return {prompt:this.ride?'E　下车':'E　乘坐矿车',use:()=>this.toggleRide(p)};
     if([113,215,256,281].includes(id)){
       const chest=this.chest(p);
       if(chest)return {prompt:chest.rewards.length?'E　打开宝箱':chest.pending?'宝箱尚未解锁':'宝箱已开启',use:()=>this.openChest(p)};

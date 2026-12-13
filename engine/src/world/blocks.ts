@@ -42,6 +42,15 @@ export interface BlockDefinition {
   drops?: readonly BlockDrop[];
   /** Derived fluid classification (water / magma / poison swamp). */
   fluid?: boolean;
+  /**
+   * BlockParamAsset `_HolyWaters` / `_HolyWaterTops` (19 entries). HolyWaterEffect
+   * ConvertObject (0x5C3FA0) indexes the array with the item-use ConvertIndex
+   * (`ItemUseAsset._Params[0]`, 0 for せいすい; DoUseAction 0x664F10 builds
+   * m_args = [itemId, Magic0, Magic1, Magic2]). 0 means "no conversion". The
+   * top column is used when the cell above is not a normal solid block.
+   */
+  holyWater?: readonly number[];
+  holyWaterTop?: readonly number[];
 }
 
 /**
@@ -246,6 +255,13 @@ function parseRealBlock(record: Record<string, unknown>): BlockDefinition {
   const useBlock = numeric(record.useBlock);
   const roomObject = numeric(record.roomObject);
   const fluid = record.fluid === true;
+  const numericArray = (value: unknown): number[] | undefined => {
+    if (!Array.isArray(value)) return undefined;
+    const rows = value.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+    return rows.length ? rows : undefined;
+  };
+  const holyWater = numericArray(record.holyWater);
+  const holyWaterTop = numericArray(record.holyWaterTop);
   const drops: BlockDrop[] = [];
   if (Array.isArray(record.drops)) {
     for (const raw of record.drops) {
@@ -295,6 +311,8 @@ function parseRealBlock(record: Record<string, unknown>): BlockDefinition {
     ...(roomObject !== undefined ? { roomObject } : {}),
     ...(connectedDrops(drops) ? { drops } : {}),
     ...(fluid ? { fluid } : {}),
+    ...(holyWater !== undefined ? { holyWater } : {}),
+    ...(holyWaterTop !== undefined ? { holyWaterTop } : {}),
   };
 }
 

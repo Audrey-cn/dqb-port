@@ -377,7 +377,26 @@ for (const entry of packManifest.filter((candidate) => candidate.kind === 'table
     bytes = await writeFileRecorded(target, JSON.stringify(packItems));
   } else if (id === 'blocks') {
     const table = await readJson(join(packDir, entry.path));
-    for (const block of table.blocks) Object.assign(block, hardness.block(block.id));
+    // HolyWaterEffect.ConvertObject (0x5C3FA0) reads BlockParamAsset
+    // `_HolyWaters` / `_HolyWaterTops` by the block's `param` id. The pack's
+    // blocks.json omits these columns, so attach the authored 19-entry arrays
+    // here (trailing zero tiers are dropped; a missing index means no conversion).
+    const params = (await readJson(join(pipelineOut, 'data/gop/BlockParamAsset.json'))).assetList;
+    const byParam = new Map(params.map(row => [row._key, row]));
+    for (const block of table.blocks) {
+      Object.assign(block, hardness.block(block.id));
+      const row = byParam.get(block.param);
+      const waters = row?._HolyWaters;
+      const tops = row?._HolyWaterTops;
+      if (Array.isArray(waters) && waters.some(v => v)) {
+        const last = waters.reduce((end, v, i) => (v ? i + 1 : end), 0);
+        block.holyWater = waters.slice(0, last);
+      }
+      if (Array.isArray(tops) && tops.some(v => v)) {
+        const last = tops.reduce((end, v, i) => (v ? i + 1 : end), 0);
+        block.holyWaterTop = tops.slice(0, last);
+      }
+    }
     bytes = await writeFileRecorded(target, JSON.stringify(table));
   } else if (id === 'rooms') {
     const objects = (await readJson(join(pipelineOut, 'data/gop/RoomObjectAsset.json'))).assetList;
