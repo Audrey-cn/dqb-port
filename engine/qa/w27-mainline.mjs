@@ -5,9 +5,10 @@
 // aim the fixed route (labels in the receipt). No K, teleport, inventory
 // injection, quest injection or prepared equipment.
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
 
 const { chromium } = createRequire(process.env.DQB_PLAYWRIGHT ?? '/tmp/dqb-cold/package.json')('playwright');
 const savePath = process.env.DQB_SAVE ?? '/tmp/dqb-w27/after-q1.json';
@@ -17,6 +18,44 @@ const base = process.env.DQB_BASE ?? 'http://127.0.0.1:4188/';
 // run requires DQB_FOREGROUND=1 and explicit user approval.
 const foreground = process.env.DQB_FOREGROUND === '1';
 const headless = !foreground;
+
+function newestMtime(dir) {
+  let newest = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) newest = Math.max(newest, newestMtime(path));
+    else if (entry.isFile()) newest = Math.max(newest, statSync(path).mtimeMs);
+  }
+  return newest;
+}
+
+// Fail-fast against stale dist (the W29 8-run false-green root cause).
+// DQB_SKIP_BUILD_GUARD=1 is only for an explicit vite-dev session.
+async function assertFreshBuild() {
+  if (process.env.DQB_SKIP_BUILD_GUARD === '1') return;
+  const assets = join(process.cwd(), 'dist', 'assets');
+  const bundles = readdirSync(assets).filter((f) => /^index-.*\.js$/.test(f))
+    .map((f) => ({ f, m: statSync(join(assets, f)).mtimeMs }))
+    .sort((a, b) => b.m - a.m);
+  assert.ok(bundles.length, 'dist/assets/index-*.js is missing; run npm run build');
+  const srcNewest = newestMtime(join(process.cwd(), 'src'));
+  assert.ok(bundles[0].m >= srcNewest,
+    'dist is stale: ' + bundles[0].f + ' is older than engine/src; run npm run build');
+  const html = await (await fetch(base)).text();
+  const served = html.match(/index-[A-Za-z0-9_-]+\.js/)?.[0];
+  assert.equal(served, bundles[0].f, 'server serves ' + served + ' but dist latest is ' + bundles[0].f);
+  const local = createHash('sha256').update(readFileSync(join(assets, served))).digest('hex');
+  const remote = await (await fetch(new URL('assets/' + served, base))).arrayBuffer();
+  const remoteHash = createHash('sha256').update(new Uint8Array(remote)).digest('hex');
+  assert.equal(local, remoteHash, 'server bundle hash differs from dist/' + served);
+}
+
+await assertFreshBuild();
+// Harness self-check: fail fast without consuming a Playwright run.
+if (process.env.DQB_GUARD_ONLY === '1') {
+  console.log('fresh-build guard PASS: ' + base);
+  process.exit(0);
+}
 // Explicitly labelled QA aid for the last two #10 materials when the natural
 // route is blocked (the slime wanders out of the walkable field and the last
 // straw part sits behind town fences). The receipt records which items were

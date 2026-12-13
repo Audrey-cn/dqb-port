@@ -34,8 +34,13 @@ export interface PlanPreview {
 }
 const key=(p:Point)=>[p.x,p.y,p.z].join(',');
 function rotate(x:number,z:number,dir:number) {
-  const {dx,dz,px,pz}=BGPART_DIRS[dir];
+  const {dx,dz,px,pz}=BGPART_DIRS[dir&3];
   return {x:x*dx+z*px,z:x*dz+z*pz};
+}
+/** Blueprint frames use the same transposed axes as CenteringOffsetBlock:
+ * dir 0/2 keep local u/w, dir 1/3 transpose them. */
+export function blueprintRotate(x:number,z:number,dir:number):{x:number;z:number} {
+  return (dir&1)?{x:z,z:x}:{x,z};
 }
 function fits(world:BlueprintWorld,p:Point,code:number,dir:number){
   const c=world.read(p.x,p.y,p.z);
@@ -72,7 +77,11 @@ export function centeringOffsetBlock(dir:number,x:number,z:number,sizeX:number,s
 }
 
 export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,world:BlueprintWorld):PlanPreview {
-  const dir=bgPartDirForYaw(yaw);
+  // Camera forward is (-sin yaw, -cos yaw). bgPartDirForYaw(yaw) maps
+  // 0=north, 1=west, 2=south, 3=east, so the blueprint formula dir
+  // (0=north,1=east,2=south,3=west) is [0,3,2,1] of that value.
+  const partDir=bgPartDirForYaw(yaw);
+  const dir=[0,3,2,1][partDir];
   const ext=plan.cells.map(([x,y,z,code,d])=>{
     const part=code<0?world.parts.get(-code):undefined;
     return part?bgPartFootprint({x,y,z},part.cell,d).cells:[{x,y,z}];
@@ -86,7 +95,13 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
   const forward=[[0,-1],[1,0],[0,1],[-1,0]][dir];
   const cx=Math.floor(player.x)+forward[0]*2, cz=Math.floor(player.z)+forward[1]*2;
   const offset=centeringOffsetBlock(dir,cx,cz,sizeX,sizeZ);
-  const origin={x:offset.x,y:Math.floor(player.y+.001),z:offset.z};
+  // Cells use a BGPART rotation, while CenteringOffsetBlock returns the
+  // rotated AABB corner. Shift the origin so the rotated cell extents land
+  // exactly on that AABB (no double offset).
+  const rotDir=[1,0,3,2][dir];
+  const rotated=plan.cells.map(([u,,w])=>rotate(u,w,rotDir));
+  const minU=Math.min(...rotated.map(p=>p.x)), minW=Math.min(...rotated.map(p=>p.z));
+  const origin={x:offset.x-minU,y:Math.floor(player.y+.001),z:offset.z-minW};
   const result:PlanPreview={objects:[],cost:[],size,origin,dir};
   if (world.blueprintExists?.(plan.id)) result.reason ??= '已有相同设计图';
   if (origin.y < 0) result.reason ??= '高度不足';
@@ -98,9 +113,11 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
     if(code&&!supply.has(code))supply.set(code,i.id);
   }
   for(const [u,v,w,code,d] of plan.cells){
-    const shift=rotate(u,w,dir);
+    // dir 0/2 keep plan u/w; dir 1/3 transpose so CenteringOffsetBlock's
+    // rotated AABB and the local plan offsets stay in one coordinate frame.
+    const shift=rotate(u,w,rotDir);
     const p={x:origin.x+shift.x,y:origin.y+v,z:origin.z+shift.z};
-    const facing=(dir+d)&3;
+    const facing=(rotDir+d)&3;
     const target=code<0?world.parts.get(-code):world.blocks.get(code);
     const item=supply.get(code);
     if(!target||!item)throw Error('Missing blueprint component '+code);
@@ -132,6 +149,17 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
     // each footprint at ground height has to be load bearing.
     if(object.local.y===0&&object.cells.some(p=>p.y===origin.y&&!read(p.x,p.y-1,p.z)))
       result.reason??='需要平坦地面（'+key(object)+'）';
+  }
+  // Native CanPutGimmick checks the four corners of the range for ground.
+  // A missing corner support is PUT_RESULT_ERROR_HEIGHT.
+  const base=result.objects.filter(o=>o.local.y===0);
+  if(base.length){
+    const cells=base.flatMap(o=>o.cells);
+    const minX=Math.min(...cells.map(c=>c.x)),maxX=Math.max(...cells.map(c=>c.x));
+    const minZ=Math.min(...cells.map(c=>c.z)),maxZ=Math.max(...cells.map(c=>c.z));
+    for(const [x,z] of [[minX,minZ],[maxX,minZ],[minX,maxZ],[maxX,maxZ]]){
+      if(!world.read(x,origin.y-1,z)){ result.reason??='四角地面不足（'+key({x,y:origin.y,z})+ '）'; break; }
+    }
   }
   // Native CanPutGimmick rejects sea cells for every base-layer object.
   for(const object of result.objects){

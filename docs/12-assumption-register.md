@@ -18,10 +18,10 @@
 | A04 | 允许蓝图伸出镇外 8×7 | `qa/w27-mainline.mjs` | U | 原版建筑区域/据点边界待核；可能只在镇内允许 |
 | A05 | 土 48/已有 3 → 挖 45 | `logs/2026-12-13-w28-q10.md` | G | 蓝图预览 cost（runtime 表） |
 | A06 | 蓝油 1、坚韧的草 2 用 QA 给予 | `qa/w27-mainline.mjs` | Q | 已标注；自然路径待补（史莱姆游走/栅栏） |
-| A07 | 床配方站台判定 | `play.ts hasStation`、`craft-station.ts` | A→已改 | 原版 `CraftStationGimmick.OnCollision`（0x3d6470）是碰撞/交互；已用站台 part footprint + 玩家圆柱替代 32 格（测试 `craft-station.test.ts`）；仍非精确 `_CollisionShape` |
+| A07 | 床配方站台判定 | `play.ts hasStation`、`craft-station.ts` | A→已改 | 原版 `CraftStationGimmick.OnCollision`（0x3d6470）是碰撞/交互；已用 `CollisionShapeAsset` 107 精确盒（2×0.75×2）+ 玩家圆柱替代 32 格（`craft-station.test.ts`）；1.5m 交互裕量为近似 |
 | A17 | #10 柴火/干草门制作顺序 | `qa/w27-mainline.mjs` | 已改 | 先 `gotoStation` 在 part 147 旁 craft(15)/craft(51)，再拆台；mainline 不再用 stationless（`DQB_ALLOW_STATIONLESS` 仅 QA 显式开启） |
-| A18 | 蓝图落点公式 | `quest-blueprint.ts` | 已改/U | 已实现 `centeringOffsetBlock`（RVA 0x7a93b0）并接入 `previewBlueprint`，2 项单测；cursor = 玩家前 2 格，朝向映射仍待原版 caller 复核 |
-| A19 | 蓝图允许伸出镇外 32×32 | `qa/w27-mainline.mjs findPlot`、`play.ts blocked` | U/部分 | 已接入 `CanPutGimmick` 的高度/海面/重复设计图检查；`GameManager+0x12==5` 的 building area 条件语义待核，仍不能断言「仅镇内」 |
+| A18 | 蓝图落点公式 | `quest-blueprint.ts` | 已改/U | 已实现 `centeringOffsetBlock`（RVA 0x7a93b0）并接入 `previewBlueprint`；5 项单测（含真实 #34 四方向 preview→commit→find）；cursor = 玩家前 2 格仍待原版 caller 复核 |
+| A19 | 蓝图允许伸出镇外 32×32 | `qa/w27-mainline.mjs findPlot`、`play.ts blocked` | U/部分 | 已接入 `CanPutGimmick` 的最低高度、四角地面、海面格、重复设计图检查；`GameManager+0x12==5` 的 building area 条件语义待核，仍不能断言「仅镇内」 |
 | A20 | #10 备料/施工/交付证据链 | `artifacts/qa/w28-q10-*` | Q/U | materials/build 回执为 failure；build 的 `last.bgpPlaced=7` 可证施工发生。需干净 `ok:true` 连续回执或分三段标注 |
 | A21 | 门扫描 Y 窗口 `±10` | `room-detector.ts:547` | U | spec 写 `y-6..y+7`；需对齐并回归 |
 | A22 | QA 寻路 walkable 含 part 123（2×2×2 岩） | `w27-mainline.mjs:288` | U | 可能穿岩；改用 footprint/碰撞派生 |

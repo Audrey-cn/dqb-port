@@ -1,0 +1,14 @@
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+ ✓ tests/island-stamps.test.ts (7 tests) 2489ms
+   ✓ assembled island landmarks (6)
+     ✓ stage 1 checks the streamed voxels, part footprints, supports and spawn 638ms
+     ✓ stage 4 checks the streamed voxels, part footprints, supports and spawn 438ms
+     ✓ stage 5 checks the streamed voxels, part footprints, supports and spawn 1162ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  19:46:41
+   Duration  2.95s (tests 90%, import 5%, transform 5%)
+

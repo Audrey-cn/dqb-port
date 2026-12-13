@@ -69,9 +69,9 @@
 
 | 项 | 现状 | 应对齐 |
 |---|---|---|
-| 蓝图居中公式 | `quest-blueprint.ts` | **已改**：`centeringOffsetBlock` 按 0x7a93b0 实现，cursor = 玩家前 2 格；`quest-blueprint.test.ts` 2 项 |
-| 蓝图校验 | 仅空格/保护区/已加载 | **已加** 最低高度、海面格、重复设计图；四角高度/据建筑区仍待 `+0x12` 语义 |
-| 站台判定 | `hasStation` 32 格 | **已改**：`craft-station.ts` 用站台 part footprint + 玩家圆柱；32 格已移除。精确 `_CollisionShape` 未导出，仍标近似 |
+| 蓝图居中公式 | `quest-blueprint.ts` | **已改**：`centeringOffsetBlock` 按 0x7a93b0 实现，cursor = 玩家前 2 格；`quest-blueprint.test.ts` 5 项（含真实 #34 四方向 commit/find） |
+| 蓝图校验 | 仅空格/保护区/已加载 | **已加** 最低高度、四角地面、海面格、重复设计图；建筑区仍待 `+0x12` 语义 |
+| 站台判定 | `hasStation` 32 格 | **已改**：`craft-station.ts` 用站台 part footprint + 玩家圆柱；32 格已移除。`CollisionShapeAsset` 107 已导出（2×0.75×2），用精确盒 + 1.5m 交互裕量（近似） |
 | stationless | QA 便捷开关 | mainline 不使用；`DQB_ALLOW_STATIONLESS=1` 才允许，回执标注 |
 | #5 床 | 47 格外制作 → stationless | 回 part 147 32→真实碰撞范围内重做 |
 | #10 #15/#51 | 拆台后 stationless | 先制作再拆台，或放回工作台 |

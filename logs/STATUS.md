@@ -1,0 +1,8 @@
+- updated: 2026-12-13 19:52:00
+- stage: Stage 0 完成 → Stage 1 章一真实仿真
+- state: RUNNING
+- active_job: Stage 0 checkpoint commit; 准备 chapter-one 无 mock 仿真
+- retry_count: 0
+- last_truth: check PASS; 912 tests 911+1并发超时(单跑7/7); build BGxfxlOe; guard PASS
+- blocker: none
+- next: Stage 1 真实 ChunkStore/PartOccupancy/room-detector 仿真 #1→#204
