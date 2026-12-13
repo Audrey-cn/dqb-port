@@ -1,8 +1,8 @@
-- updated: 2026-12-13 20:55:00
-- stage: Stage 4 完成；Stage 0–4 收口
+- updated: 2026-12-13 21:30:00
+- stage: Stage A–D 收口
 - state: READY_FOR_REVIEW
-- active_job: final docs/checkpoint commit
-- retry_count: 2（Stage 2 路线，已止损）
-- last_truth: K90 2608×1200 WebGL2 实机；103 文件 / 918 测试；构建 DBus1SWS
-- blocker: Stage 2 干净 L1 #5+#10 未达成（gotoStation no path）
-- next: 用户决定是否批准 1 次定向 L1 复测 / 继续 #11
+- active_job: Stage D final commit
+- retry_count: 2（Stage A L1，已止损）
+- last_truth: check PASS; 104 文件/921 项; index-B2woITPQ.js; guard PASS before preview stop
+- blocker: Stage A #10 干净 L1 未达成（#5 后匹玲提示）；毒沼/炮击/矿车未实现
+- next: 用户决定是否继续修匹玲交互或先做毒沼/炮击/矿车

@@ -77,7 +77,14 @@
 - **Stage 2**：发现并修正 QA 把 DQBW 255 part mask 当实心方块的 bug；新增 `qaEdgePassable` 与 5 行 `EDGE-DIAG`。两次 headless 均在 `gotoStation no path`（草屋→工作台）失败，按两轮止损停手，未跑第 3 次 Playwright。
 - **Stage 3**：`tests/campaign-simulation.test.ts` 跑全章审计（Ch2 38/38、Ch3 43/43、Ch4 21/21），30 条 wave 真 `Defence`，Boss 90/102/120 真 `BossFight`，四章 world save + `chaptersCleared` 回读。
 - **Stage 4**：K90 Pro Max `adb reverse tcp:4188`，横屏 2608×1200，WebGL2 fallback + 触摸 HUD 实机加载；截图在 `artifacts/screenshots/k90-stage4*/`（gitignore 本地证据）。
-- 基线：`index-DBus1SWS.js`，103 文件 / 918 测试。
+- 基线：`index-B2woITPQ.js`，104 文件 / 921 测试。
+
+## 阶段 11 · Stage A–D：两处根因、移动 HUD、章二–四机制（2026-12-13）
+
+- **Stage A**：蓝图 `rotDir=partDir` 与 `centeringOffsetBlock` 同帧，4 方向精确 AABB 单测；`qaEdgePassable` 台阶改 `max(y0,y1)` 扫掠；离线真实 chapter-world BFS 从 `no path` 变 `found`；L1 run1 完成 #5 并走到工作台，run2 仍卡匹玲交互，两轮止损。
+- **Stage B**：移动端默认隐藏调试条（`?debug=1` 呼出）；按钮/教学/对话/旅行/背包/关闭文案去 PC 键位；K90 2608×1200 WebGL2 实测摇杆、挖掘目标、制作/委托/旅行/背包面板；2 分钟 PSS 718320→718091、Jank 0.04%。
+- **Stage C**：`chapter-mechanics.test.ts` 覆盖章二病患用药、章三大炮/轨道/台车制作 + 温泉房匹配、章四圣水 `_HolyWaters[1]=29` 与龙王双形态；`GameManager+0x12=m_uStageId, 5=STAGE_ID_FREE_CRAFT` 由 `dump.cs` 证实。
+- **Stage D**：`npm run check`、104 文件 / 921 测试、`index-B2woITPQ.js`、`fresh-build guard` 全绿；Stage A 的 #10 干净 L1 仍为已知未闭环项。
 
 ## 被推翻 / 修正的假设（供考古）
 

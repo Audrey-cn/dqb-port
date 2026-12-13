@@ -159,7 +159,7 @@ Gate 或里程碑变化时，同步更新：
 
 ## 5. 当前基线（2026-12-13）
 
-- 构建 `index-DBus1SWS.js`（Stage 0–4）；103 文件 / 918 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档。
+- 构建 `index-B2woITPQ.js`（Stage A–D）；104 文件 / 921 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档；`tests/chapter-mechanics.test.ts` 覆盖病患/大炮/轨道/温泉房/圣水/龙王。
 - 同一 QA 冒险槽已实走 #1 修墙 → #2 火把 → #3 空房间 → #5 卧室 → #6 桃柿果实 → #9 收纳箱 → #10 工作室。
 - #10 的蓝油与最后 2 份坚韧的草使用了**明确标注的 QA 给予**；蓝图施工与交付走正常输入。详见 `logs/2026-12-13-w28-q10.md`。
 - Stage 2 干净 L1 重跑：两次 headless 均卡在 `gotoStation no path`（草屋→石工作台），已按两轮止损停手；不再盲跑 Playwright。

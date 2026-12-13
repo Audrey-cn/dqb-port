@@ -17,9 +17,9 @@
 | Stage 0–4 交接基线 | 实际值 |
 |---|---|
 | 预览入口 | `http://127.0.0.1:4188/`，由 Vite preview 读取 `engine/dist/` |
-| 主包 | `index-DBus1SWS.js`，SHA-256 `03ba841bd42a826ed0ec15cc375903708ca9f54d86d7ed5c40fed6a318790d1b`（W29 `index-CwBvP4Yu.js` 为历史对照） |
+| 主包 | `index-B2woITPQ.js`，SHA-256 `48d6ac08ed18c2f90571647009287ce01fbe420920b3deddec08bfd683543028`（`index-DBus1SWS.js` 为 Stage 0–4 历史对照） |
 | 资产清单 | 3255 项，341.10 MiB，342 张关卡。清单 SHA-256 `74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790` |
-| 验收状态 | 类型检查通过，103 个测试文件、918 项测试。章一真实子系统仿真到 #204；章二/三/四审计到 endQuest；K90 横屏 WebGL2 实机。Stage 2 干净 L1 仍卡 `gotoStation no path`，已两轮止损。构建有主包体积提示 |
+| 验收状态 | 类型检查通过，104 个测试文件、921 项测试。章一真实子系统仿真到 #204；章二/三/四审计到 endQuest + 特色机制测试；K90 横屏 WebGL2/触摸 HUD 实测。Stage A 的 #5 已干净 L1，#10 卡在 #5 后匹玲交互提示，已两轮止损。构建有主包体积提示 |
 
 ## 2. 证据阅读顺序
 
