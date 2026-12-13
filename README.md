@@ -4,14 +4,14 @@
 
 > 运行时说明见 [`engine/README.md`](engine/README.md)；当前可玩基线、陷阱与复测命令见 [`HANDOFF.md`](HANDOFF.md)；时间线见 [`HISTORY.md`](HISTORY.md)。所有 Agent 必读 [`AGENTS.md`](AGENTS.md)。
 
-## 当前状态（2026-12-13，W29 + Stage 0–4 + A–D + 1–3）
+## 当前状态（2026-12-14，v1.0 准毕业候选）
 
-- 构建 `index-DbyTc4HY.js`；`npm run check` 通过；104 文件 / 922 测试通过；资产 3255 项 / 341.10 MiB。
-- 同一 QA 冒险槽已连续实走：修墙 #1 → 火把 #2 → 空房间 #3 → 卧室 #5 → 桃柿果实 #6 → 收纳箱 #9 → 工作室 #10。
-- #10 的蓝油与最后 2 份坚韧的草使用了标注的 QA 给予；蓝图施工/交付走正常输入。
-- Stage 1：`findPath/talkToPippa` 已补 `targetY` 并离线找到匹玲同层邻格；两次定向 L1 分别卡 q9 站台与 q10 面板，两轮止损，干净 #5+#10 未闭环。
-- Stage 2/3：毒沼/大炮/轨道/圣水模块 + 章二–四机制测试；`GameManager+0x12=m_uStageId/5=FREE_CRAFT`；Mac 无头 Mobile Emulation 2400×1080 HUD 零重叠、触控面板/摇杆/音频解锁、3 分钟 60 fps。
-- 四章完整自然通关仍未验收。
+- 构建入口 `index-DbJ1aOUX.js` 723.51 kB + `three-Bd0V5MFw.js` 901.40 kB（拆分前单包 1,625 kB；零 chunk 告警）；`npm run check` 通过；109 文件 / 936 测试通过；资产 3255 项 / 341.10 MiB。
+- Step 1：圣水按 Ghidra `HolyWaterEffect.ConvertObject`（RVA 0x5C3FA0）实现 `_HolyWaters[0]`/顶面列全表净化；大炮 1369 点火/抛物线/爆炸/怪物伤害、矿车 1387/1388 上车/行驶/下车已接入 `play.ts`。
+- Step 2：章二 38、章三 43、章四 21 任务全链真子系统仿真（真实 ChunkStore/房间/图纸/Defence/BossFight/SaveStore）；自由建造四章系统存档继承、全配方解锁、stage 5 站点边界；109 文件 / 936 项。
+- Step 3：`qa/verify-all-worlds.mjs` 五世界（四章据点 + 知晓岛）0 pageerror、真实移动、存档回档漂移 0、各 1 张实景截图；`qa/mobile-emulation.mjs` 触控真实挖 1 格/放 1 格/命中怪物掉血，3 分钟 60 fps。
+- 同一 QA 冒险槽已实走 #1→#9、#10 已接取；**干净自然 #5+#6+#9+#10 的最终 L1 以 `logs/STATUS.md`/`logs/active/` 最新 RUN 为准**（QA 给予一律单列）。
+- 四章完整自然通关与真机 Adreno/Vulkan 仍未验收；五世界为 QA URL 直入，不是自然章节推进。
 
 ## 目录
 

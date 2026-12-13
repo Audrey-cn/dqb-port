@@ -1,0 +1,256 @@
+step {"name":"resume","level":"stage01_01_town","world":"real:field:v1:1","pos":[1126.5034567745843,7,839.4054174843844],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"","phases":{"1":"completed","2":"available","3":"locked","5":"locked","6":"locked","7":"locked","9":"locked","10":"locked","11":"locked","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":0,"blueOil":0,"torch":0,"straw":0,"bed":0,"berry":0,"soil":3,"workbench":0,"storage":0,"campfire":0,"door":0},"selected":{"item":1001,"count":3},"equipped":310,"items":[[355,1],[310,1],[1001,3],[406,3],null,null,null,null,null],"npc":[1139.5,8,847.5],"room":"","bgpPlaced":0,"at":"2026-12-13T16:56:17.234Z"}
+step {"name":"accepted-q2","lines":["居然能修理破损的房子，\n　你果然是个神奇的人。","你怎么能办到这种事的？","……咦？\n　你有创造物品的能力？","…………","……什么是创造物品？","创造师，记得我说过的话吗？","这世界的人已经丧失创造物品的能力……\n传授他们如何创造物品也是你的使命。","虽然你特地帮忙修好了房子，\n　可是没有照明，房间也不算完成。","说到照明，\n　这附近又没有火把可以捡……","使用旗子附近的【石工作台】\n就可以创造出【火把】。","就用这些【火把】的材料创造出\n给她看吧。"],"state":{"level":"stage01_01_town","world":"real:field:v1:1","pos":[1141.4999999875306,7,847.4366993987875],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"","phases":{"1":"completed","2":"active","3":"locked","5":"locked","6":"locked","7":"locked","9":"locked","10":"locked","11":"locked","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":1,"blueOil":1,"torch":0,"straw":0,"bed":0,"berry":0,"soil":3,"workbench":0,"storage":0,"campfire":0,"door":0},"selected":{"item":1001,"count":3},"equipped":310,"items":[[355,1],[310,1],[1001,3],[406,3],[701,1],[438,1],null,null,null],"npc":[1139.5,8,847.5],"room":"room: — (no light found inside the room) · 1 door record(s), 1 resolved","bgpPlaced":0},"at":"2026-12-13T16:56:27.974Z"}
+{
+  savePath: '/tmp/dqb-w27/after-q1.json',
+  saveKeys: [ 'dqb.save.v4.qa:real:field:v1:1', 'dqb.save.v4.qa:last-area:1' ],
+  headless: true,
+  errors: [],
+  steps: [ 'resume', 'accepted-q2' ],
+  initial: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1126.5034567745843, 7, 839.4054174843844 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'available',
+      '3': 'locked',
+      '5': 'locked',
+      '6': 'locked',
+      '7': 'locked',
+      '9': 'locked',
+      '10': 'locked',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 0,
+      blueOil: 0,
+      torch: 0,
+      straw: 0,
+      bed: 0,
+      berry: 0,
+      soil: 3,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 1001, count: 3 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      null,    null,
+      null,    null,
+      null
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 0
+  },
+  walkToPippa: [
+    { at: [Array], status: 'arrived', distance: 0.10702660762539574 },
+    { at: [Array], status: 'arrived', distance: 0.0952909621995223 },
+    {
+      at: [Array],
+      status: 'blocked',
+      cells: undefined,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: 'goal not standable'
+    },
+    {
+      at: [Array],
+      status: 'arrived',
+      cells: 17,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: undefined
+    }
+  ],
+  offer: [
+    '居然能修理破损的房子，\n　你果然是个神奇的人。',
+    '你怎么能办到这种事的？',
+    '……咦？\n　你有创造物品的能力？',
+    '…………',
+    '……什么是创造物品？',
+    '创造师，记得我说过的话吗？',
+    '这世界的人已经丧失创造物品的能力……\n传授他们如何创造物品也是你的使命。',
+    '虽然你特地帮忙修好了房子，\n　可是没有照明，房间也不算完成。',
+    '说到照明，\n　这附近又没有火把可以捡……',
+    '使用旗子附近的【石工作台】\n就可以创造出【火把】。',
+    '就用这些【火把】的材料创造出\n给她看吧。'
+  ],
+  accepted: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.4999999875306, 7, 847.4366993987875 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'active',
+      '3': 'locked',
+      '5': 'locked',
+      '6': 'locked',
+      '7': 'locked',
+      '9': 'locked',
+      '10': 'locked',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 1,
+      torch: 0,
+      straw: 0,
+      bed: 0,
+      berry: 0,
+      soil: 3,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 1001, count: 3 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      null,    null,
+      null
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: — (no light found inside the room) · 1 door record(s), 1 resolved',
+    bgpPlaced: 0
+  },
+  failure: 'AssertionError [ERR_ASSERTION]: craft button still disabled: 火把 ×5\n' +
+    '成品持有 0　需要工作台\n' +
+    'あかり · 工作台 树墩工作台 / 石工作台 / 木工作台 (+1)\n' +
+    '粗树枝　持有 1 / 需 1\n' +
+    '蓝油　持有 1 / 需 1\n' +
+    '制作\n' +
+    '\n' +
+    'true !== false\n',
+  last: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.4999999875306, 7, 847.4366993987875 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: true,
+    prompt: 'E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'active',
+      '3': 'locked',
+      '5': 'locked',
+      '6': 'locked',
+      '7': 'locked',
+      '9': 'locked',
+      '10': 'locked',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 1,
+      torch: 0,
+      straw: 0,
+      bed: 0,
+      berry: 0,
+      soil: 3,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 1001, count: 3 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      null,    null,
+      null
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: — (no light found inside the room) · 1 door record(s), 1 resolved',
+    bgpPlaced: 0
+  },
+  screen: 'WebGPU  |  56 fps  30.17 ms\n' +
+    'draws 82  tris 73941\n' +
+    'chunks 98 loaded / 50 meshed  q0 a0  mesh 0.0 ms  · load 0 chunks 0.0 ms · queued 0\n' +
+    'walk  x 1141.5 y 7.0 z 847.4  day 1 00:00\n' +
+    'assets 78/3255\n' +
+    'chapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 109/109 bgPart models (11 part keys)  · audio opus\n' +
+    'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n' +
+    '制作\n' +
+    '×\n' +
+    '全部分类 (91)\n' +
+    '道具 (7)\n' +
+    'あかり (5)\n' +
+    '中間素材 (7)\n' +
+    '武器 (9)\n' +
+    '防具 (8)\n' +
+    '建材 (18)\n' +
+    '家具 (20)\n' +
+    '作業台 (7)\n' +
+    '食料 (10)\n' +
+    ' 便携制作（省略工作台）\n' +
+    '91 / 91 份配方\n' +
+    '远古徽章 ×1\n' +
+    '成品持有 0　需要工作台\n' +
+    '道具 · 工作台 神铁炉及铁砧\n' +
+    '生锈徽章　持有 0 / 需 1\n' +
+    '奥利哈尔刚　持有 0 / 需 5\n' +
+    '钢铸块　持有 0 / '
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: craft button still disabled: 火把 ×5
+成品持有 0　需要工作台
+あかり · 工作台 树墩工作台 / 石工作台 / 木工作台 (+1)
+粗树枝　持有 1 / 需 1
+蓝油　持有 1 / 需 1
+制作
+
+true !== false
+
+    at craft (file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:414:10)
+    at async file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:915:19 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.12.1

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T16:46:09.523Z",
+  "at": "2026-12-13T17:14:30.669Z",
   "base": "http://127.0.0.1:4188/",
   "viewport": {
     "width": 960,
@@ -142,39 +142,39 @@
   "perf": {
     "samples": [
       {
-        "at": 10.916599999904632,
-        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 29173089
+        "at": 10.937800000190736,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 37124474
       },
       {
-        "at": 40.920699999809266,
-        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26969251
+        "at": 40.94140000009537,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26740495
       },
       {
-        "at": 70.9245,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26921611
+        "at": 70.94510000038147,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27455043
       },
       {
-        "at": 100.92780000019073,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26944659
+        "at": 100.94860000038148,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27076543
       },
       {
-        "at": 130.93119999980925,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27809223
+        "at": 130.9525,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26927163
       },
       {
-        "at": 160.93519999980927,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27338855
+        "at": 160.95580000019075,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27163999
       },
       {
-        "at": 190.93919999980926,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26976619
+        "at": 190.9572000002861,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27376495
       }
     ]
   },
@@ -182,12 +182,12 @@
     "before": {
       "x": 1223.5,
       "y": 2,
-      "z": 853.5
+      "z": 854.5
     },
     "after": {
-      "x": 1221.4531039508404,
+      "x": 1221.5195245650584,
       "y": 3,
-      "z": 852.2184864164716
+      "z": 853.2288812093581
     },
     "moved": true
   },
@@ -216,7 +216,7 @@
       "anchor": {
         "x": 1218,
         "y": 3,
-        "z": 852
+        "z": 853
       },
       "before": {
         "block": 0,

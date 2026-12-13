@@ -67,7 +67,7 @@ async function waitForServer(timeout = 30000) {
 
 function startPreview() {
   const vite = join(engine, 'node_modules', '.bin', 'vite');
-  return spawn(vite, ['preview', '--port', String(port), '--strictPort'], {
+  return spawn(vite, ['preview', '--port', String(port), '--strictPort', '--bypass-lock'], {
     cwd: engine, stdio: ['ignore', 'pipe', 'pipe'],
   });
 }

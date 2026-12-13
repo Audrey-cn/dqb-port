@@ -92,6 +92,14 @@
 - **Stage C**：`chapter-mechanics.test.ts` 覆盖章二病患用药、章三大炮/轨道/台车制作 + 温泉房匹配、章四圣水 `_HolyWaters[1]=29` 与龙王双形态；`GameManager+0x12=m_uStageId, 5=STAGE_ID_FREE_CRAFT` 由 `dump.cs` 证实。
 - **Stage D**：`npm run check`、104 文件 / 921 测试、`index-B2woITPQ.js`、`fresh-build guard` 全绿；Stage A 的 #10 干净 L1 仍为已知未闭环项。
 
+## 阶段 13 · v1.0 准毕业候选：Step 1–4（2026-12-14）
+
+- **Step 1**：Ghidra 复核 `HolyWaterEffect.ConvertObject` 0x5C3FA0 / `OnCollisionResult` 0x5C4620 / `Player.DoUseAction` 0x664F10，确认 ConvertIndex=ItemUse 9 `_Params[0]`=0、暴露顶面用 `_HolyWaterTops`；runtime `blocks.json` 写入 12 行圣水列；大炮 1369 点火/扫掠弹道/爆炸/怪物伤害、矿车 187/188 上车/行驶/下车接入 `play.ts`；新增 4 项真实 ChunkStore 集成测试。
+- **Step 2**：共享 `tests/sim/chapter-harness.ts`，章二 38→#53、章三 43→#177、章四 21→#125、自由建造继承/解锁/边界三套；全量 110 文件 / 937 项。
+- **Step 3**：入口拆包 1,625 kB → 723.51 kB + three 901.40 kB（零告警）；`qa/verify-all-worlds.mjs` 五世界 0 error/移动/回档 0 漂移；`qa/mobile-emulation.mjs` 真实触控挖 1 格/放 1 格/怪物 23→17 HP，3 分钟 60 fps。
+- **Step 4**：离线 `qa-grass-diagnostic` 找到 #10 三个未消耗草锚点（1130,838 / 1094,886 / 1093,886）；最终 L1 仅 1130,838 在运行时可达，#5/#6/#9 completed、#10 active（草 1/3），按 1 次止损；全门禁（check/test/build/guard/wave8/wave9/progression/quest-events/五世界/移动）全绿。
+- 剩余：四章连续自然通关、#10 2 草+1 树枝、真机 Adreno/Vulkan 终验。
+
 ## 被推翻 / 修正的假设（供考古）
 
 | 假设 | 实际 | 记录 |

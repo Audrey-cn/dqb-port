@@ -561,7 +561,7 @@ async function selectItem(id) {
 
 // Walk next to a world cell, aim at its centre and harvest it with the normal
 // left-click swing. Used for grass and fruit BGParts; no QA collection path.
-async function harvestPart(partKey, itemId, need, logKey, { maxDistance = Infinity, preferred = null } = {}) {
+async function harvestPart(partKey, itemId, need, logKey, { maxDistance = Infinity, preferred = null, walkMs = 12000 } = {}) {
   await ensurePointerLock();
   const tried = new Set();
   const rows = [];
@@ -593,7 +593,7 @@ async function harvestPart(partKey, itemId, need, logKey, { maxDistance = Infini
     let walk = null;
     for (const [ox, oz] of offsets) {
       const stand = [target.x + 0.5 + ox, target.z + 0.5 + oz];
-      walk = await walkTo(stand[0], stand[1], { maxMs: 12000 });
+      walk = await walkTo(stand[0], stand[1], { maxMs: walkMs });
       if (walk.status === 'arrived') break;
     }
     if (!walk || walk.status !== 'arrived') {
@@ -1409,7 +1409,12 @@ try {
     }
     s10 = await state();
     if (!ASSIST_Q10 && s10.counts.straw < 3) log.strawHarvest2 = await harvestPart(2, 405, 3 - s10.counts.straw, 'strawHarvest2', {
-      preferred: [[1143, 835], [1125, 836], [1146, 850], [1147, 852], [1136, 853], [1135, 855]],
+      // Offline qa-grass-diagnostic (seed 12345, BFS from 1145,853) found these
+      // three part-2 anchors still reachable and not consumed by the #5 route:
+      // (1130,7,838) d=26, (1094,6,886) d=80, (1093,7,886) d=81.
+      preferred: [[1130, 838], [1094, 886], [1093, 886],
+        [1143, 835], [1125, 836], [1146, 850], [1147, 852], [1136, 853], [1135, 855]],
+      walkMs: 30000,
     });
     s10 = await state();
     if (ASSIST_Q10 && s10.counts.straw < 3) {

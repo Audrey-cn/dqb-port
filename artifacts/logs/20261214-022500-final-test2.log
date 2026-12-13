@@ -1,0 +1,297 @@
+
+> dqb-engine@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+ ✓ tests/terrain-real.test.ts (50 tests) 1686ms
+   ✓ W16 lake / coast / cliff / ocean rules (RVA 0x7478E0) (7)
+     ✓ leaves un-generated sea cells empty for the single sea-surface mesh 1194ms
+ ✓ tests/diorama-catalog.test.ts (6 tests) 1725ms
+   ✓ island 1 starts centred over dry ground after caves, cliffs and stamps 398ms
+   ✓ parses every shipped DQBW, streams its chunks and holds a safe spawn for 60 physics ticks 596ms
+stdout | tests/stair-seams.test.ts > walks both ways across every same-direction stair, roof and rail seam in DQBW
+{
+  worldsWithSeams: 29,
+  runs: 2918,
+  passed: 2899,
+  overhead: 30,
+  lateral: 526,
+  both: 30,
+  flights: { '61': 544, '176': 842, '185': 3, '207': 70 },
+  failures: 19,
+  parallel: {
+    seams: 1085,
+    withOverhead: 11,
+    tests: 17360,
+    passed: 17238,
+    stopped: 122
+  },
+  unexpected: 0
+}
+
+ ✓ tests/stair-seams.test.ts (1 test) 1934ms
+   ✓ walks both ways across every same-direction stair, roof and rail seam in DQBW 1933ms
+ ✓ tests/campaign-simulation.test.ts (4 tests) 412ms
+   ✓ campaign simulation chapters 2–4 and cross-chapter saves (4)
+     ✓ runs the all-chapter offline audit to each endQuest 362ms
+ ✓ tests/model-layout.test.ts (6 tests) 407ms
+ ✓ tests/monster-impact.test.ts (19 tests) 303ms
+ ✓ tests/island-stamps.test.ts (7 tests) 2697ms
+   ✓ assembled island landmarks (6)
+     ✓ stage 1 checks the streamed voxels, part footprints, supports and spawn 651ms
+     ✓ stage 4 checks the streamed voxels, part footprints, supports and spawn 543ms
+     ✓ stage 5 checks the streamed voxels, part footprints, supports and spawn 1196ms
+ ✓ tests/ladder-motion.test.ts (8 tests) 331ms
+ ✓ tests/tree-props.test.ts (9 tests) 287ms
+ ✓ tests/progression-audit.test.ts (1 test) 396ms
+   ✓ offline inventory + room progression audit (1)
+     ✓ reaches all 146 story rows and emits a guide with chapter-specific gate instructions 395ms
+ ✓ tests/dialogue-reveal.test.ts (11 tests) 168ms
+ ✓ tests/npc-colors.test.ts (3 tests) 105ms
+ ✓ tests/chapter-two-simulation.test.ts (2 tests) 174ms
+ ✓ tests/bgp-textures.test.ts (7 tests) 114ms
+ ✓ tests/part-overlap.test.ts (8 tests) 127ms
+ ✓ tests/part-occupancy.test.ts (7 tests) 95ms
+ ✓ tests/ui-layout.test.ts (23 tests) 111ms
+ ✓ tests/stair-approaches.test.ts (28 tests) 135ms
+stdout | tests/recovery-sources.test.ts > scans all eligible wild cells in chapter 1
+1 1567 87 {"3":{"count":42,"near":0,"nearest":245,"x":1003,"z":747},"6":{"count":91,"near":6,"nearest":36,"x":1215,"z":888}}
+
+ ✓ tests/hardness.test.ts (8 tests) 136ms
+ ✓ tests/chapter-three-simulation.test.ts (2 tests) 114ms
+ ✓ tests/impact-audio.test.ts (7 tests) 124ms
+ ✓ tests/quest-progression.test.ts (13 tests) 98ms
+ ✓ tests/chapter-one-simulation.test.ts (1 test) 99ms
+ ✓ tests/field-minerals.test.ts (2 tests) 90ms
+ ✓ tests/part-shapes.test.ts (6 tests) 85ms
+ ✓ tests/chapter-one.test.ts (7 tests) 72ms
+ ✓ tests/quest-dialogue.test.ts (4 tests) 54ms
+ ✓ tests/audio-system.test.ts (13 tests) 69ms
+ ✓ tests/harvest.test.ts (8 tests) 92ms
+ ✓ tests/boss.test.ts (15 tests) 95ms
+ ✓ tests/chapter-four-simulation.test.ts (3 tests) 92ms
+ ✓ tests/equipment.test.ts (7 tests) 56ms
+ ✓ tests/quest-events.test.ts (9 tests) 93ms
+ ✓ tests/ledge-motion.test.ts (19 tests) 62ms
+ ✓ tests/world-source.test.ts (5 tests) 71ms
+ ✓ tests/locomotion.test.ts (20 tests) 92ms
+stderr | tests/biomes.test.ts > diorama stamping and incremental loading > falls back to the nearest rule-bearing biome id when a real id has no rules
+biomes: real biomap id 9 has no BiomeBlockAsset rule set; using nearest id 1 (rule-set categories)
+
+ ✓ tests/biomes.test.ts (9 tests) 89ms
+ ✓ tests/quest-chain.test.ts (4 tests) 51ms
+ ✓ tests/counts.test.ts (7 tests) 53ms
+ ✓ tests/audio-cues.test.ts (12 tests) 38ms
+ ✓ tests/combat-sounds.test.ts (10 tests) 47ms
+ ✓ tests/door-motion.test.ts (7 tests) 59ms
+ ✓ tests/cave-route.test.ts (1 test) 57ms
+ ✓ tests/room-door.test.ts (16 tests) 20ms
+ ✓ tests/chinese.test.ts (4 tests) 68ms
+ ✓ tests/npc-bodies.test.ts (15 tests) 38ms
+ ✓ tests/melee.test.ts (13 tests) 26ms
+ ✓ tests/battle.test.ts (11 tests) 28ms
+ ✓ tests/tutorial.test.ts (7 tests) 33ms
+ ✓ tests/free-build-simulation.test.ts (3 tests) 14ms
+ ✓ tests/monster-motion.test.ts (5 tests) 55ms
+ ✓ tests/combat.test.ts (11 tests) 25ms
+ ✓ tests/cutscene-camera.test.ts (18 tests) 28ms
+ ✓ tests/scene.test.ts (14 tests) 28ms
+ ✓ tests/bgparts.test.ts (5 tests) 32ms
+ ✓ tests/chapter-three-runtime.test.ts (4 tests) 22ms
+ ✓ tests/scene-fade.test.ts (11 tests) 21ms
+ ✓ tests/town-ceremony.test.ts (16 tests) 18ms
+ ✓ tests/dialogue.test.ts (7 tests) 24ms
+ ✓ tests/desktop.test.ts (3 tests) 24ms
+ ✓ tests/journey.test.ts (6 tests) 13ms
+ ✓ tests/scene-audio.test.ts (7 tests) 21ms
+ ✓ tests/block-material.test.ts (2 tests) 15ms
+ ✓ tests/zombie-event.test.ts (2 tests) 17ms
+ ✓ tests/field-actions.test.ts (5 tests) 13ms
+ ✓ tests/recipes.test.ts (9 tests) 16ms
+ ✓ tests/water-palette.test.ts (2 tests) 17ms
+ ✓ tests/part-collision.test.ts (2 tests) 22ms
+ ✓ tests/chapter-mechanics.test.ts (4 tests) 13ms
+ ✓ tests/save-v4.test.ts (17 tests) 12ms
+ ✓ tests/cutscene.test.ts (14 tests) 12ms
+ ✓ tests/mesher.test.ts (7 tests) 7ms
+ ✓ tests/save.test.ts (8 tests) 8ms
+ ✓ tests/chapter-field.test.ts (2 tests) 5ms
+ ✓ tests/room-detector.test.ts (7 tests) 7ms
+ ✓ tests/cutscene-stage.test.ts (5 tests) 6ms
+ ✓ tests/edit-rules.test.ts (13 tests) 5ms
+ ✓ tests/cast-snap.test.ts (4 tests) 8ms
+stdout | tests/recovery-sources.test.ts > scans all eligible wild cells in chapter 2
+2 1635 66 {"3":{"count":66,"near":0,"nearest":252,"x":682,"z":517},"6":{"count":154,"near":30,"nearest":41,"x":957,"z":578}}
+
+ ✓ tests/chapters.test.ts (12 tests) 8ms
+ ✓ tests/audio-mix.test.ts (12 tests) 7ms
+ ✓ tests/part-batches.test.ts (2 tests) 10ms
+ ✓ tests/quests.test.ts (11 tests) 7ms
+ ✓ tests/quest-blueprint.test.ts (5 tests) 7ms
+ ✓ tests/pointer.test.ts (11 tests) 8ms
+ ✓ tests/icons.test.ts (4 tests) 6ms
+ ✓ tests/chapter-bgm.test.ts (8 tests) 6ms
+ ✓ tests/spawn-chooser.test.ts (13 tests) 14ms
+ ✓ tests/field-visibility.test.ts (2 tests) 7ms
+ ✓ tests/chunk-store.test.ts (6 tests) 3ms
+ ✓ tests/inventory.test.ts (7 tests) 4ms
+ ✓ tests/quests-chapter.test.ts (10 tests) 8ms
+ ✓ tests/real-world.test.ts (3 tests) 4ms
+ ✓ tests/ui-screens-data.test.ts (8 tests) 5ms
+ ✓ tests/skinned-bind.test.ts (4 tests) 5ms
+ ✓ tests/fire-sword.test.ts (3 tests) 7ms
+ ✓ tests/credits.test.ts (6 tests) 4ms
+ ✓ tests/flag-beacon.test.ts (1 test) 4ms
+ ✓ tests/block-table.test.ts (2 tests) 4ms
+ ✓ tests/bgpart-geometry.test.ts (5 tests) 6ms
+ ✓ tests/load-batch.test.ts (4 tests) 5ms
+ ✓ tests/art.test.ts (4 tests) 3ms
+ ✓ tests/cave-door.test.ts (4 tests) 4ms
+ ✓ tests/world-format.test.ts (2 tests) 4ms
+ ✓ tests/touch-actions.test.ts (3 tests) 3ms
+ ✓ tests/craft-station.test.ts (3 tests) 3ms
+stdout | tests/recovery-sources.test.ts > scans all eligible wild cells in chapter 3
+3 1911 19 {"3":{"count":27,"near":0,"nearest":811,"x":618,"z":595},"6":{"count":198,"near":28,"nearest":26,"x":1399,"z":512}}
+
+stdout | tests/recovery-sources.test.ts > scans all eligible wild cells in chapter 4
+4 1953 46 {"3":{"count":0,"near":0,"nearest":null,"x":0,"z":0},"6":{"count":0,"near":0,"nearest":null,"x":0,"z":0}}
+
+ ✓ tests/recovery-sources.test.ts (5 tests) 12836ms
+   ✓ scans all eligible wild cells in chapter 1 3639ms
+   ✓ scans all eligible wild cells in chapter 2 3485ms
+   ✓ scans all eligible wild cells in chapter 3 3224ms
+   ✓ scans all eligible wild cells in chapter 4 2479ms
+ ✓ tests/grip.test.ts (5 tests) 13266ms
+   ✓ c001 holds each attachment through every clip and ordered cross-fade 8188ms
+   ✓ c002 holds each attachment through every clip and ordered cross-fade 4938ms
+stdout | tests/qa-edge-diagnostic.test.ts > diagnoses the #5 house exit against the real chapter-1 field
+DIAGNOSE start { x: 1125.5, y: 7, z: 837.57 } station { key: 147, x: 1143, y: 8, z: 853, dir: 2 } spots [
+  [ 1145, 853 ],
+  [ 1142, 853 ],
+  [ 1143, 855 ],
+  [ 1143, 852 ],
+  [ 1145, 854 ],
+  [ 1142, 852 ]
+]
+ goal 1145 853 y 8 cell ok
+ goal 1142 853 y null cell block
+ goal 1143 855 y 8 cell ok
+ goal 1143 852 y 8 cell ok
+ goal 1145 854 y 8 cell ok
+ goal 1142 852 y 9 cell ok
+BFS found 1142,9,852 seen 753
+PIPPA found 1137,8,845 goalY 8 from [ 1142, 9, 852 ]
+region x 1120 1151 z 832 860
+near parts 1@1122,7,834 1@1125,7,834 1@1126,7,836 1@1125,7,837 1@1123,7,838 1@1129,7,838 1@1126,7,840 1@1125,7,841 69(door)@1128,7,841 78@1126,7,841
+door edge 1129 841 cell null edgeFromDoor true blocks 0 3 0
+door edge 1127 841 cell null edgeFromDoor true blocks 0 2 0
+door edge 1128 842 cell block edgeFromDoor false blocks 8 2 8
+door edge 1128 840 cell null edgeFromDoor true blocks 0 2 0
+door cell null body false occupants [ { key: 69, x: 1128, y: 7, z: 841, dir: 1 } ]
+door blockers []
+map y7 z838 ..#......#..ooooooo........
+map y7 z839 ..#...####..oooooo......b..
+map y7 z840 ..#........oooooo.........b
+map y7 z841 ..#.......oooooo.........b.
+map y7 z842 b.#####..oooooo............
+map y7 z843 .#....b..ooooo.............
+map y7 z844 .#.......oooo.###..........
+map y7 z845 ........oooo.#####.........
+map y7 z846 .#b......ooo.#####b........
+map y7 z847 .#..........######b........
+map y7 z848 .#........##########.......
+map y7 z849 .##......#############.....
+map y7 z850 .####..w###############....
+map y7 z851 .b........#############....
+map y7 z852 .........###############...
+map y7 z853 .........################..
+map y7 z854 ........##################.
+map y7 z855 .#......###################
+map y7 z856 .##....b###################
+map y8 z838 oo#oooo..#ooooooooooooooooo
+map y8 z839 oo#ooo####.ooooooooooooo.oo
+map y8 z840 oo#oooooo.ooooooooooooooo..
+map y8 z841 oo#..o.oooooooooooooooooo.o
+map y8 z842 .o#####oooooooooooooooooooo
+map y8 z843 .#..o...ooooooooooooooooooo
+map y8 z844 ...ooo.oooooo....oooo.ooooo
+map y8 z845 ooooooooooooo.....oooo.oooo
+map y8 z846 o.boooooooooo......oooooooo
+map y8 z847 o#oooooooooo.......oooooooo
+map y8 z848 o#oooooooo..........oo.oooo
+map y8 z849 o#.oooooo...............ooo
+map y8 z850 o####oo###########.......oo
+map y8 z851 o.w.oooooo..#b...#........o
+map y8 z852 o..oooooo...#....#..b.....o
+map y8 z853 ...oooooo...#...##.bbb.....
+map y8 z854 o.oooooo....#.......bb.....
+map y8 z855 o.oooooo....#..............
+map y8 z856 o##oooo.b...#....##........
+door block sample 7 0 0 255 solid true
+door block sample 7 0.25 0 255 solid true
+door block sample 7 -0.25 0 255 solid true
+door block sample 7 0 0.25 255 solid true
+door block sample 7 0 -0.25 255 solid true
+start cells [
+  '1124.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1125.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1126.5,7,837.57:block 837.57,7,837.57:no-floor'
+]
+cell 1124 6 836 block block 3 below 2
+cell 1124 6 837 block block 2 below 2
+cell 1124 6 838 block block 2 below 2
+cell 1125 6 836 block block 3 below 2
+cell 1125 6 837 block block 2 below 2
+cell 1125 6 838 block block 3 below 2
+cell 1126 6 836 block block 3 below 2
+cell 1126 6 837 block block 2 below 2
+cell 1126 6 838 block block 3 below 2
+cell 1124 7 836 block block 37 below 3
+cell 1124 7 837 block block 37 below 2
+cell 1124 7 838 block block 8 below 2
+cell 1124 8 836 block block 37 below 37
+cell 1124 8 837 block block 8 below 37
+cell 1124 8 838 block block 8 below 8
+cell 1125 8 836 no-floor block 0 below 0
+cell 1125 8 837 no-floor block 0 below 0
+cell 1125 8 838 no-floor block 0 below 0
+cell 1126 8 836 no-floor block 0 below 0
+cell 1126 8 837 no-floor block 0 below 0
+cell 1126 8 838 no-floor block 0 below 0
+cell 1125 9 836 no-floor block 0 below 0
+cell 1125 9 837 no-floor block 0 below 0
+cell 1125 9 838 no-floor block 0 below 0
+cell 1126 9 836 no-floor block 0 below 0
+cell 1126 9 837 no-floor block 0 below 0
+cell 1126 9 838 no-floor block 0 below 0
+
+ ✓ tests/qa-edge-diagnostic.test.ts (1 test) 14870ms
+   ✓ diagnoses the #5 house exit against the real chapter-1 field 14870ms
+ ✓ tests/chapter-world.test.ts (92 tests) 20294ms
+   ✓ loads and stands in every placed diorama of chapter 1 seed 12345 494ms
+   ✓ loads and stands in every placed diorama of chapter 5 seed 12345 301ms
+   ✓ traces an outdoor path in chapter 4 seed 12345 548ms
+   ✓ traces an outdoor path in chapter 4 seed 0 575ms
+   ✓ traces an outdoor path in chapter 4 seed 1 482ms
+   ✓ traces an outdoor path in chapter 4 seed 4294967295 547ms
+   ✓ traces an outdoor path in chapter 4 seed 2147483648 526ms
+   ✓ traces an outdoor path in chapter 4 seed 341990273 476ms
+   ✓ traces an outdoor path in chapter 4 seed 3510316055 498ms
+   ✓ traces an outdoor path in chapter 4 seed 3131961357 463ms
+   ✓ traces an outdoor path in chapter 4 seed 539365907 552ms
+   ✓ reproduces layouts in any chunk order, supports seed zero and accepts distinct 32-bit seeds 604ms
+stdout | tests/qa-grass-diagnostic.test.ts > lists reachable part-2 straw anchors from the #10 station area (seed 12345)
+grass total 130 reachable 9 seen 9123
+ALL [{"x":1147,"y":7,"z":852,"d":0},{"x":1146,"y":7,"z":850,"d":1},{"x":1136,"y":8,"z":853,"d":9},{"x":1135,"y":8,"z":855,"d":10},{"x":1143,"y":7,"z":835,"d":16},{"x":1130,"y":7,"z":838,"d":26},{"x":1125,"y":7,"z":836,"d":33},{"x":1094,"y":6,"z":886,"d":80},{"x":1093,"y":7,"z":886,"d":81}]
+FRESH [{"x":1130,"y":7,"z":838,"d":26},{"x":1094,"y":6,"z":886,"d":80},{"x":1093,"y":7,"z":886,"d":81}]
+
+ ✓ tests/qa-grass-diagnostic.test.ts (1 test) 112633ms
+   ✓ lists reachable part-2 straw anchors from the #10 station area (seed 12345) 112632ms
+
+ Test Files  110 passed (110)
+      Tests  937 passed (937)
+   Start at  01:18:29
+   Duration  113.00s (tests 96%, import 3%, transform 1%)
+

@@ -1,10 +1,10 @@
-# DQB1 桌面 Web 移植交接 · W28
+# DQB1 桌面 Web 移植交接 · v1.0 准毕业候选
 
-更新于 2026-12-13（上海时间） · [本机预览](http://127.0.0.1:4188/) · [W27 同档主线](engine/README-WAVE27-WEB.md) · [W27 19 步回执](engine/qa/w27-mainline.json) · [#10 接取](engine/qa/w27-q10.json) · [#10 施工/交付](engine/qa/w28-q10-deliver.json) · [历史验收](engine/ACCEPTANCE.md)
+更新于 2026-12-14（上海时间） · [本机预览](http://127.0.0.1:4188/) · [五世界回执](artifacts/qa/v1-worlds/verify-all-worlds.json) · [触控回执](artifacts/qa/mobile-emul/result.json) · [最终 L1](artifacts/qa/20261214-014500-l1-final2/w27-mainline.json) · [历史验收](engine/ACCEPTANCE.md)
 
-**当前能从新档玩到第一章据点，并已用同一存档续到 #10 完成。** 已连续验证到修墙 #1 → 火把 #2 → 空房间 #3 → 卧室 #5 → 桃柿果实 #6 → 收纳箱 #9 → 工作室 #10；下一步 #11 营救罗隆多。四章全程通关尚未验收。W25 接通章节大地图和任务系统，W26 修复平挥误挖地面，W27 建立同档续跑机制并推进入门委托；W28 完成 #10 蓝图施工；W29 按原版 RVA 改站台判定并做盲猜审计。
+**当前是 v1.0 准毕业候选：四章 + 知晓岛都能进入、移动、存读档；章二–四与自由建造有真实子系统全链仿真；触控挖/放/打在真机仿真中已断言。** 同一 QA 冒险槽的自然链在本轮最终 L1 里完成 #5+#6+#9，#10 已接取并在料不足处按 1 次止损（3 个离线草锚点中仅 1130,838 在运行时走到，另两处 1094/1093,886 不可达）。四章连续自然通关、真机 Adreno/Vulkan 仍未验收。
 
-**接手先做**　读 §2、复跑 §3。从 #10 完成后的存档接 #11，逐步到 #181/#13/#14/#7/#36/#15。同步核查战斗手感。旧交接 §8.2 的 `GetBiomeBorder` 双曲线各 16 样本已经实现。
+**接手先做**　读 §2、复跑 §3。若继续主线，从最终 L1 的存档接着做 #10 的 2 草 + 1 树枝（`DQB_SAVE_EXPORT=/tmp/dqb-w27/v1-after-q10.json` 未写出，请先复跑一次并在 `accepted-q10` 后导出），或先把 1094/1093,886 的运行时不可达原因查清。历史 W25/W27/W28/W29 段落保留为考古记录，不再代表当前状态。
 
 ## 1. 目标、环境与当前构建
 
@@ -12,14 +12,16 @@
 - 目标是以用户提供的 Windows x64 原件及数据为依据，完成剧情、探索、建造、战斗、存读档和演出。原程序证据来自本机 IL2CPP 构建与表，尚缺原版实机逐帧录像对照。记录每处 Web 适配和未经验证的判断。
 - 工作目录为 `/Users/audrey/项目/dqb-port`。原件在 `DRAGON QUEST BUILDERS/DRAGON QUEST BUILDERS/`，可由 `DQB_GAME_DIR` 指定。原件只读，提取物、真实素材和构建仅留本机私有环境。不要提交或公开分发。
 - 运行时为 TypeScript、Vite 8、three.js r187、WebGPU / TSL，支持 WebGL2 回退。本次复核使用 Node 26.12.1、npm 11.20.0、Edge 159、Playwright 1.59.1。
-- 本机 `main` 的 Git HEAD 为 `c78fefb`，只含早期 JS 原型。根目录原型删除、`.gitignore` 修改及 `engine/`、`pipeline/`、`spec/`、`contract/` 等未跟踪文件是接手前已有状态。**当前成果主要在工作目录，单独克隆 HEAD 不能还原。** 不要清理未跟踪文件、恢复旧原型或擅自提交、推送。
+- 本机 `main` 当前 HEAD 为 `3947781`（本地 checkpoint；`6adbbb1` 之后有 `185e3d4`/`5883243`/`3947781`）。更早的 `c78fefb` 只含早期 JS 原型，仅作历史。**未 push**；克隆远端不能还原这些 checkpoint。不要清理未跟踪文件、恢复旧原型或擅自 push。
 
-| Stage 0–4 交接基线 | 实际值 |
+| v1.0 候选基线 | 实际值 |
 |---|---|
 | 预览入口 | `http://127.0.0.1:4188/`，由 Vite preview 读取 `engine/dist/` |
-| 主包 | `index-DbyTc4HY.js`，SHA-256 `13320f23d5e8704edfa3e439e5d0d3cec7d17430f8afbb38672a483aa78f7498`；CSS `index-SdKTSTU4.css` |
+| 构建 | 入口 `index-DbJ1aOUX.js` 723.51 kB + `three-Bd0V5MFw.js` 901.40 kB；CSS `index-SdKTSTU4.css`；零 chunk 体积告警 |
 | 资产清单 | 3255 项，341.10 MiB，342 张关卡。清单 SHA-256 `74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790` |
-| 验收状态 | 类型检查通过，104 个测试文件、922 项测试。章一真实子系统仿真到 #204；章二/三/四审计到 endQuest + 毒沼/大炮/轨道/温泉房/圣水/龙王机制；Mac 无头 Mobile Emulation 实测 HUD/触控/3 分钟稳定性。Stage 1 #10 干净 L1 仍未闭环（两轮定向 L1 后止损）。构建有主包体积提示 |
+| 验收状态 | `npm run check` 通过；110 文件 / 937 项测试；章一 #1→#204、章二 #53、章三 #177、章四 #125、自由建造全链真子系统仿真；五世界 0 error/真实移动/回档漂移 0；Mac 无头 Mobile Emulation 真实挖/放/打 + 3 分钟 60 fps |
+| 自然主线 | 最终 L1：`#5/#6/#9 completed`、`#10 active`；自然草 1/3（1130,838），1094/1093,886 运行时不可达；未使用 `qaGiveItem` |
+| Git | HEAD `6adbbb1` 之后本地 checkpoint：`185e3d4`（Step 1）、`5883243`（Step 2）、`3947781`（Step 3）；未 push |
 
 ## 2. 证据阅读顺序
 

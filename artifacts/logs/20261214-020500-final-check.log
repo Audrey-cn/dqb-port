@@ -1,0 +1,5 @@
+
+> dqb-engine@0.0.0 check
+> tsc --noEmit
+
+tests/qa-grass-diagnostic.test.ts(108,18): error TS6133: 'd' is declared but its value is never read.

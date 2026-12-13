@@ -1,0 +1,8 @@
+manifest: 3255 entries, 341.10 MiB
+audio: 702 cues, probe se_148.opus, 126.23 MiB
+bgp: 378 parts, 571 textures, 763 GLB image refs
+levels: 342 required (342 checked), 342 shipped
+chapter bgm: 3/3 chapters resolve a shipped _TownDaytimeBGM (ch2 bgm_15, ch3 bgm_13, ch4 bgm_10)
+pub03_1 bgp: 36/36 records, 6/6 keys shipped (0 fallback)
+
+QA PASSED
