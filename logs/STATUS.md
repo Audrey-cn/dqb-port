@@ -1,8 +1,8 @@
-- updated: 2026-12-13 20:02:00
-- stage: Stage 1 完成 → Stage 2 #5/#10 干净 L1 与碰撞诊断
-- state: RUNNING
-- active_job: Stage 1 checkpoint commit; 准备 (1131,y,838) 诊断
-- retry_count: 0
-- last_truth: chapter-one-simulation #1→#203→#204 通过; 101 文件 / 913 项; check PASS
-- blocker: none
-- next: Stage 2 5 行碰撞诊断 + qaEdgePassable + 最多 2 次 Playwright
+- updated: 2026-12-13 20:36:00
+- stage: Stage 2 止损 → Stage 3 章二/三/四仿真
+- state: BLOCKED
+- active_job: Stage 2 clean L1 未达成；2 次 Playwright 已用完
+- retry_count: 2
+- last_truth: 255=part mask bug 已修；门 69 可站；但 gotoStation 仍 no path（seen 590）
+- blocker: 草屋到石工作台的 4 邻路线无路径（站台平台/台阶可达性待离线证明）
+- next: Stage 3 离线章二/三/四仿真与跨章存档；不再盲跑 Playwright

@@ -425,6 +425,9 @@ async function findPath(tx, tz) {
         if (nx < 0 || nz < 0 || nx > 1535 || nz > 1535) continue;
         const ny = stand(nx, nz, y);
         if (ny === null || Math.abs(ny - y) > 1) continue;
+        // Centre-only passability is not enough: the incoming edge can clip
+        // a wall corner or a part collider even when both cell centres stand.
+        if (!dqbPlay.qaEdgePassable(x, y, z, nx, ny, nz)) continue;
         const k = key(nx, ny, nz);
         if (seen.has(k)) continue;
         seen.add(k); parent.set(k, key(x, y, z));
@@ -433,7 +436,9 @@ async function findPath(tx, tz) {
       }
       if (found) break;
     }
-    if (!found) return { error: 'no path', tried: seen.size };
+    if (!found) return { error: 'no path', tried: seen.size, start,
+      startPassable: dqbPlay.qaCellPassable(sx, sy, sz),
+      startInfo: dqbPlay.qaCellInfo(sx, sy, sz) };
     const path = [];
     let k = key(...found);
     while (k && k !== key(...start)) {
@@ -467,6 +472,26 @@ async function walkPathTo(tx, tz, maxMs = 60000) {
         const w2 = await walkTo(nx, nz, { maxMs: 3500 });
         if (w2.status === 'arrived') continue;
       }
+      // Five-line collision diagnostic. Print exactly the cell, voxel
+      // below/head, nearby part anchors and neighbouring edge verdicts.
+      const diag = await page.evaluate(([x, z]) => {
+        const y = Math.floor(dqbPlayer.position.y + 0.1);
+        const info = dqbPlay.qaCellInfo(x, y, z);
+        const edges = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) =>
+          [dx, dz, dqbPlay.qaEdgePassable(x, y, z, x + dx, y, z + dz)]);
+        return { info, edges, player: { x: dqbPlayer.position.x, y: dqbPlayer.position.y, z: dqbPlayer.position.z } };
+      }, [x, z]);
+      const lines = [
+        'EDGE-DIAG cell=' + [x, z].join(',') + ' y=' + diag.info.cell[1] + ' player=' +
+          [diag.player.x.toFixed(2), diag.player.y.toFixed(2), diag.player.z.toFixed(2)].join(','),
+        '  blocks: block=' + diag.info.block + ' below=' + diag.info.below + ' head=' + diag.info.head +
+          ' fluidBelow=' + diag.info.fluidBelow + ' bodyBlocked=' + diag.info.bodyBlocked,
+        '  parts: ' + (diag.info.parts.map(p => p.key + '@' + [p.x, p.y, p.z].join(',') + '/d' + p.dir).join(' ') || 'none'),
+        '  edges: ' + diag.edges.map(([dx, dz, ok]) => (dx === 1 ? 'E' : dx === -1 ? 'W' : dz === 1 ? 'S' : 'N') + '=' + ok).join(' '),
+        '  step: ' + w.status + ' ' + JSON.stringify(w),
+      ];
+      for (const line of lines) console.log(line);
+      log.edgeDiag = { cell: [x, z], lines: lines, info: diag.info, edges: diag.edges };
       return { status: 'blocked', route, index: i, cell: [x, z], step: w, points: points.length };
     }
   }

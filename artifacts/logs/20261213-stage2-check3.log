@@ -1,0 +1,6 @@
+
+> dqb-engine@0.0.0 check
+> tsc --noEmit
+
+tests/qa-edge-diagnostic.test.ts(34,9): error TS6133: 'partAt' is declared but its value is never read.
+tests/qa-edge-diagnostic.test.ts(59,18): error TS6133: 'y' is declared but its value is never read.

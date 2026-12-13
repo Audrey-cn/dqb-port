@@ -1,0 +1,4 @@
+
+> dqb-engine@0.0.0 check
+> tsc --noEmit
+

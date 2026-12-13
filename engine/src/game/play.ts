@@ -3562,17 +3562,83 @@ export class PlaySession {
    * disagree with the real collision pass (W29). */
   qaCellPassable(x: number, y: number, z: number): boolean {
     const {store,blockTable,config}=this.options;
-    const partAtCell=this.partAtCell;
-    if (store.getBlock(x, y, z) !== 0) return false;
-    if (store.getBlock(x, y - 1, z) === 0) return false;
-    if (store.getBlock(x, y + 1, z) !== 0) return false;
+    // 255 is the DQBW part mask, not a solid voxel. Passable doors and
+    // furniture share it; the part collider pass below is authoritative.
+    const solid = (id:number) => id !== 0 && id !== 255;
+    if (solid(store.getBlock(x, y, z))) return false;
+    if (!solid(store.getBlock(x, y - 1, z)) && store.getBlock(x, y - 1, z) !== 255) return false;
+    if (solid(store.getBlock(x, y + 1, z))) return false;
     if (blockTable.isFluid(store.getBlock(x, y - 1, z))) return false;
-    const feet={x:x+0.5,y,z:z+0.5};
-    for (const entry of partAtCell.entries()) {
-      const part=createPartCollider(entry.target.key,entry.x,entry.y,entry.z,entry.dir);
-      if (part && intersectsPartBody(part,feet,config.playerWidth/2,config.playerHeight)) return false;
+    return !this.qaBodyBlocked(x + 0.5, y, z + 0.5, config.playerWidth / 2, config.playerHeight);
+  }
+
+  /** QA-only: swept edge check for the 4-neighbour BFS. A cell centre can be
+   * clear while the player's cylinder still clips a wall or part collider on
+   * the way in; sample the cylinder along the segment before accepting it. */
+  qaEdgePassable(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): boolean {
+    if (!this.qaCellPassable(x1, y1, z1)) return false;
+    const {config}=this.options;
+    const dx = x1 - x0, dz = z1 - z0;
+    const steps = Math.max(2, Math.ceil(Math.hypot(dx, dz) * 6));
+    // Only the target half of the segment. A player can be standing inside a
+    // passable floor prop (bed/grass); the start-side overlap is already the
+    // current movement state, while the incoming target edge is what BFS must
+    // prove clear.
+    for (let i = 1; i <= steps; i++) {
+      const t = 0.5 + 0.5 * i / steps;
+      if (this.qaBodyBlocked(x0 + 0.5 + dx * t, y0, z0 + 0.5 + dz * t,
+        config.playerWidth / 2, config.playerHeight)) return false;
     }
     return true;
+  }
+
+  private qaBodyBlocked(x: number, y: number, z: number, radius: number, height: number): boolean {
+    const {store,blockTable}=this.options;
+    const y0 = Math.floor(y + 1e-4), y1 = Math.floor(y + height - 1e-4);
+    const r = Math.max(0, radius - 1e-5);
+    const offsets: readonly [number, number][] = [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r],
+      [r * .7, r * .7], [-r * .7, r * .7], [r * .7, -r * .7], [-r * .7, -r * .7]];
+    for (let sy = y0; sy <= y1; sy++) for (const [ox, oz] of offsets) {
+      const id = store.getBlock(Math.floor(x + ox), sy, Math.floor(z + oz));
+      // 255 is the part mask, not a solid block; its collider is checked below.
+      if (id !== 255 && blockTable.isSolid(id)) return true;
+    }
+    const feet = { x, y, z };
+    for (const entry of this.partAtCell.entries()) {
+      const part = createPartCollider(entry.target.key, entry.x, entry.y, entry.z, entry.dir);
+      if (part && intersectsPartBody(part, feet, radius, height)) return true;
+    }
+    return false;
+  }
+
+  /** QA-only failure report: the five values needed to separate a wall,
+   * floor/headroom, part-collider or route-edge failure. */
+  qaCellInfo(x: number, y: number, z: number): {
+    cell: [number, number, number]; block: number; below: number; head: number;
+    fluidBelow: boolean; bodyBlocked: boolean;
+    parts: { key: number; x: number; y: number; z: number; dir: number }[];
+    player: { x: number; y: number; z: number };
+  } {
+    const {store,blockTable,config}=this.options;
+    const parts: { key: number; x: number; y: number; z: number; dir: number }[] = [];
+    for (const entry of this.partAtCell.entries()) {
+      const part = createPartCollider(entry.target.key, entry.x, entry.y, entry.z, entry.dir);
+      if (part && intersectsPartBody(part, { x: x + .5, y, z: z + .5 },
+        config.playerWidth / 2 + .75, config.playerHeight)) {
+        parts.push({ key: entry.target.key, x: entry.x, y: entry.y, z: entry.z, dir: entry.dir });
+      }
+    }
+    return {
+      cell: [x, y, z],
+      block: store.getBlock(x, y, z),
+      below: store.getBlock(x, y - 1, z),
+      head: store.getBlock(x, y + 1, z),
+      fluidBelow: blockTable.isFluid(store.getBlock(x, y - 1, z)),
+      bodyBlocked: this.qaBodyBlocked(x + .5, y, z + .5, config.playerWidth / 2, config.playerHeight),
+      parts,
+      player: { x: this.options.player.position.x, y: this.options.player.position.y,
+        z: this.options.player.position.z },
+    };
   }
 
   // -------------------------------------------------------------------------
