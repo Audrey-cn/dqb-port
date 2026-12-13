@@ -154,6 +154,11 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
       for (const grant of book.grants(id,'begin')) bag.add(grant.item,grant.count);
       expect(book.accept(q,phases,ctx)).toBe(false);
     };
+    const acceptAny=(id:number)=>{
+      const q=book.get(id)!;
+      expect(book.accept(q,phases,ctx)).toBe(true);
+      for (const grant of book.grants(id,'begin')) bag.add(grant.item,grant.count);
+    };
     const deliver=(id:number)=>{
       const q=book.get(id)!;
       const result=book.turnIn(q,phases,ctx);
@@ -236,8 +241,47 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
     expect(book.evaluate(book.get(10)!,phases,ctx)).toBe('ready');
     deliver(10);
     expect(book.phaseOf(book.get(11)!,phases,ctx)).toBe('available');
+    // #11 rescue Rolondo (TownNpc 10003)
+    accept(11);
+    ctx.rescued=id=>id===10003;
+    expect(book.evaluate(book.get(11)!,phases,ctx)).toBe('ready');
+    deliver(11);
+    expect(book.phaseOf(book.get(181)!,phases,ctx)).toBe('available');
+    // #181 chimera wing (recipe 7: 5 x 711)
+    acceptAny(181);
+    bag.add(711,5);
+    expect(craft(7).ok).toBe(true);
+    deliver(181);
+    expect(book.phaseOf(book.get(13)!,phases,ctx)).toBe('available');
+    // #13 kitchen room 15
+    accept(13);
+    ctx.roomMatchId=15;
+    deliver(13);
+    expect(book.phaseOf(book.get(14)!,phases,ctx)).toBe('available');
+    // #14 three roast mushrooms
+    acceptAny(14);
+    bag.add(111,3);
+    deliver(14);
+    expect(book.phaseOf(book.get(7)!,phases,ctx)).toBe('available');
+    // #7 town level 2
+    acceptAny(7);
+    ctx.townLevel=2;
+    deliver(7);
+    expect(book.phaseOf(book.get(36)!,phases,ctx)).toBe('available');
+    // #36 first defence wave id 4
+    acceptAny(36);
+    flags.add('wave:4');
+    ctx.waveCleared=id=>flags.has('wave:'+id);
+    deliver(36);
+    expect(book.phaseOf(book.get(15)!,phases,ctx)).toBe('available');
+    // #15 travel door recipe 12
+    acceptAny(15);
+    bag.add(469,1); bag.add(1001,3); bag.add(701,1);
+    expect(craft(12).ok).toBe(true);
+    deliver(15);
+    expect(book.phaseOf(book.get(15)!,phases,ctx)).toBe('completed');
     const reloaded=book.deserialize(book.serialize(phases));
     expect(book.phaseOf(book.get(10)!,reloaded,ctx)).toBe('completed');
-    expect(book.phaseOf(book.get(11)!,reloaded,ctx)).toBe('available');
+    expect(book.phaseOf(book.get(15)!,reloaded,ctx)).toBe('completed');
   });
 });

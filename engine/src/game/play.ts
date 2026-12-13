@@ -3314,6 +3314,7 @@ export class PlaySession {
   private blueprintWorld():BlueprintWorld {
     const {items,blockTable,bgParts,protectedRegion,player,config,store}=this.options;
     return {items,blocks:blockTable,parts:bgParts,read:this.readSupport,count:id=>this.inventory.count(id),
+      blueprintExists:id=>this.claimed.has('plan:'+id),
       blocked:p=>{
         const {x,y,z}=p;
         if(!this.voxels.isLoaded(x,y,z))return '超出已加载区域';

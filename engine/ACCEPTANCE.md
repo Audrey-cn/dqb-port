@@ -2,14 +2,14 @@
 
 ## W29 站台判定原版对齐（进行中）
 
-2026-12-13，`index-ZNn0xlvh.js`（W26/W27 回执中的 `index-CEAflAFM.js` 为历史对照）。[审计](../logs/2026-12-13-w29-alignment.md) · [假设登记](../docs/12-assumption-register.md) · [原生 RVA](../docs/13-blueprint-and-station-native.md)。
+2026-12-13，`index-CwBvP4Yu.js`（W26/W27 回执中的 `index-CEAflAFM.js` 为历史对照）。[审计](../logs/2026-12-13-w29-alignment.md) · [假设登记](../docs/12-assumption-register.md) · [原生 RVA](../docs/13-blueprint-and-station-native.md)。
 
 - 站台判定从 32 格半径改为原生 `CollisionShapeAsset 107`（2×0.75×2）+ 1.5m 交互裕量；`craft-station.ts`、`craft-station.test.ts` 3 项；全量 99 文件 / 907 测试通过。
 - **dist 已重新构建**（此前 4188 一直服务 08:37 的旧 `index-CEAflAFM.js`，是 8 轮失败的直接原因）。
 - mainline 默认禁用 stationless；#10 改回与匹玲对话接取。
 - 干净 #5 的 Playwright 重跑已采到 6/6 草，但第 6 份草把玩家卡在房内窄缝；BFS 生成路径但执行 blocked。详细失败路径见 `logs/2026-12-13-w29-alignment.md`。
-- 按用户拍板，主线逻辑改由 **无浏览器集成测试** 验证：`tests/chapter-one.test.ts` 已从 #1 扩到 #11（#6 交易、#9 收纳箱、#10 真实蓝图 cost/制作/交付）；全量 100 文件 / 909 项通过。
-- 蓝图居中 `CenteringOffsetBlock` 已接入；`CanPutGimmick` 的海格/高度/重复蓝图校验尚未接入。
+- 按用户拍板，主线逻辑改由 **无浏览器集成测试** 验证：`tests/chapter-one.test.ts` 已从 #1 扩到 **#15**（#6 交易、#9 收纳箱、#10 真实蓝图 cost/制作/交付、#11 营救、#181 奇美拉之翼、#13 厨房、#14 料理、#7 据点 2 级、#36 首防、#15 旅行门）；全量 100 文件 / 909 项通过。
+- 蓝图居中 `CenteringOffsetBlock` 已接入；`CanPutGimmick` 的高度/海面/重复设计图检查已接入（建筑区条件仍待 `+0x12` 语义）。
 
 ## W27 同档主线 #2–#6
 

@@ -15,6 +15,8 @@ export interface BlueprintWorld {
   // Return a reason if the volume cannot be edited (player, protected
   // region, unloaded page, liquid or an unregistered original object).
   blocked:(cell:Point)=>string|undefined;
+  /** Native ParameterStorage.IsExistSameBlueprint. */
+  blueprintExists?:(blueprintId:number)=>boolean;
 }
 export interface PlanObject extends SupportCell {
   item:number;
@@ -86,6 +88,8 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
   const offset=centeringOffsetBlock(dir,cx,cz,sizeX,sizeZ);
   const origin={x:offset.x,y:Math.floor(player.y+.001),z:offset.z};
   const result:PlanPreview={objects:[],cost:[],size,origin,dir};
+  if (world.blueprintExists?.(plan.id)) result.reason ??= '已有相同设计图';
+  if (origin.y < 0) result.reason ??= '高度不足';
   const occupied=new Map<string,PlanObject>();
   const counts=new Map<number,number>();
   const supply=new Map<number,number>();
@@ -128,6 +132,17 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
     // each footprint at ground height has to be load bearing.
     if(object.local.y===0&&object.cells.some(p=>p.y===origin.y&&!read(p.x,p.y-1,p.z)))
       result.reason??='需要平坦地面（'+key(object)+'）';
+  }
+  // Native CanPutGimmick rejects sea cells for every base-layer object.
+  for(const object of result.objects){
+    if(object.local.y!==0)continue;
+    for(const c of object.cells){
+      const below=world.read(c.x,c.y-1,c.z);
+      if(below&&'id' in below.target&&world.blocks.get(below.target.id)?.fluid){
+        result.reason??='海面无法施工（'+key(c)+'）';
+        break;
+      }
+    }
   }
   for(const [item,count] of counts){
     result.cost.push({item,count});
