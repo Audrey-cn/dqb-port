@@ -11,6 +11,9 @@ import { parseItemTable } from '../src/game/items';
 import { enterArea } from '../src/game/journey';
 import { parseQuestBook, type QuestContext, type QuestPhases } from '../src/game/quests';
 import { parseRecipeBook } from '../src/game/recipes';
+import { parseBlockTable } from '../src/world/blocks';
+import { parseBgPartTable } from '../src/game/bgparts';
+import { previewBlueprint } from '../src/game/quest-blueprint';
 import { SaveStore } from '../src/game/save';
 import { placementCue } from '../src/game/impact-audio';
 
@@ -137,8 +140,10 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
     const recipes=parseRecipeBook(table('recipes'),table('stations'),items);
     const bag=new Inventory(), flags=new Set<string>(), phases:QuestPhases=new Map();
     let made=0;
+    const crafted=new Map<number,number>();
     const ctx:QuestContext={
-      inventoryCount:id=>bag.count(id),craftedCount:id=>id===4?made:0,
+      inventoryCount:id=>bag.count(id),craftedCount:id=>crafted.get(id)??0,
+      deliver:(id,n)=>bag.remove(id,n),
       achievedDiorama:id=>flags.has('diorama:'+id),lenientRoom:false,
       roomEnclosed:false,roomMatchId:null,townLevel:1,bannerRaised:false,
     };
@@ -151,12 +156,18 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
     };
     const deliver=(id:number)=>{
       const q=book.get(id)!;
-      expect(book.turnIn(q,phases,ctx)).not.toBeNull();
+      const result=book.turnIn(q,phases,ctx);
+      expect(result).not.toBeNull();
+      if(result?.reward) bag.add(result.reward.item,result.reward.count);
       expect(book.turnIn(q,phases,ctx)).toBeNull();
     };
-    const craft=(id:number)=>recipes.craft(recipes.get(id)!,bag,{
-      stage:1,requireStation:true,stationAvailable:s=>items.get(s.item)?.bgPart===147,
-    });
+    const craft=(id:number)=>{
+      const result=recipes.craft(recipes.get(id)!,bag,{
+        stage:1,requireStation:true,stationAvailable:s=>items.get(s.item)?.bgPart===147,
+      });
+      if(result.ok) crafted.set(id,(crafted.get(id)??0)+1);
+      return result;
+    };
     bag.add(1403,1);
     expect(book.accept(book.get(1)!,phases,ctx)).toBe(false);
     expect(plantBanner(TOWN_ONE,189,bag,flags,phases)).toBe(true);
@@ -173,7 +184,7 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
     expect([bag.count(701),bag.count(438)]).toEqual([1,1]);
     expect(craft(4).ok).toBe(true);
     expect([bag.count(701),bag.count(438),bag.count(1278)]).toEqual([0,0,5]);
-    expect(book.evaluate(book.get(2)!,phases,ctx)).toBe('active');
+    expect(book.evaluate(book.get(2)!,phases,ctx)).toBe('ready');
     made++;
     deliver(2);
     accept(3);
@@ -189,7 +200,44 @@ describe.skipIf(!existsSync(root+'tables/quests_all.json'))('chapter one real ta
     expect([bag.count(405),bag.count(1297)]).toEqual([0,2]);
     ctx.roomMatchId=5;
     deliver(5);
+    expect(book.phaseOf(book.get(6)!,phases,ctx)).toBe('available');
+    accept(6);
+    expect(book.evaluate(book.get(6)!,phases,ctx)).toBe('active');
+    bag.add(124,5);
+    expect(book.evaluate(book.get(6)!,phases,ctx)).toBe('ready');
+    deliver(6);
+    expect([bag.count(124),book.phaseOf(book.get(9)!,phases,ctx)]).toEqual([3,'available']);
+    accept(9);
+    const branchBefore=bag.count(438);
+    bag.add(438,3);
+    expect(craft(49).ok).toBe(true);
+    expect(bag.count(438)).toBe(branchBefore);
+    deliver(9);
+    expect(book.phaseOf(book.get(10)!,phases,ctx)).toBe('available');
+    accept(10);
+    const plan=book.get(10)!.blueprint!;
+    const blocks=parseBlockTable(table('blocks'));
+    const parts=parseBgPartTable(json(root+'bgp/index'));
+    const world={items,blocks,parts,read:()=>null,count:(id:number)=>bag.count(id),blocked:()=>undefined};
+    const pv=previewBlueprint(plan,{x:10,y:5,z:10},0,world);
+    const cost=Object.fromEntries(pv.cost.map(c=>[c.item,c.count]));
+    expect(cost[1001]).toBe(48);
+    expect(cost[1280]).toBe(1);
+    expect(cost[1408]).toBe(1);
+    expect(cost[1347]).toBe(1);
+    expect(cost[1404]).toBe(1);
+    // #10 materials: campfire (2 branch + 1 blue oil), door (3 straw + 1
+    // branch), existing storage box, reclaimed workbench.
+    bag.add(438,3); bag.add(701,1); bag.add(405,3); bag.add(1347,1);
+    expect(craft(15).ok).toBe(true);
+    expect(craft(51).ok).toBe(true);
+    ctx.hasBlueprint=id=>flags.has('plan:'+id);
+    flags.add('plan:34');
+    expect(book.evaluate(book.get(10)!,phases,ctx)).toBe('ready');
+    deliver(10);
+    expect(book.phaseOf(book.get(11)!,phases,ctx)).toBe('available');
     const reloaded=book.deserialize(book.serialize(phases));
-    expect(book.phaseOf(book.get(6)!,reloaded,ctx)).toBe('available');
+    expect(book.phaseOf(book.get(10)!,reloaded,ctx)).toBe('completed');
+    expect(book.phaseOf(book.get(11)!,reloaded,ctx)).toBe('available');
   });
 });

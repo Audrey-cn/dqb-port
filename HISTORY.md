@@ -68,6 +68,7 @@
 - **站台判定已改**：`play.ts hasStation` 从 32 格半径改为站台 part footprint + 玩家圆柱（`craft-station.ts`，测试 3 项）；原版证据 `CraftStationGimmick.OnCollision` 0x3d6470 / `GetCollisionShape` 0x3d5ec0。
 - mainline 不再使用 stationless；`DQB_ALLOW_STATIONLESS=1` 仅 QA 显式开启。
 - 证据：`logs/2026-12-13-assumption-audit.md`、`artifacts/ghidra/`、`engine/tests/craft-station.test.ts`。
+- **主线逻辑转无浏览器集成测试**：`tests/chapter-one.test.ts` 扩展到 #1→#11（#6 交易、#9 收纳箱、#10 蓝图 52 格/cost/制作/交付），全量 100 文件 / 909 项。
 
 ## 被推翻 / 修正的假设（供考古）
 
