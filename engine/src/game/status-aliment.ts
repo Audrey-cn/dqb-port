@@ -15,6 +15,7 @@ export interface StatusAlimentRow {
 }
 
 export const POISON_TYPE = 1;
+export const DEFAULT_POISON_ROW: StatusAlimentRow = { id: 1, type: POISON_TYPE, value: 2, time: 60 };
 export const POISON_BLOCKS = new Set([15, 16, 121]);
 
 export function poisonRow(rows: readonly StatusAlimentRow[]): StatusAlimentRow | undefined {

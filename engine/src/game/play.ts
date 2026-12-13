@@ -66,6 +66,7 @@ import {EquipmentMenu} from '../ui/equipment';
 import type { MonsterTable } from './monsters';
 import type { CraftOptions, RecipeBook, RecipeDefinition } from './recipes';
 import { craftStatus, targetStock } from '../ui/item-counts';
+import { PoisonStatus, DEFAULT_POISON_ROW, isPoisonBlock } from './status-aliment';
 import { actionLabel, touchUi } from '../ui/touch-mode';
 import { detectDoorRoom, resolveDoorSeed, roomLabel, type DoorRoomResult, type DoorSeed, type RoomFootprint, type VoxelSource } from './room-detector';
 import type { RoomPartTable } from './room-parts';
@@ -1019,6 +1020,8 @@ export class PlaySession {
 
   private readonly atlas=new FieldMap();
   private readonly survival:Survival;
+  private poison: PoisonStatus | null = null;
+  private poisonNoticeAt = 0;
   private fullnessLabel='';
   private readonly storage=new Map<string,Inventory>();
   private fishing?:{wait:number;window:number;pool:number;x:number;z:number};
@@ -1252,6 +1255,32 @@ export class PlaySession {
     if(!this.options.chapterMap)return true;
     return !this.menuOpen && (this.options.chapter!==1 || this.questPhases.get(5)==='completed');
   }
+  private poisonTick(dt:number):void{
+    const {hud,player,store}=this.options;
+    if(player.mode!=='walk')return;
+    const x=Math.floor(player.position.x),z=Math.floor(player.position.z);
+    const feet=Math.floor(player.position.y+0.05);
+    const onPoison=isPoisonBlock(store.getBlock(x,feet,z))||isPoisonBlock(store.getBlock(x,feet-1,z));
+    if(onPoison){
+      if(!this.poison){this.poison=new PoisonStatus(DEFAULT_POISON_ROW);this.poison.enter();this.toast('中毒　生命值持续下降','warn');}
+      const hit=this.poison.tick(dt,this.playerHp);
+      if(hit.damage>0){this.playerHp=hit.hp;hud.setPlayerHp(this.playerHp,this.playerMaxHp);
+        const now=performance.now();if(now-this.poisonNoticeAt>4000){this.poisonNoticeAt=now;this.toast('中毒　'+hit.damage+' 伤害','warn');}}
+      if(this.playerHp<=0)this.playerHp=1;
+    }else if(this.poison){
+      const hit=this.poison.tick(dt,this.playerHp);
+      if(hit.damage>0){this.playerHp=hit.hp;hud.setPlayerHp(this.playerHp,this.playerMaxHp);}
+      if(!this.poison.active)this.poison=null;
+    }
+  }
+
+  private curePoison(item:number):void{
+    if(!this.inventory.remove(item,1))return this.placementError(this.options.items.name(item)+'不足');
+    this.poison?.cure();this.poison=null;
+    this.options.hud.setPlayerHp(this.playerHp,this.playerMaxHp);
+    this.toast(this.options.items.name(item)+'　中毒解除','good');
+  }
+
   private survivalTick(dt:number){
     const {hud,player,store,blockTable,manager}=this.options;
     if(player.mode!=='walk')return;
@@ -1772,6 +1801,7 @@ export class PlaySession {
       if(this.options.chapterMap){
         this.syncRegion();
         this.survivalTick(dt);
+        this.poisonTick(dt);
       }
       this.fishingTick(dt);
     }
@@ -2317,6 +2347,34 @@ export class PlaySession {
     this.saveNow('auto');
   }
 
+  private holyWaterSpread(): void {
+    const { store, manager, journal, audio, player, protectedRegion } = this.options;
+    if (!this.inventory.remove(9, 1)) return this.placementError('圣水不足');
+    const px = Math.floor(player.position.x), py = Math.floor(player.position.y), pz = Math.floor(player.position.z);
+    let changed = 0;
+    for (let x = px - 2; x <= px + 2; x++) for (let z = pz - 2; z <= pz + 2; z++) {
+      if ((x - px) ** 2 + (z - pz) ** 2 > 6.25) continue;
+      for (let y = py - 1; y <= py + 1; y++) {
+        const id = store.getBlock(x, y, z);
+        if (!isPoisonBlock(id)) continue;
+        if (!this.voxels.isLoaded(x, y, z) || isProtectedCell(protectedRegion, { x, y, z })) continue;
+        // BlockParamAsset 16 _HolyWaters[1] = 29 (purified grass). Swamp
+        // surface 15/121 use the same authored column fallback.
+        const next = id === 16 ? 29 : 29;
+        if (!store.setBlock(x, y, z, next)) continue;
+        journal.record(x, y, z, next);
+        manager.invalidateBlock(x, y, z);
+        this.damage.delete([x, y, z].join(','));
+        changed++;
+      }
+    }
+    this.roomDirty = true;
+    this.heroAction('place');
+    void audio?.playSe('se_locate_grass');
+    this.saveNow('auto');
+    this.toast(changed ? '圣水净化　' + changed + ' 格' : '附近没有可净化的灰土', changed ? 'good' : 'warn');
+  }
+
   private placeOnce(): void {
     const selected=this.inventory.selectedSlot?.item;
     if(!this.tutorial && selected===29)return this.tillSoil();
@@ -2324,6 +2382,8 @@ export class PlaySession {
     if(!this.tutorial && selected && MEALS.has(selected))return this.eat(selected);
     if(!this.tutorial && (selected===31||selected===32))return this.waterAction(selected);
     if (!this.tutorial && (selected===1 || selected===2 || selected===13)) return this.recoverHealth(selected);
+    if (!this.tutorial && (selected===6 || selected===7)) return this.curePoison(selected);
+    if (!this.tutorial && selected===9) return this.holyWaterSpread();
     // ItemUse 703 triggers the pedestal. Part 205 is a handheld model.
     if (this.inventory.selectedSlot?.item===BANNER_ITEM) return this.raiseBanner();
     const hit = this.hover;
@@ -2483,6 +2543,8 @@ export class PlaySession {
     manager.warmup(spawn.x,spawn.z,100);
     player.teleport(spawn.x,spawn.y,spawn.z);
     this.playerHp=this.playerMaxHp;
+    this.poison?.cure();
+    this.poison=null;
     hud.setPlayerHp(this.playerHp,this.playerMaxHp);
     if (chapterMap) this.syncRegion(true);
     this.refreshQuests();
