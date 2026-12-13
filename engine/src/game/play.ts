@@ -66,6 +66,7 @@ import {EquipmentMenu} from '../ui/equipment';
 import type { MonsterTable } from './monsters';
 import type { CraftOptions, RecipeBook, RecipeDefinition } from './recipes';
 import { craftStatus, targetStock } from '../ui/item-counts';
+import { actionLabel, touchUi } from '../ui/touch-mode';
 import { detectDoorRoom, resolveDoorSeed, roomLabel, type DoorRoomResult, type DoorSeed, type RoomFootprint, type VoxelSource } from './room-detector';
 import type { RoomPartTable } from './room-parts';
 import type { RoomTable } from './rooms';
@@ -1487,11 +1488,11 @@ export class PlaySession {
           this.options.onClimbChange?.(player.autoClimb);
           this.openJourney();
         }},
-      {label:'切换视角 V',run:() => {this.options.onViewChange?.();this.travel.close();}},
-      {label:'背包 I',run:() => {this.travel.close();this.toggleInventoryScreen();}},
-      {label:'装备 G',run:() => {this.travel.close();this.toggleEquipment();}},
-      {label:'地图 M',run:() => {this.travel.close();this.toggleMapTimeScreen();}},
-      {label:'检查房间 R',run:() => {this.travel.close();this.scanRoom(true);}},
+      {label:actionLabel('切换视角','V'),run:() => {this.options.onViewChange?.();this.travel.close();}},
+      {label:actionLabel('背包','I'),run:() => {this.travel.close();this.toggleInventoryScreen();}},
+      {label:actionLabel('装备','G'),run:() => {this.travel.close();this.toggleEquipment();}},
+      {label:actionLabel('地图','M'),run:() => {this.travel.close();this.toggleMapTimeScreen();}},
+      {label:actionLabel('检查房间','R'),run:() => {this.travel.close();this.scanRoom(true);}},
       {label:'保存并返回标题', run:() => {if (this.saveNow('manual')) {
         this.travel.close();
         const next=new URL(location.href);
@@ -1657,7 +1658,9 @@ export class PlaySession {
     this.travel.show({
       title:def ? (def.name.zh ?? '自由建造') + '　' + describe(here) : '探索岛屿',
       detail:(chapter===1 && def && levelInChapter(def,here) && !this.bannerRaised ? '据点尚未建立　' : def ? '据点 Lv.' + level + '　' + this.townScore + (next ? ' / ' + next : '') + ' 分　' : '') +
-        'WASD 移动，按住 Z 慢走，Shift 冲刺，空格跳跃，E 交谈，G 装备，X 切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键或 N 精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。',
+        (touchUi()
+          ? '左侧摇杆移动，右下按钮跳跃，点交谈，点装备，点左右切换武器和工具。点挖掘平挥，长按挖掘下打，点放置放置。'
+          : 'WASD 移动，按住 Z 慢走，Shift 冲刺，空格跳跃，E 交谈，G 装备，X 切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键或 N 精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。'),
       controls,local,destinations,
     });
   }
@@ -3580,13 +3583,16 @@ export class PlaySession {
     const {config}=this.options;
     const dx = x1 - x0, dz = z1 - z0;
     const steps = Math.max(2, Math.ceil(Math.hypot(dx, dz) * 6));
-    // Only the target half of the segment. A player can be standing inside a
-    // passable floor prop (bed/grass); the start-side overlap is already the
-    // current movement state, while the incoming target edge is what BFS must
-    // prove clear.
+    // A 1-block auto-climb happens at the higher feet height. Sweeping at the
+    // old y0 would hit the target step block below the player's new feet and
+    // reject every upward step. Check take-off headroom, then sweep the target
+    // half at max(y0,y1).
+    const sweepY = Math.max(y0, y1);
+    if (this.qaBodyBlocked(x0 + 0.5, sweepY, z0 + 0.5,
+      config.playerWidth / 2, config.playerHeight)) return false;
     for (let i = 1; i <= steps; i++) {
       const t = 0.5 + 0.5 * i / steps;
-      if (this.qaBodyBlocked(x0 + 0.5 + dx * t, y0, z0 + 0.5 + dz * t,
+      if (this.qaBodyBlocked(x0 + 0.5 + dx * t, sweepY, z0 + 0.5 + dz * t,
         config.playerWidth / 2, config.playerHeight)) return false;
     }
     return true;
@@ -3946,7 +3952,7 @@ export class PlaySession {
     if (prompt !== this.promptText) {
       this.promptText = prompt;
       hud.setPrompt(prompt);
-      hud.setQuestLine('洞穴教学　K 跳过');
+      hud.setQuestLine(touchUi() ? '洞穴教学　点击跳过' : '洞穴教学　K 跳过');
     }
     return false;
   }

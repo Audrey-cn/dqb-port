@@ -176,11 +176,24 @@ async function talkToPippa() {
   });
   const waypoints = [];
   if (door) waypoints.push([door[0] + 0.5, door[1] + 0.5], [door[0] + 2.5, door[1] + 0.5]);
-  waypoints.push(npc);
   for (const [x, z] of waypoints) {
     const w = await walkTo(x, z, { maxMs: 7000, stopPrompt: false });
     (log.walkToPippa ??= []).push({ at: [x, z], ...w });
     if (w.status === 'blocked' || w.status === 'timeout') break;
+  }
+  // Route around walls/furniture with the same BFS used for stations. Pippa
+  // can stand behind the repaired house's east door; a straight walkTo can
+  // be blocked even though a one-cell detour is open.
+  const route = await walkPathTo(npc[0], npc[1], 25000);
+  (log.walkToPippa ??= []).push({ at: npc, status: route.status, cells: route.route?.cells,
+    index: route.index, cell: route.cell, step: route.step, error: route.route?.error });
+  if (route.status !== 'arrived') {
+    for (const [ox, oz] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [1.5, 1.5], [-1.5, -1.5]]) {
+      const w = await walkPathTo(Math.floor(npc[0] + ox), Math.floor(npc[1] + oz), 15000);
+      (log.walkToPippa ??= []).push({ at: [npc[0] + ox, npc[1] + oz], status: w.status,
+        cells: w.route?.cells, index: w.index, cell: w.cell, step: w.step, error: w.route?.error });
+      if (w.status === 'arrived') break;
+    }
   }
   // Interaction range is larger than the walk arrival radius; settle one tick
   // so the prompt predicate sees the new position.

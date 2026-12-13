@@ -89,11 +89,13 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
     if (bodyBlocked(x + .5, y, z + .5)) return 'body';
     return null;
   };
-  const edgePassable = (x0: number, y: number, z0: number, x1: number, z1: number) => {
-    if (cellPassable(x1, y, z1) !== null) return false;
+  const edgePassable = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => {
+    if (cellPassable(x1, y1, z1) !== null) return false;
+    const sweepY = Math.max(y0, y1);
+    if (bodyBlocked(x0 + .5, sweepY, z0 + .5)) return false;
     for (let i = 1; i <= 6; i++) {
       const t = 0.5 + 0.5 * i / 6;
-      if (bodyBlocked(x0 + .5 + (x1 - x0) * t, y, z0 + .5 + (z1 - z0) * t)) return false;
+      if (bodyBlocked(x0 + .5 + (x1 - x0) * t, sweepY, z0 + .5 + (z1 - z0) * t)) return false;
     }
     return true;
   };
@@ -124,7 +126,7 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
       const nx = x + dx, nz = z + dz;
       const ny = stand(nx, nz, y);
       if (ny === null || Math.abs(ny - y) > 1) continue;
-      if (!edgePassable(x, y, z, nx, nz)) continue;
+      if (!edgePassable(x, y, z, nx, ny, nz)) continue;
       const k = key(nx, ny, nz);
       if (seen.has(k)) continue;
       seen.add(k);
@@ -144,7 +146,7 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
     const x = 1128 + dx, z = 841 + dz;
     console.log('door edge', x, z, 'cell', cellPassable(x, 7, z), 'edgeFromDoor',
-      edgePassable(1128, 7, 841, x, z), 'blocks',
+      edgePassable(1128, 7, 841, x, 7, z), 'blocks',
       store.getBlock(x, 7, z), store.getBlock(x, 6, z), store.getBlock(x, 8, z));
   }
   console.log('door cell', cellPassable(1128, 7, 841), 'body', bodyBlocked(1128.5, 7, 841.5),
@@ -175,4 +177,5 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
     if (r) console.log('cell', x, y, z, r, 'block', store.getBlock(x, y, z), 'below', store.getBlock(x, y - 1, z));
   }
   expect(store, 'real source loaded').toBeDefined();
+  expect(found, '4-neighbour route from #5 house to the stone workbench').not.toBeNull();
 }, 30_000);

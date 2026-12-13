@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { centeringOffsetBlock, commitBlueprint, findBlueprint, previewBlueprint } from '../src/game/quest-blueprint';
+import { bgPartDirForYaw } from '../src/game/bgpart-geometry';
 import { parseQuestBook } from '../src/game/quests';
 import { parseItemTable } from '../src/game/items';
 import { parseBgPartTable } from '../src/game/bgparts';
@@ -50,6 +51,21 @@ describe.skipIf(!hasData)('blueprint 4-direction preview', () => {
     expect(cells.some((c) => c.x === Math.floor(player.x) && c.z === Math.floor(player.z))).toBe(false);
     // Every base cell is at the player's feet height or above.
     expect(cells.every((c) => c.y >= view.origin.y)).toBe(true);
+    // Exact AABB frame: the unrotated plan is 8 (X) x 7 (Z). Dir 1/3
+    // transposes it, and CenteringOffsetBlock returns the same corner.
+    const partDir = bgPartDirForYaw(yaw);
+    const dir = [0, 3, 2, 1][partDir];
+    const forward = [[0, -1], [1, 0], [0, 1], [-1, 0]][dir];
+    const cx = Math.floor(player.x) + forward[0] * 2;
+    const cz = Math.floor(player.z) + forward[1] * 2;
+    const offset = centeringOffsetBlock(dir, cx, cz, 8, 7);
+    const width = (dir & 1) ? 7 : 8;
+    const depth = (dir & 1) ? 8 : 7;
+    const base = view.objects.filter((o) => o.local.y === 0);
+    expect(Math.min(...base.map((o) => o.x))).toBe(offset.x);
+    expect(Math.max(...base.map((o) => o.x))).toBe(offset.x + width - 1);
+    expect(Math.min(...base.map((o) => o.z))).toBe(offset.z);
+    expect(Math.max(...base.map((o) => o.z))).toBe(offset.z + depth - 1);
     // Commit and match back from the placed parts.
     const writes = new Set<string>();
     expect(commitBlueprint(view, (p, id) => {

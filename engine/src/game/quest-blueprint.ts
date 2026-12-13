@@ -77,6 +77,10 @@ export function centeringOffsetBlock(dir:number,x:number,z:number,sizeX:number,s
 }
 
 export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,world:BlueprintWorld):PlanPreview {
+  // Native CanPutGimmick only calls BuildingAreaManager.CheckOthersArea when
+  // GameManager.m_uStageId == 5 (STAGE_ID_FREE_CRAFT; dump.cs TypeDefIndex
+  // 4613). Story chapters 1–4 therefore do not reject a blueprint for leaving
+  // another building area.
   // Camera forward is (-sin yaw, -cos yaw). bgPartDirForYaw(yaw) maps
   // 0=north, 1=west, 2=south, 3=east, so the blueprint formula dir
   // (0=north,1=east,2=south,3=west) is [0,3,2,1] of that value.
@@ -98,7 +102,10 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
   // Cells use a BGPART rotation, while CenteringOffsetBlock returns the
   // rotated AABB corner. Shift the origin so the rotated cell extents land
   // exactly on that AABB (no double offset).
-  const rotDir=[1,0,3,2][dir];
+  // Match CenteringOffsetBlock's own frame: the blueprint formula dir is
+  // [0,3,2,1] of the camera-facing partDir, so use the same partDir rotation
+  // for the cell frame (not an extra 90° turn).
+  const rotDir=partDir;
   const rotated=plan.cells.map(([u,,w])=>rotate(u,w,rotDir));
   const minU=Math.min(...rotated.map(p=>p.x)), minW=Math.min(...rotated.map(p=>p.z));
   const origin={x:offset.x-minU,y:Math.floor(player.y+.001),z:offset.z-minW};
