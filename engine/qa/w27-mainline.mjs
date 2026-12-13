@@ -318,19 +318,15 @@ async function craft(recipeId) {
 // block. Height changes are limited to one block (the native auto-climb).
 async function findPath(tx, tz) {
   return page.evaluate(([tx, tz]) => {
-    const p = dqbPlayer.position, store = dqbStore, parts = dqbPlay.partAtCell;
+    const p = dqbPlayer.position;
     const sx = Math.floor(p.x), sz = Math.floor(p.z), sy = Math.floor(p.y + 0.1);
-    const walkable = new Set([1, 2, 3, 4, 7, 60, 61, 69, 72, 137, 168, 189]);
+    // Use the engine's exact block + part collider passability instead of a
+    // hand-maintained walkable-key list.
     const stand = (x, z, near) => {
       for (let d = 0; d <= 2; d++) {
         for (const y of (d === 0 ? [near] : [near - d, near + d])) {
           if (y < 1 || y > 11) continue;
-          if (store.getBlock(x, y, z) !== 0) continue;
-          if (store.getBlock(x, y - 1, z) === 0) continue;
-          if (store.getBlock(x, y + 1, z) !== 0) continue;
-          const part = parts.at(x, y, z);
-          if (part && !walkable.has(part.target.key)) continue;
-          return y;
+          if (dqbPlay.qaCellPassable(x, y, z)) return y;
         }
       }
       return null;

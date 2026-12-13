@@ -56,6 +56,19 @@ export function findBlueprint(plan:QuestBlueprint,anchors:Iterable<SupportCell>,
   return false;
 }
 
+/** Native Utility.CenteringOffsetBlock RVA 0x7a93b0.
+ * `x,z` is the blueprint's bottom-edge centre; sizeX/sizeZ are the unrotated
+ * resource dimensions. The caller adds the local plan offsets afterwards. */
+export function centeringOffsetBlock(dir:number,x:number,z:number,sizeX:number,sizeZ:number):{x:number;z:number} {
+  const mid=(sizeX-1)>>1;
+  switch(dir&3){
+    case 0: return {x:x-mid,z:(z-sizeZ)+1};
+    case 1: return {x,z:z-mid};
+    case 2: return {x:x+1+(mid-sizeX),z};
+    default: return {x:(x-sizeZ)+1,z:z+1+(mid-sizeX)};
+  }
+}
+
 export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,world:BlueprintWorld):PlanPreview {
   const dir=bgPartDirForYaw(yaw);
   const ext=plan.cells.map(([x,y,z,code,d])=>{
@@ -64,8 +77,14 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
   }).flat();
   const xs=ext.map(p=>p.x),zs=ext.map(p=>p.z);
   const size={x:Math.max(...xs)-Math.min(...xs)+1,y:1+Math.max(...ext.map(p=>p.y)),z:Math.max(...zs)-Math.min(...zs)+1};
-  const offset=rotate(-Math.min(...xs)-Math.floor(size.x/2),-Math.max(...zs)-2,dir);
-  const origin={x:Math.floor(player.x)+offset.x,y:Math.floor(player.y+.001),z:Math.floor(player.z)+offset.z};
+  // The plan is 2 cells ahead of the player; CenteringOffsetBlock uses the
+  // unrotated resource extents.
+  const sizeX=Math.max(...plan.cells.map(c=>c[0]))-Math.min(...plan.cells.map(c=>c[0]))+1;
+  const sizeZ=Math.max(...plan.cells.map(c=>c[2]))-Math.min(...plan.cells.map(c=>c[2]))+1;
+  const forward=[[0,-1],[1,0],[0,1],[-1,0]][dir];
+  const cx=Math.floor(player.x)+forward[0]*2, cz=Math.floor(player.z)+forward[1]*2;
+  const offset=centeringOffsetBlock(dir,cx,cz,sizeX,sizeZ);
+  const origin={x:offset.x,y:Math.floor(player.y+.001),z:offset.z};
   const result:PlanPreview={objects:[],cost:[],size,origin,dir};
   const occupied=new Map<string,PlanObject>();
   const counts=new Map<number,number>();

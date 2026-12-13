@@ -69,7 +69,7 @@
 
 | 项 | 现状 | 应对齐 |
 |---|---|---|
-| 蓝图居中公式 | `quest-blueprint.ts` 自定义 offset | 用 `CenteringOffsetBlock` 公式；补单测 |
+| 蓝图居中公式 | `quest-blueprint.ts` | **已改**：`centeringOffsetBlock` 按 0x7a93b0 实现，cursor = 玩家前 2 格；`quest-blueprint.test.ts` 2 项 |
 | 蓝图校验 | 仅空格/保护区/已加载 | 加海格、Y<0、四角高度、重复蓝图；按 `+0x12` 条件查 building area |
 | 站台判定 | `hasStation` 32 格 | **已改**：`craft-station.ts` 用站台 part footprint + 玩家圆柱；32 格已移除。精确 `_CollisionShape` 未导出，仍标近似 |
 | stationless | QA 便捷开关 | mainline 不使用；`DQB_ALLOW_STATIONLESS=1` 才允许，回执标注 |

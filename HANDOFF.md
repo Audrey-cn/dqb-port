@@ -17,9 +17,9 @@
 | W29 交接基线 | 实际值 |
 |---|---|
 | 预览入口 | `http://127.0.0.1:4188/`，由 Vite preview 读取 `engine/dist/` |
-| 主包 | `index-Ba0-6V_2.js`，SHA-256 `fa217fe7dbb78897c829b1a1664ea2e07f8523ce68b4ba03be430d84893ec508`（W26 回执的 `index-CEAflAFM.js` 为历史对照） |
+| 主包 | `index-ZNn0xlvh.js`，SHA-256 `ad1e8c75c256bded630e292424889617a93d184ed7024513a9bcaee12a88ecbb`（W26 回执的 `index-CEAflAFM.js` 为历史对照） |
 | 资产清单 | 3255 项，341.10 MiB，342 张关卡。清单 SHA-256 `74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790` |
-| 验收状态 | 五项基础检查通过，99 个测试文件、907 项测试。站台判定已按原生 `CollisionShapeAsset 107` 改为精确盒 + 交互裕量。构建有主包体积提示。W25 的 `index-9Zn6Skn2.js` 和 856 项测试仅供历史对照 |
+| 验收状态 | 五项基础检查通过，100 个测试文件、909 项测试。站台判定已按原生 `CollisionShapeAsset 107` 改为精确盒 + 交互裕量。构建有主包体积提示。W25 的 `index-9Zn6Skn2.js` 和 856 项测试仅供历史对照 |
 
 ## 2. 证据阅读顺序
 

@@ -3556,6 +3556,24 @@ export class PlaySession {
     this.options.player.mode = 'fly';
   }
 
+  /** QA-only (`?qa=1`): can a player stand at this cell? Uses the same
+   * block table and part colliders as movement, so the QA pathfinder cannot
+   * disagree with the real collision pass (W29). */
+  qaCellPassable(x: number, y: number, z: number): boolean {
+    const {store,blockTable,config}=this.options;
+    const partAtCell=this.partAtCell;
+    if (store.getBlock(x, y, z) !== 0) return false;
+    if (store.getBlock(x, y - 1, z) === 0) return false;
+    if (store.getBlock(x, y + 1, z) !== 0) return false;
+    if (blockTable.isFluid(store.getBlock(x, y - 1, z))) return false;
+    const feet={x:x+0.5,y,z:z+0.5};
+    for (const entry of partAtCell.entries()) {
+      const part=createPartCollider(entry.target.key,entry.x,entry.y,entry.z,entry.dir);
+      if (part && intersectsPartBody(part,feet,config.playerWidth/2,config.playerHeight)) return false;
+    }
+    return true;
+  }
+
   // -------------------------------------------------------------------------
   // Wave 9 QA helpers (exposed on window.dqbPlay with ?qa=1)
   // -------------------------------------------------------------------------

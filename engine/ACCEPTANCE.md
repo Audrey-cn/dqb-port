@@ -2,7 +2,7 @@
 
 ## W29 站台判定原版对齐（进行中）
 
-2026-12-13，`index-Ba0-6V_2.js`（W26/W27 回执中的 `index-CEAflAFM.js` 为历史对照）。[审计](../logs/2026-12-13-w29-alignment.md) · [假设登记](../docs/12-assumption-register.md) · [原生 RVA](../docs/13-blueprint-and-station-native.md)。
+2026-12-13，`index-ZNn0xlvh.js`（W26/W27 回执中的 `index-CEAflAFM.js` 为历史对照）。[审计](../logs/2026-12-13-w29-alignment.md) · [假设登记](../docs/12-assumption-register.md) · [原生 RVA](../docs/13-blueprint-and-station-native.md)。
 
 - 站台判定从 32 格半径改为原生 `CollisionShapeAsset 107`（2×0.75×2）+ 1.5m 交互裕量；`craft-station.ts`、`craft-station.test.ts` 3 项；全量 99 文件 / 907 测试通过。
 - **dist 已重新构建**（此前 4188 一直服务 08:37 的旧 `index-CEAflAFM.js`，是 8 轮失败的直接原因）。
