@@ -33,13 +33,13 @@
 | 2 | EXIST_BLUEPRINT | `GimmickManager.IsExistBlueprintGimmick` |
 | 3 | CONTENTS | `PhysicsManager.IsExistObstacle` / 相交 |
 | 4 | HEIGHT | 海格 `World.IsSeaCell`、Y<0、四角高度检查 |
-| 5 | EXIST_OTHER_AREA | 仅当 `GameManager` 字节 `+0x12 == 5` 时查 `BuildingAreaManager.CheckOthersArea` |
+| 5 | EXIST_OTHER_AREA | 仅当 `GameManager.m_uStageId == 5`（`STAGE_ID_FREE_CRAFT`）时查 `BuildingAreaManager.CheckOthersArea` |
 | 6 | SAME_EXIST | `ParameterStorage.IsExistSameBlueprint` |
 
 结论：
 
 - 原版会检查**海格/高度/障碍/重复蓝图**。
-- 「本区/他区」检查是条件性的（`+0x12 == 5`，需进一步确认该字节语义），**不能直接断言「蓝图只能建在据点 32×32 内」**。
+- 「本区/他区」检查是条件性的：`GameManager +0x12 = m_uStageId`，`STAGE_ID_FREE_CRAFT = 5`（`dump.cs` TypeDefIndex 4613）。即只在自由建造/知晓岛阶段查他区；故事章节 1–4 不走该分支，**不能据此断言「蓝图只能建在据点 32×32 内」**。
 - 当前引擎 `blocked` 只查已加载/保护区/空格，缺少海格、高度、四角支撑与重复蓝图检查。
 
 ## 2. 工作台
@@ -70,7 +70,7 @@
 | 项 | 现状 | 应对齐 |
 |---|---|---|
 | 蓝图居中公式 | `quest-blueprint.ts` | **已改**：`centeringOffsetBlock` 按 0x7a93b0 实现，cursor = 玩家前 2 格；`quest-blueprint.test.ts` 5 项（含真实 #34 四方向 commit/find） |
-| 蓝图校验 | 仅空格/保护区/已加载 | **已加** 最低高度、四角地面、海面格、重复设计图；建筑区仍待 `+0x12` 语义 |
+| 蓝图校验 | 仅空格/保护区/已加载 | **已加** 最低高度、四角地面、海面格、重复设计图；建筑区仅在自由建造（`m_uStageId==5`）适用，故事章节不查 |
 | 站台判定 | `hasStation` 32 格 | **已改**：`craft-station.ts` 用站台 part footprint + 玩家圆柱；32 格已移除。`CollisionShapeAsset` 107 已导出（2×0.75×2），用精确盒 + 1.5m 交互裕量（近似） |
 | stationless | QA 便捷开关 | mainline 不使用；`DQB_ALLOW_STATIONLESS=1` 才允许，回执标注 |
 | #5 床 | 47 格外制作 → stationless | 回 part 147 32→真实碰撞范围内重做 |
@@ -80,7 +80,7 @@
 
 ## 4. 未验证
 
-- `GameManager +0x12 == 5` 的准确语义（章节？自由建造？）。
+- ~~`GameManager +0x12 == 5` 的准确语义~~ **已证实**：`+0x12 = m_uStageId`，`5 = STAGE_ID_FREE_CRAFT`（`pipeline/out/types/il2cppdumper/dump.cs` TypeDefIndex 4613）；故事章节不查他区。
 - `BlueprintPreviewObject.Create`（0x849160）的预览位置来源；目前只证实 `CalcRangeAABB` 用于 `CanPutGimmick`。
 - 站台 `_CollisionShape` 已导出（107 = 2×0.75×2）；引擎 `stationInReach` 使用精确盒 + 1.5m 交互裕量（原版动作探针的近似）。
 - 原版建筑区 `BuildingAreaManager` 的启用/类型 1 规则。

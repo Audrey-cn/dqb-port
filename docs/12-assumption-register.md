@@ -21,11 +21,14 @@
 | A07 | 床配方站台判定 | `play.ts hasStation`、`craft-station.ts` | A→已改 | 原版 `CraftStationGimmick.OnCollision`（0x3d6470）是碰撞/交互；已用 `CollisionShapeAsset` 107 精确盒（2×0.75×2）+ 玩家圆柱替代 32 格（`craft-station.test.ts`）；1.5m 交互裕量为近似 |
 | A17 | #10 柴火/干草门制作顺序 | `qa/w27-mainline.mjs` | 已改 | 先 `gotoStation` 在 part 147 旁 craft(15)/craft(51)，再拆台；mainline 不再用 stationless（`DQB_ALLOW_STATIONLESS` 仅 QA 显式开启） |
 | A18 | 蓝图落点公式 | `quest-blueprint.ts` | 已改/U | 已实现 `centeringOffsetBlock`（RVA 0x7a93b0）并接入 `previewBlueprint`；5 项单测（含真实 #34 四方向 preview→commit→find）；cursor = 玩家前 2 格仍待原版 caller 复核 |
-| A19 | 蓝图允许伸出镇外 32×32 | `qa/w27-mainline.mjs findPlot`、`play.ts blocked` | U/部分 | 已接入 `CanPutGimmick` 的最低高度、四角地面、海面格、重复设计图检查；`GameManager+0x12==5` 的 building area 条件语义待核，仍不能断言「仅镇内」 |
+| A19 | 蓝图允许伸出镇外 32×32 | `qa/w27-mainline.mjs findPlot`、`play.ts blocked` | G/部分 | 已接入 `CanPutGimmick` 的最低高度、四角地面、海面格、重复设计图检查；`GameManager+0x12=m_uStageId`，仅 `STAGE_ID_FREE_CRAFT=5` 查 `CheckOthersArea`（`dump.cs` TypeDefIndex 4613），故事章节不查 |
 | A20 | #10 备料/施工/交付证据链 | `artifacts/qa/w28-q10-*` | Q/U | materials/build 回执为 failure；build 的 `last.bgpPlaced=7` 可证施工发生。需干净 `ok:true` 连续回执或分三段标注 |
 | A21 | 门扫描 Y 窗口 `±10` | `room-detector.ts:547` | U | spec 写 `y-6..y+7`；需对齐并回归 |
 | A22 | QA 寻路 walkable 含 part 123（2×2×2 岩） | `w27-mainline.mjs:288` | U | 可能穿岩；改用 footprint/碰撞派生 |
 | A23 | #6 交付等待 45s | `w27-mainline.mjs` | A | QA 超时，不是原版数值；异步 after 脚本 |
+| A24 | 章二毒沼持续伤害/解毒 buff | `game/*`（未实现） | U | 当前仅有 block 16 fluid 与解毒草 item 6；持续伤害/状态机待反编译 StatusAlimentManager 接入 |
+| A25 | 章三大炮炮击、矿车/轨道行驶 | `game/*`（未实现） | U | 已证配方/物品 1369/1383/1387；投射物/车辆移动实体未实现，不伪造通过 |
+| A26 | 章四圣水净化 tier | `BlockParamAsset` 16 `_HolyWaters` | A | `_HolyWaters[1]=29`；索引语义未由 RVA 证实，按 GOP 列取 tier 1 |
 | A08 | #6 完成等待 45 s / 读实时 phase | `qa/w27-mainline.mjs` | A | after 脚本异步；原始 WAIT 时长可查 quest event rows |
 | A09 | 采集后 Escape 释放鼠标锁 | QA 脚本 | A | UI 行为，不是原版逻辑；必须保留 |
 | A10 | 近战角色/地形体积数值 | `game/melee-data.ts` | G | W26 RVA 文档 + GOP 表；已逐项核对 |
