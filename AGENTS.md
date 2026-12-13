@@ -159,10 +159,11 @@ Gate 或里程碑变化时，同步更新：
 
 ## 5. 当前基线（2026-12-13）
 
-- 构建 `index-CwBvP4Yu.js`（W29）；100 文件 / 909 测试；类型检查通过。主线规则由 `tests/chapter-one.test.ts` 无浏览器覆盖 #1→#15。
+- 构建 `index-DBus1SWS.js`（Stage 0–4）；103 文件 / 918 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档。
 - 同一 QA 冒险槽已实走 #1 修墙 → #2 火把 → #3 空房间 → #5 卧室 → #6 桃柿果实 → #9 收纳箱 → #10 工作室。
 - #10 的蓝油与最后 2 份坚韧的草使用了**明确标注的 QA 给予**；蓝图施工与交付走正常输入。详见 `logs/2026-12-13-w28-q10.md`。
-- 下一步 #11 营救罗隆多 → #181 奇美拉之翼 → #13/#14 → #7 → #36 → #15。
+- Stage 2 干净 L1 重跑：两次 headless 均卡在 `gotoStation no path`（草屋→石工作台），已按两轮止损停手；不再盲跑 Playwright。
+- K90 横屏实机：ADB reverse `tcp:4188`、WebGL2 fallback、触摸 HUD；截图在 `artifacts/screenshots/k90-stage4*/`（`.gitignore`，本地证据）。
 - 证据：`engine/qa/w27-mainline.json`、`engine/qa/w27-q10.json`、`artifacts/qa/`、`artifacts/screenshots/`。
 
 ## 6. 遇到不确定时

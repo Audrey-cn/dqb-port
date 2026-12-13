@@ -14,12 +14,12 @@
 - 运行时为 TypeScript、Vite 8、three.js r187、WebGPU / TSL，支持 WebGL2 回退。本次复核使用 Node 26.12.1、npm 11.20.0、Edge 159、Playwright 1.59.1。
 - 本机 `main` 的 Git HEAD 为 `c78fefb`，只含早期 JS 原型。根目录原型删除、`.gitignore` 修改及 `engine/`、`pipeline/`、`spec/`、`contract/` 等未跟踪文件是接手前已有状态。**当前成果主要在工作目录，单独克隆 HEAD 不能还原。** 不要清理未跟踪文件、恢复旧原型或擅自提交、推送。
 
-| W29 交接基线 | 实际值 |
+| Stage 0–4 交接基线 | 实际值 |
 |---|---|
 | 预览入口 | `http://127.0.0.1:4188/`，由 Vite preview 读取 `engine/dist/` |
-| 主包 | `index-CwBvP4Yu.js`，SHA-256 `710536a2c6b8893d561c2c2fb777256e8dd427bedf0b94a9a5e42b83159a34f3`（W26 回执的 `index-CEAflAFM.js` 为历史对照） |
+| 主包 | `index-DBus1SWS.js`，SHA-256 `03ba841bd42a826ed0ec15cc375903708ca9f54d86d7ed5c40fed6a318790d1b`（W29 `index-CwBvP4Yu.js` 为历史对照） |
 | 资产清单 | 3255 项，341.10 MiB，342 张关卡。清单 SHA-256 `74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790` |
-| 验收状态 | 五项基础检查通过，100 个测试文件、909 项测试。站台判定已按原生 `CollisionShapeAsset 107` 改为精确盒 + 交互裕量。构建有主包体积提示。W25 的 `index-9Zn6Skn2.js` 和 856 项测试仅供历史对照 |
+| 验收状态 | 类型检查通过，103 个测试文件、918 项测试。章一真实子系统仿真到 #204；章二/三/四审计到 endQuest；K90 横屏 WebGL2 实机。Stage 2 干净 L1 仍卡 `gotoStation no path`，已两轮止损。构建有主包体积提示 |
 
 ## 2. 证据阅读顺序
 

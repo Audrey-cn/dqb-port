@@ -4,12 +4,13 @@
 
 > 运行时说明见 [`engine/README.md`](engine/README.md)；当前可玩基线、陷阱与复测命令见 [`HANDOFF.md`](HANDOFF.md)；时间线见 [`HISTORY.md`](HISTORY.md)。所有 Agent 必读 [`AGENTS.md`](AGENTS.md)。
 
-## 当前状态（2026-12-13，W27）
+## 当前状态（2026-12-13，W29 + Stage 0–4）
 
-- 构建 `index-CwBvP4Yu.js`（W29）；`npm run check` 通过；100 文件 / 909 测试通过；资产 3255 项 / 341.10 MiB。
+- 构建 `index-DBus1SWS.js`；`npm run check` 通过；103 文件 / 918 测试通过；资产 3255 项 / 341.10 MiB。
 - 同一 QA 冒险槽已连续实走：修墙 #1 → 火把 #2 → 空房间 #3 → 卧室 #5 → 桃柿果实 #6 → 收纳箱 #9 → 工作室 #10。
 - #10 的蓝油与最后 2 份坚韧的草使用了标注的 QA 给予；蓝图施工/交付走正常输入。
-- 四章完整自然通关仍未验收；桌面优先，安卓横屏第二，iOS 暂缓。
+- Stage 1/3 已在 Vitest 内跑章一 #1→#203→#204 与章二/三/四 endQuest；Stage 2 干净 L1 重跑仍被“草屋 → 石工作台”路线阻塞（`gotoStation no path`），已按两轮止损停手。
+- 四章完整自然通关仍未验收；桌面优先，安卓横屏第二，iOS 暂缓。K90 横屏已实机加载 WebGL2 并截图。
 
 ## 目录
 

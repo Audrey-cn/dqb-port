@@ -1,8 +1,8 @@
-- updated: 2026-12-13 20:44:00
-- stage: Stage 3 完成 → Stage 4 安卓 K90 横屏验证
-- state: RUNNING
-- active_job: Stage 3 checkpoint commit; ADB reverse 4188
-- retry_count: 0
-- last_truth: 103 文件 / 918 项通过; Ch2 38/38, Ch3 43/43, Ch4 21/21; campaign test 4/4
-- blocker: Stage 2 clean L1 仍未达成（站台路线 no path）；不得盲跑 Playwright
-- next: Stage 4 ADB 设备检查/K90 横屏截图；若未连接则登记阻塞
+- updated: 2026-12-13 20:55:00
+- stage: Stage 4 完成；Stage 0–4 收口
+- state: READY_FOR_REVIEW
+- active_job: final docs/checkpoint commit
+- retry_count: 2（Stage 2 路线，已止损）
+- last_truth: K90 2608×1200 WebGL2 实机；103 文件 / 918 测试；构建 DBus1SWS
+- blocker: Stage 2 干净 L1 #5+#10 未达成（gotoStation no path）
+- next: 用户决定是否批准 1 次定向 L1 复测 / 继续 #11

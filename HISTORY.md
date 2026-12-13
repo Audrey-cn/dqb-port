@@ -70,6 +70,15 @@
 - 证据：`logs/2026-12-13-assumption-audit.md`、`artifacts/ghidra/`、`engine/tests/craft-station.test.ts`。
 - **主线逻辑转无浏览器集成测试**：`tests/chapter-one.test.ts` 扩展到 #1→#11（#6 交易、#9 收纳箱、#10 蓝图 52 格/cost/制作/交付），全量 100 文件 / 909 项。
 
+## 阶段 10 · Stage 0–4：守卫、真实仿真与止损（2026-12-13）
+
+- **Stage 0**：`assertFreshBuild()` 三查（dist mtime、服务文件名、SHA-256）；`DQB_GUARD_ONLY` 自检；蓝图 `centeringOffsetBlock` 四方向真实 #34 52 格 preview→commit→find；修正四角 `maxZ` 重复 bug；`logs/STATUS.md` 建立。
+- **Stage 1**：`tests/chapter-one-simulation.test.ts` 用真实 `ChunkStore/PartOccupancy`、`detectDoorRoom`、`preview/commit/find`、`Defence/normalDamage/rollDrops`、`BossFight(80)`、`fieldTasks`、`SaveStore` 跑通 #1→#203→#204；主线任务全完成。
+- **Stage 2**：发现并修正 QA 把 DQBW 255 part mask 当实心方块的 bug；新增 `qaEdgePassable` 与 5 行 `EDGE-DIAG`。两次 headless 均在 `gotoStation no path`（草屋→工作台）失败，按两轮止损停手，未跑第 3 次 Playwright。
+- **Stage 3**：`tests/campaign-simulation.test.ts` 跑全章审计（Ch2 38/38、Ch3 43/43、Ch4 21/21），30 条 wave 真 `Defence`，Boss 90/102/120 真 `BossFight`，四章 world save + `chaptersCleared` 回读。
+- **Stage 4**：K90 Pro Max `adb reverse tcp:4188`，横屏 2608×1200，WebGL2 fallback + 触摸 HUD 实机加载；截图在 `artifacts/screenshots/k90-stage4*/`（gitignore 本地证据）。
+- 基线：`index-DBus1SWS.js`，103 文件 / 918 测试。
+
 ## 被推翻 / 修正的假设（供考古）
 
 | 假设 | 实际 | 记录 |
