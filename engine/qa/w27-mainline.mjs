@@ -381,7 +381,17 @@ async function walkPathTo(tx, tz, maxMs = 60000) {
     // walking each grid cell is reliable but slow.
     const [x, z] = points[i];
     const w = await walkTo(x, z, { maxMs: 3500 });
-    if (w.status !== 'arrived') return { status: 'blocked', route, index: i, cell: [x, z], step: w, points: points.length };
+    if (w.status !== 'arrived') {
+      // Corner clearance: the player may be stuck on a wall edge; try the
+      // next grid cell directly before declaring the route blocked.
+      const next = points[i + 1];
+      if (next) {
+        const [nx, nz] = next;
+        const w2 = await walkTo(nx, nz, { maxMs: 3500 });
+        if (w2.status === 'arrived') continue;
+      }
+      return { status: 'blocked', route, index: i, cell: [x, z], step: w, points: points.length };
+    }
   }
   return { status: arrived ? 'arrived' : 'blocked', route, points: points.length };
 }
