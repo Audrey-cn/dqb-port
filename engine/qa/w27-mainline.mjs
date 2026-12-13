@@ -250,6 +250,30 @@ async function inspectRecipe(recipeId) {
 
 // Walk to the town's part 147 stone workbench. Native craft starts on the
 // station collider, not at an arbitrary 32-cell radius.
+// In-game travel (T) back to town. Only valid when the player is outside the
+// town level: play.ts filters `l.name !== here`, so the town is not listed
+// while the player is already inside it.
+async function travelToTown() {
+  const level = await page.evaluate(() => dqbPlay.options.levelName);
+  if (level === 'stage01_01_town') return false;
+  const button = page.getByRole('button', { name: '旅行 T' }).first();
+  if (!(await button.isVisible().catch(() => false))) return false;
+  if (await page.evaluate(() => !!document.pointerLockElement)) {
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+  }
+  await button.click();
+  const town = page.locator('[data-key="stage01_01_town"]');
+  if (!(await town.isVisible().catch(() => false))) {
+    await page.keyboard.press('Escape');
+    return false;
+  }
+  await town.click();
+  await page.locator('#loading').waitFor({ state: 'hidden', timeout: 60000 });
+  await page.waitForFunction(() => !dqbPlay.inFilm && dqbPlay.fade.opacity < 0.01);
+  return true;
+}
+
 async function gotoStation() {
   const anchor = await page.evaluate(() => {
     for (const e of dqbPlay.partAtCell.entries()) {
@@ -258,6 +282,20 @@ async function gotoStation() {
     return null;
   });
   assert.ok(anchor, 'stone workbench part 147 is missing');
+  // If the straw run left us outside the town level, T travel is available
+  // and avoids wall detours. (T does not list the current level.)
+  if (await travelToTown()) {
+    const gate = await page.evaluate((rows) => {
+      const site = dqbPlay.options.chapterMap.site('stage01_01_town');
+      return rows.map(([x, z]) => { const w = site.toWorld(x, 2, z); return [w.x, w.z]; });
+    }, [[24.5, 21.5], [24.5, 23.5]]);
+    let walk = null;
+    for (const [x, z] of gate) {
+      walk = await walkTo(x, z, { maxMs: 20000 });
+      if (walk.status === 'arrived') break;
+    }
+    log.stationTravel = walk;
+  }
   // Use the grid A* (4-neighbour BFS) around walls instead of hand-written
   // detours. The station body is solid, so target a standable cell beside it.
   const spots = [[anchor[0] + 2, anchor[2]], [anchor[0] - 1, anchor[2]],
@@ -923,6 +961,20 @@ try {
   log.strawGot = await harvestPart(2, 405, 6, 'strawHarvest', {
     preferred: [[1143, 835], [1125, 836], [1146, 850], [1147, 852], [1136, 853], [1135, 855]],
   });
+  if (log.strawGot < 6) {
+    // From outside the gate, the west part at (1098,840) is reachable; use
+    // it as the sixth so we never enter the house-side narrow gap.
+    log.strawWestWalk = [];
+    for (const [x, z] of [[1098.5, 840.5], [1099.5, 840.5]]) {
+      const w = await walkTo(x, z, { maxMs: 30000 });
+      log.strawWestWalk.push({ at: [x, z], ...w });
+      if (w.status === 'arrived') break;
+    }
+    log.strawWest = await harvestPart(2, 405, 6 - log.strawGot, 'strawWest', {
+      preferred: [[1098, 840]],
+    });
+    log.strawGot = await page.evaluate(() => dqbPlay.inventory.count(405));
+  }
   if (log.strawGot < 6) {
     // The inside of the town still has three reachable 立体草. Re-enter
     // through the same entrance corridor and finish the six.

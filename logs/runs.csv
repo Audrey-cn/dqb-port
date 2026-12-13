@@ -43,5 +43,8 @@ run_id,attempt,result,evidence,note
 20261213-1840,dist rebuild + exact collider + BFS typo,success,dist/index-Ba0-6V_2.js,907 tests
 20261213-1845,align5j BFS station,fail,/tmp/dqb-w27/align5j,6/6; BFS path execution blocked
 20261213-1855,align5k BFS step diagnostics,fail,/tmp/dqb-w27/align5k,stuck at 1131.5,838.5 (walk blocked .75)
+20261213-1905,align5l engine passability BFS,fail,/tmp/dqb-w27/align5l,same corner
+20261213-1915,align5m corner skip,fail,/tmp/dqb-w27/align5m,same corner
+20261213-1925,align5n west sixth + travel,fail,/tmp/dqb-w27/align5n,west blocked 38; re-enter stuck same corner
 20261213-1900,local checkpoint commit,success,564ca41,795 files; no assets/dist/pipeline-out
 20261213-1805,blueprint/station RVA decompile,success,artifacts/ghidra,CenteringOffsetBlock/CanPutGimmick/OnCollision
