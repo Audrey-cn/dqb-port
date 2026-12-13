@@ -1,8 +1,8 @@
-- updated: 2026-12-13 19:52:00
-- stage: Stage 0 完成 → Stage 1 章一真实仿真
+- updated: 2026-12-13 20:02:00
+- stage: Stage 1 完成 → Stage 2 #5/#10 干净 L1 与碰撞诊断
 - state: RUNNING
-- active_job: Stage 0 checkpoint commit; 准备 chapter-one 无 mock 仿真
+- active_job: Stage 1 checkpoint commit; 准备 (1131,y,838) 诊断
 - retry_count: 0
-- last_truth: check PASS; 912 tests 911+1并发超时(单跑7/7); build BGxfxlOe; guard PASS
+- last_truth: chapter-one-simulation #1→#203→#204 通过; 101 文件 / 913 项; check PASS
 - blocker: none
-- next: Stage 1 真实 ChunkStore/PartOccupancy/room-detector 仿真 #1→#204
+- next: Stage 2 5 行碰撞诊断 + qaEdgePassable + 最多 2 次 Playwright
