@@ -1382,15 +1382,21 @@ try {
     }
     s10 = await state();
     if (!ASSIST_Q10 && s10.counts.blueOil < 1) {
+      // The q10 dialogue leaves the quest panel open; walking is interrupted
+      // until it is closed. Then route around town walls instead of a straight
+      // 38-block walk into the field.
+      await closePanels();
       const slime = await page.evaluate(() => {
         const m = [...dqbPlay.cast?.monsters ?? []].find((x) => x.alive && x.monsterId === 150);
-        return m ? [m.x, m.z] : null;
+        return m ? [m.x, m.y ?? Math.floor(dqbPlayer.position.y), m.z] : null;
       });
       log.slimeWalk = [];
       if (slime) {
         for (const [ox, oz] of [[0, 1.6], [0, -1.6], [1.6, 0], [-1.6, 0]]) {
-          const w = await walkTo(slime[0] + ox, slime[1] + oz, { maxMs: 30000 });
-          log.slimeWalk.push({ at: [slime[0] + ox, slime[1] + oz], ...w });
+          const w = await walkPathTo(Math.floor(slime[0] + ox), Math.floor(slime[2] + oz),
+            30000, slime[1]);
+          log.slimeWalk.push({ at: [slime[0] + ox, slime[2] + oz], status: w.status,
+            cells: w.route?.cells, index: w.index, cell: w.cell, step: w.step, error: w.route?.error });
           if (w.status === 'arrived') break;
         }
       }

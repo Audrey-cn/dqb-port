@@ -1,0 +1,3766 @@
+{
+  "savePath": "/tmp/dqb-w27/after-q3.json",
+  "saveKeys": [
+    "dqb.save.v4.qa:real:field:v1:1",
+    "dqb.save.v4.qa:last-area:1"
+  ],
+  "headless": true,
+  "errors": [],
+  "steps": [
+    {
+      "name": "resume",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1139.4164547144896,
+        8,
+        847.4387334572924
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "E　交谈 · 匹玲",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "active",
+        "6": "locked",
+        "7": "locked",
+        "9": "locked",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 1,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 0,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": {
+        "item": 1278,
+        "count": 4
+      },
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          3
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        null,
+        null
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "",
+      "bgpPlaced": 1,
+      "at": "2026-12-13T14:46:25.980Z"
+    },
+    {
+      "name": "accepted-q5",
+      "state": {
+        "level": "stage01_01_town",
+        "world": "real:field:v1:1",
+        "pos": [
+          1139.4164547144896,
+          8,
+          847.4387334572924
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "E　交谈 · 匹玲",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "active",
+          "6": "locked",
+          "7": "locked",
+          "9": "locked",
+          "10": "locked",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 1,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 0,
+          "soil": 3,
+          "workbench": 0,
+          "storage": 0,
+          "campfire": 0,
+          "door": 0
+        },
+        "selected": {
+          "item": 1278,
+          "count": 4
+        },
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            3
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            438,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          null,
+          null
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "",
+        "bgpPlaced": 1
+      },
+      "recipe44": {
+        "text": "干草床铺 ×1\n成品持有 0　需要工作台\n家具 · 工作台 石工作台 / 铁工作台\n坚韧的草　持有 0 / 需 3\n制作",
+        "disabled": true
+      },
+      "at": "2026-12-13T14:46:27.101Z"
+    },
+    {
+      "name": "gathered-straw",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1125.5000013123267,
+        7,
+        837.5699999998228
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "active",
+        "6": "locked",
+        "7": "locked",
+        "9": "locked",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 1,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 6,
+        "bed": 0,
+        "berry": 0,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": {
+        "item": 310,
+        "count": 1
+      },
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          405,
+          6
+        ],
+        null
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 空房间 (row 1, score 0) · 27 cells (6×6) · door side -1 · 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 1,
+      "at": "2026-12-13T14:49:09.310Z"
+    },
+    {
+      "name": "crafted-beds",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1145.5,
+        8,
+        853.4366666666677
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "active",
+        "6": "locked",
+        "7": "locked",
+        "9": "locked",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 1,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 2,
+        "berry": 0,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": {
+        "item": 310,
+        "count": 1
+      },
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        null,
+        [
+          1297,
+          2
+        ]
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 空房间 (row 1, score 0) · 27 cells (6×6) · door side -1 · 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 1,
+      "at": "2026-12-13T14:49:35.198Z"
+    },
+    {
+      "name": "placed-beds",
+      "plan": {
+        "out": [
+          {
+            "anchor": [
+              1125,
+              7,
+              837
+            ],
+            "second": [
+              1125,
+              7,
+              836
+            ],
+            "stand": [
+              1125.5,
+              838.5
+            ],
+            "yaw": 0
+          },
+          {
+            "anchor": [
+              1126,
+              7,
+              837
+            ],
+            "second": [
+              1126,
+              7,
+              836
+            ],
+            "stand": [
+              1126.5,
+              838.5
+            ],
+            "yaw": 0
+          }
+        ],
+        "freeCount": 8
+      },
+      "results": [
+        {
+          "bed": {
+            "anchor": [
+              1125,
+              7,
+              837
+            ],
+            "second": [
+              1125,
+              7,
+              836
+            ],
+            "stand": [
+              1125.5,
+              838.5
+            ],
+            "yaw": 0
+          },
+          "before": 2,
+          "after": 1,
+          "ok": true
+        },
+        {
+          "bed": {
+            "anchor": [
+              1126,
+              7,
+              837
+            ],
+            "second": [
+              1126,
+              7,
+              836
+            ],
+            "stand": [
+              1126.5,
+              838.5
+            ],
+            "yaw": 0
+          },
+          "before": 1,
+          "after": 0,
+          "ok": true
+        }
+      ],
+      "at": "2026-12-13T14:49:44.073Z"
+    },
+    {
+      "name": "room5-scan",
+      "room": {
+        "text": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+        "phases": [
+          {
+            "id": 1,
+            "name": "请修理好房子！",
+            "phase": "completed"
+          },
+          {
+            "id": 2,
+            "name": "请照亮这个房间！",
+            "phase": "completed"
+          },
+          {
+            "id": 3,
+            "name": "请放置好火把！",
+            "phase": "completed"
+          },
+          {
+            "id": 5,
+            "name": "想要２处睡觉的地方！",
+            "phase": "ready"
+          },
+          {
+            "id": 6,
+            "name": "肚子饿了…",
+            "phase": "locked"
+          }
+        ]
+      },
+      "state": {
+        "level": "stage01_01_town",
+        "world": "real:field:v1:1",
+        "pos": [
+          1126.3962331512944,
+          7,
+          838.5048927645063
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "E　休息到天亮",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "ready",
+          "6": "locked",
+          "7": "locked",
+          "9": "locked",
+          "10": "locked",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 1,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 0,
+          "soil": 3,
+          "workbench": 0,
+          "storage": 0,
+          "campfire": 0,
+          "door": 0
+        },
+        "selected": null,
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            5
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            438,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          null,
+          null
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+        "bgpPlaced": 3
+      },
+      "at": "2026-12-13T14:49:45.110Z"
+    },
+    {
+      "name": "delivered-q5",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1126.3962331512944,
+        7,
+        838.5048927645063
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "E　休息到天亮",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "completed",
+        "6": "available",
+        "7": "locked",
+        "9": "locked",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 3,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 0,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": null,
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          3
+        ],
+        [
+          13,
+          1
+        ],
+        null,
+        null
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 3,
+      "at": "2026-12-13T14:49:45.988Z"
+    },
+    {
+      "name": "accepted-q6",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1139.499999926646,
+        8,
+        845.4099999999994
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "E　交谈 · 匹玲",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "completed",
+        "6": "active",
+        "7": "locked",
+        "9": "locked",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 3,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 0,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": null,
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          3
+        ],
+        [
+          13,
+          1
+        ],
+        null,
+        null
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 3,
+      "at": "2026-12-13T14:49:54.678Z"
+    },
+    {
+      "name": "gathered-berries",
+      "scan": {
+        "count": 10,
+        "nearest": [
+          {
+            "at": [
+              1128,
+              7,
+              865
+            ],
+            "d": 22.904324883878104
+          },
+          {
+            "at": [
+              1128,
+              7,
+              866
+            ],
+            "d": 23.786300645250385
+          },
+          {
+            "at": [
+              1116,
+              7,
+              821
+            ],
+            "d": 33.17661972874407
+          },
+          {
+            "at": [
+              1116,
+              7,
+              819
+            ],
+            "d": 34.64575149460159
+          },
+          {
+            "at": [
+              1114,
+              7,
+              820
+            ],
+            "d": 35.29175677594236
+          },
+          {
+            "at": [
+              1176,
+              9,
+              838
+            ],
+            "d": 37.63971447059851
+          }
+        ]
+      },
+      "state": {
+        "level": "stage01_01_wood",
+        "world": "real:field:v1:1",
+        "pos": [
+          1114.520553088113,
+          7,
+          819.4069542273413
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "completed",
+          "6": "ready",
+          "7": "locked",
+          "9": "locked",
+          "10": "locked",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 3,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 5,
+          "soil": 3,
+          "workbench": 0,
+          "storage": 0,
+          "campfire": 0,
+          "door": 0
+        },
+        "selected": null,
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            5
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            438,
+            3
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            124,
+            5
+          ],
+          null
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+        "bgpPlaced": 3
+      },
+      "at": "2026-12-13T14:53:34.848Z"
+    },
+    {
+      "name": "delivered-q6",
+      "level": "stage01_01_wood",
+      "world": "real:field:v1:1",
+      "pos": [
+        1114.520553088113,
+        7,
+        819.4069542273413
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "completed",
+        "6": "completed",
+        "7": "locked",
+        "9": "available",
+        "10": "locked",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 3,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 3,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 0,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": null,
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          438,
+          3
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          124,
+          3
+        ],
+        null
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 3,
+      "at": "2026-12-13T14:53:41.365Z"
+    },
+    {
+      "name": "crafted-q9",
+      "recipe": {
+        "text": "收纳箱 ×1\n成品持有 0　可制作 1 次\n家具 · 工作台 石工作台\n粗树枝　持有 3 / 需 3\n制作",
+        "disabled": false
+      },
+      "state": {
+        "level": "stage01_01_town",
+        "world": "real:field:v1:1",
+        "pos": [
+          1145.4999999999936,
+          8,
+          853.4366666666677
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "completed",
+          "6": "completed",
+          "7": "locked",
+          "9": "ready",
+          "10": "locked",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 0,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 3,
+          "soil": 3,
+          "workbench": 0,
+          "storage": 1,
+          "campfire": 0,
+          "door": 0
+        },
+        "selected": null,
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            5
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            1408,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            124,
+            3
+          ],
+          null
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+        "bgpPlaced": 3
+      },
+      "at": "2026-12-13T14:54:14.047Z"
+    },
+    {
+      "name": "delivered-q9",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1145.4999999999936,
+        8,
+        853.4366666666677
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "completed",
+        "6": "completed",
+        "7": "locked",
+        "9": "completed",
+        "10": "available",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 2,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 3,
+        "soil": 3,
+        "workbench": 0,
+        "storage": 1,
+        "campfire": 0,
+        "door": 0
+      },
+      "selected": {
+        "item": 438,
+        "count": 2
+      },
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          1408,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          124,
+          3
+        ],
+        [
+          438,
+          2
+        ]
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+      "bgpPlaced": 3,
+      "at": "2026-12-13T14:54:14.592Z"
+    },
+    {
+      "name": "accepted-q10",
+      "state": {
+        "level": "stage01_01_town",
+        "world": "real:field:v1:1",
+        "pos": [
+          1139.499999175565,
+          8,
+          845.4099999999728
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "completed",
+          "6": "completed",
+          "7": "locked",
+          "9": "completed",
+          "10": "active",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 2,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 3,
+          "soil": 3,
+          "workbench": 0,
+          "storage": 1,
+          "campfire": 0,
+          "door": 0
+        },
+        "selected": {
+          "item": 438,
+          "count": 2
+        },
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            5
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            1408,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            124,
+            3
+          ],
+          [
+            438,
+            2
+          ]
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+        "bgpPlaced": 3
+      },
+      "blueprint": {
+        "text": "匹玲的设计图　8 × 7 格\n返回\n\n站在据点平地，面朝空地。图纸底边在正前方第二格。已有的相同部件不再扣料。\n\n第 1 层\n第 2 层\n土\n土\n土\n土\n土\n土\n土\n土\n土\n柴\n石\n石\n收\n土\n土\n石\n石\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n干\n干\n土\n\n将鼠标移到格子上可查看部件名称。\n\n现有 / 需要　土 3/42　柴火 0/1　收纳箱 1/1　石工作台 0/1　干草门 0/1　\n\n已有物件或地形（1135,8,853）\n\n按图施工",
+        "confirmDisabled": true
+      },
+      "at": "2026-12-13T14:54:30.229Z"
+    }
+  ],
+  "initial": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 1278,
+      "count": 4
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        3
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 1
+  },
+  "afterQ2": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 1278,
+      "count": 4
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        3
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 1
+  },
+  "afterQ3deliver": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 1278,
+      "count": 4
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        3
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 1
+  },
+  "acceptedQ5": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 1278,
+      "count": 4
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        3
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 1
+  },
+  "recipe44": {
+    "text": "干草床铺 ×1\n成品持有 0　需要工作台\n家具 · 工作台 石工作台 / 铁工作台\n坚韧的草　持有 0 / 需 3\n制作",
+    "disabled": true
+  },
+  "townExit": [
+    {
+      "at": [
+        1140.5,
+        849.5
+      ],
+      "status": "arrived",
+      "distance": 0.05537664127614338
+    },
+    {
+      "at": [
+        1140.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.06917884917199542
+    },
+    {
+      "at": [
+        1143.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.06833368713795525
+    },
+    {
+      "at": [
+        1144.5,
+        852.5
+      ],
+      "status": "arrived",
+      "distance": 0.07106076326874843
+    },
+    {
+      "at": [
+        1144.5,
+        853.5
+      ],
+      "status": "arrived",
+      "distance": 0.09654946189493954
+    },
+    {
+      "at": [
+        1146.5,
+        855.5
+      ],
+      "status": "arrived",
+      "distance": 0.11404326455854383
+    }
+  ],
+  "strawHarvest": {
+    "part": 2,
+    "item": 405,
+    "need": 6,
+    "got": 3,
+    "rows": [
+      {
+        "target": "1147,7,852",
+        "before": 0,
+        "after": 1,
+        "broken": true
+      },
+      {
+        "target": "1146,7,850",
+        "before": 1,
+        "after": 2,
+        "broken": true
+      },
+      {
+        "target": "1136,8,853",
+        "walk": {
+          "status": "blocked",
+          "distance": 9.064833857631275,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1135,8,855",
+        "walk": {
+          "status": "blocked",
+          "distance": 10.990831529556916,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1143,7,835",
+        "before": 2,
+        "after": 3,
+        "broken": true
+      },
+      {
+        "target": "1125,7,836",
+        "walk": {
+          "status": "blocked",
+          "distance": 5.95023637844012,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "result": "no target",
+        "maxDistance": null,
+        "preferred": [
+          [
+            1143,
+            835
+          ],
+          [
+            1125,
+            836
+          ],
+          [
+            1146,
+            850
+          ],
+          [
+            1147,
+            852
+          ],
+          [
+            1136,
+            853
+          ],
+          [
+            1135,
+            855
+          ]
+        ]
+      }
+    ]
+  },
+  "strawGot": 6,
+  "strawWestWalk": [
+    {
+      "at": [
+        1098.5,
+        840.5
+      ],
+      "status": "blocked",
+      "distance": 38.58270337858663,
+      "prompt": ""
+    },
+    {
+      "at": [
+        1099.5,
+        840.5
+      ],
+      "status": "blocked",
+      "distance": 37.6314363265608,
+      "prompt": ""
+    }
+  ],
+  "strawWest": 5,
+  "townEntry": [
+    {
+      "at": [
+        1144.5,
+        853.5
+      ],
+      "status": "arrived",
+      "distance": 0.07707386310424452
+    },
+    {
+      "at": [
+        1143.5,
+        852.5
+      ],
+      "status": "arrived",
+      "distance": 0.08755717850711313
+    },
+    {
+      "at": [
+        1143.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.0828870876807968
+    },
+    {
+      "at": [
+        1140.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.07428782144406924
+    },
+    {
+      "at": [
+        1140.5,
+        849.5
+      ],
+      "status": "arrived",
+      "distance": 0.09675110535367308
+    },
+    {
+      "at": [
+        1140.5,
+        848.5
+      ],
+      "status": "arrived",
+      "distance": 0.07002381485782587
+    }
+  ],
+  "strawInside": 5,
+  "strawHouseWalk": [
+    {
+      "at": [
+        1140.5,
+        848.5
+      ],
+      "status": "blocked",
+      "distance": 3.7855323529060825,
+      "prompt": ""
+    }
+  ],
+  "strawHouse": 6,
+  "afterStraw": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1125.5000013123267,
+      7,
+      837.5699999998228
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 6,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 310,
+      "count": 1
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        405,
+        6
+      ],
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 空房间 (row 1, score 0) · 27 cells (6×6) · door side -1 · 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 1
+  },
+  "stationRoute": [
+    {
+      "at": [
+        1145,
+        853
+      ],
+      "status": "arrived",
+      "cells": 14
+    }
+  ],
+  "stationWalk": {
+    "status": "arrived",
+    "route": {
+      "path": [
+        [
+          1140.5,
+          845.5,
+          7
+        ],
+        [
+          1141.5,
+          845.5,
+          7
+        ],
+        [
+          1142.5,
+          845.5,
+          7
+        ],
+        [
+          1143.5,
+          845.5,
+          7
+        ],
+        [
+          1144.5,
+          845.5,
+          7
+        ],
+        [
+          1145.5,
+          845.5,
+          7
+        ],
+        [
+          1145.5,
+          846.5,
+          7
+        ],
+        [
+          1145.5,
+          847.5,
+          7
+        ],
+        [
+          1145.5,
+          848.5,
+          7
+        ],
+        [
+          1145.5,
+          849.5,
+          7
+        ],
+        [
+          1145.5,
+          850.5,
+          7
+        ],
+        [
+          1145.5,
+          851.5,
+          7
+        ],
+        [
+          1145.5,
+          852.5,
+          8
+        ],
+        [
+          1145.5,
+          853.5,
+          8
+        ]
+      ],
+      "cells": 14
+    },
+    "points": 14
+  },
+  "bedCraft": [
+    "干草床铺 ×1\n成品持有 0　可制作 2 次\n家具 · 工作台 石工作台 / 铁工作台\n坚韧的草　持有 6 / 需 3\n制作",
+    "干草床铺 ×1\n成品持有 1　可制作 1 次\n家具 · 工作台 石工作台 / 铁工作台\n坚韧的草　持有 3 / 需 3\n制作"
+  ],
+  "bedsCrafted": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1145.5,
+      8,
+      853.4366666666677
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "active",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 2,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 310,
+      "count": 1
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      [
+        1297,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 空房间 (row 1, score 0) · 27 cells (6×6) · door side -1 · 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 1
+  },
+  "bedPlan": {
+    "out": [
+      {
+        "anchor": [
+          1125,
+          7,
+          837
+        ],
+        "second": [
+          1125,
+          7,
+          836
+        ],
+        "stand": [
+          1125.5,
+          838.5
+        ],
+        "yaw": 0
+      },
+      {
+        "anchor": [
+          1126,
+          7,
+          837
+        ],
+        "second": [
+          1126,
+          7,
+          836
+        ],
+        "stand": [
+          1126.5,
+          838.5
+        ],
+        "yaw": 0
+      }
+    ],
+    "freeCount": 8
+  },
+  "bedPlace": [
+    {
+      "bed": {
+        "anchor": [
+          1125,
+          7,
+          837
+        ],
+        "second": [
+          1125,
+          7,
+          836
+        ],
+        "stand": [
+          1125.5,
+          838.5
+        ],
+        "yaw": 0
+      },
+      "before": 2,
+      "after": 1,
+      "ok": true
+    },
+    {
+      "bed": {
+        "anchor": [
+          1126,
+          7,
+          837
+        ],
+        "second": [
+          1126,
+          7,
+          836
+        ],
+        "stand": [
+          1126.5,
+          838.5
+        ],
+        "yaw": 0
+      },
+      "before": 1,
+      "after": 0,
+      "ok": true
+    }
+  ],
+  "bedWalks": [
+    {
+      "at": [
+        1126.5,
+        838.5
+      ],
+      "status": "arrived",
+      "distance": 0.10388213530154518
+    }
+  ],
+  "room5": {
+    "text": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "phases": [
+      {
+        "id": 1,
+        "name": "请修理好房子！",
+        "phase": "completed"
+      },
+      {
+        "id": 2,
+        "name": "请照亮这个房间！",
+        "phase": "completed"
+      },
+      {
+        "id": 3,
+        "name": "请放置好火把！",
+        "phase": "completed"
+      },
+      {
+        "id": 5,
+        "name": "想要２处睡觉的地方！",
+        "phase": "ready"
+      },
+      {
+        "id": 6,
+        "name": "肚子饿了…",
+        "phase": "locked"
+      }
+    ]
+  },
+  "afterBeds": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1126.3962331512944,
+      7,
+      838.5048927645063
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　休息到天亮",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "ready",
+      "6": "locked",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 1,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "afterQ5": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1126.3962331512944,
+      7,
+      838.5048927645063
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　休息到天亮",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "available",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 3,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "walkToPippa": [
+    {
+      "at": [
+        1128.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.06678993041345484
+    },
+    {
+      "at": [
+        1130.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.059122126590954116
+    },
+    {
+      "at": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "status": "blocked",
+      "error": "goal not standable"
+    },
+    {
+      "at": [
+        1139,
+        845.5
+      ],
+      "status": "arrived",
+      "cells": 13
+    },
+    {
+      "at": [
+        1128.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.08553654804904477
+    },
+    {
+      "at": [
+        1130.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.08118258717881546
+    },
+    {
+      "at": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "status": "blocked",
+      "error": "goal not standable"
+    },
+    {
+      "at": [
+        1139,
+        845.5
+      ],
+      "status": "arrived",
+      "cells": 13
+    },
+    {
+      "at": [
+        1128.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.08139343336917193
+    },
+    {
+      "at": [
+        1130.5,
+        841.5
+      ],
+      "status": "arrived",
+      "distance": 0.08876265601558397
+    },
+    {
+      "at": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "status": "blocked",
+      "error": "goal not standable"
+    },
+    {
+      "at": [
+        1139,
+        845.5
+      ],
+      "status": "arrived",
+      "cells": 13
+    }
+  ],
+  "offer6": [
+    "唉唉，创造师。",
+    "到处去收集材料，\n　也差不多觉得饿了吧？",
+    "……咦？\n　只是我自己肚子饿了？",
+    "哪哪哪、哪有啊！\n　我的肚子才叫了一下下而已啊！",
+    "这一带的树会结桃柿果实。",
+    "虽然小小的，不太能填饱肚子，\n　不过是味道甜美，相当好吃的果实。",
+    "创造师，拜托！\n　帮我带５颗桃柿果实来吧！",
+    "【桃柿果实】是掉落在树下的桃子色果实。\n就去附近找找看有没有吧。"
+  ],
+  "acceptedQ6": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.499999926646,
+      8,
+      845.4099999999994
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "active",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 3,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 0,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      null,
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "berryScanBefore": {
+    "count": 10,
+    "nearest": [
+      {
+        "at": [
+          1128,
+          7,
+          865
+        ],
+        "d": 22.904324883878104
+      },
+      {
+        "at": [
+          1128,
+          7,
+          866
+        ],
+        "d": 23.786300645250385
+      },
+      {
+        "at": [
+          1116,
+          7,
+          821
+        ],
+        "d": 33.17661972874407
+      },
+      {
+        "at": [
+          1116,
+          7,
+          819
+        ],
+        "d": 34.64575149460159
+      },
+      {
+        "at": [
+          1114,
+          7,
+          820
+        ],
+        "d": 35.29175677594236
+      },
+      {
+        "at": [
+          1176,
+          9,
+          838
+        ],
+        "d": 37.63971447059851
+      }
+    ]
+  },
+  "berryInside": true,
+  "wildWalk": [
+    {
+      "at": [
+        1140.5,
+        849.5
+      ],
+      "status": "blocked",
+      "distance": 1.7500028736081619,
+      "prompt": ""
+    },
+    {
+      "at": [
+        1140.5,
+        851.5
+      ],
+      "status": "blocked",
+      "distance": 3.7500000368484327,
+      "prompt": ""
+    },
+    {
+      "at": [
+        1143.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.0654679366885124
+    },
+    {
+      "at": [
+        1144.5,
+        852.5
+      ],
+      "status": "arrived",
+      "distance": 0.08359798241488524
+    },
+    {
+      "at": [
+        1144.5,
+        853.5
+      ],
+      "status": "arrived",
+      "distance": 0.108146742699291
+    }
+  ],
+  "berryScan": {
+    "count": 10,
+    "nearest": [
+      {
+        "at": [
+          1128,
+          7,
+          865
+        ],
+        "d": 20.060236587769648
+      },
+      {
+        "at": [
+          1128,
+          7,
+          866
+        ],
+        "d": 20.679193855619275
+      },
+      {
+        "at": [
+          1176,
+          9,
+          838
+        ],
+        "d": 35.300886706826425
+      },
+      {
+        "at": [
+          1177,
+          9,
+          839
+        ],
+        "d": 35.81034007804127
+      },
+      {
+        "at": [
+          1177,
+          8,
+          834
+        ],
+        "d": 38.03025931676011
+      },
+      {
+        "at": [
+          1175,
+          3,
+          876
+        ],
+        "d": 38.66972257399876
+      }
+    ]
+  },
+  "berryHave": 0,
+  "berryHarvest": {
+    "part": 137,
+    "item": 124,
+    "need": 5,
+    "got": 5,
+    "rows": [
+      {
+        "target": "1128,7,865",
+        "walk": {
+          "status": "blocked",
+          "distance": 15.297221970017961,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1128,7,866",
+        "walk": {
+          "status": "blocked",
+          "distance": 15.94067125311855,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1175,3,876",
+        "walk": {
+          "status": "blocked",
+          "distance": 33.00007575748874,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1176,3,875",
+        "walk": {
+          "status": "blocked",
+          "distance": 33.39169058313754,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1176,9,838",
+        "before": 0,
+        "after": 1,
+        "broken": true
+      },
+      {
+        "target": "1177,9,839",
+        "before": 1,
+        "after": 2,
+        "broken": true
+      },
+      {
+        "target": "1177,8,834",
+        "before": 2,
+        "after": 3,
+        "broken": true
+      },
+      {
+        "target": "1195,7,825",
+        "walk": {
+          "status": "blocked",
+          "distance": 15.197003413832045,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1194,7,822",
+        "walk": {
+          "status": "blocked",
+          "distance": 15.55126468283908,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1195,6,821",
+        "walk": {
+          "status": "blocked",
+          "distance": 16.925261408074572,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1197,5,824",
+        "walk": {
+          "status": "blocked",
+          "distance": 17.415949687254923,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1198,3,821",
+        "walk": {
+          "status": "blocked",
+          "distance": 19.53703469031964,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1206,4,812",
+        "walk": {
+          "status": "blocked",
+          "distance": 31.073392777442013,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1206,6,808",
+        "walk": {
+          "status": "blocked",
+          "distance": 33.54208251842484,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1208,6,808",
+        "walk": {
+          "status": "blocked",
+          "distance": 35.07932154673012,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1207,6,806",
+        "walk": {
+          "status": "blocked",
+          "distance": 35.617030061638644,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1210,6,805",
+        "walk": {
+          "status": "blocked",
+          "distance": 38.531584076101446,
+          "prompt": ""
+        },
+        "result": "unreachable"
+      },
+      {
+        "target": "1116,7,821",
+        "before": 3,
+        "after": 4,
+        "broken": true
+      },
+      {
+        "target": "1114,7,820",
+        "before": 4,
+        "after": 5,
+        "broken": true
+      }
+    ]
+  },
+  "berryGot": 5,
+  "afterBerries": {
+    "level": "stage01_01_wood",
+    "world": "real:field:v1:1",
+    "pos": [
+      1114.520553088113,
+      7,
+      819.4069542273413
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "ready",
+      "7": "locked",
+      "9": "locked",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 3,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 5,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        5
+      ],
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "deliverTrace": [
+    {
+      "meta": "1/5",
+      "text": "",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "1/5",
+      "text": "帮我带来了桃柿果实吗！\n　那……我收下喽？",
+      "action": [
+        "交出桃柿果实 ×5  Y"
+      ],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "2/5",
+      "text": "",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "2/5",
+      "text": "哇！创造师，谢谢你！\n　我的肚子其实早就饿扁了！",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "3/5",
+      "text": "……那，来",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "3/5",
+      "text": "……那，来，这给你！",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "4/5",
+      "text": "",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "4/5",
+      "text": "这是创造师的份！",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "5/5",
+      "text": "创造师，你",
+      "action": [],
+      "berry": 5,
+      "phase": "ready"
+    },
+    {
+      "meta": "5/5",
+      "text": "创造师，你一定也饿了吧？\n　这很好吃，你也吃吃看喔！",
+      "action": [
+        "交付并领取报酬"
+      ],
+      "berry": 5,
+      "phase": "ready"
+    }
+  ],
+  "afterQ6": {
+    "level": "stage01_01_wood",
+    "world": "real:field:v1:1",
+    "pos": [
+      1114.520553088113,
+      7,
+      819.4069542273413
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "available",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 3,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "returnDistance": 11.269014055262025,
+  "returnWalk": [
+    {
+      "at": [
+        1144.5,
+        853.5
+      ],
+      "status": "arrived",
+      "distance": 0.04867021511272416
+    },
+    {
+      "at": [
+        1143.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.06813848628338992
+    },
+    {
+      "at": [
+        1140.5,
+        851.5
+      ],
+      "status": "arrived",
+      "distance": 0.09985294784154805
+    },
+    {
+      "at": [
+        1140.5,
+        849.5
+      ],
+      "status": "arrived",
+      "distance": 0.09779083040883332
+    }
+  ],
+  "q9Accepted": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.499999185248,
+      8,
+      845.4099999999728
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "active",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 3,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 0,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        438,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "recipe49": {
+    "text": "收纳箱 ×1\n成品持有 0　可制作 1 次\n家具 · 工作台 石工作台\n粗树枝　持有 3 / 需 3\n制作",
+    "disabled": false
+  },
+  "q9Crafted": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1145.4999999999936,
+      8,
+      853.4366666666677
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "ready",
+      "10": "locked",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 0,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 1,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": null,
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      null
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "afterQ9": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1145.4999999999936,
+      8,
+      853.4366666666677
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 1,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "q10Accepted": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.499999175565,
+      8,
+      845.4099999999728
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "active",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 1,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "blueprint34": {
+    "text": "匹玲的设计图　8 × 7 格\n返回\n\n站在据点平地，面朝空地。图纸底边在正前方第二格。已有的相同部件不再扣料。\n\n第 1 层\n第 2 层\n土\n土\n土\n土\n土\n土\n土\n土\n土\n柴\n石\n石\n收\n土\n土\n石\n石\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n干\n干\n土\n\n将鼠标移到格子上可查看部件名称。\n\n现有 / 需要　土 3/42　柴火 0/1　收纳箱 1/1　石工作台 0/1　干草门 0/1　\n\n已有物件或地形（1135,8,853）\n\n按图施工",
+    "confirmDisabled": true
+  },
+  "branchHarvest": 2,
+  "soilWalk": [
+    {
+      "at": [
+        1140.5,
+        849.5
+      ],
+      "status": "interrupted",
+      "distance": 4.210475228414601
+    },
+    {
+      "at": [
+        1140.5,
+        851.5
+      ],
+      "status": "interrupted",
+      "distance": 6.171555853202805
+    },
+    {
+      "at": [
+        1143.5,
+        851.5
+      ],
+      "status": "interrupted",
+      "distance": 7.2861585623572
+    },
+    {
+      "at": [
+        1144.5,
+        852.5
+      ],
+      "status": "interrupted",
+      "distance": 8.675719465539174
+    },
+    {
+      "at": [
+        1144.5,
+        853.5
+      ],
+      "status": "interrupted",
+      "distance": 9.51042103404417
+    },
+    {
+      "at": [
+        1146.5,
+        855.5
+      ],
+      "status": "interrupted",
+      "distance": 12.28039541475103
+    }
+  ],
+  "soilMine": 3,
+  "slimeWalk": [
+    {
+      "at": [
+        1145.5,
+        807.1
+      ],
+      "status": "interrupted",
+      "distance": 38.77700491130192
+    },
+    {
+      "at": [
+        1145.5,
+        803.9
+      ],
+      "status": "interrupted",
+      "distance": 41.941388983806476
+    },
+    {
+      "at": [
+        1147.1,
+        805.5
+      ],
+      "status": "interrupted",
+      "distance": 40.627184403170716
+    },
+    {
+      "at": [
+        1143.9,
+        805.5
+      ],
+      "status": "interrupted",
+      "distance": 40.15181324987524
+    }
+  ],
+  "slimeKill": 0,
+  "strawHarvest2": 0,
+  "failure": "AssertionError [ERR_ASSERTION]: craft button still disabled: 柴火 ×1\n成品持有 0　还缺 蓝油 ×1\nあかり · 工作台 树墩工作台 / 石工作台 / 木工作台 (+1)\n粗树枝　持有 2 / 需 2\n蓝油　持有 0 / 需 1\n制作\n\ntrue !== false\n",
+  "last": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1145.499999999974,
+      8,
+      853.4366666666677
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": true,
+    "prompt": "",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "active",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3,
+      "soil": 3,
+      "workbench": 0,
+      "storage": 1,
+      "campfire": 0,
+      "door": 0
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×3 152×1 228×1 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "screen": "WebGPU  |  60 fps  16.67 ms\ndraws 97  tris 85290\nchunks 98 loaded / 50 meshed  q0 a0  mesh 0.0 ms  · load 0 chunks 0.0 ms · queued 0\nwalk  x 1145.5 y 8.0 z 853.4  day 1 10:32\nassets 79/3255\nchapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 109/109 bgPart models (11 part keys)  · audio opus\nClick to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n制作\n×\n全部分类 (91)\n道具 (7)\nあかり (5)\n中間素材 (7)\n武器 (9)\n防具 (8)\n建材 (18)\n家具 (20)\n作業台 (7)\n食料 (10)\n 便携制作（省略工作台）\n91 / 91 份配方\n远古徽章 ×1\n成品持有 0　需要工作台\n道具 · 工作台 神铁炉及铁砧\n生锈徽章　持有 0 / 需 1\n奥利哈尔刚　持有 0 / 需 5\n钢铸块　持有 0 / "
+}
