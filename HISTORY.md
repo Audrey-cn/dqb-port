@@ -77,7 +77,13 @@
 - **Stage 2**：发现并修正 QA 把 DQBW 255 part mask 当实心方块的 bug；新增 `qaEdgePassable` 与 5 行 `EDGE-DIAG`。两次 headless 均在 `gotoStation no path`（草屋→工作台）失败，按两轮止损停手，未跑第 3 次 Playwright。
 - **Stage 3**：`tests/campaign-simulation.test.ts` 跑全章审计（Ch2 38/38、Ch3 43/43、Ch4 21/21），30 条 wave 真 `Defence`，Boss 90/102/120 真 `BossFight`，四章 world save + `chaptersCleared` 回读。
 - **Stage 4**：K90 Pro Max `adb reverse tcp:4188`，横屏 2608×1200，WebGL2 fallback + 触摸 HUD 实机加载；截图在 `artifacts/screenshots/k90-stage4*/`（gitignore 本地证据）。
-- 基线：`index-B2woITPQ.js`，104 文件 / 921 测试。
+- 基线：`index-NjP7SClQ.js`，104 文件 / 922 测试。
+
+## 阶段 12 · Stage 1–3：匹玲高度差、A24–A27、移动 Emulation（2026-12-13）
+
+- **Stage 1**：`findPath` 增加 `targetY`，`talkToPippa` 读取 `n.y`，离线 BFS 同层到 `1137,8,845`；定向 L1 第一次 q9 站台、第二次 q10 面板 `interrupted`，两轮止损，未跑第 3 次。
+- **Stage 2**：新增 `status-aliment.ts`（毒 tick/解毒）、`cannon.ts`（弹道/爆炸）、`rail.ts`（轨道/台车）、`holy-water.ts`（`_HolyWaters` tier）；`chapter-mechanics` 4 项真实 GOP 测试。
+- **Stage 3**：按用户要求不再操作 ADB；Mac Edge headless `isMobile/hasTouch` 960×432@2.5 → 2400×1080；HUD 零重叠、动作按钮/四面板、摇杆位移、opus 解锁、3 分钟 60 fps/heap 稳定；截图 gitignore。
 
 ## 阶段 11 · Stage A–D：两处根因、移动 HUD、章二–四机制（2026-12-13）
 

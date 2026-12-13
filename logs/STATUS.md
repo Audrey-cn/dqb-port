@@ -1,8 +1,8 @@
-- updated: 2026-12-13 21:30:00
-- stage: Stage A–D 收口
+- updated: 2026-12-13 22:30:00
+- stage: Stage 1–4 收口
 - state: READY_FOR_REVIEW
-- active_job: Stage D final commit
-- retry_count: 2（Stage A L1，已止损）
-- last_truth: check PASS; 104 文件/921 项; index-B2woITPQ.js; guard PASS before preview stop
-- blocker: Stage A #10 干净 L1 未达成（#5 后匹玲提示）；毒沼/炮击/矿车未实现
-- next: 用户决定是否继续修匹玲交互或先做毒沼/炮击/矿车
+- active_job: final commit; preview stopped
+- retry_count: 2（Stage 1 定向 L1，已止损）
+- last_truth: 104 文件/922 项; index-NjP7SClQ.js; guard PASS; mobile emul zero-overlap
+- blocker: Stage 1 #10 干净 L1 未闭环；触控破坏/放置/命中未验证
+- next: 离线修 q9/q10 L1 后最多 1 次复测；或接入 A24–A27 到 PlaySession

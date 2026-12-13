@@ -4,14 +4,14 @@
 
 > 运行时说明见 [`engine/README.md`](engine/README.md)；当前可玩基线、陷阱与复测命令见 [`HANDOFF.md`](HANDOFF.md)；时间线见 [`HISTORY.md`](HISTORY.md)。所有 Agent 必读 [`AGENTS.md`](AGENTS.md)。
 
-## 当前状态（2026-12-13，W29 + Stage 0–4 + A–D）
+## 当前状态（2026-12-13，W29 + Stage 0–4 + A–D + 1–3）
 
-- 构建 `index-B2woITPQ.js`；`npm run check` 通过；104 文件 / 921 测试通过；资产 3255 项 / 341.10 MiB。
+- 构建 `index-NjP7SClQ.js`；`npm run check` 通过；104 文件 / 922 测试通过；资产 3255 项 / 341.10 MiB。
 - 同一 QA 冒险槽已连续实走：修墙 #1 → 火把 #2 → 空房间 #3 → 卧室 #5 → 桃柿果实 #6 → 收纳箱 #9 → 工作室 #10。
 - #10 的蓝油与最后 2 份坚韧的草使用了标注的 QA 给予；蓝图施工/交付走正常输入。
-- Stage A：修复蓝图 `rotDir` 与台阶扫掠；L1 run1 已干净完成 #5 并到达工作台，run2 仍卡在 #5 后的匹玲交互提示，两轮止损停手。
-- Stage C 在 Vitest 内覆盖章一 #1→#204、章二/三/四 endQuest 与病患/大炮/轨道/温泉房/圣水/龙王；`GameManager+0x12` 已证为 `m_uStageId`，`5=STAGE_ID_FREE_CRAFT`。
-- 四章完整自然通关仍未验收；K90 横屏 WebGL2、触摸 HUD、面板与 2 分钟稳定性已实测。
+- Stage 1：`findPath/talkToPippa` 已补 `targetY` 并离线找到匹玲同层邻格；两次定向 L1 分别卡 q9 站台与 q10 面板，两轮止损，干净 #5+#10 未闭环。
+- Stage 2/3：毒沼/大炮/轨道/圣水模块 + 章二–四机制测试；`GameManager+0x12=m_uStageId/5=FREE_CRAFT`；Mac 无头 Mobile Emulation 2400×1080 HUD 零重叠、触控面板/摇杆/音频解锁、3 分钟 60 fps。
+- 四章完整自然通关仍未验收。
 
 ## 目录
 

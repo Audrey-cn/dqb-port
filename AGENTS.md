@@ -159,11 +159,11 @@ Gate 或里程碑变化时，同步更新：
 
 ## 5. 当前基线（2026-12-13）
 
-- 构建 `index-B2woITPQ.js`（Stage A–D）；104 文件 / 921 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档；`tests/chapter-mechanics.test.ts` 覆盖病患/大炮/轨道/温泉房/圣水/龙王。
+- 构建 `index-NjP7SClQ.js` + `index-SdKTSTU4.css`（Stage A–D + 1–3）；104 文件 / 922 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档；`tests/chapter-mechanics.test.ts` 覆盖病患/毒沼/大炮/轨道/温泉房/圣水/龙王。
 - 同一 QA 冒险槽已实走 #1 修墙 → #2 火把 → #3 空房间 → #5 卧室 → #6 桃柿果实 → #9 收纳箱 → #10 工作室。
 - #10 的蓝油与最后 2 份坚韧的草使用了**明确标注的 QA 给予**；蓝图施工与交付走正常输入。详见 `logs/2026-12-13-w28-q10.md`。
-- Stage 2 干净 L1 重跑：两次 headless 均卡在 `gotoStation no path`（草屋→石工作台），已按两轮止损停手；不再盲跑 Playwright。
-- K90 横屏实机：ADB reverse `tcp:4188`、WebGL2 fallback、触摸 HUD；截图在 `artifacts/screenshots/k90-stage4*/`（`.gitignore`，本地证据）。
+- Stage 1 定向 L1：两次分别卡在 q9 站台与 q10 面板 `interrupted`，已按两轮止损停手；干净 #5+#10 未闭环。
+- Mac 无头 Mobile Emulation：`isMobile/hasTouch`、2400×1080、HUD 零重叠、触控面板/摇杆/音频解锁、3 分钟 60 fps；截图在 `artifacts/screenshots/mobile-emul/`（`.gitignore`，本地证据）。
 - 证据：`engine/qa/w27-mainline.json`、`engine/qa/w27-q10.json`、`artifacts/qa/`、`artifacts/screenshots/`。
 
 ## 6. 遇到不确定时
@@ -256,5 +256,14 @@ Gate 或里程碑变化时，同步更新：
    - 凡需重复执行 ≥3 次的取证或验证（如批量核对 GOP/RVA 表、多任务状态机推进、资产校验），优先沉淀为带 `--verify` 与结构化 JSON 输出的复用脚本，换取后续长线提速。
 6. **子代理清晰契约 + 小步快跑**：
    - 派发子代理必须明确**文件写域边界 + 单一目标 + 验证命令 + ≤15 分钟预算**，只回传结构化结论与文件路径；每改完一个小模块立刻跑 `npm run check && npm run test`（秒级），并在 `logs/STATUS.md` 留下精准续跑锚点，保证上下文切换零损耗。
+
+### 7.5 测试环境分层与移动端仿真守则（三仓协同防冲突）
+
+1. **日常禁止占用 ADB 真机或常驻 AVD**：备用 Android 真机（`marble`）日常专供「月之民」独占验证原生 Vulkan/Turnip，**本仓日常禁止私自连接/操作 ADB 真机，也不得常驻启动 Android AVD 模拟器**（空跑极耗 CPU/内存且远慢于本机浏览器仿真）。
+2. **95% 日常验证在 Mac 本机闭环**：
+   - **玩法规则/配方/房间/蓝图/毒沼/大炮/矿车/圣水/Boss/存档**：走秒级 **Vitest 无头仿真**（`engine/tests/`）；
+   - **移动端横屏 HUD、Safe Area、按钮零重叠与触屏交互**：走 **Mac 本机无头 Chromium/Edge Mobile Emulation**（如 `engine/qa/mobile-emulation.mjs`，配置 `hasTouch: true, isMobile: true` 与 `1080×2400` / `1200×2608` 横屏视口并截屏留证）。
+3. **真机抽验仅限大里程碑收官**：只有当整阶段全量单测与本机移动端仿真全绿、且获用户/总工程师明确预约批准后，才上真机做 2 分钟手感与真实 Adreno WebGL 终验；测完立即恢复手机自动旋转、关闭测试页、移除 `adb reverse` 并停掉本地 `vite preview`。
+
 
 
