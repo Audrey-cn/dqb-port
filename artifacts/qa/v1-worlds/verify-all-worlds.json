@@ -1,0 +1,193 @@
+{
+  "at": "2026-12-13T16:37:00.760Z",
+  "base": "http://127.0.0.1:4199/",
+  "bundle": "index-DbJ1aOUX.js",
+  "worlds": [
+    {
+      "chapter": 1,
+      "level": "stage01_01_town",
+      "url": "http://127.0.0.1:4199/?qa=1&world=real&chapter=1&level=stage01_01_town&field=1&fresh=1&video=off&lang=zh",
+      "authored": {
+        "npc": 9,
+        "bgParts": 109,
+        "monsters": 0
+      },
+      "load": {
+        "chapter": 1,
+        "level": "stage01_01_town",
+        "pos": {
+          "x": 1137.5,
+          "y": 6,
+          "z": 838.5
+        },
+        "triangles": 81205,
+        "calls": 110,
+        "parts": 3652,
+        "npcs": 10,
+        "passableHere": true,
+        "menuOpen": false
+      },
+      "moved": 3.690000000000282,
+      "screenshot": "1-stage01_01_town.png",
+      "restored": {
+        "level": "stage01_01_town",
+        "pos": {
+          "x": 1137.5,
+          "y": 7,
+          "z": 842.1900000000003
+        }
+      },
+      "drift": 0,
+      "ok": true
+    },
+    {
+      "chapter": 2,
+      "level": "stage02_01_town",
+      "url": "http://127.0.0.1:4199/?qa=1&world=real&chapter=2&level=stage02_01_town&field=1&fresh=1&video=off&lang=zh",
+      "authored": {
+        "npc": 0,
+        "bgParts": 153,
+        "monsters": 0
+      },
+      "load": {
+        "chapter": 2,
+        "level": "stage02_01_town",
+        "pos": {
+          "x": 878.5,
+          "y": 4,
+          "z": 656.5
+        },
+        "triangles": 98953,
+        "calls": 110,
+        "parts": 4652,
+        "npcs": 0,
+        "passableHere": true,
+        "menuOpen": false
+      },
+      "moved": 3.345577263305878,
+      "screenshot": "2-stage02_01_town.png",
+      "restored": {
+        "level": "stage02_01_town",
+        "pos": {
+          "x": 881.6023744494737,
+          "y": 5,
+          "z": 655.2477380465725
+        }
+      },
+      "drift": 0,
+      "ok": true
+    },
+    {
+      "chapter": 3,
+      "level": "stage03_01_town",
+      "url": "http://127.0.0.1:4199/?qa=1&world=real&chapter=3&level=stage03_01_town&field=1&fresh=1&video=off&lang=zh",
+      "authored": {
+        "npc": 5,
+        "bgParts": 33,
+        "monsters": 0
+      },
+      "load": {
+        "chapter": 3,
+        "level": "stage03_01_town",
+        "pos": {
+          "x": 1324.5,
+          "y": 3,
+          "z": 530.5
+        },
+        "triangles": 61507,
+        "calls": 108,
+        "parts": 2197,
+        "npcs": 5,
+        "passableHere": true,
+        "menuOpen": false
+      },
+      "moved": 3.672091918899833,
+      "screenshot": "3-stage03_01_town.png",
+      "restored": {
+        "level": "stage03_01_town",
+        "pos": {
+          "x": 1327.3611922729872,
+          "y": 4,
+          "z": 528.1982967528702
+        }
+      },
+      "drift": 0,
+      "ok": true
+    },
+    {
+      "chapter": 4,
+      "level": "stage04_02_town",
+      "url": "http://127.0.0.1:4199/?qa=1&world=real&chapter=4&level=stage04_02_town&field=1&fresh=1&video=off&lang=zh",
+      "authored": {
+        "npc": 13,
+        "bgParts": 184,
+        "monsters": 0
+      },
+      "load": {
+        "chapter": 4,
+        "level": "stage04_02_town",
+        "pos": {
+          "x": 912.5,
+          "y": 3,
+          "z": 305.5
+        },
+        "triangles": 77587,
+        "calls": 108,
+        "parts": 3860,
+        "npcs": 13,
+        "passableHere": true,
+        "menuOpen": false
+      },
+      "moved": 3.959999999999618,
+      "screenshot": "4-stage04_02_town.png",
+      "restored": {
+        "level": "stage04_02_town",
+        "pos": {
+          "x": 911.2477380465725,
+          "y": 3,
+          "z": 301.74321413972064
+        }
+      },
+      "drift": 0,
+      "ok": true
+    },
+    {
+      "chapter": 5,
+      "level": "freecraft_town_center",
+      "url": "http://127.0.0.1:4199/?qa=1&world=real&chapter=5&level=freecraft_town_center&field=1&fresh=1&video=off&lang=zh",
+      "authored": {
+        "npc": 2,
+        "bgParts": 6,
+        "monsters": 0
+      },
+      "load": {
+        "chapter": 5,
+        "level": "freecraft_town_center",
+        "pos": {
+          "x": 721.5,
+          "y": 3,
+          "z": 852.5
+        },
+        "triangles": 82265,
+        "calls": 108,
+        "parts": 1745,
+        "npcs": 5,
+        "passableHere": true,
+        "menuOpen": false
+      },
+      "moved": 3.9600000000020583,
+      "screenshot": "5-freecraft_town_center.png",
+      "restored": {
+        "level": "freecraft_town_center",
+        "pos": {
+          "x": 720.5395589248585,
+          "y": 3,
+          "z": 848.6582356994218
+        }
+      },
+      "drift": 0,
+      "ok": true
+    }
+  ],
+  "errors": []
+}

@@ -99,6 +99,22 @@ export default defineConfig({
   define: { 'import.meta.env.VITE_LOCAL_MOVIE': JSON.stringify(existsSync(movie) ? '1' : '0') },
   build: {
     target: 'es2022',
+    // Keep three/webgpu and other node_modules out of the app entry so the
+    // first screen parses a small main bundle and the renderer vendor stays
+    // cacheable across reloads. Deterministic names also let the QA freshness
+    // guard compare the served index-*.js with dist.
+    rolldownOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('node_modules')) return 'vendor';
+        },
+      },
+    },
+    // three/webgpu is one unavoidable vendor chunk (~900 kB). App code is
+    // split into game/render/ui/world below; raise the advisory limit just
+    // above the vendor chunk so a real app regression still warns.
+    chunkSizeWarningLimit: 950,
   },
   server: {
     // host:true makes the dev server reachable from a phone on the same LAN.

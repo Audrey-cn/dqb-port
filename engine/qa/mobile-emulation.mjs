@@ -116,6 +116,228 @@ try {
   }
   await page.screenshot({ path: join(shots, 'actions.png') });
 
+  // ---------------------------------------------------------------------
+  // Real touch action assertions: the buttons must change world state.
+  // ---------------------------------------------------------------------
+  const realActions = result.realActions = { dig: null, place: null, attack: null, qa: [] };
+  async function aimAt(pg, dx, dz, pitches = [-0.45, -0.65, -0.9, -1.2, -1.45]) {
+    for (const pitch of pitches) {
+      await pg.evaluate(({ dx, dz, pitch }) => {
+        dqbPlayer.yaw = Math.atan2(-dx, -dz);
+        dqbPlayer.pitch = pitch;
+      }, { dx, dz, pitch });
+      await pg.waitForTimeout(220);
+      const hover = await pg.evaluate(() => {
+        const h = dqbPlay.hover;
+        if (!h) return null;
+        const a = { x: h.x + h.nx, y: h.y + h.ny, z: h.z + h.nz };
+        return { x: h.x, y: h.y, z: h.z, nx: h.nx, ny: h.ny, nz: h.nz,
+          id: dqbPlay.options.store.getBlock(h.x, h.y, h.z),
+          miningLevel: dqbPlay.options.blockTable.get(dqbPlay.options.store.getBlock(h.x, h.y, h.z))?.mining?.level ?? 255,
+          anchor: a,
+          anchorBlock: dqbPlay.options.store.getBlock(a.x, a.y, a.z),
+          anchorPart: dqbPlay.partAtCell.at(a.x, a.y, a.z) !== undefined,
+          anchorFree: dqbPlay.options.store.getBlock(a.x, a.y, a.z) === 0 &&
+            dqbPlay.partAtCell.at(a.x, a.y, a.z) === undefined };
+      });
+      if (hover && hover.id !== 0) return hover;
+    }
+    return null;
+  }
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]];
+  // Dig on a real authored-town soil cell. The fixture start level is a
+  // stone platform (block 26 has mining level 254), so this opens the Chapter
+  // 1 town and uses QA only to stand next to a soil block.
+  const digUrl = new URL('?qa=1&world=real&chapter=1&level=stage01_01_town&field=1&fresh=1&video=off&lang=zh', base);
+  const digPage = await context.newPage();
+  const digErrors = [];
+  digPage.on('pageerror', e => digErrors.push(e.message));
+  try {
+    await digPage.goto(digUrl.href, { waitUntil: 'domcontentloaded' });
+    await digPage.waitForFunction(() => window.dqbPlay && window.dqbPlayer, null, { timeout: 60000 });
+    for (let i = 0; i < 40; i++) {
+      const scene = await digPage.evaluate(() => window.dqbPlay?.qaSceneState ?? null).catch(() => null);
+      if (!scene) break;
+      await digPage.keyboard.press('Escape');
+      await digPage.waitForTimeout(180);
+    }
+    await digPage.waitForFunction(() => window.dqbPlay && !window.dqbPlay.inFilm &&
+      window.dqbPlay.fade?.opacity < 0.02, null, { timeout: 60000 });
+    const plan = await digPage.evaluate(() => {
+      const p = dqbPlayer.position, store = dqbPlay.options.store;
+      const soft = new Set([2, 3, 4, 5, 6, 7, 11, 15, 17]);
+      const px = Math.floor(p.x), py = Math.floor(p.y), pz = Math.floor(p.z);
+      for (let r = 1; r <= 6; r++) {
+        for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+          for (const dy of [0, -1, 1, -2]) {
+            const x = px + dx, y = py + dy, z = pz + dz;
+            if (!soft.has(store.getBlock(x, y, z)) || store.getBlock(x, y + 1, z) !== 0) continue;
+            for (const [sx, sz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const ax = x + sx, az = z + sz;
+              if (!dqbPlay.qaCellPassable(ax, y + 1, az)) continue;
+              return { target: { x, y, z }, stand: { x: ax + 0.5, y: y + 1, z: az + 0.5 } };
+            }
+          }
+        }
+      }
+      return null;
+    });
+    if (!plan) throw new Error('no soft authored soil block near spawn');
+    await digPage.evaluate(({ target, stand }) => {
+      dqbPlay.qaTeleport(stand.x, stand.y, stand.z);
+      const dx = target.x + 0.5 - stand.x, dz = target.z + 0.5 - stand.z;
+      const dist = Math.hypot(dx, dz);
+      dqbPlayer.yaw = Math.atan2(-dx, -dz);
+      dqbPlayer.pitch = Math.atan2(target.y + 0.5 - (stand.y + 1.5), dist);
+    }, plan);
+    realActions.qa.push('qaTeleport(next to soil)');
+    await digPage.waitForTimeout(300);
+    let aimed = false;
+    for (let i = 0; i < 14; i++) {
+      const h = await digPage.evaluate(() => {
+        const hover = dqbPlay.hover;
+        return hover ? { x: hover.x, y: hover.y, z: hover.z } : null;
+      });
+      if (h && h.x === plan.target.x && h.y === plan.target.y && h.z === plan.target.z) { aimed = true; break; }
+      await digPage.evaluate(() => { dqbPlayer.pitch -= 0.1; });
+      await digPage.waitForTimeout(150);
+    }
+    if (!aimed) throw new Error('hover did not land on the soil target');
+    const before = await digPage.evaluate(t => ({
+      block: dqbPlay.options.store.getBlock(t.x, t.y, t.z),
+      journal: dqbPlay.options.journal.get(t.x, t.y, t.z),
+    }), plan.target);
+    for (let i = 0; i < 20; i++) {
+      await digPage.locator('.touch-btn.action.dig').first().tap();
+      await digPage.waitForTimeout(420);
+      if (await digPage.evaluate(t => dqbPlay.options.store.getBlock(t.x, t.y, t.z) === 0, plan.target)) break;
+    }
+    await digPage.waitForTimeout(250);
+    const after = await digPage.evaluate(t => ({
+      block: dqbPlay.options.store.getBlock(t.x, t.y, t.z),
+      journal: dqbPlay.options.journal.get(t.x, t.y, t.z),
+    }), plan.target);
+    realActions.dig = { ...plan, before, after };
+    result.checks['real-dig'] = after.block === 0 && after.journal === 0;
+    await digPage.screenshot({ path: join(shots, 'dig-real.png') });
+    if (digErrors.length) throw new Error('dig pageerror: ' + digErrors.join('; '));
+  } catch (error) {
+    result.checks['real-dig'] = false;
+    realActions.dig = { error: String(error?.message ?? error) };
+  } finally {
+    await digPage.close();
+  }
+
+  // Placement: use a real placeable item already in the bag; if the fresh
+  // fixture has none, grant one dirt block (QA auxiliary, recorded).
+  let placeable = await page.evaluate(() => {
+    const items = dqbPlay.options.items, slots = dqbPlay.inventory.slots;
+    for (let i = 0; i < slots.length; i++) {
+      const s = slots[i];
+      if (!s) continue;
+      const block = items.get(s.item)?.block ?? 0;
+      if (block > 0) return { index: i, item: s.item, block, count: s.count };
+    }
+    return null;
+  });
+  if (!placeable) {
+    await page.evaluate(() => dqbPlay.qaGiveItem(1001, 1));
+    realActions.qa.push('qaGiveItem(1001,1)');
+    placeable = await page.evaluate(() => {
+      const items = dqbPlay.options.items, slots = dqbPlay.inventory.slots;
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i];
+        if (!s) continue;
+        const block = items.get(s.item)?.block ?? 0;
+        if (block > 0) return { index: i, item: s.item, block, count: s.count };
+      }
+      return null;
+    });
+  }
+  if (placeable) {
+    await page.evaluate(i => dqbPlay.selectSlot(i), placeable.index);
+    let target = null;
+    for (const [dx, dz] of dirs) {
+      const hover = await aimAt(page, dx, dz);
+      if (hover?.anchorFree) { target = hover; break; }
+    }
+    if (target) {
+      const anchor = { x: target.x + target.nx, y: target.y + target.ny, z: target.z + target.nz };
+      const before = await page.evaluate(a => ({
+        block: dqbPlay.options.store.getBlock(a.x, a.y, a.z),
+        count: dqbPlay.inventory.count(a.item ?? 0),
+      }), { ...anchor, item: placeable.item });
+      const countBefore = await page.evaluate(i => dqbPlay.inventory.count(i), placeable.item);
+      await page.locator('.touch-btn.action.place').first().tap();
+      await page.waitForTimeout(900);
+      const after = await page.evaluate(a => ({
+        block: dqbPlay.options.store.getBlock(a.x, a.y, a.z),
+        count: dqbPlay.inventory.count(a.item),
+      }), { ...anchor, item: placeable.item });
+      realActions.place = { item: placeable.item, anchor, before: { ...before, count: countBefore }, after };
+      result.checks['real-place'] = after.block === placeable.block && after.count === countBefore - 1;
+      await page.screenshot({ path: join(shots, 'place-real.png') });
+    } else result.checks['real-place'] = false;
+  } else result.checks['real-place'] = false;
+
+  // Attack: a real authored monster level, QA only used to position/facing.
+  const combatUrl = new URL('?qa=1&world=real&chapter=1&level=stage01_02_contents02&field=1&fresh=1&video=off&lang=zh', base);
+  const combat = await context.newPage();
+  const combatErrors = [];
+  combat.on('pageerror', e => combatErrors.push(e.message));
+  try {
+    await combat.goto(combatUrl.href, { waitUntil: 'domcontentloaded' });
+    await combat.waitForFunction(() => window.dqbPlay && window.dqbPlayer, null, { timeout: 60000 });
+    for (let i = 0; i < 40; i++) {
+      const scene = await combat.evaluate(() => window.dqbPlay?.qaSceneState ?? null).catch(() => null);
+      if (!scene) break;
+      await combat.keyboard.press('Escape');
+      await combat.waitForTimeout(180);
+    }
+    await combat.waitForFunction(() => window.dqbPlay && !window.dqbPlay.inFilm &&
+      window.dqbPlay.fade?.opacity < 0.02, null, { timeout: 60000 });
+    await combat.waitForTimeout(500);
+    const monster = await combat.evaluate(() => (dqbPlay.qaMonsters() ?? []).find(m => m.alive) ?? null);
+    if (!monster) throw new Error('no authored monster in stage01_02_contents02');
+    const spot = await combat.evaluate(m => {
+      for (let dx = 1; dx <= 2; dx++) for (let dz = 0; dz <= 2; dz++) {
+        for (let y = 30; y >= 0; y--) {
+          if (dqbPlay.qaCellPassable(Math.floor(m.x) + dx, y, Math.floor(m.z) + dz)) {
+            return { x: Math.floor(m.x) + dx + 0.5, y, z: Math.floor(m.z) + dz + 0.5 };
+          }
+        }
+      }
+      return null;
+    }, monster);
+    if (!spot) throw new Error('no walkable cell next to monster');
+    await combat.evaluate(({ spot, m }) => {
+      dqbPlay.qaTeleport(spot.x, spot.y, spot.z);
+      dqbPlayer.yaw = Math.atan2(-(m.x - spot.x), -(m.z - spot.z));
+      dqbPlayer.pitch = -0.1;
+    }, { spot, m: monster });
+    realActions.qa.push('qaTeleport(next to monster)');
+    await combat.waitForTimeout(400);
+    const hpBefore = await combat.evaluate(() => dqbPlay.qaMonsters().find(m => m.alive)?.hp ?? 0);
+    for (let i = 0; i < 4; i++) {
+      await combat.locator('.touch-btn.action.attack').first().tap();
+      await combat.waitForTimeout(700);
+    }
+    const hpAfter = await combat.evaluate(() => {
+      const list = dqbPlay.qaMonsters();
+      return list.length ? Math.min(...list.map(m => m.hp)) : 0;
+    });
+    realActions.attack = { monster: monster.monsterId, hpBefore, hpAfter };
+    result.checks['real-attack'] = hpAfter < hpBefore;
+    await combat.screenshot({ path: join(shots, 'attack-real.png') });
+    if (combatErrors.length) throw new Error('combat pageerror: ' + combatErrors.join('; '));
+  } catch (error) {
+    result.checks['real-attack'] = false;
+    realActions.attack = { error: String(error?.message ?? error) };
+  } finally {
+    await combat.close();
+  }
+
   // Panels. Close the previous panel before tapping the next HUD button.
   for (const [label, selector, shot] of [['制作', '.craft-panel:not([hidden])', 'craft'],
     ['委托', '.quest-panel:not([hidden])', 'quests'], ['旅行', '.journey', 'travel']]) {
@@ -158,8 +380,14 @@ try {
   result.perf = { samples };
   await debugPage.screenshot({ path: join(shots, 'debug-3min.png') });
   }
+  const failed = ['real-dig', 'real-place', 'real-attack'].filter(k => result.checks[k] !== true);
+  result.realActions.failed = failed;
   writeFileSync(join(out, 'result.json'), JSON.stringify(result, null, 2));
-  console.log(JSON.stringify(result, null, 2));
+  console.log(JSON.stringify(result.checks, null, 2));
+  if (failed.length) {
+    console.error('real touch actions failed: ' + failed.join(', '));
+    process.exitCode = 1;
+  }
 } finally {
   await context.close();
   await browser.close();

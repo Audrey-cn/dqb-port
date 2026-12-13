@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T14:29:55.007Z",
+  "at": "2026-12-13T16:46:09.523Z",
   "base": "http://127.0.0.1:4188/",
   "viewport": {
     "width": 960,
@@ -129,14 +129,55 @@
     "hud-chapter": true,
     "hud-quest": true,
     "hp-jump": true,
-    "debugHidden": true
+    "debugHidden": true,
+    "real-dig": true,
+    "real-place": true,
+    "real-attack": true
   },
   "audio": {
     "ready": true,
     "codec": "opus",
     "unlocked": true
   },
-  "perf": {},
+  "perf": {
+    "samples": [
+      {
+        "at": 10.916599999904632,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 29173089
+      },
+      {
+        "at": 40.920699999809266,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26969251
+      },
+      {
+        "at": 70.9245,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26921611
+      },
+      {
+        "at": 100.92780000019073,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26944659
+      },
+      {
+        "at": 130.93119999980925,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27809223
+      },
+      {
+        "at": 160.93519999980927,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27338855
+      },
+      {
+        "at": 190.93919999980926,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.8 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26976619
+      }
+    ]
+  },
   "joystick": {
     "before": {
       "x": 1223.5,
@@ -144,10 +185,58 @@
       "z": 853.5
     },
     "after": {
-      "x": 1221.5195245650584,
+      "x": 1221.4531039508404,
       "y": 3,
-      "z": 852.2287880144977
+      "z": 852.2184864164716
     },
     "moved": true
+  },
+  "realActions": {
+    "dig": {
+      "target": {
+        "x": 1136,
+        "y": 5,
+        "z": 837
+      },
+      "stand": {
+        "x": 1137.5,
+        "y": 6,
+        "z": 837.5
+      },
+      "before": {
+        "block": 2
+      },
+      "after": {
+        "block": 0,
+        "journal": 0
+      }
+    },
+    "place": {
+      "item": 1001,
+      "anchor": {
+        "x": 1218,
+        "y": 3,
+        "z": 852
+      },
+      "before": {
+        "block": 0,
+        "count": 1
+      },
+      "after": {
+        "block": 2,
+        "count": 0
+      }
+    },
+    "attack": {
+      "monster": 42,
+      "hpBefore": 23,
+      "hpAfter": 15
+    },
+    "qa": [
+      "qaTeleport(next to soil)",
+      "qaGiveItem(1001,1)",
+      "qaTeleport(next to monster)"
+    ],
+    "failed": []
   }
 }
