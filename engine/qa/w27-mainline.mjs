@@ -267,7 +267,8 @@ async function gotoStation() {
   log.stationRoute = [];
   for (const [x, z] of spots) {
     const w = await walkPathTo(x, z, 90000);
-    log.stationRoute.push({ at: [x, z], status: w.status, cells: w.route?.cells, error: w.route?.error });
+    log.stationRoute.push({ at: [x, z], status: w.status, cells: w.route?.cells,
+      index: w.index, cell: w.cell, step: w.step, error: w.route?.error });
     if (w.status === 'arrived') { walk = w; break; }
   }
   if (!walk || walk.status !== 'arrived') {
@@ -384,7 +385,7 @@ async function walkPathTo(tx, tz, maxMs = 60000) {
     // walking each grid cell is reliable but slow.
     const [x, z] = points[i];
     const w = await walkTo(x, z, { maxMs: 3500 });
-    if (w.status !== 'arrived') { arrived = false; break; }
+    if (w.status !== 'arrived') return { status: 'blocked', route, index: i, cell: [x, z], step: w, points: points.length };
   }
   return { status: arrived ? 'arrived' : 'blocked', route, points: points.length };
 }
