@@ -137,6 +137,40 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
     if (found) break;
   }
   console.log('BFS', found ? 'found ' + found.join(',') : 'no path', 'seen', seen.size);
+  // Same-layer interaction regression: from the workbench stand cell to
+  // Pippa's authored floor (1137,8,845). The old QA finder ignored target Y
+  // and stopped at y=6 under her.
+  const standTarget = (x: number, z: number, y: number) => {
+    for (const candidate of [y, y + 1, y - 1]) {
+      if (candidate < 1 || candidate > 11) continue;
+      if (cellPassable(x, candidate, z) === null) return candidate;
+    }
+    return null;
+  };
+  const bfsTarget = (from: [number, number, number], tx: number, tz: number, ty: number) => {
+    const q = [from] as [number, number, number][];
+    const vis = new Set([key(...from)]);
+    let hit: [number, number, number] | null = null;
+    for (let head = 0; head < q.length; head++) {
+      const [x, y, z] = q[head];
+      if (x === tx && z === tz && Math.abs(y - ty) <= 1) { hit = [x, y, z]; break; }
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const nx = x + dx, nz = z + dz;
+        const ny = stand(nx, nz, y);
+        if (ny === null || Math.abs(ny - y) > 1) continue;
+        if (!edgePassable(x, y, z, nx, ny, nz)) continue;
+        const k = key(nx, ny, nz);
+        if (vis.has(k)) continue;
+        vis.add(k); q.push([nx, ny, nz]);
+      }
+    }
+    return hit;
+  };
+  const pippaStart = found ?? [1145, 8, 853];
+  const pippa = bfsTarget(pippaStart as [number, number, number], 1137, 845, 8);
+  const pippaGoal = standTarget(1137, 845, 8);
+  console.log('PIPPA', pippa ? 'found ' + pippa.join(',') : 'no path', 'goalY', pippaGoal, 'from', pippaStart);
+
   const visited = [...seen].map(k => k.split(',').map(Number));
   console.log('region', 'x', Math.min(...visited.map(v => v[0]), sx), Math.max(...visited.map(v => v[0]), sx),
     'z', Math.min(...visited.map(v => v[2]), sz), Math.max(...visited.map(v => v[2]), sz));
@@ -178,4 +212,5 @@ it.skipIf(!existsSync('/tmp/dqb-w27/after-q3.json'))('diagnoses the #5 house exi
   }
   expect(store, 'real source loaded').toBeDefined();
   expect(found, '4-neighbour route from #5 house to the stone workbench').not.toBeNull();
+  expect(pippa, 'same-layer route from workbench to Pippa').not.toBeNull();
 }, 30_000);

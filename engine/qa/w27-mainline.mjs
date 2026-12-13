@@ -165,7 +165,7 @@ async function walkTo(x, z, { maxMs = 4800, stopPrompt = false } = {}) {
 async function talkToPippa() {
   const npc = await page.evaluate(() => {
     const n = dqbPlay.cast.npcs.find((n) => n.townNpcKey === 10005);
-    return n ? [n.x, n.z] : null;
+    return n ? [n.x, n.y, n.z] : null;
   });
   assert.ok(npc, 'Pippa (townNpc 10005) not in cast');
   // The repaired house's only exit is the two-cell door on the eastern wall
@@ -184,13 +184,13 @@ async function talkToPippa() {
   // Route around walls/furniture with the same BFS used for stations. Pippa
   // can stand behind the repaired house's east door; a straight walkTo can
   // be blocked even though a one-cell detour is open.
-  const route = await walkPathTo(npc[0], npc[1], 25000);
+  const route = await walkPathTo(npc[0], npc[2], 25000, npc[1]);
   (log.walkToPippa ??= []).push({ at: npc, status: route.status, cells: route.route?.cells,
     index: route.index, cell: route.cell, step: route.step, error: route.route?.error });
   if (route.status !== 'arrived') {
     for (const [ox, oz] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [1.5, 1.5], [-1.5, -1.5]]) {
-      const w = await walkPathTo(Math.floor(npc[0] + ox), Math.floor(npc[1] + oz), 15000);
-      (log.walkToPippa ??= []).push({ at: [npc[0] + ox, npc[1] + oz], status: w.status,
+      const w = await walkPathTo(Math.floor(npc[0] + ox), Math.floor(npc[2] + oz), 15000, npc[1]);
+      (log.walkToPippa ??= []).push({ at: [npc[0] + ox, npc[2] + oz], status: w.status,
         cells: w.route?.cells, index: w.index, cell: w.cell, step: w.step, error: w.route?.error });
       if (w.status === 'arrived') break;
     }
@@ -326,7 +326,23 @@ async function travelToTown() {
   return true;
 }
 
+async function closePanels() {
+  const open = await page.evaluate(() => ({
+    dialog: !!document.querySelector('.dialogue-box:not([hidden])'),
+    quest: !!document.querySelector('.quest-panel:not([hidden])'),
+    craft: !!document.querySelector('.craft-panel:not([hidden])'),
+    lock: !!document.pointerLockElement,
+  }));
+  if (open.dialog || open.quest || open.craft || open.lock) {
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(250);
+  }
+}
+
 async function gotoStation() {
+  // Blueprint/quest dialogs can leave the quest panel open; walking is
+  // reported as `interrupted` while a menu owns input.
+  await closePanels();
   const anchor = await page.evaluate(() => {
     for (const e of dqbPlay.partAtCell.entries()) {
       if (e.target.key === 147) return [e.x, e.y, e.z];
@@ -406,8 +422,8 @@ async function craft(recipeId) {
 // part occupancy; movement still goes through the normal W key. Walkable
 // parts are the low foliage, doors open on approach; fences and furniture
 // block. Height changes are limited to one block (the native auto-climb).
-async function findPath(tx, tz) {
-  return page.evaluate(([tx, tz]) => {
+async function findPath(tx, tz, targetY = null) {
+  return page.evaluate(([tx, tz, targetY]) => {
     const p = dqbPlayer.position;
     const sx = Math.floor(p.x), sz = Math.floor(p.z), sy = Math.floor(p.y + 0.1);
     // Use the engine's exact block + part collider passability instead of a
@@ -421,7 +437,18 @@ async function findPath(tx, tz) {
       }
       return null;
     };
-    const goal = stand(tx, tz, sy + 1) ?? stand(tx, tz, sy) ?? null;
+    // Interaction targets need the authored floor, not merely any floor in
+    // the same column. Prefer the exact y, then one step above/below.
+    const standTarget = (x, z, y) => {
+      for (const candidate of [y, y + 1, y - 1]) {
+        if (candidate < 1 || candidate > 11) continue;
+        if (dqbPlay.qaCellPassable(x, candidate, z)) return candidate;
+      }
+      return null;
+    };
+    const goal = targetY !== null
+      ? standTarget(tx, tz, targetY)
+      : stand(tx, tz, sy + 1) ?? stand(tx, tz, sy);
     if (goal === null) return { error: 'goal not standable' };
     const key = (x, y, z) => x + ',' + y + ',' + z;
     const start = [sx, sy, sz];
@@ -432,7 +459,7 @@ async function findPath(tx, tz) {
     let head = 0, found = null;
     while (head < queue.length && head < max) {
       const [x, y, z] = queue[head++];
-      if (x === tx && z === tz) { found = [x, y, z]; break; }
+      if (x === tx && z === tz && (targetY === null || Math.abs(y - targetY) <= 1)) { found = [x, y, z]; break; }
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, nz = z + dz;
         if (nx < 0 || nz < 0 || nx > 1535 || nz > 1535) continue;
@@ -445,7 +472,7 @@ async function findPath(tx, tz) {
         if (seen.has(k)) continue;
         seen.add(k); parent.set(k, key(x, y, z));
         queue.push([nx, ny, nz]);
-        if (nx === tx && nz === tz) { found = [nx, ny, nz]; break; }
+        if (nx === tx && nz === tz && (targetY === null || Math.abs(ny - targetY) <= 1)) { found = [nx, ny, nz]; break; }
       }
       if (found) break;
     }
@@ -461,11 +488,11 @@ async function findPath(tx, tz) {
     }
     path.reverse();
     return { path, cells: path.length };
-  }, [tx, tz]);
+  }, [tx, tz, targetY]);
 }
 
-async function walkPathTo(tx, tz, maxMs = 60000) {
-  const route = await findPath(tx, tz);
+async function walkPathTo(tx, tz, maxMs = 60000, targetY = null) {
+  const route = await findPath(tx, tz, targetY);
   if (!route.path) return { status: 'blocked', route };
   const points = route.path;
   const started = Date.now();
@@ -1306,6 +1333,9 @@ try {
     await returnToPippa();
     await acceptQuestIfAvailable(9);
     log.q9Accepted = await state();
+    // Recipe 49 is a workbench recipe. Accepting from Pippa leaves the player
+    // beside her; move to the real part-147 station before opening craft.
+    await gotoStation();
     log.recipe49 = await inspectRecipe(49);
     await craft(49);
     log.q9Crafted = await state();
@@ -1322,8 +1352,9 @@ try {
 
   // #10: blueprint #34. Record the plan cost before attempting the build.
   if (log.afterQ9.phases[10] === 'available') {
-    // Original interaction: accept from Pippa's dialogue. The post-#9 save
-    // ends next to her, so no panel shortcut is needed.
+    // Original interaction: accept from Pippa's dialogue. Crafting #49 left
+    // the player at the stone workbench, so return to her first.
+    await returnToPippa();
     await acceptQuestIfAvailable(10);
     log.q10Accepted = await state();
     log.blueprint34 = await inspectBlueprint(10);
