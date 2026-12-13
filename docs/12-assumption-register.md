@@ -26,9 +26,10 @@
 | A21 | 门扫描 Y 窗口 `±10` | `room-detector.ts:547` | U | spec 写 `y-6..y+7`；需对齐并回归 |
 | A22 | QA 寻路 walkable 含 part 123（2×2×2 岩） | `w27-mainline.mjs:288` | U | 可能穿岩；改用 footprint/碰撞派生 |
 | A23 | #6 交付等待 45s | `w27-mainline.mjs` | A | QA 超时，不是原版数值；异步 after 脚本 |
-| A24 | 章二毒沼持续伤害/解毒 buff | `game/*`（未实现） | U | 当前仅有 block 16 fluid 与解毒草 item 6；持续伤害/状态机待反编译 StatusAlimentManager 接入 |
-| A25 | 章三大炮炮击、矿车/轨道行驶 | `game/*`（未实现） | U | 已证配方/物品 1369/1383/1387；投射物/车辆移动实体未实现，不伪造通过 |
-| A26 | 章四圣水净化 tier | `BlockParamAsset` 16 `_HolyWaters` | A | `_HolyWaters[1]=29`；索引语义未由 RVA 证实，按 GOP 列取 tier 1 |
+| A24 | 章二毒沼持续伤害/解毒 | `game/status-aliment.ts` | B/A− | 已接入：`StatusAlimentAsset._Type=1`、block 15/16/121、item 6/7 Action 42；每秒 1 次 `_Value` 为 Web 适配（原生 tick 未反编译） |
+| A25 | 章三大炮炮击 | `game/cannon.ts` | B/A− | 已接入配方 267/物品 1369、弹道 + 半径 2.5 爆炸 + DamageAsset 5（100..125）；原生投射物 prefab 未导出 |
+| A26 | 章三矿车/轨道 | `game/rail.ts` | B | 已接入 1369/1383/1387/1388 的路径、连通与匀速车；原生曲线/坡度物理未实现 |
+| A27 | 章四圣水净化 tier | `game/holy-water.ts` | A− | `_HolyWaters[1]=29`；索引语义未由 RVA 证实，按 GOP 列取 tier 1 |
 | A08 | #6 完成等待 45 s / 读实时 phase | `qa/w27-mainline.mjs` | A | after 脚本异步；原始 WAIT 时长可查 quest event rows |
 | A09 | 采集后 Escape 释放鼠标锁 | QA 脚本 | A | UI 行为，不是原版逻辑；必须保留 |
 | A10 | 近战角色/地形体积数值 | `game/melee-data.ts` | G | W26 RVA 文档 + GOP 表；已逐项核对 |

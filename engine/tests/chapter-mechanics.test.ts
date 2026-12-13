@@ -11,6 +11,10 @@ import { detectRoom } from '../src/game/room-detector';
 import { fieldTasks, taskKey, taskItem, applyFieldTask, curedCount } from '../src/game/quest-field';
 import { BossFight, battleStats } from '../src/game/boss';
 import { SaveStore, type StorageLike } from '../src/game/save';
+import { PoisonStatus, antidoteCuresPoison, isPoisonBlock, poisonRow } from '../src/game/status-aliment';
+import { cannonBall, cannonExplode, stepCannonBall } from '../src/game/cannon';
+import { RailCart, railPath } from '../src/game/rail';
+import { isHolyWaterUse, purifiedBlock } from '../src/game/holy-water';
 import { voxelSource } from './gameplay-helpers';
 
 const real = join(process.cwd(), 'public/assets/real');
@@ -31,6 +35,31 @@ const book = parseQuestBook(table('quests_all'));
 const rooms = parseRoomTable(table('rooms'));
 
 describe.skipIf(!hasData)('chapter 2–4 signature mechanics', () => {
+  const statusRows = gopTable('StatusAlimentAsset').map((row: Record<string, number>) => ({
+    id: row._key, type: row._Type, value: row._Value, time: row._Time, disabling: row._DisablingStatusAliment,
+  }));
+  const itemUse = (id: number) => {
+    const row = gopTable('ItemUseAsset').find((r: { _key: number }) => r._key === id)!;
+    return { action: row._Action, params: row._Params as readonly number[] };
+  };
+
+  it('chapter 2: poison tick, antidote cure and swamp blocks', () => {
+    const row = poisonRow(statusRows)!;
+    const poison = new PoisonStatus(row);
+    poison.enter();
+    expect(poison.active).toBe(true);
+    expect(poison.tick(0.5, 50)).toEqual({ hp: 50, damage: 0 });
+    const hit = poison.tick(2.5, 50);
+    expect(hit.damage).toBe(Math.max(1, row.value) * 3);
+    expect(hit.hp).toBe(50 - hit.damage);
+    expect(poison.active).toBe(true);
+    expect(antidoteCuresPoison(itemUse(6))).toBe(true);
+    expect(antidoteCuresPoison(itemUse(9))).toBe(false);
+    poison.cure();
+    expect(poison.active).toBe(false);
+    expect([15, 16, 121].every(isPoisonBlock)).toBe(true);
+    expect(isPoisonBlock(2)).toBe(false);
+  });
   it('chapter 2: treats the real patient groups with their authored medicines', () => {
     const inventory = new Inventory();
     const phases: QuestPhases = new Map();
@@ -75,6 +104,28 @@ describe.skipIf(!hasData)('chapter 2–4 signature mechanics', () => {
     expect(made.get(1383)).toBeGreaterThan(0); // straight rail
     expect(made.get(1387)).toBeGreaterThan(0); // wooden cart
 
+    const ball = cannonBall({ x: 0, y: 1.5, z: 0 }, 0, Math.PI / 4, 8);
+    const after = stepCannonBall(ball, 0.5);
+    expect(after.y).toBeGreaterThan(ball.y);
+    const explosion = cannonExplode({ x: 0, y: 1, z: 0 }, 2.5,
+      (x, y, z) => x === 0 && y === 0 && z === 0, () => 0);
+    expect(explosion.broken).toEqual([{ x: 0, y: 0, z: 0 }]);
+    expect(explosion.damage).toBeGreaterThanOrEqual(100);
+    expect(explosion.damage).toBeLessThanOrEqual(125);
+
+    const rail = [
+      { x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 2, y: 0, z: 0 },
+      { x: 2, y: 0, z: 1 }, { x: 2, y: 0, z: 2 },
+    ];
+    const path = railPath(rail, rail[0], rail[4])!;
+    expect(path).toHaveLength(5);
+    const cart = new RailCart(path, 2);
+    cart.start();
+    cart.tick(0.5);
+    expect(cart.position.x).toBeGreaterThan(0);
+    cart.tick(10);
+    expect(cart.complete).toBe(true);
+
     // Real RoomAsset 26 (hot spring) is matched by the real detector from a
     // 4x4 interior containing twelve block 61 cells.
     const source = voxelSource((x, y, z) => !(y === 2 && x >= 2 && x <= 5 && z >= 2 && z <= 5),
@@ -99,6 +150,8 @@ describe.skipIf(!hasData)('chapter 2–4 signature mechanics', () => {
     expect(poison._HolyWaters).toHaveLength(19);
     // Holy-water tier 1 turns poison soil into block 29 (real GOP column).
     expect(poison._HolyWaters[1]).toBe(29);
+    expect(purifiedBlock({ holyWaters: poison._HolyWaters }, 1)).toBe(29);
+    expect(isHolyWaterUse({ action: itemUse._Action })).toBe(true);
     expect(blocks.get(29), 'purified block 29').toBeDefined();
     expect(blocks.get(29)!.fluid).not.toBe(true);
     expect(recipes.get(340), 'holy water recipe').toMatchObject({ item: 9, materials: [{ item: 481, count: 1 }] });
