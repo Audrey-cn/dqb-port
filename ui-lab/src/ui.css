@@ -1,0 +1,48 @@
+/* ui-lab demo shell only: page letterbox, stage sheet, dev bar.
+   All screen/layer styles are injected by the portable modules under
+   scoped .uilab-* selectors (see contract/ui/ENGINE-INTEGRATION.md). */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0b0e;
+}
+
+#letterbox {
+  position: fixed;
+  inset: 0;
+}
+
+/* reference-resolution sheet; scaled + centred by demo.js (CanvasScaler emulation) */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  user-select: none;
+}
+
+/* ---- dev bar (not part of the game UI) ---- */
+
+#devbar {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ddd;
+  font: 12px/1.4 system-ui, sans-serif;
+}
+
+#devbar .dev-title { font-weight: 700; color: #fff; }
+#devbar a { color: #8ecbff; text-decoration: none; }
+#devbar a:hover { text-decoration: underline; }
+#dev-stats { color: #9aa; }

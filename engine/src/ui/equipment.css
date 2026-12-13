@@ -1,0 +1,84 @@
+body:has(.equipment-menu[open]) :is(.game-hud,.touch-ui,.pointer-banner) {visibility:hidden}
+body:has(#uilab-screens[data-screen]) :is(.game-hud,.touch-ui,.pointer-banner) {visibility:hidden}
+#uilab-screens .lab-ph {outline:0}
+#uilab-screens :is(.lab-ph-legend,.lab-inv-desc>.ug-node),
+#uilab-screens[data-screen=inventory] .screen-close {display:none}
+#uilab-screens .uilab-inv {
+  flex:none;box-sizing:border-box;border-radius:15px;
+  background:linear-gradient(155deg,#173859f7,#06162bf7);
+  box-shadow:0 0 0 3px #f6dc99,0 0 0 6px #543d28,0 20px 40px #030b1b77,inset 0 0 0 4px #8e724d;
+}
+#uilab-screens .lab-inv-cell {
+  position:relative;border-radius:8px;background:#0620398c;
+  box-shadow:inset 0 0 0 1px #c2deff42;cursor:pointer;
+}
+#uilab-screens .lab-inv-cell::before {
+  content:attr(data-index);position:absolute;top:5px;left:8px;
+  font:600 16px system-ui;color:#b3ceed;
+}
+#uilab-screens .lab-inv-cell.equipped::after {
+  content:'已装备';position:absolute;bottom:12px;left:120px;
+  color:#ffe6a7;font:600 16px system-ui;
+}
+#uilab-screens .lab-inv-cell.empty .lab-inv-count {display:none}
+#uilab-screens .lab-inv-cell.empty .lab-inv-name {color:#7a99b7;font-size:22px}
+#uilab-screens .lab-inv-cell[aria-pressed=true] {
+  box-shadow:inset 0 0 0 3px #ffdc82;background:#3a6386;
+}
+#uilab-screens .lab-inv-cell:is(:hover,:focus-visible) {outline:2px solid #ffe89b;outline-offset:-3px}
+#uilab-screens .lab-inv-name {font:600 22px/1.25 system-ui,sans-serif}
+#uilab-screens .lab-inv-cell.equipped .lab-inv-name {transform:translateY(-10px)}
+#uilab-screens .lab-inv-desc {width:1104px!important}
+#uilab-screens .lab-inv-actions {left:auto;right:20px;bottom:20px}
+#uilab-screens .lab-inv-action {font:650 20px/1 system-ui;letter-spacing:normal;text-shadow:0 2px 3px #13111d}
+#uilab-screens .inventory-info {
+  position:absolute;inset:26px 32px auto 164px;color:#392916;font:500 23px/1.35 system-ui,sans-serif;
+}
+#uilab-screens .inventory-info strong {display:block;font-size:30px;margin-bottom:13px}
+.equipment-menu {
+  border:0; background:none; color:#fff; width:94vw; height:88dvh;
+  max-width:1380px; max-height:820px; padding:5px; margin:auto;
+  font:500 clamp(14px,1.15vw,19px)/1.35 system-ui,sans-serif; overflow:visible;
+}
+.equipment-menu[open] {display:grid;grid-template-columns:30% 1fr 30%;grid-template-rows:minmax(0,1fr) auto;gap:2.8dvh .8em}
+.equipment-menu::backdrop {background:radial-gradient(ellipse,#0a112006 12%,#020b2585 69%,#050d22ac)}
+.equipment-menu * {box-sizing:border-box}
+.equipment-menu .gear-window,.equipment-menu .gear-status {
+  background:linear-gradient(160deg,#143858f7,#07172af7);color:white;
+  border:2px solid #fce8ad;border-radius:14px;padding:clamp(10px,1.8dvh,20px);
+  box-shadow:0 0 0 3px #4e3422,0 6px 16px #030b1b77,inset 0 0 0 3px #8e724d;
+}
+.gear-window {display:flex;flex-direction:column;gap:1.2dvh;min-height:0}
+.equipment-menu header {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.equipment-menu h2 {margin:0 .3em;color:#ffdf8f;font-size:1.32em}
+.equipment-menu button {
+  font:inherit; font-weight:650; color:#fff; cursor:pointer; background:#204563;
+  border:1px solid #9b885f; border-radius:7px; min-height:2.4em;
+  text-shadow:0 2px 2px #041324; padding:.4em .7em;
+}
+.equipment-menu button:disabled {color:#bed0e5;background:#152b41;cursor:default}
+.equipment-menu button:is(:hover,:focus-visible):enabled {outline:2px solid #f8ce72;outline-offset:-2px;color:#ffe89f}
+.equipment-menu nav {overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;padding:2px}
+.equipment-menu nav button {display:flex;align-items:center;gap:.5em;text-align:left;width:100%;border:0;min-height:3.7em;background:transparent}
+.equipment-menu nav button + button {border-top:1px solid #7790aa55}
+.equipment-menu nav button[aria-pressed=true] {background:linear-gradient(100deg,#446a90,#285478);box-shadow:inset 4px 0 #f8d864}
+.equipment-menu nav button:enabled:hover {background-color:#345579}
+.equipment-menu nav span {min-width:0;overflow-wrap:anywhere}
+.equipment-menu nav small,.equipment-menu nav strong {display:block}
+.equipment-menu nav small {color:#bed4e9;font-size:.82em;font-weight:500}
+.equipment-menu nav em {margin-left:auto;color:#f7df97;font-style:normal;white-space:nowrap;font-size:.85em}
+.equipment-menu .gear-icon {width:2.6em;height:2.6em;display:grid;place-items:center;flex:none;object-fit:contain;color:#647f98}
+.gear-slots nav {display:grid;grid-template-rows:repeat(6,minmax(min-content,1fr))}
+.gear-bag {grid-column:3}
+.gear-empty {margin:2em .4em;text-align:center;color:#bccee3}
+.gear-total {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em;color:#adc8e2;font-size:.86em;margin:.3em}
+.gear-total b {color:#ffeda9;font-weight:600}
+.gear-status {grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:2em;justify-content:center;color:#e0efff;min-height:3em}
+.gear-status strong {color:#ffe49f}
+@media (max-width:1080px) or (max-height:640px) {
+  .equipment-menu {font-size:14px;height:92dvh}
+  .equipment-menu[open] {grid-template-columns:32% 1fr 32%;row-gap:1.8dvh}
+  .equipment-menu .gear-icon {width:2.12em;height:2.12em}
+  .equipment-menu nav button {min-height:3em;padding:.26em .52em}
+  .equipment-menu .gear-status {padding:8px}
+}

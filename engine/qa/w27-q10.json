@@ -1,0 +1,828 @@
+{
+  "savePath": "/tmp/dqb-w27/full3/after-q6.json",
+  "saveKeys": [
+    "dqb.save.v4.qa:real:field:v1:1",
+    "dqb.save.v4.qa:last-area:1"
+  ],
+  "headless": false,
+  "errors": [],
+  "steps": [
+    {
+      "name": "resume",
+      "level": "stage01_01_town",
+      "world": "real:field:v1:1",
+      "pos": [
+        1139.4164547144896,
+        8,
+        847.4387334572924
+      ],
+      "mode": "walk",
+      "inFilm": false,
+      "dialogue": false,
+      "menuOpen": false,
+      "prompt": "有新委托　E　交谈 · 匹玲",
+      "phases": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed",
+        "5": "completed",
+        "6": "completed",
+        "7": "locked",
+        "9": "completed",
+        "10": "available",
+        "11": "locked",
+        "13": "locked",
+        "14": "locked",
+        "15": "locked",
+        "36": "locked",
+        "181": "locked"
+      },
+      "counts": {
+        "branch": 2,
+        "blueOil": 0,
+        "torch": 4,
+        "straw": 0,
+        "bed": 0,
+        "berry": 3
+      },
+      "selected": {
+        "item": 438,
+        "count": 2
+      },
+      "equipped": 310,
+      "items": [
+        [
+          355,
+          1
+        ],
+        [
+          310,
+          1
+        ],
+        [
+          1001,
+          3
+        ],
+        [
+          406,
+          5
+        ],
+        [
+          1278,
+          4
+        ],
+        [
+          1408,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          124,
+          3
+        ],
+        [
+          438,
+          2
+        ]
+      ],
+      "npc": [
+        1137.5,
+        8,
+        845.5
+      ],
+      "room": "",
+      "bgpPlaced": 3,
+      "at": "2026-12-13T08:26:23.252Z"
+    },
+    {
+      "name": "accepted-q10",
+      "state": {
+        "level": "stage01_01_town",
+        "world": "real:field:v1:1",
+        "pos": [
+          1139.4164547144896,
+          8,
+          847.4387334572924
+        ],
+        "mode": "walk",
+        "inFilm": false,
+        "dialogue": false,
+        "menuOpen": false,
+        "prompt": "E　交谈 · 匹玲",
+        "phases": {
+          "1": "completed",
+          "2": "completed",
+          "3": "completed",
+          "5": "completed",
+          "6": "completed",
+          "7": "locked",
+          "9": "completed",
+          "10": "active",
+          "11": "locked",
+          "13": "locked",
+          "14": "locked",
+          "15": "locked",
+          "36": "locked",
+          "181": "locked"
+        },
+        "counts": {
+          "branch": 2,
+          "blueOil": 0,
+          "torch": 4,
+          "straw": 0,
+          "bed": 0,
+          "berry": 3
+        },
+        "selected": {
+          "item": 438,
+          "count": 2
+        },
+        "equipped": 310,
+        "items": [
+          [
+            355,
+            1
+          ],
+          [
+            310,
+            1
+          ],
+          [
+            1001,
+            3
+          ],
+          [
+            406,
+            5
+          ],
+          [
+            1278,
+            4
+          ],
+          [
+            1408,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            124,
+            3
+          ],
+          [
+            438,
+            2
+          ]
+        ],
+        "npc": [
+          1137.5,
+          8,
+          845.5
+        ],
+        "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 152×2 151×5 228×1 247×2 · 1 door record(s), 1 resolved",
+        "bgpPlaced": 3
+      },
+      "blueprint": {
+        "text": "匹玲的设计图　8 × 7 格\n返回\n\n站在据点平地，面朝空地。图纸底边在正前方第二格。已有的相同部件不再扣料。\n\n第 1 层\n第 2 层\n土\n土\n土\n土\n土\n土\n土\n土\n土\n柴\n石\n石\n收\n土\n土\n石\n石\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n干\n干\n土\n\n将鼠标移到格子上可查看部件名称。\n\n现有 / 需要　土 3/48　柴火 0/1　收纳箱 1/1　石工作台 0/1　干草门 0/1　\n\n已有物件或地形（1141,8,849）\n\n按图施工",
+        "confirmDisabled": true
+      },
+      "at": "2026-12-13T08:26:25.144Z"
+    }
+  ],
+  "initial": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "afterQ2": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "afterQ3deliver": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "q5Already": true,
+  "afterQ5": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "q6Already": true,
+  "afterQ6": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "q9Already": true,
+  "afterQ9": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "有新委托　E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "available",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "",
+    "bgpPlaced": 3
+  },
+  "q10Accepted": {
+    "level": "stage01_01_town",
+    "world": "real:field:v1:1",
+    "pos": [
+      1139.4164547144896,
+      8,
+      847.4387334572924
+    ],
+    "mode": "walk",
+    "inFilm": false,
+    "dialogue": false,
+    "menuOpen": false,
+    "prompt": "E　交谈 · 匹玲",
+    "phases": {
+      "1": "completed",
+      "2": "completed",
+      "3": "completed",
+      "5": "completed",
+      "6": "completed",
+      "7": "locked",
+      "9": "completed",
+      "10": "active",
+      "11": "locked",
+      "13": "locked",
+      "14": "locked",
+      "15": "locked",
+      "36": "locked",
+      "181": "locked"
+    },
+    "counts": {
+      "branch": 2,
+      "blueOil": 0,
+      "torch": 4,
+      "straw": 0,
+      "bed": 0,
+      "berry": 3
+    },
+    "selected": {
+      "item": 438,
+      "count": 2
+    },
+    "equipped": 310,
+    "items": [
+      [
+        355,
+        1
+      ],
+      [
+        310,
+        1
+      ],
+      [
+        1001,
+        3
+      ],
+      [
+        406,
+        5
+      ],
+      [
+        1278,
+        4
+      ],
+      [
+        1408,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        124,
+        3
+      ],
+      [
+        438,
+        2
+      ]
+    ],
+    "npc": [
+      1137.5,
+      8,
+      845.5
+    ],
+    "room": "room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 152×2 151×5 228×1 247×2 · 1 door record(s), 1 resolved",
+    "bgpPlaced": 3
+  },
+  "blueprint34": {
+    "text": "匹玲的设计图　8 × 7 格\n返回\n\n站在据点平地，面朝空地。图纸底边在正前方第二格。已有的相同部件不再扣料。\n\n第 1 层\n第 2 层\n土\n土\n土\n土\n土\n土\n土\n土\n土\n柴\n石\n石\n收\n土\n土\n石\n石\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n土\n干\n干\n土\n\n将鼠标移到格子上可查看部件名称。\n\n现有 / 需要　土 3/48　柴火 0/1　收纳箱 1/1　石工作台 0/1　干草门 0/1　\n\n已有物件或地形（1141,8,849）\n\n按图施工",
+    "confirmDisabled": true
+  },
+  "ok": true,
+  "saveExport": {
+    "path": "/tmp/dqb-w27/q10/after-q10-acc.json",
+    "keys": [
+      "dqb.save.v4.qa:real:field:v1:1",
+      "dqb.save.v4.qa:last-area:1"
+    ]
+  }
+}

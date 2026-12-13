@@ -1,0 +1,120 @@
+import { gzipSync } from 'node:zlib';
+import { writeFileSync, createReadStream, existsSync, readdirSync, readFileSync, rmdirSync, statSync, unlinkSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { defineConfig, type Connect, type Plugin } from 'vite';
+
+// Local dev/preview only. The opening stays outside public/ and dist/.
+const movie = join(process.cwd(), '../pipeline/out/av/video/680c9cb3.mp4');
+const opening: Connect.NextHandleFunction = (request, response, next) => {
+  if (request.url !== '/opening.mp4' || !existsSync(movie)) return next();
+  const size = statSync(movie).size;
+  const range = request.headers.range;
+  const match = range?.match(/^bytes=(\d*)-(\d*)$/);
+  const start = !match ? 0 : match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match?.[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+  response.setHeader('Accept-Ranges', 'bytes');
+  if ((range && !match) || start > end) {
+    response.writeHead(416, { 'Content-Range': 'bytes */' + size });
+    response.end();
+    return;
+  }
+  response.setHeader('Content-Type', 'video/mp4');
+  response.setHeader('Content-Length', end - start + 1);
+  if (match) {
+    response.statusCode = 206;
+    response.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+  }
+  if (request.method === 'HEAD') return void response.end();
+  const stream = createReadStream(movie, { start, end });
+  response.on('close', () => stream.destroy());
+  stream.on('error', () => response.destroy());
+  stream.pipe(response);
+};
+
+/**
+ * Wave-8: `public/assets/real/` still contains un-referenced leftovers from
+ * earlier syncs (the task forbids deleting them from source). Vite copies the
+ * whole publicDir into dist, so the build would keep shipping those files.
+ * This post-build hook prunes dist/assets/real to exactly the manifest paths
+ * (plus world header sidecars, which QA/tests read directly) and leaves the
+ * fixture assets untouched. Source files are never touched.
+ */
+function shipOnlyCuratedRealAssets(): Plugin {
+  let target='dist';
+  return {
+    configResolved(config) {target=config.build.outDir;},
+    name: 'ship-only-curated-real-assets',
+    apply: 'build',
+    closeBundle() {
+      const outReal = join(target, 'assets', 'real');
+      let manifest: { path: string; kind: string; meta?: { header?: string } }[];
+      try {
+        manifest = JSON.parse(readFileSync(join('public', 'assets', 'real', 'manifest.json'), 'utf8'));
+      } catch {
+        return;
+      }
+      const allowed = new Set<string>(['manifest.json']);
+      for (const entry of manifest) {
+        allowed.add(entry.path.replace(/^real\//, ''));
+        const header = entry.meta?.header;
+        if (typeof header === 'string') allowed.add(header.replace(/^real\//, ''));
+      }
+
+      const prune = (dir: string): void => {
+        let names: string[];
+        try {
+          names = readdirSync(dir);
+        } catch {
+          return;
+        }
+        for (const name of names) {
+          const path = join(dir, name);
+          if (statSync(path).isDirectory()) {
+            prune(path);
+            if (readdirSync(path).length === 0) rmdirSync(path);
+            continue;
+          }
+          const key = relative(outReal, path).split('\\').join('/');
+          if (!allowed.has(key)) unlinkSync(path);
+        }
+      };
+      prune(outReal);
+      // Production uses the compressed catalog. Always derive it from the
+      // actual build so repeated UI-only syncs cannot leave stale paths.
+      const file = join(outReal, 'manifest.json');
+      writeFileSync(file + '.gz', gzipSync(readFileSync(file), {level:9}));
+    },
+  };
+}
+
+// The runtime is a single-page app; fixtures live in public/assets and are
+// served as-is. Workers use the ESM form that Vite understands natively, and
+// three addons are plain ESM.
+export default defineConfig({
+  plugins: [shipOnlyCuratedRealAssets(), {
+    name: 'private-opening',
+    configureServer(server) { server.middlewares.use(opening); },
+    configurePreviewServer(server) { server.middlewares.use(opening); },
+  }],
+  define: { 'import.meta.env.VITE_LOCAL_MOVIE': JSON.stringify(existsSync(movie) ? '1' : '0') },
+  build: {
+    target: 'es2022',
+  },
+  server: {
+    // host:true makes the dev server reachable from a phone on the same LAN.
+    // WebGPU has a secure-context requirement, so on plain-HTTP LAN URLs the
+    // renderer will (truthfully) fall back to WebGL2.
+    host: true,
+    port: 5173,
+    fs: {
+      // DEV ONLY: expose the extracted canonical opening movie so QA can pass
+      // ?video=/@fs/<abs>/pipeline/out/av/video/<file>. It is never copied
+      // into real/ or dist; production sets VITE_OPENING_VIDEO_URL to a
+      // Range-capable streaming URL instead.
+      allow: ['.', '../pipeline/out/av/video'],
+    },
+  },
+  worker: {
+    format: 'es',
+  },
+});

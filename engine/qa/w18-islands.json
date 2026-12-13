@@ -1,0 +1,512 @@
+{
+  "when": "2026-12-12T12:38:23.703Z",
+  "base": "http://127.0.0.1:4188/",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.4402.55",
+  "scope": "Desktop Headless Edge, fresh context per island. Keyboard input. No touch or iOS device.",
+  "islands": [
+    {
+      "stage": 1,
+      "forceWebGL": false,
+      "url": "http://127.0.0.1:4188/?world=island&scale=16&qa=1&lang=zh&stage=1",
+      "errors": [],
+      "passed": true,
+      "readyMs": 819,
+      "label": "island (stage1 biomap 96x96 scale 16)",
+      "entry": "/assets/index-DU6f13aN.js",
+      "backend": "WebGPU",
+      "width": 1536,
+      "depth": 1536,
+      "scale": 16,
+      "seaCells": 7462,
+      "approximate": true,
+      "maxChunks": 64,
+      "stampCount": 5,
+      "spawn": [
+        776.5,
+        7,
+        776.5
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "start": {
+        "position": [
+          776.5,
+          7,
+          776.5
+        ],
+        "mode": "walk",
+        "grounded": true,
+        "column": [
+          3,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 11,
+        "meshed": 11,
+        "meshError": null,
+        "drawCalls": 13,
+        "triangles": 40855,
+        "elapsedMs": 1243
+      },
+      "landed": 7,
+      "after": {
+        "position": [
+          763.666,
+          12.647,
+          763.666
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          47,
+          47
+        ],
+        "loaded": 4,
+        "meshed": 4,
+        "meshError": null,
+        "drawCalls": 12,
+        "triangles": 38599,
+        "elapsedMs": 3466
+      },
+      "streamedIn": 1,
+      "evicted": 8,
+      "returned": {
+        "position": [
+          773.078,
+          12.647,
+          773.078
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 11,
+        "meshed": 11,
+        "meshError": null,
+        "drawCalls": 10,
+        "triangles": 38163,
+        "elapsedMs": 4150
+      },
+      "reloaded": 8
+    },
+    {
+      "stage": 2,
+      "forceWebGL": false,
+      "url": "http://127.0.0.1:4188/?world=island&scale=16&qa=1&lang=zh&stage=2",
+      "errors": [],
+      "passed": true,
+      "readyMs": 338,
+      "label": "island (stage2 biomap 96x96 scale 16)",
+      "entry": "/assets/index-DU6f13aN.js",
+      "backend": "WebGPU",
+      "width": 1536,
+      "depth": 1536,
+      "scale": 16,
+      "seaCells": 7347,
+      "approximate": true,
+      "maxChunks": 64,
+      "stampCount": 5,
+      "spawn": [
+        792.5,
+        14,
+        744.5
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "start": {
+        "position": [
+          792.5,
+          14,
+          744.5
+        ],
+        "mode": "walk",
+        "grounded": true,
+        "column": [
+          8,
+          0,
+          0
+        ],
+        "center": [
+          49,
+          46
+        ],
+        "loaded": 12,
+        "meshed": 12,
+        "meshError": null,
+        "drawCalls": 16,
+        "triangles": 42425,
+        "elapsedMs": 544
+      },
+      "landed": 14,
+      "after": {
+        "position": [
+          779.401,
+          19.243,
+          757.064
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          47
+        ],
+        "loaded": 5,
+        "meshed": 5,
+        "meshError": null,
+        "drawCalls": 11,
+        "triangles": 36475,
+        "elapsedMs": 2545
+      },
+      "streamedIn": 0,
+      "evicted": 7,
+      "returned": {
+        "position": [
+          789.007,
+          19.243,
+          747.85
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          49,
+          46
+        ],
+        "loaded": 12,
+        "meshed": 12,
+        "meshError": null,
+        "drawCalls": 12,
+        "triangles": 38661,
+        "elapsedMs": 3177
+      },
+      "reloaded": 7
+    },
+    {
+      "stage": 3,
+      "forceWebGL": false,
+      "url": "http://127.0.0.1:4188/?world=island&scale=16&qa=1&lang=zh&stage=3",
+      "errors": [],
+      "passed": true,
+      "readyMs": 391,
+      "label": "island (stage3 biomap 96x96 scale 16)",
+      "entry": "/assets/index-DU6f13aN.js",
+      "backend": "WebGPU",
+      "width": 1536,
+      "depth": 1536,
+      "scale": 16,
+      "seaCells": 7008,
+      "approximate": true,
+      "maxChunks": 64,
+      "stampCount": 13,
+      "spawn": [
+        776.5,
+        30,
+        776.5
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "start": {
+        "position": [
+          776.5,
+          30,
+          776.5
+        ],
+        "mode": "walk",
+        "grounded": true,
+        "column": [
+          10,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 22,
+        "meshed": 22,
+        "meshError": null,
+        "drawCalls": 23,
+        "triangles": 52801,
+        "elapsedMs": 707
+      },
+      "landed": 30,
+      "after": {
+        "position": [
+          763.666,
+          35.243,
+          763.666
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          47,
+          47
+        ],
+        "loaded": 26,
+        "meshed": 26,
+        "meshError": null,
+        "drawCalls": 23,
+        "triangles": 51909,
+        "elapsedMs": 2607
+      },
+      "streamedIn": 10,
+      "evicted": 6,
+      "returned": {
+        "position": [
+          773.078,
+          35.243,
+          773.078
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 22,
+        "meshed": 22,
+        "meshError": null,
+        "drawCalls": 18,
+        "triangles": 44655,
+        "elapsedMs": 3258
+      },
+      "reloaded": 6
+    },
+    {
+      "stage": 4,
+      "forceWebGL": false,
+      "url": "http://127.0.0.1:4188/?world=island&scale=16&qa=1&lang=zh&stage=4",
+      "errors": [],
+      "passed": true,
+      "readyMs": 374,
+      "label": "island (stage4 biomap 96x96 scale 16)",
+      "entry": "/assets/index-DU6f13aN.js",
+      "backend": "WebGPU",
+      "width": 1536,
+      "depth": 1536,
+      "scale": 16,
+      "seaCells": 6941,
+      "approximate": true,
+      "maxChunks": 64,
+      "stampCount": 10,
+      "spawn": [
+        776.5,
+        19,
+        776.5
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "start": {
+        "position": [
+          776.5,
+          19,
+          776.5
+        ],
+        "mode": "walk",
+        "grounded": true,
+        "column": [
+          8,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 26,
+        "meshed": 26,
+        "meshError": null,
+        "drawCalls": 23,
+        "triangles": 50663,
+        "elapsedMs": 734
+      },
+      "landed": 19,
+      "after": {
+        "position": [
+          763.666,
+          24.243,
+          763.666
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          8,
+          8,
+          8
+        ],
+        "center": [
+          47,
+          47
+        ],
+        "loaded": 24,
+        "meshed": 24,
+        "meshError": null,
+        "drawCalls": 18,
+        "triangles": 47645,
+        "elapsedMs": 2802
+      },
+      "streamedIn": 8,
+      "evicted": 10,
+      "returned": {
+        "position": [
+          773.078,
+          24.243,
+          773.078
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          48
+        ],
+        "loaded": 26,
+        "meshed": 26,
+        "meshError": null,
+        "drawCalls": 18,
+        "triangles": 43699,
+        "elapsedMs": 3520
+      },
+      "reloaded": 10
+    },
+    {
+      "stage": 5,
+      "forceWebGL": true,
+      "url": "http://127.0.0.1:4188/?world=island&scale=16&qa=1&lang=zh&stage=5&webgl=1",
+      "errors": [],
+      "passed": true,
+      "readyMs": 546,
+      "label": "island (stage5 biomap 96x96 scale 16)",
+      "entry": "/assets/index-DU6f13aN.js",
+      "backend": "WebGL2",
+      "width": 1536,
+      "depth": 1536,
+      "scale": 16,
+      "seaCells": 6860,
+      "approximate": true,
+      "maxChunks": 64,
+      "stampCount": 39,
+      "spawn": [
+        760.5,
+        8,
+        776.5
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "start": {
+        "position": [
+          760.5,
+          8,
+          776.5
+        ],
+        "mode": "walk",
+        "grounded": true,
+        "column": [
+          3,
+          0,
+          0
+        ],
+        "center": [
+          47,
+          48
+        ],
+        "loaded": 13,
+        "meshed": 13,
+        "meshError": null,
+        "drawCalls": 20,
+        "triangles": 47533,
+        "elapsedMs": 1721
+      },
+      "landed": 8,
+      "after": {
+        "position": [
+          772.775,
+          13.243,
+          762.588
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          48,
+          47
+        ],
+        "loaded": 13,
+        "meshed": 13,
+        "meshError": null,
+        "drawCalls": 20,
+        "triangles": 50787,
+        "elapsedMs": 3722
+      },
+      "streamedIn": 5,
+      "evicted": 5,
+      "returned": {
+        "position": [
+          763.702,
+          13.243,
+          772.871
+        ],
+        "mode": "fly",
+        "grounded": false,
+        "column": [
+          0,
+          0,
+          0
+        ],
+        "center": [
+          47,
+          48
+        ],
+        "loaded": 13,
+        "meshed": 13,
+        "meshError": null,
+        "drawCalls": 17,
+        "triangles": 44269,
+        "elapsedMs": 4438
+      },
+      "reloaded": 5
+    }
+  ]
+}

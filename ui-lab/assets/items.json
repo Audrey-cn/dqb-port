@@ -1,0 +1,181 @@
+{
+ "schema": "ui-lab/items/1",
+ "generated_by": "ui-lab/scripts/ingest.py",
+ "source": {
+  "items": "pipeline/out/data/joined/item.jsonl",
+  "icons": "pipeline/out/art/icons/index.json"
+ },
+ "selection": "first 24 item rows by _key with name.ja non-null and a resolvable art/icons/<icon>.png; counts are deterministic stand-ins",
+ "iconFiles": 21,
+ "iconBytes": 105907,
+ "items": [
+  {
+   "id": 1,
+   "ja": "きずぐすり",
+   "icon": "icons/701.png",
+   "count": 8,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> 白い花びらをねった　クリーム状の薬<br><color(0xFFCCEEFF)>HPが　15　かいふく</color>"
+  },
+  {
+   "id": 2,
+   "ja": "やくそう",
+   "icon": "icons/427.png",
+   "count": 6,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> キズに　よく効く成分が含まれた　植物<br><color(0xFFCCEEFF)>HPが　30　かいふく</color>"
+  },
+  {
+   "id": 3,
+   "ja": "特やくそう・未使用",
+   "icon": "icons/427.png",
+   "count": 4,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> キズを治す力が　より強い　やくそう<br><color(0xFFCCEEFF)>HP50　かいふく</color>"
+  },
+  {
+   "id": 4,
+   "ja": "特上やくそう・未使用",
+   "icon": "icons/427.png",
+   "count": 2,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> どんなキズも　すぐに治す　すごい薬<br><color(0xFFCCEEFF)>HP80　かいふく</color>"
+  },
+  {
+   "id": 5,
+   "ja": "聖なるしずく",
+   "icon": "icons/505.png",
+   "count": 9,
+   "description": "<color(0xFF00EEFF)>[特殊アイテム]</color> 不治の病を　いやす　神秘的なしずく<br><color(0xFFCCEEFF)>必要なときに　つかおう</color>"
+  },
+  {
+   "id": 6,
+   "ja": "どくけしそう",
+   "icon": "icons/506.png",
+   "count": 7,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> 解毒作用のある花や草を　まぜた薬<br><color(0xFFCCEEFF)>どくを　なおす</color>"
+  },
+  {
+   "id": 7,
+   "ja": "ばんのう薬・未使用",
+   "icon": "icons/507.png",
+   "count": 5,
+   "description": "<color(0xFF00EEFF)>[回復アイテム・状態]</color> さまざまな効能のある　白い薬<br><color(0xFFCCEEFF)>　どく　こんらん　まひを　なおす</color>"
+  },
+  {
+   "id": 8,
+   "ja": "鎮静剤・未使用",
+   "icon": "icons/1.png",
+   "count": 3,
+   "description": "鎮静剤"
+  },
+  {
+   "id": 9,
+   "ja": "せいすい",
+   "icon": "icons/702.png",
+   "count": 1,
+   "description": "<color(0xFF00EEFF)>[特殊アイテム]</color> 大地のけがれを　はらう　聖なる水<br><color(0xFFCCEEFF)>周囲が　浄化される</color>"
+  },
+  {
+   "id": 11,
+   "ja": "キメラのつばさ",
+   "icon": "icons/493.png",
+   "count": 6,
+   "description": "<color(0xFF00EEFF)>[特殊アイテム]</color> 空を飛ぶキメラの羽根を　束ねたもの<br><color(0xFFCCEEFF)>拠点まで　ワープする</color>"
+  },
+  {
+   "id": 13,
+   "ja": "いのちのきのみ",
+   "icon": "icons/454.png",
+   "count": 2,
+   "description": "<color(0xFF00EEFF)>[特殊アイテム]</color> 生命力に　みちあふれた　貴重な実<br><color(0xFFCCEEFF)>HPの　最大値が　5　あがる</color>"
+  },
+  {
+   "id": 16,
+   "ja": "天使の気つけやく",
+   "icon": "icons/507.png",
+   "count": 5,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> 強い苦みのある　白い薬<br><color(0xFFCCEEFF)>こんらんを　なおす</color>"
+  },
+  {
+   "id": 17,
+   "ja": "まんげつ丸",
+   "icon": "icons/508.png",
+   "count": 3,
+   "description": "<color(0xFF00EEFF)>[回復アイテム]</color> シビレを　いやす　真っ黒い丸薬<br><color(0xFFCCEEFF)>まひを　なおす</color>"
+  },
+  {
+   "id": 20,
+   "ja": "石つぶて",
+   "icon": "icons/310.png",
+   "count": 6,
+   "description": "<color(0xFF00EEFF)>[飛び道具]</color> 手ごろな石を　投げやすく　加工したもの<br><color(0xFFCCEEFF)>あてるとダメージ</color>"
+  },
+  {
+   "id": 21,
+   "ja": "ブーメラン・未使用",
+   "icon": "icons/311.png",
+   "count": 4,
+   "description": "<color(0xFF00EEFF)>[飛び道具]</color> 木をくの字に削った、投げて使う武器<br><color(0xFFCCEEFF)>あてるとダメージ</color>"
+  },
+  {
+   "id": 22,
+   "ja": "どくばり・未使用",
+   "icon": "icons/312.png",
+   "count": 2,
+   "description": "<color(0xFF00EEFF)>[飛び道具]</color> 巨大なはりに、毒をしみこませたもの<br><color(0xFFCCEEFF)>あてるとダメージ</color>"
+  },
+  {
+   "id": 23,
+   "ja": "なげナイフ・未使用",
+   "icon": "icons/313.png",
+   "count": 9,
+   "description": "<color(0xFF00EEFF)>[飛び道具]</color> 持ち手の小さい、投げ専用のナイフ<br><color(0xFFCCEEFF)>あてるとダメージ</color>"
+  },
+  {
+   "id": 24,
+   "ja": "聖なるナイフ",
+   "icon": "icons/314.png",
+   "count": 7,
+   "description": "<color(0xFF00EEFF)>[飛び道具]</color> 魔を退ける　銀で作られた　なげナイフ<br><color(0xFFCCEEFF)>あてるとダメージ・不死の魔物に　まひの効果</color>"
+  },
+  {
+   "id": 26,
+   "ja": "銅バケツ・未使用",
+   "icon": "icons/492.png",
+   "count": 3,
+   "description": "バケツ1の説明文"
+  },
+  {
+   "id": 27,
+   "ja": "鉄バケツ・未使用",
+   "icon": "icons/513.png",
+   "count": 1,
+   "description": "<color(0xFF00EEFF)>[採取道具]</color> 金属で出来たバケツ<br><color(0xFFCCEEFF)>水をくむことができる・何度でも　つかえる</color>"
+  },
+  {
+   "id": 28,
+   "ja": "黒曜バケツ・未使用",
+   "icon": "icons/867.png",
+   "count": 8,
+   "description": "<color(0xFF00EEFF)>[採取道具]</color> 黒曜石で出来た、頑丈なバケツ<br><color(0xFFCCEEFF)>水をくむことができる・何度でも　つかえる</color>"
+  },
+  {
+   "id": 29,
+   "ja": "くまで",
+   "icon": "icons/514.png",
+   "count": 6,
+   "description": "<color(0xFF00EEFF)>[栽培道具]</color> 木のぼうに　カギ状の木材をつけた道具<br><color(0xFFCCEEFF)>土をたがやし　畑にする・何度でも　つかえる</color>"
+  },
+  {
+   "id": 30,
+   "ja": "草原のたね・未使用",
+   "icon": "icons/617.png",
+   "count": 4,
+   "description": "<color(0xFF00EEFF)>[栽培道具]</color> どこにでも　はえている　雑草の種<br><color(0xFFCCEEFF)>土に植えると　草が　土の表面を　おおう</color>"
+  },
+  {
+   "id": 31,
+   "ja": "木のバケツ",
+   "icon": "icons/512.png",
+   "count": 2,
+   "description": "<color(0xFF00EEFF)>[採取道具]</color> 木を組み合わせて作った　そまつなバケツ<br><color(0xFFCCEEFF)>水を　くむことができる・何度でも　つかえる</color>"
+  }
+ ]
+}

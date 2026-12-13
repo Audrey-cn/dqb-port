@@ -1,0 +1,43 @@
+# 12 · 假设登记册（Assumption Register）
+
+> 目的：把「不是直接从原数据/原镜像对齐出来」的做法单独登记，避免它们被当成原版事实。
+> 规则：新增任何坐标/阈值/ID/路线/放宽校验前，先在此表加一行；有争议先问用户。模板见 `AGENTS.md` §2.9。
+
+状态定义：
+
+- **G** grounded：有原表/RVA/bundle/既有 spec 证据。
+- **A** approximation：Web 适配/近似，已在注释与文档标注。
+- **U** unverified：只有本机实测或脚本经验，待原数据复核。
+- **Q** QA-assisted：使用了 QA 给予/瞬移/注入/预置，必须单列。
+
+| ID | 做法/假设 | 位置 | 状态 | 证据/对齐计划 |
+|---|---|---|---|---|
+| A01 | 房门口走廊 `15.5,14.5→10.5,15.5→10.5,9.5→6.5,9.5` | `qa/w27-mainline.mjs`、`qa/repair-town.mjs` | G | W25 修墙实走 + 门锚点/房间扫描；仍仅种子 12345 |
+| A02 | 交互站位偏移 1.15/1.3/1.4/1.5 格 | 多个 QA 脚本 | U | 需核对原版 AccessTarget/交互半径与角色宽度；当前为本机可跑值 |
+| A03 | 平地扫描固定 8×7 | `qa/w27-mainline.mjs` | U | 蓝图 #34 实测 8×7；应改为从 plan cells 动态推导，核对 DioramaAsset/BuildingArea |
+| A04 | 允许蓝图伸出镇外 8×7 | `qa/w27-mainline.mjs` | U | 原版建筑区域/据点边界待核；可能只在镇内允许 |
+| A05 | 土 48/已有 3 → 挖 45 | `logs/2026-12-13-w28-q10.md` | G | 蓝图预览 cost（runtime 表） |
+| A06 | 蓝油 1、坚韧的草 2 用 QA 给予 | `qa/w27-mainline.mjs` | Q | 已标注；自然路径待补（史莱姆游走/栅栏） |
+| A07 | 床配方站台判定 | `play.ts hasStation`、`craft-station.ts` | A→已改 | 原版 `CraftStationGimmick.OnCollision`（0x3d6470）是碰撞/交互；已用站台 part footprint + 玩家圆柱替代 32 格（测试 `craft-station.test.ts`）；仍非精确 `_CollisionShape` |
+| A17 | #10 柴火/干草门制作顺序 | `qa/w27-mainline.mjs` | 已改 | 先 `gotoStation` 在 part 147 旁 craft(15)/craft(51)，再拆台；mainline 不再用 stationless（`DQB_ALLOW_STATIONLESS` 仅 QA 显式开启） |
+| A18 | 蓝图落点公式 `-minX - floor(size.x/2)`、偶数宽居中 | `quest-blueprint.ts:67` | A/U | **原版公式已取证**：`Utility.CenteringOffsetBlock` RVA 0x7a93b0（dir0..3 公式见 `docs/13`）；引擎公式与其不同，需改并补单测；预览 caller 未完全确认 |
+| A19 | 蓝图允许伸出镇外 32×32 | `qa/w27-mainline.mjs findPlot`、`play.ts blocked` | U | 原版 `CanPutGimmick`（0x753b40）仅在 `GameManager+0x12==5` 时查 `BuildingAreaManager.CheckOthersArea`；该字节语义待核。不能直接断言「仅镇内」 |
+| A20 | #10 备料/施工/交付证据链 | `artifacts/qa/w28-q10-*` | Q/U | materials/build 回执为 failure；build 的 `last.bgpPlaced=7` 可证施工发生。需干净 `ok:true` 连续回执或分三段标注 |
+| A21 | 门扫描 Y 窗口 `±10` | `room-detector.ts:547` | U | spec 写 `y-6..y+7`；需对齐并回归 |
+| A22 | QA 寻路 walkable 含 part 123（2×2×2 岩） | `w27-mainline.mjs:288` | U | 可能穿岩；改用 footprint/碰撞派生 |
+| A23 | #6 交付等待 45s | `w27-mainline.mjs` | A | QA 超时，不是原版数值；异步 after 脚本 |
+| A08 | #6 完成等待 45 s / 读实时 phase | `qa/w27-mainline.mjs` | A | after 脚本异步；原始 WAIT 时长可查 quest event rows |
+| A09 | 采集后 Escape 释放鼠标锁 | QA 脚本 | A | UI 行为，不是原版逻辑；必须保留 |
+| A10 | 近战角色/地形体积数值 | `game/melee-data.ts` | G | W26 RVA 文档 + GOP 表；已逐项核对 |
+| A11 | 房间光源默认 249 / BGParts light 近似 | `game/room-detector.ts` | A | 注释已标 QA 近似；原版灯 rank 需继续核 |
+| A12 | 蓝图 `levelName === townLevel` 才检查 | `game/play.ts` | U | 原版建筑区域/场景归属待核 |
+| A13 | 击退每步 0.06 格/禁止上整格 | `game/monster-knockback.ts` | A | 连续地图安全策略；与原版全物理解算有差异 |
+| A14 | part 147/221/2/123/137、item 1347/405/701 | QA/文档 | G | `bgp/index.json` 的 drops + `items.json` 名称 |
+| A15 | 桃柿野外点仅种子 12345 | `logs/2026-12-13-w27-mainline.md` | U | 其他种子/方向未测 |
+| A16 | 史莱姆 #150 初始 `(1146,6,806)` | q10 日志 | U | 怪物会游走；位置非稳定常量 |
+
+## 使用方式
+
+- 每次审计/修复后更新状态；**状态变化要写进 `HISTORY.md` 或 `logs/decisions.md`**。
+- 发现新的盲猜：先加行，再决定「查原数据」还是「问用户」。
+- 发布/交接时，U/A/Q 行必须保留，不得删。

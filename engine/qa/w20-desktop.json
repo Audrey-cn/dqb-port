@@ -1,0 +1,820 @@
+{
+  "date": "2026-12-12",
+  "browser": "159.0.4402.55",
+  "platform": "macOS Edge headless, Metal, local preview",
+  "bundle": "index-Dsc6hJGd.js",
+  "scope": "Desktop only. Separate temporary profiles. Fixed-step QA uses original scene geometry with test starting positions. Late gear and mining cases use test inventory. Quests simulated offline, not a live playthrough.",
+  "gates": {
+    "typecheck": true,
+    "testFiles": 61,
+    "tests": 517,
+    "build": true,
+    "assetCount": 3171,
+    "manifestMiB": 349.23,
+    "chapterMatrix": true,
+    "offlineQuestAudit": [
+      44,
+      38,
+      43,
+      21
+    ]
+  },
+  "cold": {
+    "base": "http://127.0.0.1:4188/",
+    "engine": "159.0.4402.55",
+    "errors": [],
+    "loadingHidden": {
+      "ms": 747,
+      "bytes": 5727443,
+      "mib": 5.46,
+      "requests": 99
+    },
+    "fcp": 76,
+    "bootPlus1200": {
+      "ms": 1951,
+      "bytes": 6256871,
+      "mib": 5.97,
+      "requests": 111
+    },
+    "firstLine": {
+      "ms": 7305,
+      "bytes": 6259397,
+      "mib": 5.97,
+      "requests": 113
+    },
+    "bundle": "index-Dsc6hJGd.js"
+  },
+  "ordinary": {
+    "backend": "WebGPU",
+    "checkpoint": 14051,
+    "separateSave": true,
+    "qaFlightOnly": true,
+    "spawn": {
+      "x": 16.5,
+      "y": 1,
+      "z": 15.5,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "walk": {
+      "x": 9.2990375770743,
+      "y": 5,
+      "z": 5.832209058913231,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "errors": []
+  },
+  "frames": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 1,
+      "errors": [],
+      "bundle": "index-Dsc6hJGd.js",
+      "movement": {
+        "backend": "webgpu",
+        "drawsPerFrame": 24.53,
+        "sizes": [
+          "1440x900"
+        ],
+        "frames": 455,
+        "elapsedMs": 7583,
+        "fps": 60,
+        "wallP99": 24.5,
+        "wallOver25": 1,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "longTasks": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "errors": [],
+      "bundle": "index-Dsc6hJGd.js",
+      "movement": {
+        "backend": "webgpu",
+        "drawsPerFrame": 24.57,
+        "sizes": [
+          "2880x1800"
+        ],
+        "frames": 455,
+        "elapsedMs": 7583,
+        "fps": 60,
+        "wallP99": 20.2,
+        "wallOver25": 1,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "longTasks": []
+      }
+    }
+  ],
+  "edge": {
+    "previous": "http://127.0.0.1:4188/assets/index-CdDNqquF.js",
+    "previousRoutes": [
+      {
+        "name": "grazing corner",
+        "end": [
+          21.97276,
+          5,
+          5.40388
+        ],
+        "air": 0,
+        "cameraDelta": 0.88901,
+        "maxPull": 0.82
+      },
+      {
+        "name": "soil rim",
+        "end": [
+          13.59374,
+          18,
+          26.3001
+        ],
+        "air": 0,
+        "cameraDelta": 0.07324,
+        "maxPull": 0
+      },
+      {
+        "name": "parallel",
+        "end": [
+          11.40333,
+          18,
+          26.3
+        ],
+        "air": 0,
+        "cameraDelta": 0.07333,
+        "maxPull": 0
+      },
+      {
+        "name": "step out",
+        "end": [
+          16.5,
+          1,
+          14.3001
+        ],
+        "air": 0,
+        "cameraDelta": 0.02167,
+        "maxPull": 0
+      },
+      {
+        "name": "tomb stairs",
+        "end": [
+          24.3001,
+          10,
+          27.5
+        ],
+        "air": 0,
+        "cameraDelta": 0.10001,
+        "maxPull": 0
+      },
+      {
+        "name": "end of rim",
+        "end": [
+          17.6999,
+          1,
+          14.3001
+        ],
+        "air": 0,
+        "cameraDelta": 0.07324,
+        "maxPull": 0
+      }
+    ],
+    "current": [
+      {
+        "name": "grazing corner",
+        "frames": 64,
+        "start": [
+          25.5,
+          5,
+          8.5
+        ],
+        "end": [
+          21.97276,
+          5,
+          5.40388
+        ],
+        "clips": [
+          "cbbm_run"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0,
+        "stride": 0.07333,
+        "cameraDelta": 0.07333,
+        "zoomDelta": 0.0679,
+        "maxPull": 0
+      },
+      {
+        "name": "soil rim",
+        "frames": 32,
+        "start": [
+          11.25,
+          18,
+          26.25
+        ],
+        "end": [
+          13.59374,
+          18,
+          26.25
+        ],
+        "clips": [
+          "cbbm_run"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0,
+        "stride": 0.07324,
+        "cameraDelta": 0.07324,
+        "zoomDelta": 0,
+        "maxPull": 0
+      },
+      {
+        "name": "parallel",
+        "frames": 32,
+        "start": [
+          13.75,
+          18,
+          26.25
+        ],
+        "end": [
+          11.40333,
+          18,
+          26.25
+        ],
+        "clips": [
+          "cbbm_run"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0,
+        "stride": 0.07333,
+        "cameraDelta": 0.07333,
+        "zoomDelta": 0,
+        "maxPull": 0
+      },
+      {
+        "name": "step out",
+        "frames": 120,
+        "start": [
+          16.5,
+          1,
+          15.5
+        ],
+        "end": [
+          16.5,
+          2,
+          12.90667
+        ],
+        "clips": [
+          "cbbm_walk"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0.07639,
+        "stride": 0.02167,
+        "cameraDelta": 0.0794,
+        "zoomDelta": 0,
+        "maxPull": 0
+      },
+      {
+        "name": "tomb stairs",
+        "frames": 238,
+        "start": [
+          25.5,
+          10,
+          27.5
+        ],
+        "end": [
+          20.34333,
+          12,
+          27.5
+        ],
+        "clips": [
+          "cbbm_walk"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0.02167,
+        "stride": 0.02167,
+        "cameraDelta": 0.03064,
+        "zoomDelta": 0.02315,
+        "maxPull": 0
+      },
+      {
+        "name": "end of rim",
+        "frames": 50,
+        "start": [
+          15.32,
+          1,
+          14.25
+        ],
+        "end": [
+          18.84863,
+          2,
+          14.19507
+        ],
+        "clips": [
+          "cbbm_run"
+        ],
+        "flips": 0,
+        "air": 0,
+        "vertical": 0.10312,
+        "stride": 0.07333,
+        "cameraDelta": 0.15646,
+        "zoomDelta": 0.13826,
+        "maxPull": 0
+      }
+    ],
+    "errors": []
+  },
+  "seams": {
+    "worldsWithSeams": 29,
+    "runs": 2918,
+    "passed": 2899,
+    "overhead": 30,
+    "lateral": 526,
+    "both": 30,
+    "flights": {
+      "61": 544,
+      "176": 842,
+      "185": 3,
+      "207": 70
+    },
+    "blocked": 19,
+    "blockedScenes": [
+      "stage04_01_iwayama2",
+      "stage04_01_iwayama3",
+      "stage04_04_castle1"
+    ],
+    "exceptions": "../README-WAVE20-STAIRS.md"
+  },
+  "stairs": [
+    {
+      "backend": "WebGPU",
+      "errors": [],
+      "halfStep": {
+        "id": 122,
+        "block": 255,
+        "onTop": true,
+        "peak": 2.5,
+        "endY": 2,
+        "endZ": 19.50166666666687
+      },
+      "runs": 12,
+      "totalUphillCells": 43,
+      "airborne": 0,
+      "reverse": 0,
+      "maxStep": 0.021666666666668277,
+      "routes": [
+        [
+          "stage02_03_accent02",
+          11,
+          1,
+          17,
+          0,
+          8,
+          61,
+          9,
+          1
+        ],
+        [
+          "stage04_02_battle04",
+          19,
+          1,
+          47,
+          1,
+          7,
+          61,
+          8,
+          1
+        ],
+        [
+          "stage04_02_battle04",
+          32,
+          1,
+          47,
+          3,
+          7,
+          61,
+          8,
+          1
+        ],
+        [
+          "stage04_03_refugees02",
+          31,
+          7,
+          15,
+          2,
+          10,
+          61,
+          17,
+          7
+        ],
+        [
+          "freecraft_ship",
+          9,
+          1,
+          14,
+          0,
+          9,
+          207,
+          10,
+          1
+        ],
+        [
+          "stage01_01_tutorial01",
+          23,
+          10,
+          27,
+          1,
+          2,
+          61,
+          12,
+          10
+        ]
+      ]
+    },
+    {
+      "backend": "WebGL2",
+      "errors": [],
+      "halfStep": {
+        "id": 122,
+        "block": 255,
+        "onTop": true,
+        "peak": 2.5,
+        "endY": 2,
+        "endZ": 19.50166666666687
+      },
+      "runs": 12,
+      "totalUphillCells": 43,
+      "airborne": 0,
+      "reverse": 0,
+      "maxStep": 0.021666666666668277,
+      "routes": [
+        [
+          "stage02_03_accent02",
+          11,
+          1,
+          17,
+          0,
+          8,
+          61,
+          9,
+          1
+        ],
+        [
+          "stage04_02_battle04",
+          19,
+          1,
+          47,
+          1,
+          7,
+          61,
+          8,
+          1
+        ],
+        [
+          "stage04_02_battle04",
+          32,
+          1,
+          47,
+          3,
+          7,
+          61,
+          8,
+          1
+        ],
+        [
+          "stage04_03_refugees02",
+          31,
+          7,
+          15,
+          2,
+          10,
+          61,
+          17,
+          7
+        ],
+        [
+          "freecraft_ship",
+          9,
+          1,
+          14,
+          0,
+          9,
+          207,
+          10,
+          1
+        ],
+        [
+          "stage01_01_tutorial01",
+          23,
+          10,
+          27,
+          1,
+          2,
+          61,
+          12,
+          10
+        ]
+      ]
+    }
+  ],
+  "cave": [
+    {
+      "base": "http://127.0.0.1:4188/",
+      "browser": "159.0.4402.55",
+      "walk": {
+        "entry": "http://127.0.0.1:4188/assets/index-Dsc6hJGd.js",
+        "backend": "WebGPU",
+        "grass": 5,
+        "table": 5.75,
+        "anchor": 5.75,
+        "end": [
+          7.34999999999997,
+          5,
+          8.5
+        ],
+        "min": 5,
+        "max": 5,
+        "raw": 255
+      },
+      "harvest": {
+        "tool": 0,
+        "part": 1,
+        "count": 0,
+        "block": 0,
+        "save": true
+      },
+      "restored": 0,
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4188/",
+      "browser": "159.0.4402.55",
+      "walk": {
+        "entry": "http://127.0.0.1:4188/assets/index-Dsc6hJGd.js",
+        "backend": "WebGL2",
+        "grass": 5,
+        "table": 5.75,
+        "anchor": 5.75,
+        "end": [
+          7.34999999999997,
+          5,
+          8.5
+        ],
+        "min": 5,
+        "max": 5,
+        "raw": 255
+      },
+      "harvest": {
+        "tool": 0,
+        "part": 1,
+        "count": 0,
+        "block": 0,
+        "save": true
+      },
+      "restored": 0,
+      "errors": []
+    }
+  ],
+  "audio": [
+    {
+      "errors": [],
+      "passed": true,
+      "audioWarnings": [],
+      "sceneTracks": [
+        [
+          "title",
+          "bgm_0.opus"
+        ],
+        [
+          "throne",
+          "bgm_6.opus"
+        ],
+        [
+          "tomb",
+          "bgm_18.opus"
+        ],
+        [
+          "outside",
+          "bgm_3.opus"
+        ],
+        [
+          "town",
+          "bgm_22.opus"
+        ]
+      ],
+      "jumps": 3,
+      "steps": 6,
+      "maxStepStartOffsetMs": 0.9,
+      "maxJumpStartOffsetMs": 1,
+      "maxLandingStartOffsetMs": 1.3
+    },
+    {
+      "errors": [],
+      "passed": true,
+      "audioWarnings": [],
+      "sceneTracks": [
+        [
+          "title",
+          "bgm_0.m4a"
+        ],
+        [
+          "throne",
+          "bgm_6.m4a"
+        ],
+        [
+          "tomb",
+          "bgm_18.m4a"
+        ],
+        [
+          "outside",
+          "bgm_3.m4a"
+        ],
+        [
+          "town",
+          "bgm_22.m4a"
+        ]
+      ],
+      "jumps": 3,
+      "steps": 6,
+      "maxStepStartOffsetMs": 0.9,
+      "maxJumpStartOffsetMs": 0.8,
+      "maxLandingStartOffsetMs": 1
+    }
+  ],
+  "equipment": {
+    "passed": true,
+    "errors": [],
+    "checks": [
+      [
+        "01-starter",
+        "手持　棍棒"
+      ],
+      [
+        "02-removed",
+        "手持　棍棒"
+      ],
+      [
+        "03-switched",
+        "手持　大木锤"
+      ],
+      [
+        "04-restored",
+        "手持　棍棒"
+      ],
+      [
+        "05-travel",
+        "手持　棍棒"
+      ],
+      [
+        "06-first-outfit",
+        "手持　空手"
+      ],
+      [
+        "07-shield-and-armour",
+        "手持　洛特之剑"
+      ],
+      [
+        "08-costume-and-tool",
+        "手持　大铁锤"
+      ],
+      [
+        "09-reloaded",
+        "手持　园艺小铲"
+      ]
+    ]
+  },
+  "mining": {
+    "passed": true,
+    "errors": [],
+    "checks": [
+      {
+        "name": "01-fist",
+        "tool": 0,
+        "block": 0,
+        "damage": 0,
+        "aim": ""
+      },
+      {
+        "name": "02-stick-rejected",
+        "tool": 310,
+        "block": 8,
+        "damage": 0,
+        "aim": "白色岩　硬度 45，工具等级 30"
+      },
+      {
+        "name": "03-mallet-no-drop",
+        "tool": 316,
+        "block": 8,
+        "damage": 12,
+        "aim": "白色岩　12/18　采集需等级 60 @ 6,2,5　工具等级 50"
+      },
+      {
+        "name": "04-sledge-drop",
+        "tool": 317,
+        "block": 0,
+        "damage": 0,
+        "aim": ""
+      },
+      {
+        "name": "05-bath-rejected",
+        "tool": 310,
+        "block": 255,
+        "damage": 0,
+        "aim": "浴缸　硬度 50，工具等级 30"
+      },
+      {
+        "name": "06-shovel",
+        "tool": 395,
+        "block": 0,
+        "damage": 0,
+        "aim": ""
+      },
+      {
+        "name": "07-protected",
+        "tool": 317,
+        "block": 45,
+        "damage": 0,
+        "aim": "铺地石　保护区域，无法拆除"
+      },
+      {
+        "name": "08-reload",
+        "tool": 317,
+        "block": 0,
+        "damage": 0,
+        "aim": "铺地石　保护区域，无法拆除"
+      },
+      {
+        "name": "09-travel-ore",
+        "tool": 316,
+        "block": 0,
+        "damage": 0,
+        "aim": "草原的土　0/6　土×1 @ 7,0,5　工具等级 50"
+      }
+    ]
+  },
+  "preview": {
+    "bundle": "index-CtQm41vs.js",
+    "delta": "Tutorial and travel hints only, one new test. Full desktop measurements above use index-Dsc6hJGd.js.",
+    "cold": {
+      "base": "http://127.0.0.1:4188/",
+      "engine": "159.0.4402.55",
+      "errors": [],
+      "loadingHidden": {
+        "ms": 1040,
+        "bytes": 5727472,
+        "mib": 5.46,
+        "requests": 93
+      },
+      "fcp": 48,
+      "bootPlus1200": {
+        "ms": 2262,
+        "bytes": 6256900,
+        "mib": 5.97,
+        "requests": 111
+      },
+      "firstLine": {
+        "ms": 7583,
+        "bytes": 6259426,
+        "mib": 5.97,
+        "requests": 113
+      },
+      "bundle": "index-CtQm41vs.js"
+    },
+    "gearPassed": true,
+    "gearChecks": 9,
+    "stairVideo": {
+      "seconds": 9.3,
+      "encodingFps": 30,
+      "initialPositionByQA": true,
+      "inputs": [
+        "W",
+        "S"
+      ],
+      "heights": [
+        10,
+        12,
+        10
+      ],
+      "hint": "楼梯直走即可"
+    }
+  }
+}

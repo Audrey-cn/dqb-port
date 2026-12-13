@@ -4,3 +4,30 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
+# 归档证据例外：artifacts 下的原始日志保留（内部研究，不发布）
+!artifacts/logs/*.log
+
+# 原版构建与源包（版权材料，永不入库）
+DRAGON QUEST BUILDERS/
+DRAGON QUEST BUILDERS.rar
+original/
+
+# 提取产物：由 pipeline/ 从本地原版构建生成，可随时重建
+pipeline/out/
+
+# 第三方工具二进制（按 pipeline/README 下载）
+pipeline/.tools/
+
+# 项目级工具链：JDK / Ghidra / Il2CppDumper，可整体 rm -rf 清理
+.tools/
+
+# 运行时的提取资产副本（由 pipeline/out 同步而来）
+engine/public/assets/
+engine/dist/
+
+# 内部视觉证据与反编译产物：本地留存，不随仓库分发
+artifacts/screenshots/
+artifacts/ghidra/
+engine/qa/*.png
+ui-lab/assets/icons/
+ui-lab/assets/sprites/

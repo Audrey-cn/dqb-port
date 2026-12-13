@@ -1,0 +1,45 @@
+run_id,attempt,result,evidence,note
+20261213-1405,repair-town full route + DQB_SAVE_EXPORT,success,/tmp/dqb-w27/repair,#1 交付/重载；导出 after-q1
+20261213-1410,w27 title continue (no start click),fail,none,标题手势门
+20261213-1415,w27 title continue (qa=1 no field),fail,none,进入 standalone 教学镇
+20261213-1420,w27 walk yaw sign,fail,none,朝反方向走
+20261213-1425,w27 craft-close strict,fail,none,两个 .craft-close
+20261213-1430,w27 torch target scan,fail,none,无 floor cell
+20261213-1435,w27 torch placement retry,success,/tmp/dqb-w27/mainline,#3 ready
+20261213-1440,w27 q5 straw (inside only),partial,none,只 3 份
+20261213-1445,w27 q5 straw (outside+inside),success,/tmp/dqb-w27/q5,#5 6 草
+20261213-1450,w27 q5 bed plan +x,fail,none,已有物件
+20261213-1455,w27 q5 bed dir0 -z,success,/tmp/dqb-w27/q5node,row5 score100
+20261213-1500,w27 q6 berry scan,fail,none,加载区无 part 137
+20261213-1505,w27 q6 wild walk,success,/tmp/dqb-w27/q6,5 桃柿
+20261213-1510,w27 q6 delivery row stale,fail,none,after 异步
+20261213-1515,w27 q6 delivery live phase,success,/tmp/dqb-w27/q6done,#6 completed
+20261213-1520,w27 full run1 torch placement,fail,/tmp/dqb-w27/full,no place
+20261213-1525,w27 full run2 craft pointer lock,fail,/tmp/dqb-w27/full2,HUD 被 canvas 吞
+20261213-1530,w27 full run3 (19 steps),success,/tmp/dqb-w27/full3,#2-#9 连续
+20261213-1600,w27 q10 accept via Pippa,fail,none,屋内/高差
+20261213-1605,w27 q10 accept via panel,inspect,success,/tmp/dqb-w27/q10,8x7 cost
+20261213-1610,w27 q10 materials straw/slime,fail,none,栅栏/史莱姆游走
+20261213-1615,w27 q10 soil mine,success,/tmp/dqb-w27/q10mat3,土 45
+20261213-1620,w27 q10 QA aid blue oil+straw,success,/tmp/dqb-w27/q10mat3,已标注
+20261213-1625,w27 q10 plot scan strict,fail,none,无 8x7
+20261213-1630,w27 q10 plot 4-dir scan,success,/tmp/dqb-w27/q10build2,bgplPlaced 3->7
+20261213-1635,w27 q10 deliver (panel already open),success,/tmp/dqb-w27/q10done3,#10 completed,#11 available
+20261213-1701,repo scaffold (月之民 style),success,artifacts/,AGENTS/HISTORY/docs/methodology/logs/manifests
+20261213-1705,headless default check,success,artifacts/qa/20261213-headless-check.json,headless=true; 无可见 Edge
+20261213-1710,clean q10 chain (plot direct),fail,/tmp/dqb-w27/q10clean,plot blocked
+20261213-1715,clean q10 chain (plot approach),fail,/tmp/dqb-w27/q10clean2,plot blocked
+20261213-1720,assumption audit (Explore),success,logs/2026-12-13-assumption-audit.md,5 P1 findings
+20261213-1725,AGENTS behavior norms update,success,AGENTS.md,原数据优先/争议先问/证据分层
+20261213-1740,station proximity implemented + tests,success,engine/tests/craft-station.test.ts,32格->footprint; 907 tests
+20261213-1745,align5 q5 clean run,fail,/tmp/dqb-w27/align5,straw6 but station walk blocked
+20261213-1750,align5b straw max30,fail,/tmp/dqb-w27/align5b,only 3 straw
+20261213-1755,align5c preferred straw,fail,/tmp/dqb-w27/align5c,3 straw then no target
+20261213-1800,align5d two-phase straw,fail,/tmp/dqb-w27/align5d,5/6 straw; one part unreachable
+20261213-1810,align5e house-side straw,fail,/tmp/dqb-w27/align5e,5/6; house route blocked
+20261213-1815,align5g corridor straw,fail,/tmp/dqb-w27/align5g,6/6 straw; station blocked
+20261213-1820,align5h south wall detour,fail,/tmp/dqb-w27/align5h,6/6; south wall blocked
+20261213-1825,align5i T travel to town,fail,/tmp/dqb-w27/align5i,6/6; station still blocked
+20261213-1840,dist rebuild + exact collider + BFS typo,success,dist/index-Ba0-6V_2.js,907 tests
+20261213-1845,align5j BFS station,fail,/tmp/dqb-w27/align5j,6/6; BFS path execution blocked
+20261213-1805,blueprint/station RVA decompile,success,artifacts/ghidra,CenteringOffsetBlock/CanPutGimmick/OnCollision

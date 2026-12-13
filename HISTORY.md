@@ -1,0 +1,83 @@
+# HISTORY · DQB 移植研究
+
+> 给后来者「考古」的总时间线。详细规范见 `docs/10-history.md`，可复用知识见 `docs/07-reusable-assets.md` 与 `docs/11-ps-family-porting.md`。
+
+## 阶段 0 · 原始构建与数据调查（2026-12-12）
+
+- 输入：`DRAGON QUEST BUILDERS/DRAGON QUEST BUILDERS/`（Windows x86-64，Unity 2021.3.4f1 + IL2CPP）。
+- 结论：54k 方法；GOP 表可提取；地形来自 Biomemap + 程序化生成；方块 chip→图集映射（32×32 网格/材质页）；`m_blocks` 列式 RLE 已破解。
+- 产出：`pipeline/out/data/gop`、`world`、`types`、`spec`、`contract`。
+
+## 阶段 1 · Web 瘦骨架（W1–W2）
+
+- 证明运行时脊柱：WebGPU/TSL + WebGL2、chunk store、worker meshing、流式加载、输入。
+- 资产用 fixture，无玩法；`README-WAVE2.md` 记录真实数据播放与角色 demo。
+
+## 阶段 2 · 真实数据上屏（W3–W9）
+
+- 真实方块表/图集、角色 GLB、图标、BGParts、音频/视频、章节与任务表。
+- 关键修正：图标不是 `item._Icon`，而是 `art/icons/index.json` 的 item→icon→png；GLB 逆绑定矩阵旧版需转置；255 = bgPart 格。
+- 产出：`engine/public/assets/real/manifest.json`、运行时表、`data/runtime`。
+
+## 阶段 3 · 世界/过场/物件（W10–W18）
+
+- 章节连续地图、种子生成、洞穴/海岸/湖泊/悬崖、EventScene 命令流、CutScene、LOD/顶点遮蔽。
+- 世界生成 RVA 与数据证据见 `engine/README-WAVE16/17-WORLDGEN.md`；过场见 `README-WAVE16/17-CUTSCENE.md`。
+- 关键修正：不能把 fixture DQBW 与真实 DQBW 混用（同 magic 不同布局）。
+
+## 阶段 4 · 音画/移动/教学（W19–W24）
+
+- HCA→Opus/AAC 双编码、U2M/MP4、BGM 章节绑定、脚步/战斗音。
+- 移动 4.4 / 慢走 1.295 / 冲刺 5.94 格/秒；自动上一格与慢走不触发；牢门/据点/首项委托。
+- 关键修正：旧版音频解码失真，勿覆盖新版；WebGL2 回退；pointer lock 与 HUD 点击。
+
+## 阶段 5 · 连续地图与剧情（W25）
+
+- 同档新游戏从王座/墓室教学走到据点、插旗、修墙 #1、交付重载 #2 可接。
+- 四章任务 146 项、402 入口、3228 页；种子 12345 共 366 地标。
+- 冷启动 5.64 MiB / 114 请求；出洞步行 60.2 FPS。
+- 证据：`engine/README-WAVE25-WEB.md`、`qa/w25-desktop.json`、`qa/w25-quests.csv`。
+
+## 阶段 6 · 近战对齐（W26）
+
+- 出手时独立判定角色与地形；平挥不再误挖脚下；Q/F 上下打、N 单格采集、蓄力 0.4/1.2 秒。
+- 受击/抵挡/死亡时间轴、击退、死亡淡出、火剑 444/445、78 个 cue。
+- 证据：`README-WAVE26-*.md`、`qa/w26-desktop.json`；98 文件 / 904 测试。
+
+## 阶段 7 · 同档续跑（W27）
+
+- 机制：`repair-town.mjs` 导出 #1 后 localStorage；`w27-mainline.mjs` 注入全新 Edge 配置，从标题「继续冒险」继续同一条 QA 槽。
+- 连续一次会话 19 步：`#2 火把 → #3 空房间 → #5 卧室 → #6 桃柿果实 → #9 收纳箱`。
+- 关键坑：房门口走廊、床 part 97 dir0 朝 −z、#6 完成 after 脚本异步、HUD 点击前释放鼠标锁。
+- 证据：`engine/qa/w27-mainline.json`、`README-WAVE27-WEB.md`、`artifacts/screenshots/`。
+
+## 阶段 8 · 工作室 #10（W28）
+
+- 蓝图 #34（8×7，两层）：土 48、柴火 1、收纳箱 1、石工作台 1、干草门 1。
+- 自然取得：拆镇内石切台（part 147→1347）、采树枝/坚韧的草、挖 45 土、野外找平 8×7 空地。
+- 受限：史莱姆 #150 游走出可达区域；最后 2 份坚韧的草在栅栏内。**蓝油 ×1 与坚韧的草 ×2 使用明确标注的 QA 给予**。
+- 蓝图「按图施工」一次提交，随后交付 #10 完成，#11 可接。
+- 证据：`engine/qa/w27-q10.json`、`artifacts/qa/w28-q10-*.json`、`artifacts/screenshots/w27-built-q10.png`。
+
+## 阶段 9 · 盲猜审计与记录规范（2026-12-13）
+
+- 按用户要求对照原表/原数据审计近期修改，发现 5 个 P1：站台归因错误（石切台存在，制作点距 47 格 > 32 格检测半径）、#10 #15/#51 未标注 stationless、#10 证据链用失败回执、蓝图落点/镇界未验证、文档数字与回执不一致。
+- 新增 `docs/12-assumption-register.md`（G/A/U/Q 状态）与 `docs/13-blueprint-and-station-native.md`（RVA 0x7a93b0 CenteringOffsetBlock、0x753b40 CanPutGimmick、0x3d6470 站台碰撞）。
+- `AGENTS.md` 增加「原数据优先」「争议先问用户」「证据分层 L0–L3」「原数据对齐检查表」。
+- 浏览器 QA 默认 headless；`DQB_FOREGROUND=1` 才可见。
+- **站台判定已改**：`play.ts hasStation` 从 32 格半径改为站台 part footprint + 玩家圆柱（`craft-station.ts`，测试 3 项）；原版证据 `CraftStationGimmick.OnCollision` 0x3d6470 / `GetCollisionShape` 0x3d5ec0。
+- mainline 不再使用 stationless；`DQB_ALLOW_STATIONLESS=1` 仅 QA 显式开启。
+- 证据：`logs/2026-12-13-assumption-audit.md`、`artifacts/ghidra/`、`engine/tests/craft-station.test.ts`。
+
+## 被推翻 / 修正的假设（供考古）
+
+| 假设 | 实际 | 记录 |
+|---|---|---|
+| 物品图标取 `Item._Icon` | 实际用 `art/icons/index.json` 的 item→icon→png | `spec/content-audit.md` |
+| 255 是普通方块 | 255 = bgPart 占位，不渲染为方块 | `HANDOFF.md` §6.5 |
+| 角色 GLB 逆绑定矩阵可直接用 | 旧版需转置，引擎副本已处理 | `README-MODEL-LAYOUT.md` |
+| 同 magic 的 DQBW 可直接互读 | fixture 与真实导出布局不同 | `contract/world/README.md` |
+| 修墙后脚本能直接续跑 | 临时 profile 关闭即丢；需导出/注入存档 | W27 机制 |
+| 蓝图需手工摆 843 锚点 | 每张图有「按图施工」自动提交 | `README-WAVE27-WEB.md` |
+| 史莱姆可稳定击杀取蓝油 | 会游走出可达区；#10 用了标注 QA 给予 | `logs/2026-12-13-w28-q10.md` |
+| 测试必须开可见 Edge 才可靠 | headless 可完成；前台窗口改为需申请 | `AGENTS.md` |

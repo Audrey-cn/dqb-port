@@ -1,0 +1,61 @@
+{
+ "schema": "ui-lab/maptime/1",
+ "generated_by": "ui-lab/scripts/ingest.py",
+ "source": {
+  "stages": "pipeline/out/data/runtime/stages.json",
+  "quests": "pipeline/out/data/runtime/quests_all.json"
+ },
+ "note": "the map_time layout has 0 text nodes: day/time readout, region label and the quest beacon legend are lab placeholders (marked in the render)",
+ "region": {
+  "id": 1,
+  "ja": "メルキド編"
+ },
+ "stages": [
+  {
+   "id": 0,
+   "ja": "デバッグ用"
+  },
+  {
+   "id": 1,
+   "ja": "メルキド編"
+  },
+  {
+   "id": 2,
+   "ja": "リムルダール編"
+  },
+  {
+   "id": 3,
+   "ja": "マイラ・ガライヤ編"
+  },
+  {
+   "id": 4,
+   "ja": "ラダトーム編"
+  },
+  {
+   "id": 5,
+   "ja": "フリークラフトモード"
+  },
+  {
+   "id": 6,
+   "ja": "ジオラマエディタ"
+  }
+ ],
+ "quests": [
+  {
+   "id": 1,
+   "ja": "ピリン：部屋の復元"
+  },
+  {
+   "id": 2,
+   "ja": "ピリン：たいまつの作成"
+  },
+  {
+   "id": 3,
+   "ja": "ピリン：空き部屋の作成"
+  },
+  {
+   "id": 5,
+   "ja": "ピリン：寝室の作成"
+  }
+ ]
+}

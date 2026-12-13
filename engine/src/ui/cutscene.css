@@ -1,0 +1,57 @@
+/* HUD panels, helper overlays and gameplay controls are siblings of the
+   cinematic dialogue in both HUD implementations. Remove them together. */
+body:has(.cinematic-skip:not([hidden]), .choice-overlay, .credits-overlay)
+  :is(#game-hud, #touch-ui, #stats, #hint),
+.chapter-curtain[hidden],
+body.layout-ui .dialogue-btn[hidden] {
+  display: none;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-box {
+  box-sizing: border-box;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(92vw, 780px);
+  max-height: 50dvh;
+  gap: 4px;
+  padding: 8px 16px;
+  font-size: clamp(15px, 1.55vw, 19px);
+  line-height: 1.4;
+  text-shadow: 0 1px 3px #000;
+  background-color: rgba(8, 11, 21, .64);
+  border-radius: 22px;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-speaker {
+  font-size: 1.03em;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-speaker:empty,
+body:has(.cinematic-skip:not([hidden])) .dialogue-buttons .dialogue-btn:last-child {
+  display: none;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-text {
+  min-height: 1.4em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-btn {
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 110px;
+  touch-action: manipulation;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-meta {
+  position: absolute;
+  bottom: 20px;
+  font-size: 13px;
+  color: #f3e8c8;
+}
+@media (max-height: 500px) {
+  body:has(.cinematic-skip:not([hidden])) .dialogue-box {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    max-height: 47dvh;
+    padding: 0 10px;
+    gap: 0;
+    font-size: 14px;
+  }
+  body:has(.cinematic-skip:not([hidden])) .dialogue-arrow { display: none }
+}

@@ -1,0 +1,506 @@
+{
+  "build": {
+    "bundle": "index-CEAflAFM.js",
+    "sha256": "177255be38102831ecea95286a1c8d4fdf3b88fc96340c934e1e0ab93c72d8ec",
+    "manifestSha256": "74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790",
+    "entries": 3255
+  },
+  "tests": 904,
+  "edge": "159.0.4402.55",
+  "isolated": {
+    "preset": "Gear, quest 26, static monster positions and HP. Real mouse and keyboard.",
+    "samples": [
+      {
+        "label": "ready",
+        "tool": 310,
+        "clip": "cbbm_id0",
+        "hp": [
+          23
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "outside",
+        "tool": 310,
+        "clip": "cbbm_atk1",
+        "hp": [
+          23
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash"
+        ]
+      },
+      {
+        "label": "two at impact",
+        "tool": 310,
+        "clip": "cbbm_atk1",
+        "hp": [
+          247,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash",
+          "se_slash_hit_S"
+        ]
+      },
+      {
+        "label": "side",
+        "tool": 310,
+        "clip": "cbbm_atk1",
+        "hp": [
+          247,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": []
+      },
+      {
+        "label": "gear 317",
+        "tool": 317,
+        "clip": "cbbm_id0",
+        "hp": [
+          250,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "hit 317",
+        "tool": 317,
+        "clip": "cbbm_id0",
+        "hp": [
+          233,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_blow",
+          "se_blow_hit_L"
+        ]
+      },
+      {
+        "label": "gear 326",
+        "tool": 326,
+        "clip": "cbbm_id0",
+        "hp": [
+          250,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "hit 326",
+        "tool": 326,
+        "clip": "cbbm_id0",
+        "hp": [
+          240,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_blow",
+          "se_slash_hit_L"
+        ]
+      },
+      {
+        "label": "gear 308",
+        "tool": 308,
+        "clip": "cbbm_id0",
+        "hp": [
+          250,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "hit 308",
+        "tool": 308,
+        "clip": "cbbm_atk1",
+        "hp": [
+          227,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash",
+          "se_slash_hit_S",
+          "se_slash_hit_S"
+        ]
+      },
+      {
+        "label": "before fire",
+        "tool": 306,
+        "clip": "cbbm_id0",
+        "hp": [
+          250,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "charged",
+        "tool": 306,
+        "clip": "cbbm_id0",
+        "hp": [
+          250,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash",
+          "se_charge",
+          "se_charge_ok"
+        ]
+      },
+      {
+        "label": "exploded",
+        "tool": 306,
+        "clip": "cbbm_sht_carve2",
+        "hp": [
+          230,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_charge_atk",
+          "se_break_grass",
+          "se_mera1"
+        ]
+      },
+      {
+        "label": "after fire",
+        "tool": 306,
+        "clip": "cbbm_id0",
+        "hp": [
+          230,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_mera2",
+          "se_debuff_fire"
+        ]
+      },
+      {
+        "label": "before death",
+        "tool": 310,
+        "clip": "cbbm_id0",
+        "hp": [
+          1,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_kettei"
+        ]
+      },
+      {
+        "label": "after repeated presses",
+        "tool": 310,
+        "clip": "cbbm_id0",
+        "hp": [
+          0,
+          248,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash",
+          "se_slash_hit_S",
+          "se_item_pickup",
+          "se_slime_dead",
+          "se_slash",
+          "se_Item",
+          "se_slash",
+          "se_slash",
+          "se_dead_mon"
+        ]
+      },
+      {
+        "label": "cover in place",
+        "tool": 310,
+        "clip": "cbbm_id0",
+        "hp": [
+          0,
+          250,
+          250
+        ],
+        "damage": [],
+        "changedFloorCells": 0,
+        "started": [
+          "se_inventory",
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "contact through same swing",
+        "tool": 310,
+        "clip": "cbbm_atk1",
+        "hp": [
+          0,
+          246,
+          250
+        ],
+        "damage": [
+          [
+            "6,2,6",
+            3
+          ]
+        ],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash",
+          "se_slash_hit_S",
+          "se_hit_soil"
+        ]
+      },
+      {
+        "label": "intentional down",
+        "tool": 310,
+        "clip": "cbbm_atk1",
+        "hp": [
+          0,
+          243,
+          250
+        ],
+        "damage": [
+          [
+            "5,1,6",
+            3
+          ],
+          [
+            "6,1,6",
+            3
+          ],
+          [
+            "6,1,7",
+            3
+          ],
+          [
+            "7,1,6",
+            3
+          ]
+        ],
+        "changedFloorCells": 0,
+        "started": [
+          "se_slash_hit_S",
+          "se_break_soil",
+          "se_item_pickup",
+          "se_slash",
+          "se_Item",
+          "se_slash",
+          "se_hit_soil"
+        ]
+      },
+      {
+        "label": "explicit mining",
+        "tool": 310,
+        "clip": "cbbm_atk2",
+        "hp": [
+          0,
+          243,
+          250
+        ],
+        "damage": [
+          [
+            "5,1,6",
+            3
+          ],
+          [
+            "6,1,7",
+            3
+          ],
+          [
+            "7,1,6",
+            3
+          ]
+        ],
+        "changedFloorCells": 1,
+        "started": [
+          "se_break_soil",
+          "se_item_pickup",
+          "se_slash",
+          "se_Item"
+        ]
+      }
+    ],
+    "audioStarts": 49,
+    "nonSilent": 49
+  },
+  "nativeAudio": {
+    "native": true,
+    "monsters": 845,
+    "deathTracks": 40,
+    "damage": 334,
+    "playerTracks": 19,
+    "tracks": 60,
+    "triggers": 92,
+    "cues": 75,
+    "files": 150,
+    "decoded": 150
+  },
+  "materialChecks": 44,
+  "materialAudioStarts": 69,
+  "miningChecks": 9,
+  "firstQuest": {
+    "onFoot": true,
+    "preset": "Fixed seed and camera aim. Skips opening video and advances dialogue.",
+    "edits": 7,
+    "repairs": 5,
+    "reloaded": true,
+    "walk": {
+      "frames": 1106,
+      "fps": 60.1,
+      "p50ms": 16.7,
+      "p95ms": 17.6,
+      "p99ms": 18.2,
+      "maxMs": 53.2,
+      "over50ms": 1,
+      "maxima": {
+        "chunks": 98,
+        "models": 829,
+        "heapMiB": 122
+      }
+    }
+  },
+  "combat": {
+    "preset": "Isolated chapter checkpoints with prepared equipment, healing and active quest.",
+    "acceleratedWaveQuests": [
+      36,
+      37,
+      38,
+      186,
+      191,
+      199,
+      200,
+      201,
+      70,
+      72,
+      74,
+      75,
+      164,
+      165,
+      166,
+      82,
+      86,
+      90,
+      97,
+      103,
+      134,
+      138,
+      141,
+      173,
+      174,
+      175,
+      112,
+      115,
+      126,
+      127
+    ],
+    "realTimeBosses": [
+      {
+        "quest": 203,
+        "ids": [
+          80
+        ],
+        "states": [
+          "wait",
+          "charge",
+          "spin",
+          "dizzy",
+          "down",
+          "break"
+        ],
+        "seconds": 48,
+        "phase": "ready"
+      },
+      {
+        "quest": 65,
+        "ids": [
+          90
+        ],
+        "states": [
+          "flying",
+          "down"
+        ],
+        "seconds": 61,
+        "phase": "ready"
+      },
+      {
+        "quest": 176,
+        "ids": [
+          100,
+          104,
+          101,
+          102,
+          103,
+          105
+        ],
+        "states": [
+          "fight"
+        ],
+        "seconds": 17,
+        "phase": "ready"
+      },
+      {
+        "quest": 125,
+        "ids": [
+          115,
+          120
+        ],
+        "states": [
+          "fight",
+          "down"
+        ],
+        "seconds": 50,
+        "phase": "ready"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1462 @@
+{
+  "date": "2026-12-12",
+  "preview": "http://127.0.0.1:4188/",
+  "bundle": "index-B1LKTcyZ.js",
+  "platform": "159.0.4402.55",
+  "scope": "桌面横屏。普通开篇和帧率另列。物件专项使用独立 QA 存档，可预设站位、工具或材料。离线逐格测试不代表原作全部交互已经还原。",
+  "gates": {
+    "typescript": true,
+    "testFiles": 72,
+    "tests": 618,
+    "production": true,
+    "assets": true,
+    "chapterMatrix": true,
+    "questSimulation": [
+      44,
+      38,
+      43,
+      21
+    ]
+  },
+  "assets": {
+    "entries": 3223,
+    "bytes": 367777279,
+    "productionSizeMismatches": 0
+  },
+  "comparison": {
+    "scope": [
+      "Local data comparison only. No game scenes, controls, rewards or persistence were exercised.",
+      "Type names follow BGParts._Param -> BlockParam._Gimmick -> BlockGimmick._Type -> GimmickType. Type 0 means no linked gimmick.",
+      "Item._ItemUse -> ItemUse._BGParts provides sourceItems. A link does not establish availability or permitted placement.",
+      "Station keys join CraftStation._ItemId through that item mapping. They do not test station menus or recipes.",
+      "Physics includes closed door boxes and passable open doors. checkedDirs compares each generated box to rotated GOP corners. Type 2 retains a conservative voxel fallback.",
+      "probe* runs supportError in dirs 0,1,2,3 with empty space or continuous block 2 support only. 1 means accepted. Desk derives from _SubModelType 2.",
+      "roomDoorType uses gimmick type 6/10. roomDoorFlag is the parsed room_parts table. A travel-door mapping is listed separately.",
+      "room_glb_lookup compares the secondary room_parts GLB hint to bgp_index. A stale hint does not imply a missing model.",
+      "Parsed GLB verifies header, JSON and mesh presence. External texture references check file existence and byte count, not rendering.",
+      "outside counts out-of-bounds DQBW anchors. These are excluded from raw voxel reads. Missing unreferenced art is listed separately."
+    ],
+    "selectedTables": {
+      "stations": "real/tables/stations.json",
+      "items": "real/tables/items.json.gz",
+      "room_parts": "real/tables/room_parts.json",
+      "bgp_index": "real/bgp/index.json",
+      "blocks": "real/tables/blocks.json.gz"
+    },
+    "roomDoorNote": "BGParts._Param -> BlockParam._Gimmick -> BlockGimmick._Type in [6,10]",
+    "parts": 378,
+    "partParams": 378,
+    "families": 38,
+    "withGimmick": 163,
+    "withoutGimmick": 215,
+    "unusedFamilies": [
+      20,
+      28,
+      40,
+      43
+    ],
+    "coverage": {
+      "registered": 16126,
+      "cells": 22080,
+      "nonAnchor": 5954,
+      "overlaps": 0,
+      "missing": 0,
+      "anchorsOutside": 4,
+      "otherCellsOutside": 4
+    },
+    "worlds": 342,
+    "markers": 16126,
+    "distinctWorldParts": 204,
+    "unknownWorldParts": [],
+    "unknownIndexParts": [],
+    "unknownItemParts": [],
+    "outside": 4,
+    "fluidMarkers": 124,
+    "fluidBodies": 116,
+    "itemUses": 388,
+    "linkedItems": 391,
+    "distinctItemParts": 377,
+    "multiItemParts": [
+      4,
+      5,
+      6,
+      8,
+      137,
+      139,
+      140,
+      141,
+      166,
+      205,
+      212,
+      213
+    ],
+    "stationPartIds": [
+      81,
+      142,
+      144,
+      145,
+      147,
+      148,
+      149,
+      151,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      305
+    ],
+    "bodyKinds": {
+      "no_body": 90,
+      "aabb": 212,
+      "slope": 4,
+      "auto_door": 6,
+      "voxel_fallback": 66
+    },
+    "checkedBodyDirections": 888,
+    "supportProbes": 4536,
+    "secondary": [
+      23,
+      96,
+      136,
+      155,
+      157,
+      231,
+      254
+    ],
+    "rayFieldIds": [
+      12,
+      13,
+      28,
+      29,
+      31,
+      33,
+      34,
+      37,
+      38,
+      40,
+      249
+    ],
+    "dependency": {
+      "0": 289,
+      "1": 41,
+      "3": 27,
+      "5": 16,
+      "6": 5
+    },
+    "top": 22,
+    "side": 14,
+    "desk": 7,
+    "overwrite": 21,
+    "roomDoorTypes": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      206
+    ],
+    "roomDoorFlags": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      206
+    ],
+    "travelMappings": [
+      193,
+      202,
+      203,
+      204
+    ],
+    "replacements": [
+      [
+        29,
+        30
+      ],
+      [
+        31,
+        30
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        38,
+        39
+      ],
+      [
+        40,
+        39
+      ]
+    ],
+    "sourceArt": 378,
+    "indexed": 378,
+    "roomGlbHints": 378,
+    "states": {
+      "parsed": 378
+    },
+    "missing": [],
+    "issues": {}
+  },
+  "textures": {
+    "scope": "all",
+    "count": 571,
+    "lossless": 334,
+    "maxMeanErrorRGB": 1.999,
+    "maxMeanErrorA": 0,
+    "colors": [
+      {
+        "key": 197,
+        "sha": "fea041d5f2840e60",
+        "previous": 41.379,
+        "current": 0
+      },
+      {
+        "key": 306,
+        "sha": "3418724bfa9a5f60",
+        "previous": 33.749,
+        "current": 0
+      },
+      {
+        "key": 230,
+        "sha": "fd53e312c43049c6",
+        "previous": 16.044,
+        "current": 0
+      },
+      {
+        "key": 154,
+        "sha": "053c6ab74a905451",
+        "previous": 7.278,
+        "current": 0
+      }
+    ]
+  },
+  "cold": [
+    {
+      "fcp": 36,
+      "loadingHidden": {
+        "ms": 566,
+        "bytes": 4238060,
+        "mib": 4.04,
+        "requests": 61
+      },
+      "bootPlus1200": {
+        "ms": 1769,
+        "bytes": 5495337,
+        "mib": 5.24,
+        "requests": 64
+      },
+      "firstLine": {
+        "ms": 7086,
+        "bytes": 7128728,
+        "mib": 6.8,
+        "requests": 114
+      }
+    },
+    {
+      "fcp": 36,
+      "loadingHidden": {
+        "ms": 532,
+        "bytes": 4242564,
+        "mib": 4.05,
+        "requests": 59
+      },
+      "bootPlus1200": {
+        "ms": 1736,
+        "bytes": 5495337,
+        "mib": 5.24,
+        "requests": 64
+      },
+      "firstLine": {
+        "ms": 7053,
+        "bytes": 6912386,
+        "mib": 6.59,
+        "requests": 114
+      }
+    }
+  ],
+  "desktop": {
+    "url": "http://127.0.0.1:4188/",
+    "errors": [],
+    "bundle": "index-B1LKTcyZ.js",
+    "opening": "来得好！\n　我正是王中之王，龙王。",
+    "wake": "你醒来了吗，创造师。",
+    "spawn": {
+      "x": 16.5,
+      "y": 1,
+      "z": 15.5,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "inventory": [
+      {
+        "item": 355,
+        "count": 1
+      }
+    ],
+    "walk": {
+      "x": 6.25,
+      "y": 5,
+      "z": 1.25,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "checkpoint": 14051,
+    "separateSave": true,
+    "clips": [
+      "cbnm_walk",
+      "cbnm_run",
+      "cbbm_jump_1",
+      "cbbm_jump_2",
+      "cbbm_jump_a_3",
+      "cbbm_id0",
+      "cbnm_atk1",
+      "cbbm_id0"
+    ],
+    "backend": "WebGPU",
+    "qaFlight": true
+  },
+  "frames": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 1,
+      "errors": [],
+      "bundle": "index-B1LKTcyZ.js",
+      "movement": {
+        "backend": "webgpu",
+        "drawsPerFrame": 20.67,
+        "sizes": [
+          "1440x900"
+        ],
+        "frames": 454,
+        "elapsedMs": 7566,
+        "fps": 60,
+        "wallP99": 18.6,
+        "wallOver25": 0,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "longTasks": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "errors": [],
+      "bundle": "index-B1LKTcyZ.js",
+      "movement": {
+        "backend": "webgpu",
+        "drawsPerFrame": 20.67,
+        "sizes": [
+          "2880x1800"
+        ],
+        "frames": 454,
+        "elapsedMs": 7566,
+        "fps": 60,
+        "wallP99": 18.3,
+        "wallOver25": 0,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "longTasks": []
+      }
+    }
+  ],
+  "skip": {
+    "base": "http://127.0.0.1:4188/",
+    "browser": "159.0.4402.55",
+    "errors": [],
+    "bundle": "index-B1LKTcyZ.js",
+    "initial": {
+      "film": true,
+      "tutorial": 14011,
+      "props": {
+        "records": 0,
+        "instances": 0,
+        "keys": 0,
+        "missing": 0,
+        "placed": 0
+      },
+      "ready": false,
+      "mode": "walk",
+      "current": 1,
+      "depth": 1,
+      "pending": false,
+      "text": ""
+    },
+    "waiting": {
+      "film": true,
+      "tutorial": 14011,
+      "props": {
+        "records": 143,
+        "instances": 141,
+        "keys": 0,
+        "missing": 0,
+        "placed": 0
+      },
+      "ready": false,
+      "mode": "walk",
+      "current": 1,
+      "depth": 1,
+      "pending": true,
+      "text": ""
+    },
+    "awake": {
+      "film": true,
+      "tutorial": 14011,
+      "props": {
+        "records": 143,
+        "instances": 143,
+        "keys": 16,
+        "missing": 0,
+        "placed": 0
+      },
+      "ready": true,
+      "mode": "walk",
+      "current": 14011,
+      "depth": 0,
+      "pending": false,
+      "text": ""
+    },
+    "ready": {
+      "film": false,
+      "tutorial": 14051,
+      "props": {
+        "records": 143,
+        "instances": 143,
+        "keys": 16,
+        "missing": 0,
+        "placed": 0
+      },
+      "ready": true,
+      "mode": "walk",
+      "depth": 0,
+      "pending": false,
+      "text": ""
+    },
+    "ok": true
+  },
+  "backend": [
+    {
+      "name": "WebGPU",
+      "objects": [
+        {
+          "name": "01-branch",
+          "owner": 221,
+          "dir": 2,
+          "key": "7,1,4",
+          "raw": 0,
+          "height": 0,
+          "damage": 0
+        },
+        {
+          "name": "02-tree",
+          "owner": 29,
+          "dir": 3,
+          "key": "9,2,2",
+          "raw": 0,
+          "height": 1,
+          "damage": 0
+        },
+        {
+          "name": "03-stump-resumed",
+          "owner": 30,
+          "dir": 3,
+          "key": "9,2,2",
+          "raw": 255,
+          "height": 0.5,
+          "damage": 0
+        },
+        {
+          "name": "04-harvested",
+          "wood": 3,
+          "sapling": 1
+        },
+        {
+          "name": "05-workbench",
+          "ids": [
+            4,
+            6,
+            7,
+            15,
+            25,
+            26
+          ]
+        },
+        {
+          "name": "06-shadow-branch",
+          "owner": 253,
+          "dir": 0,
+          "key": "6,2,5",
+          "raw": 0,
+          "height": 0,
+          "damage": 0
+        },
+        {
+          "name": "07-support",
+          "torch": 5,
+          "signs": 5
+        },
+        {
+          "name": "08-switch-save",
+          "dark": [
+            "6,2,5"
+          ]
+        },
+        {
+          "name": "09-floor-switch",
+          "dark": [
+            "6,3,6"
+          ]
+        }
+      ],
+      "access": [
+        {
+          "name": "01-closed",
+          "open": false,
+          "angle": 0,
+          "leaves": [
+            0
+          ],
+          "position": [
+            6.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            true,
+            true
+          ],
+          "raw": 255
+        },
+        {
+          "name": "02-open",
+          "open": true,
+          "angle": 1.3962633609771729,
+          "leaves": [
+            -1.3962633609771729
+          ],
+          "position": [
+            6.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            false,
+            false
+          ],
+          "raw": 255
+        },
+        {
+          "name": "03-return",
+          "open": false,
+          "angle": 0,
+          "leaves": [
+            0
+          ],
+          "position": [
+            5.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            true,
+            true
+          ],
+          "raw": 255
+        },
+        {
+          "name": "04-through",
+          "open": true,
+          "angle": 1.3962633609771729,
+          "leaves": [
+            -1.3962633609771729
+          ],
+          "position": [
+            9.313333333333345,
+            2,
+            9.25
+          ],
+          "cells": [
+            false,
+            false
+          ],
+          "raw": 255
+        },
+        {
+          "name": "ladder",
+          "up": {
+            "active": true,
+            "pos": [
+              4.5,
+              2.3400000000000007,
+              7.5
+            ],
+            "vertical": 2.4,
+            "clip": "cbnm_ladder_up"
+          },
+          "hold": {
+            "active": true,
+            "pos": [
+              4.5,
+              2.3400000000000007,
+              7.5
+            ],
+            "vertical": 0,
+            "clip": "cbnm_ladder_id"
+          },
+          "down": {
+            "active": true,
+            "pos": [
+              4.5,
+              1.9000000000000004,
+              7.5
+            ],
+            "vertical": -2.4,
+            "clip": "cbnm_ladder_down"
+          },
+          "top": {
+            "active": false,
+            "pos": [
+              4.5,
+              4,
+              6.5
+            ],
+            "vertical": 0,
+            "clip": "cbbm_id0"
+          }
+        },
+        {
+          "name": "no key",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 0,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "wrong key",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "blocked",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 1,
+          "pos": [
+            24.75,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "key used once",
+          "locked": false,
+          "open": false,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开门"
+        },
+        {
+          "name": "unlock persists",
+          "locked": false,
+          "open": false,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开门"
+        },
+        {
+          "name": "through",
+          "locked": false,
+          "open": true,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            25.726666666666702,
+            1,
+            18.5
+          ],
+          "prompt": ""
+        }
+      ],
+      "fallenTree": {
+        "base": "http://127.0.0.1:4188/",
+        "level": "stage02_01_startpoint",
+        "browser": "159.0.4402.55",
+        "raw": 16,
+        "id": 23,
+        "dir": 1,
+        "boxes": [
+          {
+            "minX": 2,
+            "maxX": 4,
+            "minY": 0,
+            "maxY": 2.700000047683716,
+            "minZ": 5.5,
+            "maxZ": 7
+          },
+          {
+            "minX": 2,
+            "maxX": 4,
+            "minY": 1.7000000476837158,
+            "maxY": 2.700000047683716,
+            "minZ": 3,
+            "maxZ": 6
+          }
+        ],
+        "hz": 60,
+        "gap": [
+          {
+            "minY": 1.7000000476837158,
+            "maxY": 2
+          }
+        ],
+        "mode": "walk",
+        "trials": [
+          {
+            "sprint": false,
+            "cross": 4.459999999999996,
+            "walkY": 0,
+            "air": 0,
+            "apex": 0.20000004768371582,
+            "stop": [
+              2.5,
+              0,
+              5.25
+            ],
+            "land": 2.700000047683716,
+            "grounded": true
+          },
+          {
+            "sprint": true,
+            "cross": 4.460000000000004,
+            "walkY": 0,
+            "air": 0,
+            "apex": 0.20000004768371582,
+            "stop": [
+              2.5,
+              0,
+              5.25
+            ],
+            "land": 2.700000047683716,
+            "grounded": true
+          }
+        ],
+        "eye": [
+          -1.75,
+          1.35,
+          4.5
+        ],
+        "sample": [
+          {
+            "x": 2.5,
+            "z": 3.5,
+            "lowest": 1.783309131401222
+          },
+          {
+            "x": 2.5,
+            "z": 4,
+            "lowest": 1.7838843987404187
+          },
+          {
+            "x": 2.5,
+            "z": 4.5,
+            "lowest": 1.7386664779434986
+          },
+          {
+            "x": 2.5,
+            "z": 5,
+            "lowest": 1.4834546899809384
+          },
+          {
+            "x": 2.5,
+            "z": 5.25,
+            "lowest": 1.1392903105871282
+          }
+        ],
+        "heroTop": 1.676138141764155,
+        "radius": 0.25,
+        "height": 1.5,
+        "backend": "WebGPU",
+        "errors": []
+      },
+      "isolatedRenderer": {
+        "models": 25,
+        "removals": 100,
+        "reappeared": 0,
+        "pendingRemoved": true,
+        "lights": 15,
+        "switchable": 11
+      }
+    },
+    {
+      "name": "WebGL2",
+      "objects": [
+        {
+          "name": "01-branch",
+          "owner": 221,
+          "dir": 2,
+          "key": "7,1,4",
+          "raw": 0,
+          "height": 0,
+          "damage": 0
+        },
+        {
+          "name": "02-tree",
+          "owner": 29,
+          "dir": 3,
+          "key": "9,2,2",
+          "raw": 0,
+          "height": 1,
+          "damage": 0
+        },
+        {
+          "name": "03-stump-resumed",
+          "owner": 30,
+          "dir": 3,
+          "key": "9,2,2",
+          "raw": 255,
+          "height": 0.5,
+          "damage": 0
+        },
+        {
+          "name": "04-harvested",
+          "wood": 3,
+          "sapling": 1
+        },
+        {
+          "name": "05-workbench",
+          "ids": [
+            4,
+            6,
+            7,
+            15,
+            25,
+            26
+          ]
+        },
+        {
+          "name": "06-shadow-branch",
+          "owner": 253,
+          "dir": 0,
+          "key": "6,2,5",
+          "raw": 0,
+          "height": 0,
+          "damage": 0
+        },
+        {
+          "name": "07-support",
+          "torch": 5,
+          "signs": 5
+        },
+        {
+          "name": "08-switch-save",
+          "dark": [
+            "6,2,5"
+          ]
+        },
+        {
+          "name": "09-floor-switch",
+          "dark": [
+            "6,3,6"
+          ]
+        }
+      ],
+      "access": [
+        {
+          "name": "01-closed",
+          "open": false,
+          "angle": 0,
+          "leaves": [
+            0
+          ],
+          "position": [
+            6.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            true,
+            true
+          ],
+          "raw": 255
+        },
+        {
+          "name": "02-open",
+          "open": true,
+          "angle": 1.3962633609771729,
+          "leaves": [
+            -1.3962633609771729
+          ],
+          "position": [
+            6.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            false,
+            false
+          ],
+          "raw": 255
+        },
+        {
+          "name": "03-return",
+          "open": false,
+          "angle": 0,
+          "leaves": [
+            0
+          ],
+          "position": [
+            5.5,
+            2,
+            9.25
+          ],
+          "cells": [
+            true,
+            true
+          ],
+          "raw": 255
+        },
+        {
+          "name": "04-through",
+          "open": true,
+          "angle": 1.3962633609771729,
+          "leaves": [
+            -1.3962633609771729
+          ],
+          "position": [
+            9.313333333333345,
+            2,
+            9.25
+          ],
+          "cells": [
+            false,
+            false
+          ],
+          "raw": 255
+        },
+        {
+          "name": "ladder",
+          "up": {
+            "active": true,
+            "pos": [
+              4.5,
+              2.3400000000000007,
+              7.5
+            ],
+            "vertical": 2.4,
+            "clip": "cbnm_ladder_up"
+          },
+          "hold": {
+            "active": true,
+            "pos": [
+              4.5,
+              2.3400000000000007,
+              7.5
+            ],
+            "vertical": 0,
+            "clip": "cbnm_ladder_id"
+          },
+          "down": {
+            "active": true,
+            "pos": [
+              4.5,
+              1.9000000000000004,
+              7.5
+            ],
+            "vertical": -2.4,
+            "clip": "cbnm_ladder_down"
+          },
+          "top": {
+            "active": false,
+            "pos": [
+              4.5,
+              4,
+              6.5
+            ],
+            "vertical": 0,
+            "clip": "cbbm_id0"
+          }
+        },
+        {
+          "name": "no key",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 0,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "wrong key",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "blocked",
+          "locked": true,
+          "open": false,
+          "key": 0,
+          "other": 1,
+          "pos": [
+            24.75,
+            1,
+            18.5
+          ],
+          "prompt": "E　开锁 · 钥匙 ×1"
+        },
+        {
+          "name": "key used once",
+          "locked": false,
+          "open": false,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开门"
+        },
+        {
+          "name": "unlock persists",
+          "locked": false,
+          "open": false,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            22.5,
+            1,
+            18.5
+          ],
+          "prompt": "E　开门"
+        },
+        {
+          "name": "through",
+          "locked": false,
+          "open": true,
+          "key": 1,
+          "other": 1,
+          "pos": [
+            25.800000000000036,
+            1,
+            18.5
+          ],
+          "prompt": ""
+        }
+      ],
+      "fallenTree": {
+        "base": "http://127.0.0.1:4188/",
+        "level": "stage02_01_startpoint",
+        "browser": "159.0.4402.55",
+        "raw": 16,
+        "id": 23,
+        "dir": 1,
+        "boxes": [
+          {
+            "minX": 2,
+            "maxX": 4,
+            "minY": 0,
+            "maxY": 2.700000047683716,
+            "minZ": 5.5,
+            "maxZ": 7
+          },
+          {
+            "minX": 2,
+            "maxX": 4,
+            "minY": 1.7000000476837158,
+            "maxY": 2.700000047683716,
+            "minZ": 3,
+            "maxZ": 6
+          }
+        ],
+        "hz": 60,
+        "gap": [
+          {
+            "minY": 1.7000000476837158,
+            "maxY": 2
+          }
+        ],
+        "mode": "walk",
+        "trials": [
+          {
+            "sprint": false,
+            "cross": 4.459999999999996,
+            "walkY": 0,
+            "air": 0,
+            "apex": 0.20000004768371582,
+            "stop": [
+              2.5,
+              0,
+              5.25
+            ],
+            "land": 2.700000047683716,
+            "grounded": true
+          },
+          {
+            "sprint": true,
+            "cross": 4.460000000000004,
+            "walkY": 0,
+            "air": 0,
+            "apex": 0.20000004768371582,
+            "stop": [
+              2.5,
+              0,
+              5.25
+            ],
+            "land": 2.700000047683716,
+            "grounded": true
+          }
+        ],
+        "eye": [
+          -1.75,
+          1.35,
+          4.5
+        ],
+        "sample": [
+          {
+            "x": 2.5,
+            "z": 3.5,
+            "lowest": 1.783309131401222
+          },
+          {
+            "x": 2.5,
+            "z": 4,
+            "lowest": 1.7838843987404187
+          },
+          {
+            "x": 2.5,
+            "z": 4.5,
+            "lowest": 1.7386664779434986
+          },
+          {
+            "x": 2.5,
+            "z": 5,
+            "lowest": 1.4834546899809384
+          },
+          {
+            "x": 2.5,
+            "z": 5.25,
+            "lowest": 1.1392903105871282
+          }
+        ],
+        "heroTop": 1.6762360667394174,
+        "radius": 0.25,
+        "height": 1.5,
+        "backend": "WebGL2",
+        "errors": []
+      },
+      "isolatedRenderer": {
+        "models": 25,
+        "removals": 100,
+        "reappeared": 0,
+        "pendingRemoved": true,
+        "lights": 15,
+        "switchable": 11
+      }
+    }
+  ],
+  "ladderSimulation": {
+    "anchors": 2120,
+    "stacks": 553,
+    "roundTrips": 371,
+    "lowerGround": 82,
+    "suspendedStart": 289,
+    "blockedTop": 145,
+    "noLanding": 37
+  },
+  "grips": [
+    {
+      "hero": "c001",
+      "clips": 24,
+      "frames": 109288,
+      "transitions": 83720,
+      "maxima": {
+        "palm": 0.04860813995904392,
+        "mesh": 0.07545826873973382,
+        "wrist": 0.13290703357189865,
+        "shield": 0.27549401399790235,
+        "back": 0.05634823098681074
+      }
+    },
+    {
+      "hero": "c002",
+      "clips": 24,
+      "frames": 109288,
+      "transitions": 83720,
+      "maxima": {
+        "palm": 0.04860813995904392,
+        "mesh": 0.07545826873973382,
+        "wrist": 0.13290703357189856,
+        "shield": 0.27549401399790235,
+        "back": 0.05634823098681074
+      }
+    }
+  ],
+  "stairs": {
+    "runs": 2918,
+    "passed": 2899,
+    "parallel": {
+      "seams": 1085,
+      "withOverhead": 11,
+      "tests": 17360,
+      "passed": 17238,
+      "stopped": 122
+    },
+    "unexpected": [],
+    "browser": [
+      {
+        "level": "stage02_03_accent02",
+        "id": 61,
+        "dir": 0,
+        "up": 0,
+        "down": 0
+      },
+      {
+        "level": "stage04_02_battle04",
+        "id": 61,
+        "dir": 1,
+        "up": 0,
+        "down": 0
+      },
+      {
+        "level": "stage04_02_battle04",
+        "id": 61,
+        "dir": 3,
+        "up": 0,
+        "down": 0
+      },
+      {
+        "level": "stage04_03_refugees02",
+        "id": 61,
+        "dir": 2,
+        "up": 0,
+        "down": 0
+      },
+      {
+        "level": "freecraft_ship",
+        "id": 207,
+        "dir": 0,
+        "up": 0,
+        "down": 0
+      },
+      {
+        "level": "stage01_01_tutorial01",
+        "id": 61,
+        "dir": 1,
+        "up": 0,
+        "down": 0
+      }
+    ],
+    "edgeReversals": [
+      {
+        "name": "grazing corner",
+        "flips": 0
+      },
+      {
+        "name": "soil rim",
+        "flips": 0
+      },
+      {
+        "name": "parallel",
+        "flips": 0
+      },
+      {
+        "name": "step out",
+        "flips": 0
+      },
+      {
+        "name": "tomb stairs",
+        "flips": 0
+      },
+      {
+        "name": "end of rim",
+        "flips": 0
+      },
+      {
+        "name": "slow at full block",
+        "flips": 0
+      }
+    ]
+  },
+  "islands": [
+    {
+      "stage": 1,
+      "passed": true,
+      "stampCount": 1
+    },
+    {
+      "stage": 2,
+      "passed": true,
+      "stampCount": 0
+    },
+    {
+      "stage": 3,
+      "passed": true,
+      "stampCount": 11
+    },
+    {
+      "stage": 4,
+      "passed": true,
+      "stampCount": 4
+    },
+    {
+      "stage": 5,
+      "passed": true,
+      "stampCount": 25
+    }
+  ],
+  "hardness": [
+    "01-fist",
+    "02-stick-rejected",
+    "03-mallet-no-drop",
+    "04-sledge-drop",
+    "05-bath-rejected",
+    "06-shovel",
+    "07-protected",
+    "08-reload",
+    "09-travel-ore"
+  ],
+  "counts": [
+    "01-shortage",
+    "02-bag-craft",
+    "03-torch",
+    "04-trade",
+    "05-inventory",
+    "06-target",
+    "07-desktop"
+  ],
+  "bedroom": {
+    "ok": true,
+    "match": {
+      "phases": [
+        "completed",
+        "completed",
+        "completed",
+        "ready"
+      ],
+      "door": {
+        "x": 8,
+        "y": 2,
+        "z": 9,
+        "dir": 1,
+        "width": 2,
+        "side": -1,
+        "progress": 7,
+        "ok": true,
+        "reason": "matched 铺干草的寝室 (row 5, score 100)",
+        "size": {
+          "x": 6,
+          "z": 6
+        },
+        "area": 27
+      },
+      "materials": [
+        2,
+        1
+      ],
+      "torches": 4,
+      "earth": 1,
+      "slot": null,
+      "slots": [
+        {
+          "item": 355,
+          "count": 1
+        },
+        {
+          "item": 1403,
+          "count": 1
+        },
+        {
+          "item": 1001,
+          "count": 1
+        },
+        {
+          "item": 438,
+          "count": 2
+        },
+        {
+          "item": 406,
+          "count": 4
+        },
+        {
+          "item": 701,
+          "count": 1
+        },
+        null,
+        {
+          "item": 13,
+          "count": 2
+        },
+        null
+      ]
+    },
+    "assets": [
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js",
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js",
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js",
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js",
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js",
+      "http://127.0.0.1:4188/assets/index-B1LKTcyZ.js"
+    ]
+  }
+}

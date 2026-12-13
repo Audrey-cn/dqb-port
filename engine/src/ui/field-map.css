@@ -1,0 +1,24 @@
+.journey.field-map[open] {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;
+  width:min(94vw,1060px);height:min(90dvh,780px);max-height:94dvh;overflow:hidden
+}
+.field-map::backdrop {background:#020e1d9e}
+.field-map header span {color:#ffe8ac;margin-left:auto;margin-right:1em;font-weight:600}
+.atlas-body {display:grid;grid-template-columns:minmax(0,1fr) clamp(205px,23vw,295px);gap:14px;min-height:0}
+.atlas-sheet {position:relative;overflow:hidden;border:2px solid #c8ac70;border-radius:8px;min-height:0}
+.atlas-sheet canvas {width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+.atlas-sheet canvas:active {cursor:grabbing}
+.atlas-sheet section {position:absolute;right:8px;bottom:8px}
+.journey.field-map .atlas-sheet button {background:#10253ddb;border:1px solid #d5c49e;min-width:40px;justify-content:center}
+.field-map aside {min-height:0;overflow:auto;padding:0 9px 9px 0}
+.field-map h3 {color:#ffdb82;font-size:20px;margin:.4em 0}
+.field-map aside section button {width:100%;justify-content:center}
+.field-map hr {border:0;border-top:1px solid #efd29f55;margin:1.3em 0}
+.field-map nav,.field-map footer {font-size:13px;line-height:1.6;color:#ffecc0}
+.field-map nav {margin-top:10px}
+.field-map nav p {margin:6px 0}
+@media(max-height:500px){
+  .journey.field-map[open]{gap:4px;height:94dvh}
+  .field-map header span,.field-map footer {font-size:11px}
+  .field-map aside h3 {font-size:16px}
+}

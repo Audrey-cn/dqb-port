@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-12",
+  "scope": "Desktop Edge, isolated browser profiles. Includes skipped dialogue. No full campaign run.",
+  "cold": {
+    "base": "http://127.0.0.1:4188/",
+    "engine": "159.0.4402.55",
+    "errors": [],
+    "loadingHidden": {
+      "ms": 718,
+      "bytes": 5711631,
+      "mib": 5.45,
+      "requests": 93
+    },
+    "fcp": 40,
+    "bootPlus1200": {
+      "ms": 1932,
+      "bytes": 6241059,
+      "mib": 5.95,
+      "requests": 111
+    },
+    "firstLine": {
+      "ms": 7261,
+      "bytes": 6243585,
+      "mib": 5.95,
+      "requests": 113
+    },
+    "bundle": "index-DU6f13aN.js"
+  },
+  "normal": {
+    "url": "http://127.0.0.1:4188/",
+    "errors": [],
+    "bundle": "index-DU6f13aN.js",
+    "spawn": {
+      "x": 16.5,
+      "y": 1,
+      "z": 15.5,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "inventory": [
+      {
+        "item": 355,
+        "count": 1
+      }
+    ],
+    "walk": {
+      "x": 9.3001,
+      "y": 4,
+      "z": 6.3001,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "checkpoint": 14051,
+    "separateSave": true,
+    "throneBeforeWake": true
+  },
+  "normalTravelWithTutorialSkip": {
+    "mobile": false,
+    "errors": [],
+    "quest": "1",
+    "phase": "quest-row active",
+    "recipes": 91,
+    "sceneCount": 3
+  },
+  "qaMixer": {
+    "backend": "WebGPU",
+    "clips": [
+      "cbbm_walk",
+      "cbbm_run",
+      "cbbm_jump_1",
+      "cbbm_jump_2",
+      "cbbm_jump_a_3",
+      "cbbm_id0",
+      "cbbm_atk1",
+      "cbbm_id0"
+    ],
+    "qaFlight": true
+  },
+  "audio": {
+    "opus": {
+      "errors": [],
+      "streams": [
+        "se_148.opus",
+        "bgm_0.opus",
+        "se_115.opus",
+        "se_345.opus",
+        "bgm_3.opus",
+        "se_172.opus",
+        "se_257.opus",
+        "se_342.opus",
+        "se_396.opus"
+      ],
+      "peakFrameRms": {
+        "title": 0.000735,
+        "opening": 0.057199,
+        "title-restored": 0.073682,
+        "resume": 0.005725,
+        "chapter-opening": 0.024144,
+        "field": 0.078997,
+        "walk": 0.023584,
+        "jump-land": 0.004272,
+        "interaction": 0.027021,
+        "jump": 0.054445
+      }
+    },
+    "forcedAAC": {
+      "errors": [],
+      "streams": [
+        "se_148.opus",
+        "bgm_0.m4a",
+        "se_115.m4a",
+        "se_345.m4a",
+        "bgm_3.m4a",
+        "se_172.m4a",
+        "se_257.m4a",
+        "se_342.m4a",
+        "se_396.m4a"
+      ],
+      "peakFrameRms": {
+        "title": 0.001023,
+        "opening": 0.063061,
+        "title-restored": 0.029908,
+        "resume": 0.004434,
+        "chapter-opening": 0.0475,
+        "field": 0.078113,
+        "walk": 0.012328,
+        "jump-land": 0.016108,
+        "interaction": 0.026986,
+        "jump": 0.052769
+      }
+    }
+  },
+  "assistedBuild": {
+    "scope": "K skips tutorial, QA for positioning and aim",
+    "errors": [],
+    "startingEarth": 0,
+    "startingItems": [
+      {
+        "item": 355,
+        "count": 1
+      },
+      {
+        "item": 1403,
+        "count": 1
+      }
+    ],
+    "quests": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "phases": [
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "room": {
+      "x": 8,
+      "y": 2,
+      "z": 9,
+      "dir": 1,
+      "width": 2,
+      "side": -1,
+      "progress": 7,
+      "ok": true,
+      "reason": "matched 铺干草的寝室 (row 5, score 100)",
+      "size": {
+        "x": 6,
+        "z": 6
+      },
+      "area": 27
+    }
+  },
+  "assistedCombat": {
+    "scope": "Primed quest state and gear, automatic targeting",
+    "primed": true,
+    "errors": [],
+    "ready": [
+      36,
+      37,
+      38,
+      186,
+      191,
+      199,
+      200,
+      201,
+      203,
+      70,
+      72,
+      74,
+      75,
+      164,
+      165,
+      166,
+      65,
+      82,
+      86,
+      90,
+      97,
+      103,
+      134,
+      138,
+      141,
+      173,
+      174,
+      175,
+      176,
+      112,
+      115,
+      126,
+      127,
+      125
+    ]
+  }
+}

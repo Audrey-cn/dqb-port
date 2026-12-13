@@ -1,0 +1,14 @@
+# 环境版本（2026-12-13）
+os=macOS 27.2.1 (Build 26B131), arm64
+node=v26.12.1
+npm=11.20.0
+edge=159.0.4402.55
+playwright=1.59.1 (DQB_PLAYWRIGHT=/tmp/dqb-cold/package.json)
+python=3.14.7 (project .venv)
+unitypy=1.25.4
+ghidra=12.2 (bundled decompiler)
+jdk=.tools/jdk
+dotnet=.tools/dotnet
+ffmpeg=imageio-ffmpeg bundled
+git_head=c78fefb6b213b66807ee909a3707c42feb6224c8
+preview=http://127.0.0.1:4188/ (background vite preview)

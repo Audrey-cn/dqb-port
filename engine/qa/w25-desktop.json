@@ -1,0 +1,555 @@
+{
+  "scope": "Local desktop Web integration. A complete unassisted playthrough has not been observed.",
+  "build": {
+    "bundle": "index-9Zn6Skn2.js",
+    "sha256": "8fa0ccbab19d471529df6ccf6599da5d7000dd29383b9af1c3c99467e8bd2814",
+    "manifestSha256": "a61c1026b2500fea890f64e1ed977ece279436fdc9655963d1cc0ed7586ab632",
+    "entries": 3253,
+    "bytes": 357160453,
+    "browser": "159.0.4402.55",
+    "backend": "WebGPU"
+  },
+  "cold": {
+    "fcpMs": 72,
+    "bootPlus1200": {
+      "ms": 2421,
+      "bytes": 5918111,
+      "mib": 5.64,
+      "requests": 114
+    },
+    "firstLine": {
+      "ms": 8323,
+      "bytes": 7551502,
+      "mib": 7.2,
+      "requests": 164
+    }
+  },
+  "normal": {
+    "newGame": "walk",
+    "randomSeed": 3282244890,
+    "checkpoint": 14051,
+    "separateSave": true
+  },
+  "chapterStarts": {
+    "seed": 12345,
+    "webglRequestedAndMatched": true,
+    "rows": [
+      {
+        "chapter": 1,
+        "level": "stage01_01_tutorial01",
+        "sites": 48,
+        "markers": 3397,
+        "fingerprint": 3262681977,
+        "reload": true
+      },
+      {
+        "chapter": 2,
+        "level": "stage02_01_startpoint",
+        "sites": 68,
+        "markers": 4579,
+        "fingerprint": 3699416528,
+        "reload": true
+      },
+      {
+        "chapter": 3,
+        "level": "stage03_01_startpoint",
+        "sites": 88,
+        "markers": 2137,
+        "fingerprint": 3395546709,
+        "reload": true
+      },
+      {
+        "chapter": 4,
+        "level": "stage04_01_startpoint",
+        "sites": 63,
+        "markers": 3880,
+        "fingerprint": 1226218904,
+        "reload": true
+      },
+      {
+        "chapter": 5,
+        "level": "freecraft_02_house",
+        "sites": 99,
+        "markers": 1850,
+        "fingerprint": 20920383,
+        "reload": true
+      }
+    ]
+  },
+  "continuous": {
+    "qaAim": true,
+    "filmSkip": true,
+    "trainingSkipped": false,
+    "positionOrProgressInjected": false,
+    "scenes": [
+      1,
+      14011,
+      14051,
+      14065,
+      14072,
+      14078,
+      14082,
+      14095,
+      14113,
+      14117,
+      14125,
+      14143,
+      14160,
+      14165,
+      14168,
+      14201
+    ],
+    "excavated": 5,
+    "distanceToFlag": 81.60333333333037,
+    "frameSample": {
+      "frames": 1100,
+      "fps": 60.2,
+      "p50ms": 16.7,
+      "p95ms": 17.5,
+      "p99ms": 17.8,
+      "maxMs": 36.6,
+      "over50ms": 0,
+      "maxima": {
+        "chunks": 98,
+        "models": 829,
+        "heapMiB": 116
+      }
+    },
+    "arrivalPages": 3,
+    "offerPages": 12,
+    "soil": [
+      3,
+      8,
+      3
+    ],
+    "wallProgress": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "savedCells": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "deliveredOnThisRoute": [
+      1
+    ],
+    "next": {
+      "id": 2,
+      "name": "请照亮这个房间！",
+      "phase": "available"
+    }
+  },
+  "simulation": {
+    "assumes": "Reachable sites, synthetic rooms, successful builds, rescues, surveys and combat.",
+    "coverage": [
+      {
+        "chapter": 1,
+        "last": 204,
+        "passed": 44,
+        "total": 44,
+        "crafts": 178,
+        "waves": 8,
+        "planCells": 263,
+        "doses": 0
+      },
+      {
+        "chapter": 2,
+        "last": 53,
+        "passed": 38,
+        "total": 38,
+        "crafts": 120,
+        "waves": 7,
+        "planCells": 250,
+        "doses": 17
+      },
+      {
+        "chapter": 3,
+        "last": 177,
+        "passed": 43,
+        "total": 43,
+        "crafts": 156,
+        "waves": 11,
+        "planCells": 99,
+        "doses": 0
+      },
+      {
+        "chapter": 4,
+        "last": 125,
+        "passed": 21,
+        "total": 21,
+        "crafts": 131,
+        "waves": 4,
+        "planCells": 231,
+        "doses": 0
+      }
+    ]
+  },
+  "eventAudit": {
+    "quests": 146,
+    "entries": 402,
+    "lines": 3228,
+    "questions": 77,
+    "trades": 15,
+    "waits": 618,
+    "grants": 8,
+    "designs": 14,
+    "anchors": 843,
+    "rotations": 56,
+    "rescues": 12,
+    "cures": 9,
+    "doses": 17,
+    "empty": 1
+  },
+  "controlled": {
+    "description": "Separate fixtures use prerequisite, gear, stock, or position presets. Terminal quests are primed.",
+    "scenes": [
+      {
+        "id": 1,
+        "label": "ch1-throne"
+      },
+      {
+        "id": 14011,
+        "label": "ch1-tomb"
+      },
+      {
+        "id": 14201,
+        "label": "ch1-start"
+      },
+      {
+        "id": 12450,
+        "label": "ch1-farewell"
+      },
+      {
+        "id": 1,
+        "label": "ch1-result"
+      },
+      {
+        "id": 22,
+        "label": "ch2-start"
+      },
+      {
+        "id": 1862,
+        "label": "ch2-farewell"
+      },
+      {
+        "id": 6,
+        "label": "ch2-result"
+      },
+      {
+        "id": 22,
+        "label": "ch3-start"
+      },
+      {
+        "id": 151,
+        "label": "ch3-farewell"
+      },
+      {
+        "id": 11,
+        "label": "ch3-result"
+      },
+      {
+        "id": 3540,
+        "label": "ch4-start"
+      },
+      {
+        "id": 2220,
+        "label": "ch4-ending-2220"
+      },
+      {
+        "id": 2900,
+        "label": "ch4-ending-2900"
+      },
+      {
+        "id": 2930,
+        "label": "ch4-ending-2930"
+      },
+      {
+        "id": null,
+        "label": "ch4-credits"
+      },
+      {
+        "id": 16,
+        "label": "ch4-result"
+      },
+      {
+        "id": 50,
+        "label": "ch5-start"
+      }
+    ],
+    "unlockedRecipes": [
+      0,
+      335,
+      407,
+      477,
+      527
+    ],
+    "freeBuild": "freecraft_02_house",
+    "warp": [
+      {
+        "label": "locked",
+        "site": 599,
+        "count": 1
+      },
+      {
+        "label": "cancel",
+        "site": 599,
+        "count": 1
+      },
+      {
+        "label": "arrival",
+        "site": 606,
+        "count": 1
+      },
+      {
+        "label": "reload",
+        "site": 606,
+        "count": 1
+      },
+      {
+        "label": "return",
+        "site": 600,
+        "count": 1
+      },
+      {
+        "label": "repeat",
+        "site": 606,
+        "count": 1
+      },
+      {
+        "label": "won",
+        "site": 606,
+        "count": 1
+      }
+    ],
+    "arrivalLines": [
+      2051,
+      2052,
+      2054,
+      2056
+    ],
+    "bosses": [
+      {
+        "quest": 203,
+        "ids": [
+          80
+        ],
+        "seconds": 46,
+        "gear": [
+          304,
+          363,
+          339
+        ]
+      },
+      {
+        "quest": 65,
+        "ids": [
+          90
+        ],
+        "seconds": 49,
+        "gear": [
+          303,
+          351,
+          341
+        ]
+      },
+      {
+        "quest": 176,
+        "ids": [
+          100,
+          101,
+          104,
+          103,
+          102,
+          105
+        ],
+        "seconds": 16,
+        "gear": [
+          305,
+          365,
+          340
+        ]
+      },
+      {
+        "quest": 125,
+        "ids": [
+          115,
+          120
+        ],
+        "seconds": 32,
+        "gear": [
+          307,
+          366,
+          342
+        ]
+      }
+    ],
+    "acceleratedWaves": [
+      36,
+      37,
+      38,
+      186,
+      191,
+      199,
+      200,
+      201,
+      70,
+      72,
+      74,
+      75,
+      164,
+      165,
+      166,
+      82,
+      86,
+      90,
+      97,
+      103,
+      134,
+      138,
+      141,
+      173,
+      174,
+      175,
+      112,
+      115,
+      126,
+      127
+    ],
+    "hospital": {
+      "phase": "completed",
+      "hp": 24,
+      "day": 1,
+      "kills": 3,
+      "active": false,
+      "actors": []
+    },
+    "questExamples": [
+      "169-n",
+      "169-yes",
+      "169-end",
+      "6-trade",
+      "10-plan",
+      "10-built",
+      "11-rescued",
+      "26-me",
+      "47-treated",
+      "112-healed"
+    ],
+    "trade": [
+      [
+        "ready",
+        6
+      ],
+      [
+        "ready",
+        6
+      ],
+      [
+        "completed",
+        4
+      ]
+    ],
+    "activities": [
+      "face 215",
+      "opened twice",
+      "face 215",
+      "reloaded",
+      "marked",
+      "arrived",
+      "returned",
+      "face 210",
+      "stored",
+      "face 210",
+      "withdrawn",
+      "face 98",
+      "rest",
+      "ate"
+    ],
+    "tillage": {
+      "x": 1122,
+      "y": 6,
+      "z": 850,
+      "original": 3,
+      "slot": 2,
+      "reload": true
+    },
+    "fishing": [
+      {
+        "pool": 11,
+        "item": 547
+      },
+      {
+        "pool": 10,
+        "item": 438
+      }
+    ],
+    "migration": [
+      {
+        "seed": 12345,
+        "stock": [
+          8,
+          17
+        ],
+        "warehouse": 9,
+        "originalsIntact": true
+      },
+      {
+        "seed": 12345,
+        "stock": [
+          8,
+          17
+        ],
+        "warehouse": 9,
+        "originalsIntact": true
+      }
+    ],
+    "rescue": [
+      {
+        "label": "town",
+        "marker": null,
+        "quest": "active"
+      },
+      {
+        "label": "marked",
+        "marker": 12,
+        "quest": "active"
+      },
+      {
+        "label": "restored",
+        "marker": 12,
+        "quest": "active"
+      },
+      {
+        "label": "removed",
+        "marker": null,
+        "quest": "active"
+      },
+      {
+        "label": "T-mark-only",
+        "marker": 12,
+        "quest": "active"
+      },
+      {
+        "label": "arrived",
+        "marker": null,
+        "quest": "active"
+      },
+      {
+        "label": "found",
+        "marker": null,
+        "quest": "active"
+      },
+      {
+        "label": "escorted",
+        "marker": null,
+        "quest": "ready"
+      }
+    ]
+  }
+}
