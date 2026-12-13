@@ -1,8 +1,8 @@
-- updated: 2026-12-13 20:36:00
-- stage: Stage 2 止损 → Stage 3 章二/三/四仿真
-- state: BLOCKED
-- active_job: Stage 2 clean L1 未达成；2 次 Playwright 已用完
-- retry_count: 2
-- last_truth: 255=part mask bug 已修；门 69 可站；但 gotoStation 仍 no path（seen 590）
-- blocker: 草屋到石工作台的 4 邻路线无路径（站台平台/台阶可达性待离线证明）
-- next: Stage 3 离线章二/三/四仿真与跨章存档；不再盲跑 Playwright
+- updated: 2026-12-13 20:44:00
+- stage: Stage 3 完成 → Stage 4 安卓 K90 横屏验证
+- state: RUNNING
+- active_job: Stage 3 checkpoint commit; ADB reverse 4188
+- retry_count: 0
+- last_truth: 103 文件 / 918 项通过; Ch2 38/38, Ch3 43/43, Ch4 21/21; campaign test 4/4
+- blocker: Stage 2 clean L1 仍未达成（站台路线 no path）；不得盲跑 Playwright
+- next: Stage 4 ADB 设备检查/K90 横屏截图；若未连接则登记阻塞
