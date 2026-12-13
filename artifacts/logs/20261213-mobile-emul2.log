@@ -1,0 +1,177 @@
+{
+  "at": "2026-12-13T14:20:38.325Z",
+  "base": "http://127.0.0.1:4188/",
+  "viewport": {
+    "width": 2400,
+    "height": 1080
+  },
+  "steps": [
+    {
+      "name": "game-loaded"
+    },
+    {
+      "name": "joystick",
+      "hint": "洞穴教学　点击跳过"
+    },
+    {
+      "name": "touch-dig",
+      "visible": true
+    },
+    {
+      "name": "touch-attack",
+      "visible": true
+    },
+    {
+      "name": "touch-place",
+      "visible": true
+    },
+    {
+      "name": "touch-interact",
+      "visible": true
+    },
+    {
+      "name": "panel-制作",
+      "open": true
+    },
+    {
+      "name": "panel-委托",
+      "open": true
+    },
+    {
+      "name": "panel-旅行",
+      "open": true
+    },
+    {
+      "name": "inventory",
+      "open": true
+    }
+  ],
+  "boxes": {
+    "chapter": {
+      "left": 8,
+      "top": 8,
+      "right": 153.78125,
+      "bottom": 32.890625,
+      "width": 145.78125,
+      "height": 24.890625
+    },
+    "quest": {
+      "left": 8,
+      "top": 44,
+      "right": 154,
+      "bottom": 70.890625,
+      "width": 146,
+      "height": 26.890625
+    },
+    "hp": {
+      "left": 10,
+      "top": 66,
+      "right": 216,
+      "bottom": 998,
+      "width": 206,
+      "height": 932
+    },
+    "hud": {
+      "left": 1856,
+      "top": 10,
+      "right": 2390,
+      "bottom": 50,
+      "width": 534,
+      "height": 40
+    },
+    "jump": {
+      "left": 2306,
+      "top": 982,
+      "right": 2380,
+      "bottom": 1056,
+      "width": 74,
+      "height": 74
+    },
+    "mode": {
+      "left": 2306,
+      "top": 928,
+      "right": 2380,
+      "bottom": 968,
+      "width": 74,
+      "height": 40
+    },
+    "expand": {
+      "left": 9,
+      "top": 102,
+      "right": 75,
+      "bottom": 136,
+      "width": 66,
+      "height": 34
+    },
+    "stick": {
+      "left": 18,
+      "top": 928,
+      "right": 152,
+      "bottom": 1062,
+      "width": 134,
+      "height": 134
+    },
+    "hotbar": {
+      "left": 876.0999755859375,
+      "top": 956.4979858398438,
+      "right": 1523.89990234375,
+      "bottom": 1062,
+      "width": 647.7999267578125,
+      "height": 105.50201416015625
+    },
+    "debug": false
+  },
+  "checks": {
+    "jump-mode": true,
+    "jump-expand": true,
+    "mode-expand": true,
+    "hud-chapter": true,
+    "hud-quest": true,
+    "hp-jump": true,
+    "debugHidden": true
+  },
+  "audio": {
+    "ready": true,
+    "codec": "opus",
+    "unlocked": true
+  },
+  "perf": {
+    "samples": [
+      {
+        "at": 10.962400000095368,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 64893349
+      },
+      {
+        "at": 40.97090000009537,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 45341411
+      },
+      {
+        "at": 70.9727000002861,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 45125263
+      },
+      {
+        "at": 100.975,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 46683627
+      },
+      {
+        "at": 130.97980000019072,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 46387315
+      },
+      {
+        "at": 160.98280000019074,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 45349883
+      },
+      {
+        "at": 190.99009999990463,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 51  tris 78206 | chunks 98 loaded / 73 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 45177207
+      }
+    ]
+  }
+}

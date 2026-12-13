@@ -1171,9 +1171,9 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
   .touch-btn.action {width:46px;height:46px;bottom:max(108px,calc(env(safe-area-inset-bottom) + 94px))}
   .touch-btn.action.attack,.touch-btn.action.dig {bottom:max(161px,calc(env(safe-area-inset-bottom) + 147px))}
   .touch-btn.action.dig,.touch-btn.action.interact {right:max(66px,calc(env(safe-area-inset-right) + 54px))}
-  .touch-btn.action.attack,.touch-btn.action.place,.touch-btn.jump {right:max(12px,env(safe-area-inset-right))}
-  .touch-btn.jump {width:56px;height:56px;bottom:max(16px,env(safe-area-inset-bottom))}
-  .touch-btn.mode {width:48px;right:max(72px,calc(env(safe-area-inset-right) + 60px));height:40px;bottom:max(24px,env(safe-area-inset-bottom));font-size:11px}
+  .touch-btn.action.attack,.touch-btn.action.place {right:max(12px,env(safe-area-inset-right))}
+  .touch-btn.jump {right:max(84px,calc(env(safe-area-inset-right) + 64px));width:56px;height:56px;bottom:max(16px,env(safe-area-inset-bottom))}
+  .touch-btn.mode {width:48px;right:max(152px,calc(env(safe-area-inset-right) + 132px));height:40px;bottom:max(24px,env(safe-area-inset-bottom));font-size:11px}
   body.layout-ui :is(.craft-panel,.quest-panel) {top:3dvh;width:min(96vw,820px);max-height:94dvh}
   body.layout-ui .craft-header {padding:0 14px;min-height:40px}
   .craft-controls {padding:5px 14px}

@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-13T14:29:55.007Z",
+  "base": "http://127.0.0.1:4188/",
+  "viewport": {
+    "width": 960,
+    "height": 432,
+    "dpr": 2.5
+  },
+  "steps": [
+    {
+      "name": "game-loaded"
+    },
+    {
+      "name": "joystick",
+      "hint": "洞穴教学　点击跳过"
+    },
+    {
+      "name": "touch-dig",
+      "visible": true
+    },
+    {
+      "name": "touch-attack",
+      "visible": true
+    },
+    {
+      "name": "touch-place",
+      "visible": true
+    },
+    {
+      "name": "touch-interact",
+      "visible": true
+    },
+    {
+      "name": "panel-制作",
+      "open": true
+    },
+    {
+      "name": "panel-委托",
+      "open": true
+    },
+    {
+      "name": "panel-旅行",
+      "open": true
+    },
+    {
+      "name": "inventory",
+      "open": true
+    }
+  ],
+  "boxes": {
+    "chapter": {
+      "left": 8,
+      "top": 5,
+      "right": 125.984375,
+      "bottom": 25.84375,
+      "width": 117.984375,
+      "height": 20.84375
+    },
+    "quest": {
+      "left": 8,
+      "top": 31,
+      "right": 136,
+      "bottom": 55.1875,
+      "width": 128,
+      "height": 24.1875
+    },
+    "hp": {
+      "left": 9,
+      "top": 61,
+      "right": 117,
+      "bottom": 97,
+      "width": 108,
+      "height": 36
+    },
+    "hud": {
+      "left": 465,
+      "top": 5,
+      "right": 952,
+      "bottom": 40,
+      "width": 487,
+      "height": 35
+    },
+    "jump": {
+      "left": 820,
+      "top": 360,
+      "right": 876,
+      "bottom": 416,
+      "width": 56,
+      "height": 56
+    },
+    "mode": {
+      "left": 760,
+      "top": 368,
+      "right": 808,
+      "bottom": 408,
+      "width": 48,
+      "height": 40
+    },
+    "expand": {
+      "left": 9,
+      "top": 102,
+      "right": 75,
+      "bottom": 136,
+      "width": 66,
+      "height": 34
+    },
+    "stick": {
+      "left": 10,
+      "top": 299,
+      "right": 131,
+      "bottom": 420,
+      "width": 121,
+      "height": 121
+    },
+    "hotbar": {
+      "left": 230,
+      "top": 357,
+      "right": 730,
+      "bottom": 425,
+      "width": 500,
+      "height": 68
+    },
+    "debug": false
+  },
+  "checks": {
+    "jump-mode": true,
+    "jump-expand": true,
+    "mode-expand": true,
+    "hud-chapter": true,
+    "hud-quest": true,
+    "hp-jump": true,
+    "debugHidden": true
+  },
+  "audio": {
+    "ready": true,
+    "codec": "opus",
+    "unlocked": true
+  },
+  "perf": {},
+  "joystick": {
+    "before": {
+      "x": 1223.5,
+      "y": 2,
+      "z": 853.5
+    },
+    "after": {
+      "x": 1221.5195245650584,
+      "y": 3,
+      "z": 852.2287880144977
+    },
+    "moved": true
+  }
+}
