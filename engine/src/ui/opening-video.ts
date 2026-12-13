@@ -15,7 +15,7 @@
  * gameplay flag.
  */
 
-import { touchUi } from './touch-mode';
+import { pressHint } from './hints';
 
 export interface OpeningSeenStore {
   openingSeen(videoId: string): boolean;
@@ -83,7 +83,7 @@ export function maybeShowOpeningVideo(options: OpeningVideoOptions): OpeningVide
 
   const note = document.createElement('div');
   note.className = 'opening-video-note';
-  note.textContent = touchUi() ? '点击跳过' : '按 Esc 跳过';
+  note.textContent = pressHint('skip');
 
   root.append(video, top, play, note);
 

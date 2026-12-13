@@ -1,8 +1,8 @@
-- updated: 2026-12-14 02:30:00
-- stage: v1.0 准毕业候选总门禁完成（Step 1–4）
-- state: READY_FOR_REVIEW
-- active_job: none
-- retry_count: 1（#10 L1，已止损）
-- last_truth: check PASS；110 文件/937 测试 PASS；build 723.51kB+901.40kB 零告警；guard PASS；5/5 世界 PASS；mobile real-dig/place/attack true
-- blocker: #10 自然草 1/3（1094/1093,886 运行时不可达）；四章连续自然通关/真机未验
-- next: 等用户裁决是否继续 #10 或先查 886 锚点不可达；不 push
+- updated: 2026-12-14 06:44:00
+- stage: v1.5 Stage 1 完成（横屏非阻断 + 三态输入 + 全 Xbox 手柄）
+- state: RUNNING
+- active_job: Stage 2 扇形触控/自定义键位
+- retry_count: 0
+- last_truth: check PASS；112 文件/952 测试 PASS；build index-Du-r2UQ0.js；QA v1.5-stage1 全 12 项 PASS
+- blocker: none
+- next: Stage 2 触控扇形 + 布局编辑器 + Playwright 852x393/915x412 验证

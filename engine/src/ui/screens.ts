@@ -16,7 +16,7 @@ import { createMapTimeScreen } from './uilab/screens/map-time.js';
 import type { ScreenHandle } from './uilab/screens/inventory';
 import type { MapTimeScreenHandle } from './uilab/screens/map-time';
 import type { InventoryScreenData, MapTimeView } from './uilab/data';
-import { actionLabel } from './touch-mode';
+import { hint } from './hints';
 
 export type ActiveScreen = 'inventory' | 'map-time';
 
@@ -147,7 +147,7 @@ export class UiScreens {
           hint: data.actions.place.enabled?'在当前目标处放置':'请先对准目标并选中可放置的物品',
           onClick: () => this.onInventoryAction?.('place'),
         },
-        close: { label: actionLabel('关闭', 'Esc'), enabled: true, hint: '返回游戏', onClick: close },
+        close: { label: hint('cancel'), enabled: true, hint: '返回游戏', onClick: close },
       },
     });
     this.host.querySelectorAll<HTMLElement>('.lab-inv-cell').forEach((cell,index) => {

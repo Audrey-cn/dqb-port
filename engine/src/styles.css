@@ -62,7 +62,9 @@ body {
 .hint {
   position: fixed;
   left: 50%;
-  bottom: max(10px, env(safe-area-inset-bottom));
+  /* v1.5: sits above the 9-slot hotbar and its selected-item name; the old
+   * 10px offset used to cut through the item label on desktop. */
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px);
   transform: translateX(-50%);
   max-width: min(92vw, 900px);
   padding: 6px 10px;
@@ -73,7 +75,10 @@ body {
   text-align: center;
   pointer-events: none;
   user-select: none;
+  z-index: 4;
 }
+/* Touch has its own on-screen hints; keyboard debug text never shows there. */
+body[data-input-mode="touch"] .hint { display: none; }
 
 .loading {
   position: fixed;
@@ -1034,18 +1039,37 @@ body.layout-ui .dialogue-box {
   pointer-events: none;
 }
 
-/* The rotation guard is the only surface for a portrait viewport. */
+/* v1.5: non-blocking landscape guidance strip. It never covers the game, and
+ * portrait is no longer a hard lock. Hidden on desktop/fine pointer via JS. */
 .rotate-notice {
-  border:0;color:#f9edc6;background:none;text-align:center;
-  font:16px/1.5 system-ui,sans-serif;
+  position: fixed;
+  left: 50%;
+  top: max(8px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(94vw, 560px);
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid #fae9ba66;
+  background: #0d2034f2;
+  color: #f9edc6;
+  font: 12px/1.35 system-ui, sans-serif;
+  box-shadow: 0 4px 14px #050d18a8;
 }
-.rotate-notice::backdrop {background:#101e32}
-.rotate-notice span {font-size:60px;display:block}
-.rotate-notice strong {font-size:22px}
-.rotate-notice p {color:#ccdcec}
-@media (orientation:portrait) {
-  body > :not(.rotate-notice) {visibility:hidden !important;pointer-events:none !important}
+.rotate-notice[hidden] { display: none; }
+.rotate-notice span { font-size: 20px; line-height: 1; }
+.rotate-notice strong { font-size: 14px; white-space: nowrap; }
+.rotate-notice p { margin: 0; color: #ccdcec; flex: 1 1 auto; min-width: 0; }
+.rotate-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.rotate-actions button {
+  border: 1px solid #fae9ba; border-radius: 8px;
+  background: #183e61; color: #fff3c2;
+  font: 600 12px system-ui, sans-serif; padding: 6px 10px; cursor: pointer;
 }
+.rotate-actions .secondary { background: #12284080; color: #dfe9f2; border-color: #6f8aa6; }
 
 /* Desktop title and travel screens. The local title sheet has a separate
    copyright strip at its upper left. */

@@ -31,10 +31,12 @@ export class TouchControls implements TouchActionSource {
 
   private jumpCount = 0;
   private toggleCount = 0;
+  private activity = 0;
   private readonly actionCounts: TouchActionCounters = { dig: 0, place: 0, attack: 0, interact: 0 };
 
   private readonly onStickDown = (event: PointerEvent): void => {
     event.preventDefault();
+    this.activity = Math.min(this.activity + 1, 8);
     if (this.activePointer !== null) return;
     this.activePointer = event.pointerId;
     const rect = this.stick.getBoundingClientRect();
@@ -64,11 +66,13 @@ export class TouchControls implements TouchActionSource {
 
   private readonly onJumpDown = (event: PointerEvent): void => {
     event.preventDefault();
+    this.activity = Math.min(this.activity + 1, 8);
     this.jumpCount++;
   };
 
   private readonly onModeDown = (event: PointerEvent): void => {
     event.preventDefault();
+    this.activity = Math.min(this.activity + 1, 8);
     this.toggleCount++;
   };
 
@@ -77,6 +81,7 @@ export class TouchControls implements TouchActionSource {
     return (event: PointerEvent): void => {
       event.preventDefault();
       event.stopPropagation();
+      this.activity = Math.min(this.activity + 1, 8);
       // A hybrid device may still hold the mouse pointer lock while the user
       // taps a HUD button; release it so the tap is not routed to look input.
       if (document.pointerLockElement !== null) document.exitPointerLock?.();
@@ -159,6 +164,13 @@ export class TouchControls implements TouchActionSource {
   consumeJump(): boolean {
     if (this.jumpCount === 0) return false;
     this.jumpCount--;
+    return true;
+  }
+
+  /** Consumes accumulated touch activity (input-mode switching). */
+  takeActivity(): boolean {
+    if (this.activity === 0) return false;
+    this.activity = 0;
     return true;
   }
 

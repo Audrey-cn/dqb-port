@@ -70,7 +70,9 @@ import type { CraftOptions, RecipeBook, RecipeDefinition } from './recipes';
 import { craftStatus, targetStock } from '../ui/item-counts';
 import { PoisonStatus, DEFAULT_POISON_ROW, isPoisonBlock } from './status-aliment';
 import { HOLY_WATER_CONVERT_INDEX, holyWaterTarget, holyWaterTopExposed, type HolyWaterRow } from './holy-water';
-import { actionLabel, touchUi } from '../ui/touch-mode';
+import { hint as H, hintLabel as HL, hintBadge as HB, pressHint, type ActionId } from '../ui/hints';
+import { activateFocused, focusStep } from '../ui/focus-nav';
+import { touchUi } from '../ui/touch-mode';
 import { detectDoorRoom, resolveDoorSeed, roomLabel, type DoorRoomResult, type DoorSeed, type RoomFootprint, type VoxelSource } from './room-detector';
 import type { RoomPartTable } from './room-parts';
 import type { RoomTable } from './rooms';
@@ -868,7 +870,7 @@ export class PlaySession {
       }
     } catch (error) {
       console.warn('[boss] stage failed',error);
-      if (this.boss===boss) this.clearBattle('首领未能登场，请移至开阔处按 T 重试');
+      if (this.boss===boss) this.clearBattle('首领未能登场，请移至开阔处后重试（'+H('journey')+'）');
     }
   }
 
@@ -891,15 +893,15 @@ export class PlaySession {
       }
     }
     const keys=this.options.input.keyboard;
+    const input=this.options.input;
     if (!this.tutorial && keys.takeEdge('KeyH')) this.recoverHealth(this.inventory.count(2)?2:1);
     const skill=this.battling||(!this.tutorial&&(this.options.chapter!==1||this.questPhases.get(26)==='completed'));
-    const pointer=this.options.input.pointer;
-    const released=pointer.takeRelease();
-    if (skill && !this.bossLoading && (keys.isDown('KeyY') || keys.takeEdge('KeyY'))) {
+    const released=input.takeAttackRelease();
+    if (skill && !this.bossLoading && (keys.isDown('KeyY') || keys.takeEdge('KeyY') || input.takePad('weapon'))) {
       this.holdingCharge=false;
       this.battleAction(dt);
     } else if(skill&&this.holdingCharge&&!this.bossLoading){
-      if(pointer.attacking)this.buildCharge(dt);
+      if(input.attackHeld)this.buildCharge(dt);
       else {
         if(released&&this.charge>=CHARGE_SECONDS&&this.options.player.grounded)
           this.strikes.request(this.inventory.equippedToolId,'charge',this.attackLevel(),false);
@@ -924,7 +926,7 @@ export class PlaySession {
     })).then(results=>{
       state.loading=false;
       if (state!==this.defence || state.index!==index) return;
-      if (results.some(r=>r.status==='rejected')) this.clearBattle('敌人未能登场，请移至开阔处按 T 重试');
+      if (results.some(r=>r.status==='rejected')) this.clearBattle('敌人未能登场，请移至开阔处后重试（'+H('journey')+'）');
     });
   }
 
@@ -1307,7 +1309,7 @@ export class PlaySession {
     if(harm){
       this.playerHp=Math.max(1,this.playerHp-harm);
       hud.setPlayerHp(this.playerHp,this.playerMaxHp);
-      this.toast('肚子饿了，选择食物后按右键','warn');
+      this.toast('肚子饿了，选择食物后'+this.press('place')+'使用','warn');
     }
     this.lastShoreCheck-=dt;
     if(this.lastShoreCheck>0)return;
@@ -1521,18 +1523,18 @@ export class PlaySession {
     const bag = this.inventory.overflow;
     const controls: JourneyAction[] = [
       {key:'auto-climb',label:'自动攀爬一格（网页）　'+(this.options.player.autoClimb?'开':'关'),
-        note:this.options.player.autoClimb?'原版默认，正常移动即可上土块':'整格需按空格跳，楼梯可直走',
+        note:this.options.player.autoClimb?'原版默认，正常移动即可上土块':'整格需'+this.press('jump')+'，楼梯可直走',
         run:()=>{
           const player=this.options.player;
           player.autoClimb=!player.autoClimb;
           this.options.onClimbChange?.(player.autoClimb);
           this.openJourney();
         }},
-      {label:actionLabel('切换视角','V'),run:() => {this.options.onViewChange?.();this.travel.close();}},
-      {label:actionLabel('背包','I'),run:() => {this.travel.close();this.toggleInventoryScreen();}},
-      {label:actionLabel('装备','G'),run:() => {this.travel.close();this.toggleEquipment();}},
-      {label:actionLabel('地图','M'),run:() => {this.travel.close();this.toggleMapTimeScreen();}},
-      {label:actionLabel('检查房间','R'),run:() => {this.travel.close();this.scanRoom(true);}},
+      {label:H('viewmode'),run:() => {this.options.onViewChange?.();this.travel.close();}},
+      {label:H('inventory'),run:() => {this.travel.close();this.toggleInventoryScreen();}},
+      {label:H('equip'),run:() => {this.travel.close();this.toggleEquipment();}},
+      {label:H('map'),run:() => {this.travel.close();this.toggleMapTimeScreen();}},
+      {label:H('room'),run:() => {this.travel.close();this.scanRoom(true);}},
       {label:'保存并返回标题', run:() => {if (this.saveNow('manual')) {
         this.travel.close();
         const next=new URL(location.href);
@@ -1575,7 +1577,7 @@ export class PlaySession {
           if (arena === here) local.push({
             label:this.defence ? '防卫进行中' : '保卫据点　' + quests.name(q),
             key:'defend-' + wave.id,
-            note:'按住 Y 蓄力群攻　H 用药　T 撤退',
+            note:H('gadget')+'蓄力群攻　'+H('heal')+'用药　'+H('retreat')+'撤退',
             run:this.battling ? undefined : () => {
               this.travel.close();
               this.defence = new Defence(wave);
@@ -1585,7 +1587,7 @@ export class PlaySession {
         if (boss) {
           targets.add(boss.level);
           if (boss.level === here) local.push({label:'迎战首领　' + quests.name(q),key:'boss-'+boss.monster,
-            note:bossKit(boss.monster)?.help ?? '近身攻击或按住 Y 蓄力　H 用药',
+            note:bossKit(boss.monster)?.help ?? '近身攻击或按住战技蓄力　'+H('heal')+'用药',
             run:this.battling ? undefined : () => {
             this.travel.close(); void this.challenge(boss.monster);
           }});
@@ -1663,7 +1665,7 @@ export class PlaySession {
       }
       for (const [level, names] of needs) local.push({
         label:tool.level < level ? '需要等级 ' + level + ' 的工具' : '请换用普通工具',
-        note:names.join('、') + '　按 G 装备，按 X 切换',
+        note:names.join('、') + '　'+H('equip')+' / '+H('weapon'),
       });
       const rank = (name:string) => targets.has(name) ? 0 : name === def.townLevel ? 1 : name === def.startLevel ? 2 : grants(name).length ? 3 : 4;
       const locations = def.levels.filter(l => l.present && l.name !== here && (this.options.player.allowFlight || !l.name.includes('debug'))).sort((a,b) => rank(a.name)-rank(b.name));
@@ -1688,7 +1690,7 @@ export class PlaySession {
     }
     const slot = this.inventory.selected + 1;
     if (bag.length) controls.splice(1,0,{label:'行囊换位 (' + bag.length + ' 种)',run:() => {
-      this.travel.show({title:'随身行囊',detail:'选取物品，与快捷栏第 ' + slot + ' 格交换。数字键或点击快捷栏可先切换目标格。',
+      this.travel.show({title:'随身行囊',detail:'选取物品，与快捷栏第 ' + slot + ' 格交换。'+this.press('hotbar')+'可先切换目标格。',
         controls:[{label:'返回旅行',run:() => this.openJourney()}],local:[],
         destinations:bag.map((s,i)=>({label:items.name(s.item),note:'×' + s.count,run:() => {
           if (this.inventory.equipFromBag(i)) this.afterInventoryChange();
@@ -1699,8 +1701,8 @@ export class PlaySession {
       title:def ? (def.name.zh ?? '自由建造') + '　' + describe(here) : '探索岛屿',
       detail:(chapter===1 && def && levelInChapter(def,here) && !this.bannerRaised ? '据点尚未建立　' : def ? '据点 Lv.' + level + '　' + this.townScore + (next ? ' / ' + next : '') + ' 分　' : '') +
         (touchUi()
-          ? '左侧摇杆移动，右下按钮跳跃，点交谈，点装备，点左右切换武器和工具。点挖掘平挥，长按挖掘下打，点放置放置。'
-          : 'WASD 移动，按住 Z 慢走，Shift 冲刺，空格跳跃，E 交谈，G 装备，X 切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键或 N 精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。'),
+          ? '左侧摇杆移动，右下按钮跳跃，' + H('interact') + '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。' + H('dig') + '平挥，长按下打，' + H('place') + '放置。'
+          : 'WASD 移动，按住 Z 慢走，Shift 冲刺，' + H('jump') + '跳跃，' + H('interact') + '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。'),
       controls,local,destinations,
     });
   }
@@ -1739,6 +1741,9 @@ export class PlaySession {
     }
     hud.tickDialogue(dt);
     if (this.pickups.length) this.tickPickups(dt);
+    // v1.5: D-Pad drives focus in every open DOM modal before the early
+    // returns; A clicks the focused control, B reuses the keyboard close path.
+    if (this.menuOpen && !this.dialogueInput && !this.inFilm) this.updatePadMenus();
     if (this.atlas.open || this.travel.open || this.equipmentMenu.open || this.travelling) {
       input.pointer.consumeClicks();
       input.consumeTouchActions();
@@ -1769,8 +1774,9 @@ export class PlaySession {
       this.updateNpcMotions(dt);
       this.updateCutsceneFx(dt);
       if (this.farewellWalk !== null && this.shouldHandleHotkeys()) {
-        if (input.keyboard.takeEdge('Escape')) this.skipScene();
-        else if (['Space', 'Enter', 'KeyE'].some((code) => input.keyboard.takeEdge(code))) this.finishFarewellWalk();
+        if (input.keyboard.takeEdge('Escape') || input.takePad('cancel')) this.skipScene();
+        else if (['Space', 'Enter', 'KeyE'].some((code) => input.keyboard.takeEdge(code)) ||
+          input.takePad('confirm') || input.takePad('interact')) this.finishFarewellWalk();
       }
       if (this.farewellWalk !== null) {
         const clicks = input.pointer.consumeClicks();
@@ -1795,8 +1801,8 @@ export class PlaySession {
       if(this.dialogue.target)this.updateNpcMotions(dt);
       if(this.dialogue.camera)this.updateCameraOverride(dt);
       const take=(code:string)=>input.keyboard.takeEdge(code);
-      const cancel=take('Escape'),no=take('KeyN'),yes=take('KeyY');
-      const advance=[take('KeyE'),take('Enter'),take('Space')].some(Boolean);
+      const cancel=take('Escape')||input.takePad('cancel'),no=take('KeyN'),yes=take('KeyY');
+      const advance=[take('KeyE'),take('Enter'),take('Space')].some(Boolean)||input.takePad('confirm')||input.takePad('interact');
       if(this.dialogue.completing){
         const skip=cancel||yes||advance||clicks.left||clicks.right||touch.interact;
         if(this.dialogue.queue?.advance(skip?Infinity:dt))this.finishQuestDialogue(this.dialogue);
@@ -1822,43 +1828,50 @@ export class PlaySession {
 
     if (this.chapterClear !== null) this.updateChapterClear(dt);
 
-    if (hud.isCraftOpen && !this.shouldHandleHotkeys() && input.keyboard.takeEdge('Escape')) hud.toggleCraft(false);
+    if (hud.isCraftOpen && !this.shouldHandleHotkeys() && input.takeAny('Escape','cancel')) hud.toggleCraft(false);
     if (this.shouldHandleHotkeys() && this.chapterClear === null) {
       if (input.keyboard.takeEdge('KeyV')) this.options.onViewChange?.();
-      if (input.keyboard.takeEdge('KeyT')) this.openJourney();
+      if (input.keyboard.takeEdge('KeyT') || input.takePad('start')) this.openJourney();
       if (input.keyboard.takeEdge('KeyG')) {
         this.toggleEquipment();
         if (this.equipmentMenu.open) return;
       }
-      if (input.keyboard.takeEdge('KeyX') && !this.menuOpen) {
+      if (input.takeAny('KeyX','weapon') && !this.menuOpen) {
         const gear=this.inventory.equipment;
         if (gear?.switchHand()) {
           this.changedGear();
           this.toast('手持　'+this.options.items.name(gear.tool,'zh'),'good');
-        } else this.toast('按 G 分别装备武器和工具，再按 X 切换','info');
+        } else this.toast('请分别在装备栏配置武器和工具，再'+this.press('weapon')+'切换','info');
       }
       for (let index = 0; index < 9; index++) {
         if (input.keyboard.takeEdge(`Digit${index + 1}`)) {
           this.selectSlot(index);
         }
       }
-      const wheel = input.pointer.consumeWheel();
+      let wheel = input.pointer.consumeWheel();
+      if (input.takePad('lb')) wheel -= 1;
+      if (input.takePad('rb')) wheel += 1;
       if (wheel !== 0) {
-        this.inventory.cycle(wheel);
+        this.inventory.cycle(Math.sign(wheel));
         this.refreshHotbar();
       }
       // Riding owns Space/E: either dismounts without touching the world.
-      if (this.ride !== null && (input.keyboard.takeEdge('Space') || input.keyboard.takeEdge('KeyE'))) {
+      if (this.ride !== null && (input.keyboard.takeEdge('Space') || input.takeAny('KeyE','interact'))) {
         this.dismountRide();
-      } else if (input.keyboard.takeEdge('KeyE')) this.interact();
+      } else if (input.takeAny('KeyE','interact')) this.interact();
       if (input.keyboard.takeEdge('KeyJ')) this.toggleQuestPanel();
       if (input.keyboard.takeEdge('KeyI') && !hud.isMenuOpen) this.toggleInventoryScreen();
       if (input.keyboard.takeEdge('KeyM') && !hud.isMenuOpen) this.toggleMapTimeScreen();
+      if (input.takePad('view')) {
+        // View/Back cycles the two console pages: 委托 first, then 地图.
+        if (hud.isQuestOpen) { hud.toggleQuests(false); this.toggleMapTimeScreen(); }
+        else this.toggleQuestPanel();
+      }
       if (input.keyboard.takeEdge('KeyC')) {
         hud.toggleCraft();
         // Both presentations refresh recipes on open.
       }
-      if (input.keyboard.takeEdge('Escape')) {
+      if (input.takeAny('Escape','cancel')) {
         if (this.dialogue !== null) this.closeDialogue();
         else if (this.options.screens?.isOpen === true) this.options.screens.closeAll();
         else {
@@ -1887,10 +1900,12 @@ export class PlaySession {
     } else {
       const clicks = input.pointer.consumeClicks();
       const touch = input.consumeTouchActions();
+      const padAttack = input.takePad('attack');
+      const padPlace = input.takePad('place') ? 1 : 0;
       // Keep deliberate single-cell harvesting distinct from an attack.
       const precise=!!(clicks.precise||touch.dig||input.keyboard.takeEdge('KeyN'));
-      if(precise||clicks.left||touch.attack)this.attackOrDig(precise||!!(clicks.left&&this.tutorial));
-      for (let i = 0; i < clicks.right + touch.place; i++) this.placeOnce();
+      if(precise||clicks.left||touch.attack||padAttack)this.attackOrDig(precise||!!(clicks.left&&this.tutorial));
+      for (let i = 0; i < clicks.right + touch.place + padPlace; i++) this.placeOnce();
       if (this.ride !== null && touch.interact > 0) this.dismountRide();
       else for (let i = 0; i < touch.interact; i++) this.interact();
     }
@@ -2117,10 +2132,11 @@ export class PlaySession {
     const mode=player.grounded||player.mode==='fly'||precise?'normal':'jump';
     const item=this.inventory.equippedToolId,set=meleeSet(item);
     const accepted=this.strikes.request(item,mode,this.attackLevel(),precise,precise?this.hover??undefined:undefined);
-    if(accepted&&this.options.input.pointer.attacking&&mode==='normal'&&!precise&&set.charge&&!set.repeat){
+    if(accepted&&this.options.input.attackHeld&&mode==='normal'&&!precise&&set.charge&&!set.repeat){
       this.holdingCharge=true;
       this.charge=0;
     }
+    if (accepted) this.options.input.rumble('light');
     return accepted;
   }
 
@@ -2137,14 +2153,13 @@ export class PlaySession {
   };
 
   private advanceStrikes(dt:number):void {
-    const {input}=this.options;
     if(this.menuOpen)return this.cancelStrike();
     if(this.strikes.current && this.strikes.current.item!==this.inventory.equippedToolId)this.cancelStrike();
     // Start the sound track before advancing the same dt for both clocks.
     this.strikes.tick(0,false,this.startStrike,this.contact);
     this.combatSounds.update(dt);
     this.advanceFire(dt);
-    this.strikes.tick(dt,input.pointer.attacking,this.startStrike,this.contact,this.attackLevel());
+    this.strikes.tick(dt,this.options.input.attackHeld,this.startStrike,this.contact,this.attackLevel());
     const strike=this.strikes.current;
     if(strike&&this.launchAt>=0&&strike.time+1e-6>=this.launchAt){
       this.launchAt=-1;
@@ -2304,7 +2319,7 @@ export class PlaySession {
     cart.start();
     this.ride = { cart, atEnd: false };
     this.placeRider();
-    this.toast('矿车启动　E / 空格中途下车', 'good');
+    this.toast('矿车启动　'+H('rideOff'), 'good');
   }
 
   private placeRider(): void {
@@ -2329,7 +2344,7 @@ export class PlaySession {
     this.placeRider();
     if (ride.cart.complete && !ride.atEnd) {
       ride.atEnd = true;
-      this.toast('矿车到站　E / 空格下车', 'info');
+      this.toast('矿车到站　'+H('rideOff'), 'info');
     }
   }
 
@@ -2689,6 +2704,7 @@ export class PlaySession {
     if (part) this.refreshQuests();
     const cue=placementCue(part ?? blockTable.get(blockId),{previousBlock, resultBlock:raw,y,correct});
     if(cue) void this.options.audio?.playSe(cue,{volume:.9});
+    this.options.input.rumble(correct ? 'medium' : 'light');
     this.toast('放置了'+items.name(item),'good');
   }
 
@@ -2725,6 +2741,7 @@ export class PlaySession {
       this.heroAction('hurt');
     }
     this.playerHp=Math.max(0,this.playerHp-damage);
+    this.options.input.rumble('strong');
     const {hud,player,manager,chapterMap}=this.options;
     hud.setPlayerHp(this.playerHp,this.playerMaxHp);
     hud.toast((monster.definition.name.zh ?? monster.name)+' 击中你　−'+damage,'warn');
@@ -2744,7 +2761,7 @@ export class PlaySession {
     if (chapterMap) this.syncRegion(true);
     this.refreshQuests();
     this.saveNow('auto');
-    this.toast(failed?'战斗失败　已恢复生命，按 T 从头重试本场':'已回到安全地点，生命值已恢复','warn');
+    this.toast(failed?'战斗失败　已恢复生命，'+this.press('journey')+'从头重试本场':'已回到安全地点，生命值已恢复','warn');
   }
 
   private paintHighlight(enemy:boolean): void {
@@ -2768,13 +2785,13 @@ export class PlaySession {
       const hp=target ? (target.definition.name.zh??target.name)+' '+target.hp+'/'+target.maxHp+'　' : '';
       const phase=boss ? boss.hint : this.defence!.status;
       const action=this.charge>0 ? '蓄力 '+Math.floor(100*this.charge/CHARGE_SECONDS)+'%' :
-        this.gadgetCooldown>0 ? '冷却 '+this.gadgetCooldown.toFixed(1) : '按住 Y 战技';
-      hud.setTarget(hp+phase+'\n'+action+'　H 用药 ×'+(this.inventory.count(1)+this.inventory.count(2))+'　T 撤退');
+        this.gadgetCooldown>0 ? '冷却 '+this.gadgetCooldown.toFixed(1) : '按住 '+H('gadget');
+      hud.setTarget(hp+phase+'\n'+action+'　'+H('heal')+' ×'+(this.inventory.count(1)+this.inventory.count(2))+'　'+H('retreat'));
       return;
     }
     if(this.charge>=RULE[117]/100){
       const ready=this.charge>=CHARGE_SECONDS;
-      return hud.setTarget(ready&&this.holdingCharge?'蓄力完成　松开左键发动':'蓄力　'+Math.floor(100*this.charge/CHARGE_SECONDS)+'%');
+      return hud.setTarget(ready&&this.holdingCharge?'蓄力完成　'+(HB('attack')?'松开'+HB('attack'):'松手')+'发动':'蓄力　'+Math.floor(100*this.charge/CHARGE_SECONDS)+'%');
     }
     if (monster?.alive) {
       hud.setTarget(`${monster.definition.name.zh ?? monster.name}　HP ${Math.max(0, monster.hp)}/${monster.maxHp}`);
@@ -2787,7 +2804,7 @@ export class PlaySession {
     if(this.needsBanner && this.bannerTarget())return hud.setTarget('据点台座　希望旗帜 ×1');
     const passage=this.tutorialPassage();
     if (passage && !passage.open && this.partAtCell.at(this.hover.x,this.hover.y,this.hover.z)===passage.owner)
-      return hud.setTarget('牢门　向前走或按 E 开门');
+      return hud.setTarget('牢门　向前走或'+this.press('interact')+'开门');
     const mining = this.inspectMining();
     if (!mining) return hud.setTarget('');
     const { label, step, target, drops, tool, hit } = mining;
@@ -2799,7 +2816,7 @@ export class PlaySession {
       id => this.tutorial ? tutorialNeed(this.tutorial,id) : this.trackedNeeds.get(id));
     const level=this.attackLevel();
     const hint=this.tutorial||player.allowFlight||navigator.maxTouchPoints>0?''
-      :level<0?'　下打':level>0?'　上打':this.hover.y<Math.floor(player.position.y)?'　Q＋左键下打 · N 采集':'　N 精确采集';
+      :level<0?'　'+HL('digDown'):level>0?'　'+HL('digUp'):this.hover.y<Math.floor(player.position.y)?'　'+H('digDown')+' · '+H('precise'):'　'+H('precise');
     hud.setTarget((player.allowFlight ? display.replaceAll('\n',' · ') : display)
       + (player.allowFlight ? ' @ ' + [hit.x,hit.y,hit.z].join(',') + '　工具等级 ' + tool.level : hint));
   }
@@ -2957,7 +2974,7 @@ export class PlaySession {
     if (!npc) {
       this.claimed.delete(PIPPA_ARRIVAL);
       this.refreshQuests();
-      this.toast('匹玲暂时无法显示，可按 J 查看委托','warn');
+      this.toast('匹玲暂时无法显示，可'+this.press('quests')+'查看委托','warn');
       return;
     }
     this.chapterOwnerPlaced=true;
@@ -2971,13 +2988,13 @@ export class PlaySession {
   /** An aimed object takes priority over a nearby NPC. Tutorial prompts
    * retain control until the scripted interaction has completed. */
   private aimedInteraction() {
-    if(this.fishing)return {prompt:this.fishing.wait>0?'鱼线已抛出　等待咬钩 · E 收竿':'咬钩了！　E 拉起鱼竿',use:()=>this.reel()};
+    if(this.fishing)return {prompt:this.fishing.wait>0?'鱼线已抛出　等待咬钩 · '+this.press('interact')+'收竿':'咬钩了！　'+this.press('interact')+'拉起鱼竿',use:()=>this.reel()};
     if (this.outsideRoute) return {
-      prompt:'E　带着希望旗帜前往麦尔基德据点',
+      prompt:this.press('interact')+'　带着希望旗帜前往麦尔基德据点',
       use:()=>{if(this.saveNow('manual'))this.options.onChapterAdvance?.(1,TOWN_ONE);},
     };
     if (this.needsBanner && this.bannerTarget()) {
-      return {prompt:'E　插下希望旗帜', use:()=>this.raiseBanner()};
+      return {prompt:this.press('interact')+'　插下希望旗帜', use:()=>this.raiseBanner()};
     }
     const h = this.hover;
     if (!h || h.distance>TALK_RANGE) return null;
@@ -2987,31 +3004,31 @@ export class PlaySession {
     const kind = roomParts.get(p.target.key)?.kind;
     const id=p.target.key;
     // Chapter 3 gimmicks (items 1369 cannon, 1387/1388 carts).
-    if(id===169)return {prompt:'E　点火开炮',use:()=>this.fireCannon(p)};
-    if(id===187||id===188)return {prompt:this.ride?'E　下车':'E　乘坐矿车',use:()=>this.toggleRide(p)};
+    if(id===169)return {prompt:this.press('interact')+'　点火开炮',use:()=>this.fireCannon(p)};
+    if(id===187||id===188)return {prompt:this.ride?this.press('interact')+'　下车':this.press('interact')+'　乘坐矿车',use:()=>this.toggleRide(p)};
     if([113,215,256,281].includes(id)){
       const chest=this.chest(p);
-      if(chest)return {prompt:chest.rewards.length?'E　打开宝箱':chest.pending?'宝箱尚未解锁':'宝箱已开启',use:()=>this.openChest(p)};
+      if(chest)return {prompt:chest.rewards.length?this.press('interact')+'　打开宝箱':chest.pending?'宝箱尚未解锁':'宝箱已开启',use:()=>this.openChest(p)};
     }
-    if([179,180,181,210].includes(id))return {prompt:'E　存取物品',use:()=>this.openStorage(id===210?p.key:'town')};
-    if([97,98,99,232].includes(id))return {prompt:'E　休息到天亮',use:()=>this.sleepAtBed()};
+    if([179,180,181,210].includes(id))return {prompt:this.press('interact')+'　存取物品',use:()=>this.openStorage(id===210?p.key:'town')};
+    if([97,98,99,232].includes(id))return {prompt:this.press('interact')+'　休息到天亮',use:()=>this.sleepAtBed()};
     const dest=this.gateDestination(id);
-    if(dest)return {prompt:'E　穿过旅行之门　'+this.placeName(dest),use:()=>void this.goToSite(dest,true)};
+    if(dest)return {prompt:this.press('interact')+'　穿过旅行之门　'+this.placeName(dest),use:()=>void this.goToSite(dest,true)};
     if (kind===2) {
       const ids = roomParts.get(p.target.key)?.stationIds;
       const station = ids ? recipes.station(ids[this.craftStage()-1]) :
         recipes.stations.find(r => items.get(r.item)?.bgPart===p.target.key);
-      if (station) return {prompt:'E　制作 · '+items.name(station.item), use:() => this.options.hud.toggleCraft(true,station.id)};
+      if (station) return {prompt:this.press('interact')+'　制作 · '+items.name(station.item), use:() => this.options.hud.toggleCraft(true,station.id)};
     }
     const lock=this.lockFor(p);
     if (lock) {
       const item=doorKey(lock.target.key)!;
-      return {prompt:'E　开锁 · '+items.name(item,'zh')+' ×1', use:()=>this.unlock(lock)};
+      return {prompt:this.press('interact')+'　开锁 · '+items.name(item,'zh')+' ×1', use:()=>this.unlock(lock)};
     }
     const door=this.doors.get(p.key);
-    if (door && !door.open) return {prompt:'E　开门', use:()=>this.moveDoor(p,true)};
-    if (kind===18 && p.target.key===172) return {prompt:'E　开关', use:() => this.pressSwitch(p)};
-    if (kind===22) return {prompt:'E　旅行', use:() => this.openJourney()};
+    if (door && !door.open) return {prompt:this.press('interact')+'　开门', use:()=>this.moveDoor(p,true)};
+    if (kind===18 && p.target.key===172) return {prompt:this.press('interact')+'　开关', use:() => this.pressSwitch(p)};
+    if (kind===22) return {prompt:this.press('interact')+'　旅行', use:() => this.openJourney()};
     return null;
   }
 
@@ -3029,7 +3046,7 @@ export class PlaySession {
     );
     if (npc === undefined || npc === null) {
       if (this.isFirstTown && !this.bannerRaised && !this.inventory.count(BANNER_ITEM)) {
-        const hint='请按 T 返回出发地，完成出洞教学后领取希望旗帜';
+        const hint='请'+this.press('journey')+'返回出发地，完成出洞教学后领取希望旗帜';
         if(hint!==this.promptText)this.options.hud.setPrompt(this.promptText=hint);
         return;
       }
@@ -3041,7 +3058,7 @@ export class PlaySession {
       }
       const tool=this.inventory.selectedSlot?.item;
       if((tool===31||tool===32)&&this.waterNearby()){
-        const hint=tool===31?'E　用木桶取水':'E　抛出鱼竿';
+        const hint=tool===31?this.press('interact')+'　用木桶取水':this.press('interact')+'　抛出鱼竿';
         if(this.promptText!==hint)this.options.hud.setPrompt(this.promptText=hint);
         return;
       }
@@ -3049,7 +3066,7 @@ export class PlaySession {
       const point=this.waypoint??(chapterMap && this.options.chapter===1 && !this.bannerRaised && this.inventory.count(BANNER_ITEM)
         ?chapterMap.site(TOWN_ONE):undefined);
       if(point && this.activeSite!==point){
-        const hint=this.placeName(point)+'　'+directionHint(player.position,player.yaw,point.surface)+'　M 地图';
+        const hint=this.placeName(point)+'　'+directionHint(player.position,player.yaw,point.surface)+'　'+H('map');
         if(this.promptText!==hint)this.options.hud.setPrompt(this.promptText=hint);
         return;
       }
@@ -3060,7 +3077,7 @@ export class PlaySession {
       return;
     }
     const hint = this.questHintFor(npc);
-    const text = /汎用座標/.test(npc.name) ? 'E　调查' : hint + 'E　交谈 · ' + npc.name;
+    const text = /汎用座標/.test(npc.name) ? this.press('interact')+'　调查' : hint + this.press('interact')+'　交谈 · ' + npc.name;
     if (text !== this.promptText) {
       this.promptText = text;
       this.options.hud.setPrompt(text);
@@ -3490,13 +3507,13 @@ export class PlaySession {
         : room.kind.en ?? room.kind.ja ?? room.name.en ?? `room ${room.id}`;
       return '建造 ' + name + (room ? '　' + room.objects.map(o => (o.name ?? '#' + o.id) + '×' + o.count).join('、') : '');
     }
-    if (condition.kind === 'zombie') return '调查病房 '+condition.have+'/3　按 T 继续';
+    if (condition.kind === 'zombie') return '调查病房 '+condition.have+'/3　'+this.press('journey')+'继续';
     if (condition.kind === 'boss') return '挑战首领';
     if (condition.kind === 'wave') return '保卫据点';
     if (condition.kind === 'room') return '建造有门与照明的房间';
     if (condition.kind === 'talk') return '对话交付';
     if (condition.kind === 'diorama' && questId === 1) {
-      if (!this.isFirstTown && !condition.satisfied) return '按 T 返回据点修补破屋';
+      if (!this.isFirstTown && !condition.satisfied) return this.press('journey')+'返回据点修补破屋';
       const count = condition.satisfied ? REPAIR_TOTAL : this.townRepair().count;
       return `补齐破屋墙上的缺口 ${count}/${REPAIR_TOTAL}`;
     }
@@ -3513,7 +3530,7 @@ export class PlaySession {
   private visitCheck(task:FieldTask):string {
     const {levelName,chapterMap,player}=this.options;
     const level=this.visitLocation(task);
-    if(!level||levelName!==level)return task.kind==='find'?'按 T 前往 #'+task.target.site:'按 T 返回据点';
+    if(!level||levelName!==level)return task.kind==='find'?this.press('journey')+'前往 #'+task.target.site:this.press('journey')+'返回据点';
     if(task.kind==='find'){
       const markers=chapterMap?.site(level)?.markers??this.localMarkers;
       const m=markers.find(m=>m.kind==='npc'&&m.id===task.target.actor);
@@ -3540,7 +3557,7 @@ export class PlaySession {
     const ok=applyFieldTask(q,taskKey(task),this.claimed,this.questPhases,t=>!this.visitCheck(t),this.inventory);
     if(!ok){this.toast(this.visitCheck(task)||'请重新确认委托进度','warn');return;}
     const name=task.target.name;
-    this.toast(task.kind==='find'?'找到'+name+'，返回据点后再按 J 安置'
+    this.toast(task.kind==='find'?'找到'+name+'，返回据点后再'+this.press('quests')+'安置'
       :task.kind==='escort'?name+'已回到据点':task.kind==='admit'?name+'已入住病房'
       :this.claimed.has('cured:'+task.target.npc)?name+'已经康复':'已为'+name+'治疗一次','good');
     this.afterInventoryChange();
@@ -3570,7 +3587,7 @@ export class PlaySession {
   private questTasks(q:QuestDefinition):JourneyAction[]{
     const tasks=fieldTasks(q,this.claimed).map(t=>this.visitAction(q,t));
     if(q.blueprint)tasks.push({label:'查看设计图',note:'手动还原或备好材料后在据点按图施工',run:()=>this.openBlueprint(q)});
-    if(q.id===118&&!this.seenItems.has(67))tasks.push({label:'按 T 前往 #630 调查太阳石'});
+    if(q.id===118&&!this.seenItems.has(67))tasks.push({label:this.press('journey')+'前往 #630 调查太阳石'});
     return tasks;
   }
 
@@ -3608,7 +3625,7 @@ export class PlaySession {
     const {player,items,store,journal,manager,hud}=this.options;
     const preview=()=>{
       const view=previewBlueprint(plan,player.position,player.yaw,this.blueprintWorld());
-      if(this.options.levelName!==this.chapterDefinition?.townLevel)view.reason='按 T 返回据点后再施工';
+      if(this.options.levelName!==this.chapterDefinition?.townLevel)view.reason=this.press('journey')+'返回据点后再施工';
       return view;
     };
     const view=preview();
@@ -3665,12 +3682,12 @@ export class PlaySession {
           .replace('manual start (event-driven; no auto-activation)','等待剧情触发')
           .replace(/place the (\w+) teleportal/,(_,c) => '放置' + ({blue:'蓝',red:'红',green:'绿',yellow:'黄'}[c as string] ?? c) + '色旅行门')
       ).join(' · ')
-        : quest.id===77 ? '在据点使用床或按 T 调查病房的异变'
+        : quest.id===77 ? '在据点使用床或'+this.press('journey')+'调查病房的异变'
         : quest.startWave ? (quest.startWave===26 && this.options.chapterMap
-          ? '按 T 前往 #601 初始据点，选择保卫据点' : '按 T 前往据点，选择保卫据点')
-        : boss ? '按 T 前往 ' + boss.level + ' 挑战首领'
+          ? this.press('journey')+'前往 #601 初始据点，选择保卫据点' : this.press('journey')+'前往据点，选择保卫据点')
+        : boss ? this.press('journey')+'前往 ' + boss.level + ' 挑战首领'
         : quest.id === 1 ? '用土块补好据点破屋墙上的五个缺口，低处先放'
-        : quest.type === 9 ? '按 T 前往 ' + (area?.level ?? quest.completeArgs[0]) + '，在当地调查'
+        : quest.type === 9 ? this.press('journey')+'前往 ' + (area?.level ?? quest.completeArgs[0]) + '，在当地调查'
         : dialogueText(quest.balloon,'en') ?? '';
       const reward = quest.rewardItem > 0
         ? `${this.options.items.name(quest.rewardItem)} ×${quest.rewardCount}`
@@ -3683,7 +3700,7 @@ export class PlaySession {
         phase,
         hint,
         guide: quest.id === 1 ? this.guide?.[quest.id]?.map(line =>
-          line.replace('补齐门两侧和屋子四周的两层墙，按 R 检查。','补齐破屋墙上的五个缺口。从低处开始，每补对一格会有提示音。')
+          line.replace(/补齐门两侧和屋子四周的两层墙，按 ?R ?检查。/, '补齐破屋墙上的五个缺口。从低处开始，每补对一格会有提示音。')
         ) : this.guide?.[quest.id],
         talk:pages&&!choice?talk:undefined,
         tasks:phase==='active'?this.questTasks(quest):undefined,
@@ -4209,13 +4226,13 @@ export class PlaySession {
     const hint = this.tutorial===14168
       ? exitInstruction(target!==exit,door?(door.open?'open':'closed'):null)
       : craft && !this.hasStation(1345) && this.inventory.count(1345)
-      ? '请选中刚拆下的树墩工作台，右键放回地面'
+      ? '请选中刚拆下的树墩工作台，'+this.press('place')+'放回地面'
       : tutorialHint(this.tutorial, this.tutorialWalked, this.inventory);
     const prompt = hint + (target ? '　' + directionHint(p, player.yaw, target) : '');
     if (prompt !== this.promptText) {
       this.promptText = prompt;
       hud.setPrompt(prompt);
-      hud.setQuestLine(touchUi() ? '洞穴教学　点击跳过' : '洞穴教学　K 跳过');
+      hud.setQuestLine(touchUi() ? '洞穴教学　点击跳过' : '洞穴教学　'+H('skip'));
     }
     return false;
   }
@@ -4284,7 +4301,7 @@ export class PlaySession {
       this.afterInventoryChange();
       if (!this.bannerRaised) {
         this.waypoint=this.options.chapterMap?.site(TOWN_ONE);
-        this.options.hud.toast(this.waypoint?'获得希望旗帜　跟随方向指引前往据点，按 M 查看地图':'获得希望旗帜　按 E 前往据点', 'good');
+        this.options.hud.toast(this.waypoint?'获得希望旗帜　跟随方向指引前往据点，'+H('map')+'查看地图':'获得希望旗帜　'+this.press('interact')+'前往据点', 'good');
       }
     }
     this.saveNow('auto');
@@ -6401,6 +6418,36 @@ export class PlaySession {
 
   private toast(text: string, kind: 'info' | 'warn' | 'good' = 'info'): void {
     this.options.hud.toast(text, kind);
+  }
+
+  /**
+   * v1.5 verb for prompts: "按 T" on keyboard/gamepad, "点旅行" on touch.
+   * Never hand-writes a key name, so touch text stays free of keyboard letters.
+   */
+  private press(action: ActionId): string {
+    return pressHint(action);
+  }
+
+  /**
+   * Gamepad navigation over open DOM modals. D-Pad moves focus, A activates,
+   * B closes; the dialog-based menus (travel/equipment) listen for Escape, so
+   * B dispatches the same key path they already use.
+   */
+  private updatePadMenus(): void {
+    const input = this.options.input;
+    const direction = input.takePadDirection();
+    if (direction !== null) focusStep(direction);
+    if (input.takePad('confirm')) activateFocused();
+    if (input.takePad('cancel')) {
+      if (this.options.screens?.isOpen === true) this.options.screens.closeAll();
+      else if (this.equipmentMenu.open) this.equipmentMenu.close();
+      else if (this.travel.open) this.travel.close();
+      else if (this.atlas.open) this.atlas.close();
+      // HUD panels are not early-returned, so close them here too before the
+      // world branch sees a still-open menu.
+      else if (this.options.hud.isCraftOpen) this.options.hud.toggleCraft(false);
+      else if (this.options.hud.isQuestOpen) this.options.hud.toggleQuests(false);
+    }
   }
 }
 

@@ -1,7 +1,7 @@
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
 import { craftSummary, materialText } from './item-counts';
-import { actionLabel } from './touch-mode';
+import { hint, onHintModeChange } from './hints';
 /**
  * HUD contract + the wave-3 plain DOM presentation.
  *
@@ -162,6 +162,12 @@ export class PlainHud implements Hud {
   private readonly questPanel: HTMLElement;
   private readonly questListEl: HTMLElement;
   private readonly questToggle: HTMLButtonElement;
+  private readonly journeyButton: HTMLButtonElement;
+  private readonly equipmentButton: HTMLButtonElement;
+  private readonly saveButton: HTMLButtonElement;
+  private readonly dialogueClose: HTMLButtonElement;
+  private questFoot!: HTMLElement;
+  private craftFoot!: HTMLElement;
 
   private entries: readonly CraftEntry[] = [];
   private toastTimer = 0;
@@ -234,13 +240,14 @@ export class PlainHud implements Hud {
     this.dialogueMetaEl.className = 'dialogue-meta';
     this.dialogueNextButton = document.createElement('button');
     this.dialogueNextButton.className = 'dialogue-btn';
-    this.dialogueNextButton.textContent = actionLabel('继续', 'E');
+    this.dialogueNextButton.textContent = hint('confirm');
     this.dialogueActionButton = document.createElement('button');
     this.dialogueActionButton.className = 'dialogue-btn action';
     this.dialogueActionButton.hidden = true;
     const dialogueClose = document.createElement('button');
     dialogueClose.className = 'dialogue-btn';
     dialogueClose.textContent = '关闭';
+    this.dialogueClose = dialogueClose;
     const dialogueButtons = document.createElement('div');
     dialogueButtons.className = 'dialogue-buttons';
     dialogueButtons.append(this.dialogueNextButton, this.dialogueActionButton, dialogueClose);
@@ -258,26 +265,29 @@ export class PlainHud implements Hud {
 
     this.craftToggle = document.createElement('button');
     this.craftToggle.className = 'hud-btn';
-    this.craftToggle.textContent = actionLabel('制作', 'C');
+    this.craftToggle.textContent = hint('craft');
     this.craftToggle.addEventListener('click', () => this.toggleCraft());
 
     const journey = document.createElement('button');
     journey.className = 'hud-btn';
-    journey.textContent = actionLabel('旅行', 'T');
+    journey.textContent = hint('journey');
     journey.addEventListener('click', () => this.events.onJourney?.());
+    this.journeyButton = journey;
     const equipment = document.createElement('button');
     equipment.className = 'hud-btn';
-    equipment.textContent = actionLabel('装备', 'G');
+    equipment.textContent = hint('equip');
     equipment.addEventListener('click', () => this.events.onOpenEquipment?.());
+    this.equipmentButton = equipment;
     this.questToggle = document.createElement('button');
     this.questToggle.className = 'hud-btn';
-    this.questToggle.textContent = actionLabel('委托', 'J');
+    this.questToggle.textContent = hint('quests');
     this.questToggle.addEventListener('click', () => this.events.onToggleQuests());
 
     const saveButton = document.createElement('button');
     saveButton.className = 'hud-btn';
-    saveButton.textContent = actionLabel('保存', 'B');
+    saveButton.textContent = hint('save');
     saveButton.addEventListener('click', () => this.events.onSave());
+    this.saveButton = saveButton;
 
     const buttons = document.createElement('div');
     buttons.className = 'hud-buttons';
@@ -314,6 +324,9 @@ export class PlainHud implements Hud {
       this.events.onToggleStationless(this.craftStationless.checked);
       this.renderCraftList();
     });
+
+    this.syncHintLabels();
+    onHintModeChange(() => this.syncHintLabels());
   }
 
   get isCraftOpen(): boolean {
@@ -598,8 +611,7 @@ export class PlainHud implements Hud {
     header.append(title, close);
     const foot = document.createElement('div');
     foot.className = 'craft-foot';
-    foot.textContent =
-      '在这里接受或交付委托。按 T 查看所在地可调查的物品与其他地区。';
+    this.questFoot = foot;
     const list = document.createElement('div');
     list.id = 'quest-list';
     list.className = 'quest-list';
@@ -650,13 +662,24 @@ export class PlainHud implements Hud {
 
     const foot = document.createElement('div');
     foot.className = 'craft-foot';
-    foot.textContent =
-      '放置工作台后，本地区即可使用。按 Esc 关闭。' +
-      'one 255 anchor cell + the GLB footprint; saved in the parts list). The stationless toggle is marked approximate. Esc closes.';
+    this.craftFoot = foot;
 
     panel.append(header, controls, count, list, foot);
     panel.addEventListener('pointerdown', (event) => event.stopPropagation());
     return panel;
+  }
+
+  /** v1.5: re-render keycap/touch/pad labels when the live input mode flips. */
+  private syncHintLabels(): void {
+    this.dialogueNextButton.textContent = hint('confirm');
+    this.craftToggle.textContent = hint('craft');
+    this.journeyButton.textContent = hint('journey');
+    this.equipmentButton.textContent = hint('equip');
+    this.questToggle.textContent = hint('quests');
+    this.saveButton.textContent = hint('save');
+    this.dialogueClose.textContent = hint('cancel');
+    this.questFoot.textContent = '在这里接受或交付委托。' + hint('journey') + '查看所在地可调查的物品与其他地区。';
+    this.craftFoot.textContent = '放置工作台后，本地区即可使用。' + hint('cancel') + '关闭。';
   }
 
   private isPointerLocked(): boolean {

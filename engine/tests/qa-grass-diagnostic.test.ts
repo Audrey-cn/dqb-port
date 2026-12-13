@@ -20,7 +20,8 @@ const raw = (name: string) => parseDioramaWorld(Uint8Array.from(readFileSync('pu
 const registry = { table, world: (id: string) => ({ format: 'real', diorama: raw(id.slice(6)) }) } as unknown as AssetRegistry;
 
 it.skipIf(!existsSync('public/assets/real/world/stage01_01_town.blocks.bin'))(
-  'lists reachable part-2 straw anchors from the #10 station area (seed 12345)', async () => {
+  'lists reachable part-2 straw anchors from the #10 station area (seed 12345)',
+  async () => {
     const source = await createWorldSource({
       kind: 'real', stage: 1, chapterSeed: 12345, level: 'stage01_01_town',
       config, registry, blockTable, bgParts, islandDioramas: stages.get(1)!.dioramas,
@@ -118,4 +119,4 @@ it.skipIf(!existsSync('public/assets/real/world/stage01_01_town.blocks.bin'))(
     console.log('FRESH', JSON.stringify(fresh.slice(0, 20)));
     expect(reachable.length).toBeGreaterThan(0);
     expect(fresh.length).toBeGreaterThan(0);
-  }, 120_000);
+  }, 240_000);

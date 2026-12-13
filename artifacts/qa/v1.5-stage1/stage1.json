@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-13T22:41:53.172Z",
+  "base": "http://127.0.0.1:4188/",
+  "landscape": {
+    "desktopNarrow": {
+      "notice": false,
+      "mode": "keyboard",
+      "loop": true,
+      "hud": true
+    },
+    "touchPortrait": {
+      "notice": true,
+      "mode": "touch",
+      "portrait": true
+    },
+    "afterDismiss": {
+      "visible": false,
+      "loopRunning": false
+    },
+    "touchLandscape": {
+      "notice": false,
+      "mode": "keyboard",
+      "dpr": 2.5
+    }
+  },
+  "gamepad": {
+    "qaAssist": "qaGiveItem(1001/1002) used only to observe LB/RB hotbar cycling",
+    "modeSwitch": "gamepad",
+    "move": {
+      "before": {
+        "x": 1223.5,
+        "y": 2.477225575051661,
+        "z": 854.5
+      },
+      "after": {
+        "x": 1221.3701093783638,
+        "y": 3,
+        "z": 856.2588531510526
+      }
+    },
+    "rt": {
+      "callsBefore": 0,
+      "callsAfter": 1,
+      "target": "黑色岩　硬度 60，工具等级 20"
+    },
+    "lt": {
+      "toast": "破衣无法放置"
+    },
+    "start": {
+      "open": true
+    },
+    "dpad": {
+      "before": "关闭",
+      "after": "自动攀爬一格（网页）　开"
+    },
+    "viewQuest": {
+      "quests": true,
+      "map": false
+    },
+    "viewMap": {
+      "quests": false,
+      "map": false
+    },
+    "hotbar": {
+      "selected0": 0,
+      "selected1": 1,
+      "selected2": 0
+    },
+    "jump": {
+      "yBefore": 3,
+      "peak": 4.498964751138661,
+      "menuOpen": false
+    }
+  },
+  "checks": {
+    "desktopNarrowPassThrough": true,
+    "touchPortraitNotice": true,
+    "continuePlayHidesNotice": true,
+    "touchLandscapeNoNotice": true,
+    "gamepadModeSwitch": true,
+    "gamepadStickMoves": true,
+    "gamepadRtAttackAndRumble": true,
+    "gamepadDpadFocus": true,
+    "gamepadBClosesMenu": true,
+    "gamepadViewPages": true,
+    "gamepadBumpersCycleHotbar": true,
+    "gamepadJump": true
+  },
+  "errors": [],
+  "ok": true,
+  "failedChecks": []
+}

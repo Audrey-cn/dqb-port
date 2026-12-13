@@ -1,5 +1,6 @@
 import { BOSS_MUSIC, BOSS_ROWS, GOLEM, MAJIN, RULE } from './battle-data.ts';
 import type { MonsterDefinition } from './monsters';
+import { hint as H } from '../ui/hints';
 
 export function battleStats(monsterId: number): MonsterDefinition | undefined {
   return BOSS_ROWS.find(r=>r.id===monsterId);
@@ -19,9 +20,9 @@ export function bossStages(final:number): readonly (readonly number[])[] {
 
 export function bossKit(id:number):{item:number;count:number;help:string} | null {
   switch (id) {
-    case 80: return {item:1397,count:3,help:'旋转时避开；摇晃时近身打三次，倒地后按 Y 用魔法炸弹。'};
-    case 90: return {item:1373,count:1,help:'按 Y 用大弓击落，落地后近身攻击。'};
-    case 102: return {item:1364,count:1,help:'按 Y 用超撞击机，先破双手再撞头部。'};
+    case 80: return {item:1397,count:3,help:'旋转时避开；摇晃时近身打三次，倒地后'+H('gadget')+'用魔法炸弹。'};
+    case 90: return {item:1373,count:1,help:H('gadget')+'用大弓击落，落地后近身攻击。'};
+    case 102: return {item:1364,count:1,help:H('gadget')+'用超撞击机，先破双手再撞头部。'};
     default: return null;
   }
 }
@@ -135,9 +136,9 @@ export class BossFight {
       case 'spin': return '旋转攻击　快躲开'+time;
       case 'dizzy': return '摇晃　近身攻击 '+this.points+'/'+GOLEM[11]+time;
       case 'break': return '巨像兵正在重组'+time;
-      case 'down': return (this.head===80?'倒地　按 Y 使用魔法炸弹':'倒地　近身攻击或按住 Y 蓄力')+time;
-      case 'flying': return '飞行　按 Y 发射大弓 '+this.points+'/'+this.downPoints;
-      default: return this.final===102 ? '按 Y 用超撞击机，先破手再撞头' : '近身攻击，或按住 Y 蓄力';
+      case 'down': return (this.head===80?'倒地　'+H('gadget')+'使用魔法炸弹':'倒地　近身攻击或按住'+H('gadget')+'蓄力')+time;
+      case 'flying': return '飞行　'+H('gadget')+'发射大弓 '+this.points+'/'+this.downPoints;
+      default: return this.final===102 ? H('gadget')+'用超撞击机，先破手再撞头' : '近身攻击，或按住'+H('gadget')+'蓄力';
     }
   }
 }

@@ -2,6 +2,8 @@
 export class KeyboardInput {
   private readonly down = new Set<string>();
   private readonly edges = new Map<string, number>();
+  /** Non-repeat keydowns since the last poll (input-mode detection). */
+  private activity = 0;
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
     if (event.target instanceof HTMLElement && (event.target.matches('input,textarea,select') || event.target.isContentEditable)) {
@@ -16,6 +18,7 @@ export class KeyboardInput {
     }
     if (GAME_KEYS.has(event.code)) event.preventDefault();
     if (!event.repeat) {
+      this.activity = Math.min(this.activity + 1, 8);
       this.edges.set(event.code, (this.edges.get(event.code) ?? 0) + 1);
     }
     this.down.add(event.code);
@@ -29,6 +32,7 @@ export class KeyboardInput {
     // Losing focus while holding keys would otherwise keep moving forever.
     this.down.clear();
     this.edges.clear();
+    this.activity = 0;
   };
 
   attach(): void {
@@ -49,6 +53,13 @@ export class KeyboardInput {
 
   isDown(code: string): boolean {
     return this.down.has(code);
+  }
+
+  /** Consumes accumulated keydown activity (input-mode switching). */
+  takeActivity(): boolean {
+    if (this.activity === 0) return false;
+    this.activity = 0;
+    return true;
   }
 
   endFrame(): void { this.edges.clear(); }

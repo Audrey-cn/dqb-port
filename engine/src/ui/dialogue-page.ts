@@ -1,6 +1,6 @@
 import type { DialogueView } from './hud';
 import { DialogueReveal } from '../game/dialogue-reveal';
-import { actionLabel } from './touch-mode';
+import { hint } from './hints';
 
 /** One writer for NPC, tutorial and cinematic text, shared by both HUDs.
  * Simulation time owns the text so hiding a tab cannot finish the page. */
@@ -73,7 +73,7 @@ export class DialoguePage {
     if (this.text.textContent!==r.visible) this.text.textContent=r.visible;
     if (!r.done) return;
     this.text.setAttribute('aria-busy','false');
-    this.next.textContent=v.decline?.label??actionLabel(v.index>=v.total ? '关闭' : '继续', 'E');
+    this.next.textContent=v.decline?.label??hint(v.index>=v.total ? 'cancel' : 'advance');
     this.next.hidden=v.actionLabel!==null&&!v.decline;
     this.next.onclick=v.decline?.run??v.onNext;
     this.action.hidden=v.actionLabel===null;

@@ -16,6 +16,9 @@ export class PointerLook {
   private preciseClicks = 0;
   private leftHeld = false;
   private released = false;
+  /** Input-mode detection: last pointer presses by device family. */
+  private touchActivity = 0;
+  private mouseActivity = 0;
   takeRelease():boolean {
     const released=this.released;
     this.released=false;
@@ -175,6 +178,20 @@ export class PointerLook {
     return counts;
   }
 
+  /** Consumes accumulated touch-pointer presses (input-mode switching). */
+  takeTouchActivity(): boolean {
+    if (this.touchActivity === 0) return false;
+    this.touchActivity = 0;
+    return true;
+  }
+
+  /** Consumes accumulated mouse presses (input-mode switching). */
+  takeMouseActivity(): boolean {
+    if (this.mouseActivity === 0) return false;
+    this.mouseActivity = 0;
+    return true;
+  }
+
   /** Wheel steps since the last poll, positive = away from the user. */
   consumeWheel(): number {
     const steps = Math.sign(this.wheelDelta);
@@ -217,6 +234,8 @@ export class PointerLook {
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') this.touchActivity = Math.min(this.touchActivity + 1, 8);
+    else if (event.pointerType === 'mouse') this.mouseActivity = Math.min(this.mouseActivity + 1, 8);
     if (this.mode!=='world') {
       if (this.mode==='dialogue') {
         this.click(event.button);

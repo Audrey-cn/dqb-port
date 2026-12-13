@@ -10,12 +10,25 @@ import {
   desktopTutorialText, directionHint, inRange, markerPoint, nextTutorialEntry, resumeTutorial,
   tutorialHint, tutorialReady, TUTORIAL_ENTRIES, TUTORIAL_LEVEL,
 } from '../src/game/tutorial';
+import { resetInputModeForTests, setInputMode } from '../src/core/input/mode';
 
 describe('tutorial gates', () => {
   it('explains continuous stairs and both equipment controls in the desktop prompts', () => {
     const bag = new Inventory();
-    expect(tutorialHint(14051, 3, bag)).toMatch(/WASD.*3 .*20.*楼梯.*直走.*空格跳跃/);
-    expect(tutorialHint(14143, 0, bag)).toMatch(/E.*柏木棍.*G.*装备/);
+    expect(tutorialHint(14051, 3, bag)).toMatch(/WASD.*3 .*20.*楼梯.*直走.*跳跃 空格/);
+    expect(tutorialHint(14143, 0, bag)).toMatch(/装备 G.*柏木棍.*装备栏/);
+  });
+  it('renders touch prompts without any keyboard letters', () => {
+    const bag = new Inventory();
+    setInputMode('touch');
+    try {
+      for (const entry of TUTORIAL_ENTRIES) {
+        expect(tutorialHint(entry, 3, bag)).not.toMatch(/[A-Za-z]/);
+      }
+      expect(tutorialHint(14082, 0, bag)).toBe('到树墩旁点交谈制作疗伤药膏');
+    } finally {
+      resetInputModeForTests('keyboard');
+    }
   });
   it('resumes the next event only in the first chapter cave, preserving pre-tutorial saves', () => {
     expect(resumeTutorial(1, TUTORIAL_LEVEL)).toBe(0);

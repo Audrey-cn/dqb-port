@@ -43,6 +43,7 @@ import { EditJournal } from './game/save';
 import {chooseSeed,migrateAreas} from './game/chapter-field';
 import { areaKey, enterArea, fieldKey, islandKey, levelInChapter } from './game/journey';
 import { landscapeOnly } from './ui/landscape';
+import { inputMode, onInputModeChange } from './core/input/mode';
 import { touchUi } from './ui/touch-mode';
 import { showTitle } from './ui/title';
 import { ChaseCamera } from './player/chase-camera';
@@ -76,7 +77,10 @@ async function boot(): Promise<void> {
   installRuntimeErrorReporter();
   prepareArrival();
 
-  const landscape = await landscapeOnly();
+  // v1.5: synchronous and non-blocking; never awaits orientation.
+  const landscape = landscapeOnly();
+  document.body.dataset.inputMode = inputMode();
+  onInputModeChange((mode) => { document.body.dataset.inputMode = mode; });
   const overlay = new StatsOverlay();
   overlay.setHint(HINT);
 
@@ -641,10 +645,11 @@ async function boot(): Promise<void> {
     input.pointer.clear();
     input.keyboard.clear();
     input.touch.reset();
-    if (landscape.matches) loop.start();
-    else loop.stop();
+    // v1.5: orientation never gates the simulation. Portrait, split screen and
+    // narrow columns keep running behind the dismissible guidance strip.
+    loop.start();
   };
-  landscape.addEventListener('change',orient);
+  landscape.orientation.addEventListener('change',orient);
   orient();
   if (params.get('qa') === '1') {
     (window as unknown as { dqbLoop?: { start(): void; stop(): void } }).dqbLoop = loop;
@@ -679,7 +684,7 @@ async function boot(): Promise<void> {
   });
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) { if (!suspended) play?.saveNow('unload'); suspended = true; loop.stop(); return; }
-    landscape.removeEventListener('change',orient);
+    landscape.orientation.removeEventListener('change',orient);
     // Some browsers deliver visibilitychange after a non-persisted
     // pagehide. Never serialize the already-disposed models a second time.
     const saveOnExit = !suspended;

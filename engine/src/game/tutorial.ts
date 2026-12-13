@@ -5,7 +5,8 @@
  */
 import { doorAccessAllowed } from './door-motion';
 import type { SpawnMarker } from '../world/sources';
-import { touchUi } from '../ui/touch-mode';
+import { hint as H, pressHint, type ActionId } from '../ui/hints';
+import { inputMode } from '../core/input/mode';
 
 export const TUTORIAL_LEVEL = 'stage01_01_tutorial01';
 export const TUTORIAL_ENTRIES = [
@@ -78,19 +79,18 @@ export function tutorialReady(entry: number, walked: number, bag: Bag, atExit: b
 
 /** The guide is a desktop adaptation of the original touch tutorial. */
 export function tutorialHint(entry: number, walked: number, bag: Bag): string {
-  const touch = touchUi();
-  const press = (pc: string, pad: string) => touch ? pad : pc;
+  const p = (action: ActionId) => pressHint(action);
   switch (entry) {
-    case 14051: return (touch ? '左侧摇杆移动　' : 'WASD 移动　') + Math.min(20, Math.floor(walked)) +
-      ' / 20　楼梯直走即可　' + (touch ? '右下跳跃' : '空格跳跃');
+    case 14051: return (inputMode() === 'touch' ? '左侧摇杆' : 'WASD') + ' 移动　' + Math.min(20, Math.floor(walked)) +
+      ' / 20　楼梯直走即可　' + H('jump');
     case 14072: return '走到标记处捡起白色花瓣　持有 ' + bag.count(406) + ' / 需 3';
-    case 14082: return press('到树墩旁按 E 制作疗伤药膏', '到树墩旁点制作制作疗伤药膏');
-    case 14095: return press('按 E 使用疗伤药膏', '点使用使用疗伤药膏');
+    case 14082: return '到树墩旁' + p('interact') + '制作疗伤药膏';
+    case 14095: return p('place') + '使用疗伤药膏';
     case 14117: return '走到标记处捡起粗树枝　持有 ' + bag.count(438) + ' / 需 1';
-    case 14125: return press('到树墩旁按 E 制作柏木棍', '到树墩旁点制作制作柏木棍');
-    case 14143: return press('按 E 装备柏木棍，也可按 G 打开装备栏', '点装备装备柏木棍，也可点装备打开装备栏');
-    case 14160: return '左键挖取土　持有 ' + bag.count(1001) + ' / 需 5';
-    case 14168: return '右键放土搭台阶，沿标记前往洞口';
+    case 14125: return '到树墩旁' + p('interact') + '制作柏木棍';
+    case 14143: return H('equip') + '装备柏木棍，也可打开装备栏';
+    case 14160: return H('attack') + '挖取土　持有 ' + bag.count(1001) + ' / 需 5';
+    case 14168: return H('place') + '放土搭台阶，沿标记前往洞口';
     default: return '';
   }
 }
@@ -104,7 +104,7 @@ export function desktopTutorialText(id: number, text: string): string {
     'ふとい枝': '粗树枝', 'ひのきのぼう': '柏木棍', '希望のはた': '希望旗帜',
   };
   return text.replace(/【([^】]+)】/g, (s, key: string) => names[key] ? '【' + names[key] + '】' : s)
-    .replace('{Item}按钮', id === 14162 ? '鼠标右键' : ' E 键');
+    .replace('{Item}按钮', id === 14162 ? pressHint('place') : pressHint('interact'));
 }
 
 export function directionHint(player: Point, yaw: number, target: Point): string {
@@ -134,7 +134,7 @@ export function tutorialLanding(markers:readonly SpawnMarker[]){
 }
 
 export function exitInstruction(needsStep:boolean,gate:'closed'|'open'|null):string {
-  if (gate==='closed') return '对准牢门向前走，或按 E 开门';
+  if (gate==='closed') return '对准牢门向前走，或' + pressHint('interact') + '开门';
   if (gate==='open') return '穿过牢门，走出洞穴';
-  return needsStep?'右键放土搭台阶，沿标记前往洞口':'沿标记前往洞口，穿过牢门';
+  return needsStep?pressHint('place') + '放土搭台阶，沿标记前往洞口':'沿标记前往洞口，穿过牢门';
 }
