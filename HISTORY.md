@@ -77,7 +77,7 @@
 - **Stage 2**：发现并修正 QA 把 DQBW 255 part mask 当实心方块的 bug；新增 `qaEdgePassable` 与 5 行 `EDGE-DIAG`。两次 headless 均在 `gotoStation no path`（草屋→工作台）失败，按两轮止损停手，未跑第 3 次 Playwright。
 - **Stage 3**：`tests/campaign-simulation.test.ts` 跑全章审计（Ch2 38/38、Ch3 43/43、Ch4 21/21），30 条 wave 真 `Defence`，Boss 90/102/120 真 `BossFight`，四章 world save + `chaptersCleared` 回读。
 - **Stage 4**：K90 Pro Max `adb reverse tcp:4188`，横屏 2608×1200，WebGL2 fallback + 触摸 HUD 实机加载；截图在 `artifacts/screenshots/k90-stage4*/`（gitignore 本地证据）。
-- 基线：`index-NjP7SClQ.js`，104 文件 / 922 测试。
+- 基线：`index-DbyTc4HY.js`，104 文件 / 922 测试。
 
 ## 阶段 12 · Stage 1–3：匹玲高度差、A24–A27、移动 Emulation（2026-12-13）
 

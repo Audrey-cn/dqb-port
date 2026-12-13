@@ -1,8 +1,8 @@
-- updated: 2026-12-13 22:30:00
-- stage: Stage 1–4 收口
-- state: READY_FOR_REVIEW
-- active_job: final commit; preview stopped
-- retry_count: 2（Stage 1 定向 L1，已止损）
-- last_truth: 104 文件/922 项; index-NjP7SClQ.js; guard PASS; mobile emul zero-overlap
-- blocker: Stage 1 #10 干净 L1 未闭环；触控破坏/放置/命中未验证
-- next: 离线修 q9/q10 L1 后最多 1 次复测；或接入 A24–A27 到 PlaySession
+- updated: 2026-12-13 23:15:00
+- stage: Step 1–5 收口（部分）
+- state: BLOCKED
+- active_job: final docs/commit; stop preview
+- retry_count: 2（Step1 L1，已止损）
+- last_truth: 104 文件/922 项; DbyTc4HY; guard PASS; L1 #5/#6/#9 过、#10 草料不足
+- blocker: Step3/4/5 未开始；#10 自然 L1；大炮/轨道未接 PlaySession
+- next: 先补 #10 自然草料/交付，再做四章同级仿真与五世界

@@ -159,7 +159,7 @@ Gate 或里程碑变化时，同步更新：
 
 ## 5. 当前基线（2026-12-13）
 
-- 构建 `index-NjP7SClQ.js` + `index-SdKTSTU4.css`（Stage A–D + 1–3）；104 文件 / 922 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档；`tests/chapter-mechanics.test.ts` 覆盖病患/毒沼/大炮/轨道/温泉房/圣水/龙王。
+- 构建 `index-DbyTc4HY.js` + `index-SdKTSTU4.css`（Stage A–D + 1–3）；104 文件 / 922 测试；类型检查通过。`tests/chapter-one.test.ts` 覆盖 #1→#15；`tests/chapter-one-simulation.test.ts` 真实子系统覆盖 #1→#203→#204；`tests/campaign-simulation.test.ts` 覆盖章二/三/四与跨章存档；`tests/chapter-mechanics.test.ts` 覆盖病患/毒沼/大炮/轨道/温泉房/圣水/龙王。
 - 同一 QA 冒险槽已实走 #1 修墙 → #2 火把 → #3 空房间 → #5 卧室 → #6 桃柿果实 → #9 收纳箱 → #10 工作室。
 - #10 的蓝油与最后 2 份坚韧的草使用了**明确标注的 QA 给予**；蓝图施工与交付走正常输入。详见 `logs/2026-12-13-w28-q10.md`。
 - Stage 1 定向 L1：两次分别卡在 q9 站台与 q10 面板 `interrupted`，已按两轮止损停手；干净 #5+#10 未闭环。

@@ -17,7 +17,7 @@
 | Stage 0–4 交接基线 | 实际值 |
 |---|---|
 | 预览入口 | `http://127.0.0.1:4188/`，由 Vite preview 读取 `engine/dist/` |
-| 主包 | `index-NjP7SClQ.js`，SHA-256 `48d6ac08ed18c2f90571647009287ce01fbe420920b3deddec08bfd683543028`；CSS `index-SdKTSTU4.css`（`index-B2woITPQ.js` 为上一版） |
+| 主包 | `index-DbyTc4HY.js`，SHA-256 `13320f23d5e8704edfa3e439e5d0d3cec7d17430f8afbb38672a483aa78f7498`；CSS `index-SdKTSTU4.css` |
 | 资产清单 | 3255 项，341.10 MiB，342 张关卡。清单 SHA-256 `74ff83977bcf76662282062947a14640915c4e164bbfcb92362e9e1a90d41790` |
 | 验收状态 | 类型检查通过，104 个测试文件、922 项测试。章一真实子系统仿真到 #204；章二/三/四审计到 endQuest + 毒沼/大炮/轨道/温泉房/圣水/龙王机制；Mac 无头 Mobile Emulation 实测 HUD/触控/3 分钟稳定性。Stage 1 #10 干净 L1 仍未闭环（两轮定向 L1 后止损）。构建有主包体积提示 |
 
