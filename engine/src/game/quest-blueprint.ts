@@ -17,6 +17,8 @@ export interface BlueprintWorld {
   blocked:(cell:Point)=>string|undefined;
   /** Native ParameterStorage.IsExistSameBlueprint. */
   blueprintExists?:(blueprintId:number)=>boolean;
+  /** Free-craft building-area gate (BuildingAreaManager 0x556A30, stage 5). */
+  allowCell?:(x:number,y:number,z:number)=>boolean;
 }
 export interface PlanObject extends SupportCell {
   item:number;
@@ -136,6 +138,7 @@ export function previewBlueprint(plan:QuestBlueprint,player:Point,yaw:number,wor
       if(occupied.has(key(c)))throw Error('Overlapping blueprint object '+key(c));
       occupied.set(key(c),object);
       if(existing)continue;
+      if(world.allowCell&&!world.allowCell(c.x,c.y,c.z))result.reason??='建筑区域外';
       const reason=world.read(c.x,c.y,c.z)?'已有物件或地形':world.blocked(c);
       if(reason)result.reason??=reason+'（'+key(c)+'）';
     }

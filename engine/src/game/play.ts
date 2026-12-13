@@ -34,6 +34,7 @@ import { ACTIONS, gait, type HeroAction } from '../player/gait';
 import type { Player } from '../player/player';
 import type { BlockTable } from '../world/blocks';
 import { chunkCoord } from '../world/chunk-store';
+import { freeCraftAllows } from '../world/building-area';
 import type { ChunkStore } from '../world/chunk-store';
 import type { ChunkManager } from '../world/chunk-manager';
 import {FieldMap} from '../ui/field-map';
@@ -2594,6 +2595,9 @@ export class PlaySession {
     const replaceHere = !soft && (touched ? canOverwrite(touched) : store.getBlock(hit.x,hit.y,hit.z) === 18);
     const face = replaceHere ? {...hit,nx:0,ny:0,nz:0} : hit;
     const anchor = {x:face.x+face.nx,y:face.y+face.ny,z:face.z+face.nz};
+    if (!freeCraftAllows(this.options.chapter, this.activeSite?.bounds, [anchor])) {
+      return this.placementError('建筑区域外');
+    }
     const dir = bgPartDirForYaw(player.yaw);
     if (part) {
       const renderer = this.bgRenderer;
@@ -3574,6 +3578,9 @@ export class PlaySession {
     const {items,blockTable,bgParts,protectedRegion,player,config,store}=this.options;
     return {items,blocks:blockTable,parts:bgParts,read:this.readSupport,count:id=>this.inventory.count(id),
       blueprintExists:id=>this.claimed.has('plan:'+id),
+      // Stage 5 (free craft) rejects plans outside the active authored site
+      // (BuildingAreaManager 0x556A30 gate; rectangle list is a B adaptation).
+      allowCell:(x,y,z)=>freeCraftAllows(this.options.chapter,this.activeSite?.bounds,[{x,y,z}]),
       blocked:p=>{
         const {x,y,z}=p;
         if(!this.voxels.isLoaded(x,y,z))return '超出已加载区域';

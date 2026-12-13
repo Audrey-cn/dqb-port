@@ -1,8 +1,8 @@
-- updated: 2026-12-14 00:05:30
-- stage: Step 1 完成（圣水 GOP 全表 + 大炮/轨道接入 play.ts）
+- updated: 2026-12-14 00:31:00
+- stage: Step 2 完成（ch2/ch3/ch4/free-build 真子系统仿真）
 - state: RUNNING
-- active_job: Step 1 checkpoint commit → Step 2 四章仿真
+- active_job: Step 2 checkpoint commit → Step 3 拆包/五世界/触控真交互
 - retry_count: 0
-- last_truth: check PASS；926 测试 PASS；build index-BQ8rbar5.js 1.62MB
+- last_truth: check PASS；109 文件/936 测试 PASS；build index-B8stUOjc.js 1.625MB
 - blocker: none
-- next: 提交 Step 1；编写 chapter-two/three/four/free-build 真子系统仿真
+- next: 提交 Step 2；Vite manualChunks + verify-all-worlds + 触控挖掘/放置/攻击
