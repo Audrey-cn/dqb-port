@@ -2,6 +2,7 @@ import {accepts, EQUIP_NAMES, type Equipment, type Gear} from '../game/equipment
 import type {Inventory} from '../game/inventory';
 import type {ItemTable} from '../game/items';
 import type {IconTable} from '../game/icons';
+import {actionLabel} from './touch-mode';
 import './equipment.css';
 
 interface View {
@@ -53,7 +54,7 @@ export class EquipmentMenu {
     const status=node('div');
     status.setAttribute('role','status');
     const held=node('strong');
-    const close=button('关闭　Esc',view.close);
+    const close=button(actionLabel('关闭','Esc'),view.close);
     const name=(id:number)=>items.name(id,'zh');
     const all = [...new Set([...bag.slots,...bag.overflow].flatMap(s=>s && gear.gear(s.item)?[s.item]:[]))];
     const image=(id:number)=>{

@@ -1,4 +1,5 @@
 import {MEALS} from '../../game/field-rules';
+import {touchUi} from '../touch-mode';
 /**
  * Pure data adapters between the engine state and the vendored ui-lab screens
  * (`src/ui/uilab/screens/*.js`). No DOM, no three.js: unit-testable.
@@ -81,10 +82,11 @@ export interface IconUrlSource {
  * weapon stats. This is marked as a data-derived line, not invented prose.
  */
 export function itemDescription(item: ItemDefinition): string {
+  const touch = touchUi();
   if (item.equipment) {
     const g=item.equipment;
     return [g.attack?'攻击 +'+g.attack:'',g.defence?'防御 +'+g.defence:'',g.hp?'体力 +'+g.hp:'',
-      '按 G 查看装备'].filter(Boolean).join('　');
+      touch ? '点装备查看装备' : '按 G 查看装备'].filter(Boolean).join('　');
   }
   const bits: string[] = [`category ${item.category}`, `kind ${item.kind}`];
   if (item.block > 0) bits.push(`places block ${item.block}`);
@@ -148,6 +150,7 @@ export function inventoryScreenData(
 ): InventoryScreenData {
   const selected = clampSelected(selectedIndex ?? inventory.selected, inventory.slots.length);
   const chinese=items.locale==='zh';
+  const touch=touchUi();
   const worn=new Set([0,1,2,3,4,5].map(i=>inventory.equippedId?.(i)));
   const slots: SlotView[] = inventory.slots.map((slot, index) => {
     if (slot === null) {
@@ -175,12 +178,12 @@ export function inventoryScreenData(
       text: !chinese || item.equipment ? itemDescription(item)
         : MEALS.has(item.id)?'饱食度 +'+MEALS.get(item.id)![0]/100+'%'+(MEALS.get(item.id)![1]?'　生命 +'+MEALS.get(item.id)![1]:'')+
           (MEALS.get(item.id)![2]?(MEALS.get(item.id)![2]<103?'　暂时提升攻击力':'　暂时提升防御力'):'')
-        : item.id===32?'面向水面抛竿。听到咬钩声后按 E 收竿'
-        : item.id===31?'走近水边，面向水面按 E 取水'
-        : [1,2,13].includes(item.id)?'选择使用，或在快捷栏选中后按鼠标右键'
-        : item.block ? '对准可放置的位置，按鼠标右键放置方块'
-        : item.bgPart ? '对准可放置的位置，按鼠标右键放置物品'
-        : '按 G 管理装备，按 T 查看旅行与行囊',
+        : item.id===32?(touch?'面向水面抛竿。听到咬钩声后点交谈收竿':'面向水面抛竿。听到咬钩声后按 E 收竿')
+        : item.id===31?(touch?'走近水边，面向水面点交谈取水':'走近水边，面向水面按 E 取水')
+        : [1,2,13].includes(item.id)?(touch?'选中后点使用':'选择使用，或在快捷栏选中后按鼠标右键')
+        : item.block ? (touch?'对准可放置的位置，点放置':'对准可放置的位置，按鼠标右键放置方块')
+        : item.bgPart ? (touch?'对准可放置的位置，点放置':'对准可放置的位置，按鼠标右键放置物品')
+        : (touch?'点装备管理装备，点旅行查看行囊':'按 G 管理装备，按 T 查看旅行与行囊'),
       count: selectedSlot.count,
       iconUrl: icons.url(item.id),
     };

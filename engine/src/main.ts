@@ -43,6 +43,7 @@ import { EditJournal } from './game/save';
 import {chooseSeed,migrateAreas} from './game/chapter-field';
 import { areaKey, enterArea, fieldKey, islandKey, levelInChapter } from './game/journey';
 import { landscapeOnly } from './ui/landscape';
+import { touchUi } from './ui/touch-mode';
 import { showTitle } from './ui/title';
 import { ChaseCamera } from './player/chase-camera';
 import { Player } from './player/player';
@@ -94,7 +95,7 @@ async function boot(): Promise<void> {
     revealMap();
     return;
   }
-  document.body.classList.toggle('diagnostics', qaMode);
+  document.body.classList.toggle('diagnostics', params.get('debug') === '1' || (qaMode && !touchUi()));
   // Wave 7: ?chapter=N selects the chapter's start level + quest set. It
   // implies ?world=real when no world is given; an explicit &level= wins.
   const chapterNumber = Number(params.get('chapter'));

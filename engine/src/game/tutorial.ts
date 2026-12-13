@@ -5,6 +5,7 @@
  */
 import { doorAccessAllowed } from './door-motion';
 import type { SpawnMarker } from '../world/sources';
+import { touchUi } from '../ui/touch-mode';
 
 export const TUTORIAL_LEVEL = 'stage01_01_tutorial01';
 export const TUTORIAL_ENTRIES = [
@@ -77,14 +78,17 @@ export function tutorialReady(entry: number, walked: number, bag: Bag, atExit: b
 
 /** The guide is a desktop adaptation of the original touch tutorial. */
 export function tutorialHint(entry: number, walked: number, bag: Bag): string {
+  const touch = touchUi();
+  const press = (pc: string, pad: string) => touch ? pad : pc;
   switch (entry) {
-    case 14051: return 'WASD 移动　' + Math.min(20, Math.floor(walked)) + ' / 20　楼梯直走即可　空格跳跃';
+    case 14051: return (touch ? '左侧摇杆移动　' : 'WASD 移动　') + Math.min(20, Math.floor(walked)) +
+      ' / 20　楼梯直走即可　' + (touch ? '右下跳跃' : '空格跳跃');
     case 14072: return '走到标记处捡起白色花瓣　持有 ' + bag.count(406) + ' / 需 3';
-    case 14082: return '到树墩旁按 E 制作疗伤药膏';
-    case 14095: return '按 E 使用疗伤药膏';
+    case 14082: return press('到树墩旁按 E 制作疗伤药膏', '到树墩旁点制作制作疗伤药膏');
+    case 14095: return press('按 E 使用疗伤药膏', '点使用使用疗伤药膏');
     case 14117: return '走到标记处捡起粗树枝　持有 ' + bag.count(438) + ' / 需 1';
-    case 14125: return '到树墩旁按 E 制作柏木棍';
-    case 14143: return '按 E 装备柏木棍，也可按 G 打开装备栏';
+    case 14125: return press('到树墩旁按 E 制作柏木棍', '到树墩旁点制作制作柏木棍');
+    case 14143: return press('按 E 装备柏木棍，也可按 G 打开装备栏', '点装备装备柏木棍，也可点装备打开装备栏');
     case 14160: return '左键挖取土　持有 ' + bag.count(1001) + ' / 需 5';
     case 14168: return '右键放土搭台阶，沿标记前往洞口';
     default: return '';

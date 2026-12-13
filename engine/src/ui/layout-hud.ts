@@ -1,5 +1,6 @@
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
+import { actionLabel } from './touch-mode';
 /**
  * Layout-driven HUD presentation: the real uGUI chrome (sprites + node trees
  * from real/ui/ui.json) around the wave-3 behaviour contract (`Hud` in ./hud).
@@ -183,7 +184,7 @@ export class LayoutHud implements Hud {
     this.dialogueMetaEl.className = 'dialogue-meta';
     this.dialogueNextButton = document.createElement('button');
     this.dialogueNextButton.className = 'dialogue-btn';
-    this.dialogueNextButton.textContent = '继续 E';
+    this.dialogueNextButton.textContent = actionLabel('继续', 'E');
     this.dialogueActionButton = document.createElement('button');
     this.dialogueActionButton.className = 'dialogue-btn action';
     this.dialogueActionButton.hidden = true;
@@ -219,25 +220,25 @@ export class LayoutHud implements Hud {
 
     this.craftToggle = document.createElement('button');
     this.craftToggle.className = 'hud-btn';
-    this.craftToggle.textContent = '制作 C';
+    this.craftToggle.textContent = actionLabel('制作', 'C');
     this.craftToggle.addEventListener('click', () => this.toggleCraft());
 
     const journey = document.createElement('button');
     journey.className = 'hud-btn';
-    journey.textContent = '旅行 T';
+    journey.textContent = actionLabel('旅行', 'T');
     journey.addEventListener('click', () => this.events.onJourney?.());
     const equipment = document.createElement('button');
     equipment.className = 'hud-btn';
-    equipment.textContent = '装备 G';
+    equipment.textContent = actionLabel('装备', 'G');
     equipment.addEventListener('click', () => this.events.onOpenEquipment?.());
     this.questToggle = document.createElement('button');
     this.questToggle.className = 'hud-btn';
-    this.questToggle.textContent = '委托 J';
+    this.questToggle.textContent = actionLabel('委托', 'J');
     this.questToggle.addEventListener('click', () => this.events.onToggleQuests());
 
     const saveButton = document.createElement('button');
     saveButton.className = 'hud-btn';
-    saveButton.textContent = '保存 B';
+    saveButton.textContent = actionLabel('保存', 'B');
     saveButton.addEventListener('click', () => this.events.onSave());
 
     for (const button of [journey, this.questToggle, this.craftToggle, equipment, saveButton]) {
