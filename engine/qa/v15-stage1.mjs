@@ -111,11 +111,31 @@ try {
   await page.waitForTimeout(500);
   const portrait = await page.evaluate(() => {
     const el = document.querySelector('.rotate-notice');
-    return { notice: !!(el && !el.hidden), mode: document.body.dataset.inputMode, portrait: matchMedia('(orientation: portrait)').matches };
+    const body = el?.querySelector('p');
+    const actions = el?.querySelector('.rotate-actions');
+    const noticeRect = el?.getBoundingClientRect();
+    const bodyRect = body?.getBoundingClientRect();
+    const actionRect = actions?.getBoundingClientRect();
+    return {
+      notice: !!(el && !el.hidden), mode: document.body.dataset.inputMode,
+      portrait: matchMedia('(orientation: portrait)').matches,
+      layout: noticeRect && bodyRect && actionRect ? {
+        noticeWidth: noticeRect.width,
+        bodyWidth: bodyRect.width,
+        bodyBottom: bodyRect.bottom,
+        actionsTop: actionRect.top,
+        actionsRight: actionRect.right,
+        noticeRight: noticeRect.right,
+      } : null,
+    };
   });
   result.landscape.touchPortrait = portrait;
   await shot(page, 'touch-portrait-notice');
   result.checks.touchPortraitNotice = portrait.notice === true && portrait.portrait === true;
+  result.checks.touchPortraitCardLayout = !!portrait.layout &&
+    portrait.layout.bodyWidth > 240 &&
+    portrait.layout.actionsTop >= portrait.layout.bodyBottom - 1 &&
+    portrait.layout.actionsRight <= portrait.layout.noticeRight + 1;
 
   if (portrait.notice) {
     await page.getByRole('button', { name: '继续游玩' }).click();
@@ -163,6 +183,9 @@ try {
       quests: visible('.quest-panel'),
       map: visible('#uilab-screens'),
       menuOpen: !!(window.dqbPlay && window.dqbPlay.menuOpen),
+      tutorial: [document.querySelector('.interact-prompt')?.textContent, document.querySelector('.quest-line')?.textContent]
+        .filter(Boolean).join(' | '),
+      touchActive: document.querySelector('#touch-ui')?.classList.contains('active') === true,
       focus: document.activeElement?.textContent?.trim().slice(0, 12) ?? '',
       toast: document.querySelector('.toast')?.textContent ?? '',
       target: document.querySelector('.target-line')?.textContent ?? '',
@@ -197,6 +220,10 @@ try {
   let state = await padState();
   result.gamepad.modeSwitch = state.mode;
   result.checks.gamepadModeSwitch = state.mode === 'gamepad';
+  result.gamepad.tutorialText = state.tutorial;
+  result.checks.gamepadTutorialUsesStick = state.tutorial.includes('左摇杆') && !state.tutorial.includes('WASD');
+  result.checks.gamepadHidesTouchLayer = state.touchActive === false;
+  await shot(page, 'gamepad-world');
 
   // Left stick forward: axisY = -axes[1] so -0.9 moves forward.
   const before = (await padState()).pos;

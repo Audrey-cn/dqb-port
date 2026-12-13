@@ -1,6 +1,6 @@
 import { GamepadInput, type RumbleStrength } from './gamepad';
 import { KeyboardInput } from './keyboard';
-import { modeForPointer, setInputMode } from './mode';
+import { modeForPointer, prefersTouch, setInputMode } from './mode';
 import { PointerLook } from './pointer';
 import { TouchControls } from './touch-controls';
 import type { TouchActionCounters } from './touch-actions';
@@ -40,8 +40,8 @@ export class InputManager {
     if (mode !== null) setInputMode(mode);
   };
 
-  constructor(touchContainer: HTMLElement, allowFlight = false) {
-    this.touch = new TouchControls(touchContainer, allowFlight);
+  constructor(touchContainer: HTMLElement) {
+    this.touch = new TouchControls(touchContainer);
   }
 
   attach(canvas: HTMLCanvasElement): void {
@@ -63,8 +63,9 @@ export class InputManager {
     // Last real device wins. Gamepad beats touch/mouse in the same tick because
     // its stick motion is unambiguous.
     if (this.gamepad.takeActivity()) setInputMode('gamepad');
-    else if (this.keyboard.takeActivity() || this.pointer.takeMouseActivity()) setInputMode('keyboard');
+    else if (this.keyboard.takeActivity()) setInputMode('keyboard');
     else if (this.pointer.takeTouchActivity() || this.touch.takeActivity()) setInputMode('touch');
+    else if (!prefersTouch() && this.pointer.takeMouseActivity()) setInputMode('keyboard');
 
     if (menuOpen) {
       this.jumpQueue = this.toggleQueue = 0;

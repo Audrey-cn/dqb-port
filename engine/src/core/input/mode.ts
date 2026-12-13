@@ -44,10 +44,12 @@ export function onInputModeChange(listener: Listener): () => void {
   return () => { listeners.delete(listener); };
 }
 
-/** Maps a PointerEvent.pointerType to an input mode (pen counts as touch). */
+/** Maps a PointerEvent.pointerType to an input mode (pen counts as touch).
+ * On a coarse/touch-first device a mouse (or a browser-generated compatibility
+ * event) must not flip the UI back to keyboard; only a real key or pad does. */
 export function modeForPointer(pointerType: string): InputMode | null {
   if (pointerType === 'touch' || pointerType === 'pen') return 'touch';
-  if (pointerType === 'mouse') return 'keyboard';
+  if (pointerType === 'mouse') return prefersTouch() ? null : 'keyboard';
   return null;
 }
 

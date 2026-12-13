@@ -54,6 +54,7 @@ import { createBlockMaterials } from './render/block-material';
 import { StatsOverlay } from './render/overlay';
 import { createRenderer, describeBackend } from './render/renderer';
 import { createHud } from './ui/index';
+import { TouchEditor } from './ui/touch-editor';
 import { createUiScreens, type UiScreens } from './ui/screens';
 import { maybeShowOpeningVideo, type OpeningVideoHandle } from './ui/opening-video';
 import { parseBlockTable } from './world/blocks';
@@ -363,7 +364,9 @@ async function boot(): Promise<void> {
   chase.enabled = realData && params.get('view') !== 'first';
   const solid = (x:number,y:number,z:number) => store.collisionFacesAt(x,y,z,blockTable);
   const clock = new GameClock(config.dayLengthTicks);
-  const input = new InputManager(touchContainer, allowFlight);
+  const input = new InputManager(touchContainer);
+  // v1.5: custom touch layout editor (ball drag / scale / opacity / presets).
+  const touchEditor = new TouchEditor(input.touch, touchContainer);
   input.attach(canvas);
 
   // Wave 6-E: real audio. The system loads cue_map.json + real/audio/index.json,
@@ -443,6 +446,8 @@ async function boot(): Promise<void> {
       dialogue,
       bodies,
       screens,
+      touchEditorOpen: () => touchEditor.isOpen,
+      onCustomizeTouch: () => touchEditor.open(),
       chapters: kind === 'real' ? chapters : null,
       chapterScenes,
       chapter: chapter ?? 0,
@@ -491,6 +496,7 @@ async function boot(): Promise<void> {
         dqbAudio?: SoundSystem | null; dqbPlayer?: Player; dqbScreens?: UiScreens;
         dqbDialogue?: DialogueTable | null; dqbBodies?: NpcBodyTable | null;
         dqbTouch?: InputManager['touch'];
+        dqbTouchEditor?: TouchEditor;
         dqbRenderer?: unknown;
         dqbCamera?: unknown;
         dqbChase?: ChaseCamera;
@@ -506,6 +512,7 @@ async function boot(): Promise<void> {
       qa.dqbDialogue = dialogue;
       qa.dqbBodies = bodies;
       qa.dqbTouch = input.touch;
+      qa.dqbTouchEditor = touchEditor;
       qa.dqbRenderer = runtime.renderer;
       qa.dqbCamera = camera;
       qa.dqbChase = chase;

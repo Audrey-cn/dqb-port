@@ -1,8 +1,8 @@
-- updated: 2026-12-14 06:44:00
-- stage: v1.5 Stage 1 完成（横屏非阻断 + 三态输入 + 全 Xbox 手柄）
-- state: RUNNING
-- active_job: Stage 2 扇形触控/自定义键位
-- retry_count: 0
-- last_truth: check PASS；112 文件/952 测试 PASS；build index-Du-r2UQ0.js；QA v1.5-stage1 全 12 项 PASS
+- updated: 2026-12-14 07:22:00
+- stage: v1.5 Stage 1+2 完成并收版（Stage 3/4 转新会话）
+- state: READY_FOR_REVIEW
+- active_job: none
+- retry_count: 0（Stage2 扇形几何 1 次修正后通过）
+- last_truth: check PASS；113 文件/959 测试 PASS；build index-Dq6wCDBx.js；v1.5-stage1 15/15、v1.5-touch 13/13 PASS
 - blocker: none
-- next: Stage 2 触控扇形 + 布局编辑器 + Playwright 852x393/915x412 验证
+- next: 新会话承接 Stage 3（8 屏主机 UI 重制）与 Stage 4（压缩/WebGPU 摸底）

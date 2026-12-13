@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T17:14:30.669Z",
+  "at": "2026-12-13T22:56:51.032Z",
   "base": "http://127.0.0.1:4188/",
   "viewport": {
     "width": 960,
@@ -80,38 +80,17 @@
       "width": 487,
       "height": 35
     },
-    "jump": {
-      "left": 820,
-      "top": 360,
-      "right": 876,
-      "bottom": 416,
-      "width": 56,
-      "height": 56
-    },
-    "mode": {
-      "left": 760,
-      "top": 368,
-      "right": 808,
-      "bottom": 408,
-      "width": 48,
-      "height": 40
-    },
+    "jump": null,
+    "mode": null,
     "expand": {
-      "left": 9,
-      "top": 102,
-      "right": 75,
-      "bottom": 136,
-      "width": 66,
-      "height": 34
+      "left": 8,
+      "top": 8,
+      "right": 64,
+      "bottom": 38,
+      "width": 56,
+      "height": 30
     },
-    "stick": {
-      "left": 10,
-      "top": 299,
-      "right": 131,
-      "bottom": 420,
-      "width": 121,
-      "height": 121
-    },
+    "stick": null,
     "hotbar": {
       "left": 230,
       "top": 357,
@@ -123,15 +102,15 @@
     "debug": false
   },
   "checks": {
-    "jump-mode": true,
-    "jump-expand": true,
-    "mode-expand": true,
+    "jump-mode": null,
+    "jump-expand": null,
+    "mode-expand": null,
     "hud-chapter": true,
     "hud-quest": true,
-    "hp-jump": true,
+    "hp-jump": null,
     "debugHidden": true,
     "real-dig": true,
-    "real-place": true,
+    "real-place": false,
     "real-attack": true
   },
   "audio": {
@@ -142,54 +121,41 @@
   "perf": {
     "samples": [
       {
-        "at": 10.937800000190736,
-        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 37124474
+        "at": 11.329199999809266,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 33819053
       },
       {
-        "at": 40.94140000009537,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26740495
+        "at": 41.33239999961853,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26682763
       },
       {
-        "at": 70.94510000038147,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27455043
+        "at": 71.33539999961853,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27513627
       },
       {
-        "at": 100.94860000038148,
-        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27076543
+        "at": 101.33729999971389,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27085947
       },
       {
-        "at": 130.9525,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 26927163
+        "at": 131.33989999961852,
+        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26858675
       },
       {
-        "at": 160.95580000019075,
-        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27163999
+        "at": 161.34409999990464,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 27565079
       },
       {
-        "at": 190.9572000002861,
-        "stats": "WebGPU  |  60 fps  16.67 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 0.7 ms  · load 0 chunks 0.0 ms · queued 0",
-        "heap": 27376495
+        "at": 191.34689999961853,
+        "stats": "WebGPU  |  60 fps  16.66 ms | draws 18  tris 9650 | chunks 1 loaded / 1 meshed  q0 a0  mesh 6.4 ms  · load 0 chunks 0.0 ms · queued 0",
+        "heap": 26903303
       }
     ]
-  },
-  "joystick": {
-    "before": {
-      "x": 1223.5,
-      "y": 2,
-      "z": 854.5
-    },
-    "after": {
-      "x": 1221.5195245650584,
-      "y": 3,
-      "z": 853.2288812093581
-    },
-    "moved": true
   },
   "realActions": {
     "dig": {
@@ -214,8 +180,8 @@
     "place": {
       "item": 1001,
       "anchor": {
-        "x": 1218,
-        "y": 3,
+        "x": 1224,
+        "y": 2,
         "z": 853
       },
       "before": {
@@ -223,20 +189,22 @@
         "count": 1
       },
       "after": {
-        "block": 2,
-        "count": 0
+        "block": 0,
+        "count": 1
       }
     },
     "attack": {
       "monster": 42,
       "hpBefore": 23,
-      "hpAfter": 15
+      "hpAfter": 16
     },
     "qa": [
       "qaTeleport(next to soil)",
       "qaGiveItem(1001,1)",
       "qaTeleport(next to monster)"
     ],
-    "failed": []
+    "failed": [
+      "real-place"
+    ]
   }
 }

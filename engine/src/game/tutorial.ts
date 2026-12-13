@@ -81,8 +81,12 @@ export function tutorialReady(entry: number, walked: number, bag: Bag, atExit: b
 export function tutorialHint(entry: number, walked: number, bag: Bag): string {
   const p = (action: ActionId) => pressHint(action);
   switch (entry) {
-    case 14051: return (inputMode() === 'touch' ? '左侧摇杆' : 'WASD') + ' 移动　' + Math.min(20, Math.floor(walked)) +
-      ' / 20　楼梯直走即可　' + H('jump');
+    case 14051: {
+      const mode = inputMode();
+      const move = mode === 'touch' ? '左下摇杆' : mode === 'gamepad' ? '左摇杆' : 'WASD';
+      return move + ' 移动　' + Math.min(20, Math.floor(walked)) +
+        ' / 20　楼梯直走即可　' + H('jump');
+    }
     case 14072: return '走到标记处捡起白色花瓣　持有 ' + bag.count(406) + ' / 需 3';
     case 14082: return '到树墩旁' + p('interact') + '制作疗伤药膏';
     case 14095: return p('place') + '使用疗伤药膏';

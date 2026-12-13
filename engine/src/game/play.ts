@@ -71,6 +71,7 @@ import { craftStatus, targetStock } from '../ui/item-counts';
 import { PoisonStatus, DEFAULT_POISON_ROW, isPoisonBlock } from './status-aliment';
 import { HOLY_WATER_CONVERT_INDEX, holyWaterTarget, holyWaterTopExposed, type HolyWaterRow } from './holy-water';
 import { hint as H, hintLabel as HL, hintBadge as HB, pressHint, type ActionId } from '../ui/hints';
+import { inputMode } from '../core/input/mode';
 import { activateFocused, focusStep } from '../ui/focus-nav';
 import { touchUi } from '../ui/touch-mode';
 import { detectDoorRoom, resolveDoorSeed, roomLabel, type DoorRoomResult, type DoorSeed, type RoomFootprint, type VoxelSource } from './room-detector';
@@ -166,6 +167,10 @@ export interface PlaySessionOptions {
   bodies: NpcBodyTable | null;
   /** Wave 9: vendored inventory (I) / map-time (M) screens; null = disabled. */
   screens?: UiScreens | null;
+  /** v1.5: custom touch-layout editor; open pauses the world. */
+  touchEditorOpen?: () => boolean;
+  /** v1.5: entry from the journey/system menu. */
+  onCustomizeTouch?: () => void;
   /** Wave 7: derived chapter table (`tables/chapters.json`); null = legacy. */
   chapters: ChapterTable | null;
   /** W15: chapter start/clear EventScene scripts (`tables/chapter_scenes.json`). */
@@ -1535,6 +1540,7 @@ export class PlaySession {
       {label:H('equip'),run:() => {this.travel.close();this.toggleEquipment();}},
       {label:H('map'),run:() => {this.travel.close();this.toggleMapTimeScreen();}},
       {label:H('room'),run:() => {this.travel.close();this.scanRoom(true);}},
+      {label:H('customize'),note:'拖动圆键、缩放与透明度',run:() => {this.travel.close();this.options.onCustomizeTouch?.();}},
       {label:'保存并返回标题', run:() => {if (this.saveNow('manual')) {
         this.travel.close();
         const next=new URL(location.href);
@@ -1700,9 +1706,7 @@ export class PlaySession {
     this.travel.show({
       title:def ? (def.name.zh ?? '自由建造') + '　' + describe(here) : '探索岛屿',
       detail:(chapter===1 && def && levelInChapter(def,here) && !this.bannerRaised ? '据点尚未建立　' : def ? '据点 Lv.' + level + '　' + this.townScore + (next ? ' / ' + next : '') + ' 分　' : '') +
-        (touchUi()
-          ? '左侧摇杆移动，右下按钮跳跃，' + H('interact') + '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。' + H('dig') + '平挥，长按下打，' + H('place') + '放置。'
-          : 'WASD 移动，按住 Z 慢走，Shift 冲刺，' + H('jump') + '跳跃，' + H('interact') + '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。'),
+        (this.controlHelp()),
       controls,local,destinations,
     });
   }
@@ -1728,7 +1732,7 @@ export class PlaySession {
     return this.atlas.open || this.travelling || this.equipmentMenu.open || this.travel.open || this.options.hud.isMenuOpen || this.dialogue !== null || this.chapterClear !== null ||
       this.townCeremony !== null || this.scenePlayer !== null || this.choicePrompt !== null ||
       this.farewellWalk !== null || this.creditsOverlay !== null ||
-      (this.options.screens?.isOpen ?? false);
+      (this.options.screens?.isOpen ?? false) || (this.options.touchEditorOpen?.() ?? false);
   }
 
   update(dt: number): void {
@@ -6426,6 +6430,21 @@ export class PlaySession {
    */
   private press(action: ActionId): string {
     return pressHint(action);
+  }
+
+  /** Movement/verb help for the journey panel, one line per live input state. */
+  private controlHelp(): string {
+    const mode = inputMode();
+    if (mode === 'touch') {
+      return '左下摇杆移动，右下按钮' + H('jump') + '，' + H('interact') + '交谈，' +
+        H('equip') + '装备，' + H('weapon') + '切换。' + H('dig') + '平挥，长按下打，' + H('place') + '放置。';
+    }
+    if (mode === 'gamepad') {
+      return '左摇杆移动，右摇杆视角，' + H('jump') + '跳跃，' + H('interact') + '交谈，' +
+        H('attack') + '平挥，' + H('place') + '放置，' + H('cancel') + '关闭菜单。';
+    }
+    return 'WASD 移动，按住 Z 慢走，Shift 冲刺，' + H('jump') + '跳跃，' + H('interact') +
+      '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。';
   }
 
   /**

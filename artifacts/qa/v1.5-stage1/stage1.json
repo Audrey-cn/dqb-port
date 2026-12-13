@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T22:41:53.172Z",
+  "at": "2026-12-13T23:17:33.292Z",
   "base": "http://127.0.0.1:4188/",
   "landscape": {
     "desktopNarrow": {
@@ -11,7 +11,15 @@
     "touchPortrait": {
       "notice": true,
       "mode": "touch",
-      "portrait": true
+      "portrait": true,
+      "layout": {
+        "noticeWidth": 361.546875,
+        "bodyWidth": 339.546875,
+        "bodyBottom": 60.796875,
+        "actionsTop": 66.796875,
+        "actionsRight": 366.2734375,
+        "noticeRight": 377.2734375
+      }
     },
     "afterDismiss": {
       "visible": false,
@@ -19,23 +27,24 @@
     },
     "touchLandscape": {
       "notice": false,
-      "mode": "keyboard",
+      "mode": "touch",
       "dpr": 2.5
     }
   },
   "gamepad": {
     "qaAssist": "qaGiveItem(1001/1002) used only to observe LB/RB hotbar cycling",
     "modeSwitch": "gamepad",
+    "tutorialText": "左摇杆 移动　0 / 20　楼梯直走即可　跳跃 Ⓐ | 洞穴教学　点击跳过",
     "move": {
       "before": {
         "x": 1223.5,
-        "y": 2.477225575051661,
+        "y": 2,
         "z": 854.5
       },
       "after": {
-        "x": 1221.3701093783638,
+        "x": 1221.0181531297094,
         "y": 3,
-        "z": 856.2588531510526
+        "z": 856.5101178869172
       }
     },
     "rt": {
@@ -68,16 +77,19 @@
     },
     "jump": {
       "yBefore": 3,
-      "peak": 4.498964751138661,
+      "peak": 4.4886127875258275,
       "menuOpen": false
     }
   },
   "checks": {
     "desktopNarrowPassThrough": true,
     "touchPortraitNotice": true,
+    "touchPortraitCardLayout": true,
     "continuePlayHidesNotice": true,
     "touchLandscapeNoNotice": true,
     "gamepadModeSwitch": true,
+    "gamepadTutorialUsesStick": true,
+    "gamepadHidesTouchLayer": true,
     "gamepadStickMoves": true,
     "gamepadRtAttackAndRumble": true,
     "gamepadDpadFocus": true,

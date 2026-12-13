@@ -126,102 +126,176 @@ body[data-input-mode="touch"] .hint { display: none; }
   display: block;
 }
 
-.stick {
+/* v1.5: the left half is a floating joystick zone. Pressing anywhere sets the
+ * centre; releasing fades the ring. The fixed mode anchors it from the layout. */
+.stick-zone {
   position: absolute;
-  left: max(18px, env(safe-area-inset-left));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  width: 132px;
-  height: 132px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 100%;
   pointer-events: auto;
   touch-action: none;
 }
+.stick-zone.disabled { pointer-events: none; }
+
+.stick {
+  position: fixed;
+  width: 124px;
+  height: 124px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e8d9a855;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff14 0 55%, #ffffff08 56% 100%),
+    #0b1520a6;
+  box-shadow: inset 0 0 0 2px #ffffff14, 0 0 14px #00000055;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+  pointer-events: none;
+  touch-action: none;
+}
+.stick.active { opacity: 1; }
+.stick.fixed { opacity: 0.55; }
+.stick.fixed.active { opacity: 0.9; }
 
 .stick-knob {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 56px;
-  height: 56px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  width: 52px;
+  height: 52px;
+  border: 1px solid #f6eccb88;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.32);
+  background:
+    radial-gradient(circle at 34% 28%, #ffffffb0 0 16%, transparent 17%),
+    radial-gradient(circle at 50% 50%, #4a6d8a 0 60%, #1e3448 100%);
+  box-shadow: inset 0 0 0 3px #9f8352, 0 3px 8px #0007;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
+/* Console-style metal balls. The primary attack button is the large anchor;
+ * the rest use the same ring at a smaller size. Stage 3 swaps in the original
+ * BS_HUD_Btn_* webp textures through `.has-sprite` background images. */
 .touch-btn {
-  position: absolute;
-  right: max(20px, env(safe-area-inset-right));
+  position: fixed;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+  border: 2px solid #e8d9a8;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font: 600 14px system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 34% 28%, #fff7d266 0 14%, transparent 15%),
+    radial-gradient(circle at 50% 42%, #355a78 0 58%, #16293c 100%);
+  box-shadow: 0 0 0 2px #6d5732, inset 0 0 0 3px #b99a5f, 0 4px 12px #00000080;
+  color: #fff7d8;
+  text-shadow: 0 2px 2px #000;
+  font: 600 14px/1.1 system-ui, -apple-system, sans-serif;
+  transform: translate(-50%, -50%);
   pointer-events: auto;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.touch-btn.jump {
-  bottom: max(24px, env(safe-area-inset-bottom));
-  width: 74px;
-  height: 74px;
-  font-size: 22px;
+.touch-btn.primary {
+  border-color: #ffe08a;
+  box-shadow: 0 0 0 3px #7d5f2d, inset 0 0 0 4px #e2c47a, 0 6px 18px #000000a6;
+  background:
+    radial-gradient(circle at 32% 26%, #fffbe0aa 0 13%, transparent 14%),
+    radial-gradient(circle at 50% 45%, #4d7396 0 56%, #1a3146 100%);
 }
 
-.touch-btn.mode {
-  bottom: max(112px, calc(env(safe-area-inset-bottom) + 88px));
-  width: 74px;
-  height: 40px;
-  border-radius: 20px;
-}
-
-/* W10 action cluster: 2×2 above the mode/jump buttons. The bottom offsets keep
-   the cluster clear of the HUD hotbar band (bottom ≈ 62px + 90px tall) on both
-   720px desktop and 852px phone viewports, so HUD taps are never covered. */
-.touch-btn.action {
-  bottom: max(300px, calc(env(safe-area-inset-bottom) + 280px));
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+.touch-btn.mode { font-size: 12px; }
+.touch-btn.customize,
+.touch-btn.expand {
+  position: absolute;
+  transform: none;
+  border-radius: 14px;
+  border-color: #cdb98a;
+  background: #14243cee;
+  box-shadow: inset 0 0 0 2px #6c5836, 0 2px 6px #0007;
   font-size: 11px;
-  letter-spacing: 0.04em;
-  background: rgba(18, 26, 36, 0.52);
+  min-width: 52px;
+  min-height: 30px;
+  top: max(8px, env(safe-area-inset-top));
+  color: #f4e6c4;
+}
+.touch-btn.expand { left: max(8px, env(safe-area-inset-left)); }
+.touch-btn.customize { left: max(68px, calc(env(safe-area-inset-left) + 60px)); }
+
+/* Editor mode: balls keep their visual size but expose a drag affordance. */
+.touch-ui.editing .touch-btn {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 3px;
+  cursor: move;
+}
+.touch-ui.editing .touch-btn.primary {
+  outline-color: #7cffb0;
+}
+.touch-ui.editing .touch-btn.editor-selected {
+  outline: 3px solid #ff9f5a;
+  box-shadow: 0 0 0 4px #ff9f5a55, inset 0 0 0 3px #b99a5f;
 }
 
-.touch-btn.action.dig,
-.touch-btn.action.interact {
-  right: max(84px, calc(env(safe-area-inset-right) + 64px));
+.stick-ghost {
+  position: fixed;
+  width: 122px;
+  height: 122px;
+  border: 2px dashed #7cffb0;
+  border-radius: 50%;
+  background: #7cffb01a;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 7;
 }
+.stick-ghost[hidden] { display: none; }
 
-.touch-btn.action.place,
-.touch-btn.action.attack {
-  right: max(20px, env(safe-area-inset-right));
+.touch-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
 }
+.touch-editor[hidden] { display: none; }
+.te-panel {
+  position: absolute;
+  left: max(8px, env(safe-area-inset-left));
+  top: max(8px, env(safe-area-inset-top));
+  width: 244px;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  pointer-events: auto;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #fae9ba;
+  background: linear-gradient(160deg, #10284bee, #08182af7);
+  color: #f6e9c8;
+  font: 12px/1.35 system-ui, sans-serif;
+  box-shadow: 0 0 0 3px #4d3624, 0 8px 22px #0009;
+}
+.te-panel h2 { margin: 0 0 8px; font-size: 14px; color: #ffe08a; }
+.te-presets { display: flex; gap: 4px; margin-bottom: 8px; }
+.te-presets button, .te-actions button, [data-te="stick"] {
+  flex: 1 1 auto;
+  border: 1px solid #cdb98a;
+  border-radius: 7px;
+  background: #17324f;
+  color: #f6e9c8;
+  font: 600 11px system-ui, sans-serif;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.te-actions { display: flex; gap: 6px; margin-top: 8px; }
+.te-actions .primary { background: #1b6a4a; border-color: #7cffb0; }
+.te-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.te-row input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.te-row output { width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+.te-row > span { min-width: 32px; }
+.te-hint { margin: 8px 0 0; color: #cddcea; font-size: 11px; }
 
-.touch-btn.action.attack,
-.touch-btn.action.dig {
-  bottom: max(370px, calc(env(safe-area-inset-bottom) + 350px));
-}
-
-@media (max-height: 560px) {
-  /* Short landscape screens: shrink and lower the cluster below the hotbar. */
-  .touch-btn.action {
-    width: 48px;
-    height: 48px;
-    bottom: max(230px, calc(env(safe-area-inset-bottom) + 210px));
-  }
-  .touch-btn.action.attack,
-  .touch-btn.action.dig {
-    bottom: max(286px, calc(env(safe-area-inset-bottom) + 266px));
-  }
-}
 
 /* ------------------------------------------------------------------------- */
 /* W10 optional opening cutscene (streamed; never bundled)                    */
@@ -1047,23 +1121,26 @@ body.layout-ui .dialogue-box {
   top: max(8px, env(safe-area-inset-top));
   transform: translateX(-50%);
   z-index: 30;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 8px;
-  max-width: min(94vw, 560px);
-  padding: 7px 10px;
+  column-gap: 8px;
+  row-gap: 6px;
+  width: min(92vw, 380px);
+  box-sizing: border-box;
+  padding: 9px 10px;
   border-radius: 12px;
   border: 1px solid #fae9ba66;
   background: #0d2034f2;
   color: #f9edc6;
-  font: 12px/1.35 system-ui, sans-serif;
+  font: 12px/1.4 system-ui, sans-serif;
   box-shadow: 0 4px 14px #050d18a8;
 }
 .rotate-notice[hidden] { display: none; }
-.rotate-notice span { font-size: 20px; line-height: 1; }
-.rotate-notice strong { font-size: 14px; white-space: nowrap; }
-.rotate-notice p { margin: 0; color: #ccdcec; flex: 1 1 auto; min-width: 0; }
-.rotate-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.rotate-notice span { font-size: 20px; line-height: 1; grid-row: 1; grid-column: 1; }
+.rotate-notice strong { font-size: 14px; grid-row: 1; grid-column: 2; }
+.rotate-notice p { margin: 0; color: #ccdcec; grid-row: 2; grid-column: 1 / -1; }
+.rotate-actions { display: flex; gap: 6px; grid-row: 3; grid-column: 1 / -1; justify-content: flex-end; }
 .rotate-actions button {
   border: 1px solid #fae9ba; border-radius: 8px;
   background: #183e61; color: #fff3c2;
@@ -1190,14 +1267,10 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
     left:max(9px,env(safe-area-inset-left));top:61px;width:98px;height:26px;bottom:auto;padding:5px
   }
   .interact-prompt,body:not(.diagnostics) .interact-prompt {top:16%;bottom:auto;max-width:42vw}
-  .stick {width:clamp(82px,14vw,119px);height:clamp(82px,14vw,119px);left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
-  .stick-knob {width:40%;height:40%}
-  .touch-btn.action {width:46px;height:46px;bottom:max(108px,calc(env(safe-area-inset-bottom) + 94px))}
-  .touch-btn.action.attack,.touch-btn.action.dig {bottom:max(161px,calc(env(safe-area-inset-bottom) + 147px))}
-  .touch-btn.action.dig,.touch-btn.action.interact {right:max(66px,calc(env(safe-area-inset-right) + 54px))}
-  .touch-btn.action.attack,.touch-btn.action.place {right:max(12px,env(safe-area-inset-right))}
-  .touch-btn.jump {right:max(84px,calc(env(safe-area-inset-right) + 64px));width:56px;height:56px;bottom:max(16px,env(safe-area-inset-bottom))}
-  .touch-btn.mode {width:48px;right:max(152px,calc(env(safe-area-inset-right) + 132px));height:40px;bottom:max(24px,env(safe-area-inset-bottom));font-size:11px}
+  /* Touch ball positions come from the persisted layout (Style now only
+   * controls chrome size). Keep the stick ring readable on short screens. */
+  .stick {width:104px;height:104px}
+  .stick-knob {width:44%;height:44%}
   body.layout-ui :is(.craft-panel,.quest-panel) {top:3dvh;width:min(96vw,820px);max-height:94dvh}
   body.layout-ui .craft-header {padding:0 14px;min-height:40px}
   .craft-controls {padding:5px 14px}
@@ -1217,14 +1290,11 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
 }
 
 .touch-btn.expand {
-  left:max(9px,env(safe-area-inset-left));top:102px;right:auto;
-  min-width:66px;min-height:34px;border-radius:16px;font-size:12px;background:#111c3099
+  left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));right:auto;
+  min-width:56px;min-height:30px;border-radius:14px;font-size:11px
 }
 @media (orientation:landscape) and (max-height:318px) {
-  .touch-btn.expand {top:max(5px,env(safe-area-inset-top));left:32vw;min-height:32px}
-  .touch-btn.action {bottom:max(83px,env(safe-area-inset-bottom));width:43px;height:43px}
-  .touch-btn.action.attack,.touch-btn.action.dig {bottom:max(134px,env(safe-area-inset-bottom))}
-  .stick {width:min(95px,33dvh);height:min(95px,33dvh)}
+  .stick {width:88px;height:88px}
   body.layout-ui .player-hp {top:57px;width:90px}
   body.layout-ui .hotbar {bottom:3px}
   .hotbar-selected-name {display:none}
@@ -1237,11 +1307,7 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
 @media (orientation:landscape) and (max-width:720px) {
   body.layout-ui .hud-btn {min-width:55px;font-size:11px}
   body.layout-ui .hud-buttons {gap:1px}
-  .stick {width:85px;height:85px}
-  .touch-btn.jump {width:45px;height:45px}
-  .touch-btn.mode {right:61px}
-  .touch-btn.action.dig,.touch-btn.action.interact {right:60px}
-  .touch-btn.action.attack,.touch-btn.action.place {right:9px}
+  .stick {width:82px;height:82px}
 }
 @media (pointer:coarse) and (orientation:landscape) and (min-height:621px) {
   body.layout-ui .hotbar {transform:translateX(-50%) scale(.79);transform-origin:bottom center}

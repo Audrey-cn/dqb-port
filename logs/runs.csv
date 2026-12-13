@@ -49,3 +49,4 @@ run_id,attempt,result,evidence,note
 20261213-1900,local checkpoint commit,success,564ca41,795 files; no assets/dist/pipeline-out
 20261213-1805,blueprint/station RVA decompile,success,artifacts/ghidra,CenteringOffsetBlock/CanPutGimmick/OnCollision
 20261214-0643,v1.5 stage1 input/landscape QA,success,artifacts/qa/v1.5-stage1/stage1.json,12/12 checks; 952 tests; build index-Du-r2UQ0.js
+20261214-0720,v1.5 stage2 touch layout/editor QA,success,artifacts/qa/v1.5-touch/result.json,13/13 checks incl real-dig/place/attack; 959 tests; build index-Dq6wCDBx.js
