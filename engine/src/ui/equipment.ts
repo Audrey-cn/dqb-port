@@ -3,6 +3,7 @@ import type {Inventory} from '../game/inventory';
 import type {ItemTable} from '../game/items';
 import type {IconTable} from '../game/icons';
 import {hint, hintBadge, pressHint} from './hints';
+import {crestTitle, shellCorners} from './console-vector';
 import './equipment.css';
 
 interface View {
@@ -109,7 +110,7 @@ export class EquipmentMenu {
       const current=gear.id(slot);
       const switched=gear.id(0) && gear.id(5);
       held.textContent='手持　'+(gear.tool ? name(gear.tool) : '空手');
-      left.replaceChildren(node('h2','装备'));
+      left.replaceChildren(shellCorners(), crestTitle('装备'));
       const slots=node('nav');
       for (const index of [0,5,1,2,3,4]) {
         const id=gear.id(index);
@@ -131,7 +132,7 @@ export class EquipmentMenu {
       left.append(slots,stats,toggle);
 
       const head=node('header');
-      head.append(node('h2',EQUIP_NAMES[slot]),close);
+      head.append(crestTitle(EQUIP_NAMES[slot]),close);
       const list=node('nav');
       const options=all.filter(id=>accepts(gear.gear(id)!,slot));
       for (const id of options) {
@@ -153,7 +154,7 @@ export class EquipmentMenu {
       if (!options.length) list.append(node('p','背包中暂无可用的'+EQUIP_NAMES[slot]+'。','gear-empty'));
       const unequip=button(current?'卸下　'+name(current):'未装备',remove,'gear-remove');
       unequip.disabled=!current;
-      right.replaceChildren(head,list,unequip);
+      right.replaceChildren(shellCorners(),head,list,unequip);
       const selected=slots.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
       selected?.focus({preventScroll:true});
       selected?.scrollIntoView({block:'nearest'});
@@ -182,7 +183,8 @@ export class EquipmentMenu {
     root.oncancel=e=>{e.preventDefault();view.close();};
     root.append(left,right,footer);
     footer.append(held,status);
-    status.textContent=pressHint('confirm')+'装备　'+pressHint('cancel')+'关闭';
+    // v2.1：hint('cancel') 自带「关闭」标签，避免触屏「点关闭关闭」重复。
+    status.textContent=pressHint('confirm')+'装备　'+hint('cancel');
     if (document.pointerLockElement) document.exitPointerLock();
     document.body.append(root);
     root.showModal();

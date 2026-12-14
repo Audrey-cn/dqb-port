@@ -108,6 +108,17 @@
 - **v2.0 Stage 2**：Meshopt PoC（safe 11/11 结构零变化、动画角色 gzip −18%、BGP agg −38%、**未接入引擎**）、dist 审计（307.66 MiB 构成 Top15 + opus-only/WebP/清理三杠杆）、批处理阈值 PoC（87→86 不采用回退）；报告 `docs/v2.0-*.md`。
 - 门禁：check PASS、119 文件 / 1072 测试、v15-stage1/touch/final-visual 与基线逐项一致、`index-CKEhaMyA.js`。
 
+## 阶段 15 · v2.1 主机原生 UI 全 8 屏矢量重制（2026-12-14）
+
+- 定稿依据：`dqb-ui-concepts.html`（body.theme-AB + body.mobile）+ `dqb-ui-final-AB-{desktop,mobile}.png` 1:1 落地。
+- **废除变形光栅 9-slice 壳**：SP_Button70 / BS_Craft_Make_Button / BS_Craft_TitleWindow / BS_TypeColumn_Now/_around 全部下岗；新建 `console-vector.css/ts` 矢量设计系统（`--dq-shell-*` 令牌、2px 金线 + 双 inset 内金丝、SVG 四角浮雕 + 菱形、三态键帽）。
+- 8 屏重制：制作工坊 1:1 theme-AB（单行顶栏 crest/便携制作/筛选/Esc、单行分类页签 Q/E、58% 4 列可制作优先格阵 + 持有/可作 + 金角准星、42% 象牙羊皮详情卡 + 徽章座/标签/素材行 + `− ×N +` 步进器 + 黄金制作钮）；背包 3 银胶囊→矢量钮 + ×N 角标 z 序修复；装备压扁标题牌→矢量纹章 + 双金丝对齐；对话大白三角金属胶囊→深蓝金边胶囊 + 呼吸箭头；委托/旅途/抽屉/标题统一令牌。
+- 三态输入严格隔离：keyboard 键帽 / gamepad 徽 / touch 零字母大热区（hints.ts 唯一文案面 + `:empty` 隐藏）；手机旅途帮助文案自动切触屏措辞。
+- 批量步进器为 **B 新增行为**（`onCraft(id,count)` 逐批扣料，上限 min(9, 材料可作数)）；页签「半成品材料」显示缩短为「材料」（B 适配）。
+- 废弃 9-slice 排除**仅评估未合入**：72 文件 460.7 KiB（9 个已断链 var + 63 个从未挂 var），模拟 dist 307.66→307.21 MiB；测试契约钉 var 双向 + 留档参考，待拍板。
+- 证据：`artifacts/screenshots/v2.1-console-ui/` 12 张（桌面 1280×720 + 手机 852×393 × 6 屏，自检 0 拉伸椭圆/0 灰边/0 裁切/0 重叠）、`artifacts/qa/v2.1-console-ui/result.json`。
+- 门禁：check PASS、119 文件 / 1072 测试、v15-stage1/touch/final-visual false 集合与基线完全一致（0 退化）、`index-Rxh39l1A.js`。
+
 ## 被推翻 / 修正的假设（供考古）
 
 | 假设 | 实际 | 记录 |
@@ -124,3 +135,7 @@
 | `renderer.info.render.calls` 可作每帧 draw 口径 | 该字段是自启动累计；每帧用 `render.drawCalls` | 同上 §10.3 |
 | `?fresh=1` 多次加载可作同机位 A/B | 世界种子每次随机（seed 949… vs 119…）；须 `?seed=` 固定 | 同上 §10.3 |
 | 批处理门槛 4→2 能显著降 draw | 村庄实测仅省 1 draw（重复刚体已被 101 组实例吸收），已回退 | `docs/v2.0-stage2-report.md` §3.2 |
+| border-image 9-slice 可作主机 UI 壳 | 拉伸产生压扁椭圆/灰边（制作/背包/装备/对话实拍确认）；定稿要求矢量，全部废除换 SVG + CSS 令牌 | `logs/active/20261214-144000-v21-console-ui.md` |
+| `.dq-shell` 的 `display:flex` 不影响 `[hidden]` | flex 覆盖 UA `[hidden]`，制作/委托面板从加载即可见；须显式 `.dq-shell[hidden]{display:none}` | v2.1 run1 回执 |
+| `.dq-sel-brk` 默认 box-sizing 尺寸正确 | content-box 把 10px 角标撑成 12.5px 与 ×N 角标重叠；须 `border-box` | v2.1 run2 回执 |
+| `body.layout-ui` 旧样式不会干扰新面板 | (1,1,1) 特异度压过 (0,1,0)：白搜索框 / 25px 关闭钮穿透；须逐条中和 | v2.1 run1 回执 |

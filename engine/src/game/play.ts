@@ -6322,23 +6322,42 @@ export class PlaySession {
     };
   }
 
-  craft(recipeId: number): void {
+  /** 单批制作；count>1 = v2.1 步进器批量制作（逐批扣料、聚合提示，
+   *  尾批缺料即停保留已成批）。count 缺省 1 = 旧行为逐字不变。 */
+  craft(recipeId: number, count = 1): void {
     const { recipes, items, hud } = this.options;
     const recipe = recipes.get(recipeId);
     if (recipe === undefined) {
       hud.toast('没有找到这个配方', 'warn');
       return;
     }
-    const result = recipes.craft(recipe, this.inventory, this.craftOptions());
-    if (!result.ok) {
-      hud.toast(items.name(recipe.item) + '　' + craftStatus(result.check, id => items.name(id)), 'warn');
-      return;
+    const batches = Math.max(1, Math.min(9, Math.floor(count) || 1));
+    let crafted = 0;
+    let produced = 0;
+    let overflow = 0;
+    let confirmation: Promise<number | null> | undefined;
+    for (let i = 0; i < batches; i++) {
+      const result = recipes.craft(recipe, this.inventory, this.craftOptions());
+      if (!result.ok) {
+        if (crafted === 0) {
+          hud.toast(items.name(recipe.item) + '　' + craftStatus(result.check, id => items.name(id)), 'warn');
+          return;
+        }
+        break;
+      }
+      crafted++;
+      this.crafted.set(recipe.id, (this.crafted.get(recipe.id) ?? 0) + 1);
+      if (i === 0) confirmation = this.options.audio?.playSe('se_kettei_craft');
+      if (result.produced) {
+        produced += result.produced.count;
+        overflow += result.produced.overflow;
+      }
     }
-    this.crafted.set(recipe.id, (this.crafted.get(recipe.id) ?? 0) + 1);
-    const confirmation=this.options.audio?.playSe('se_kettei_craft');
-    if (result.produced) void this.pickupFeedback(confirmation,result.produced.count);
-    const overflowNote = result.produced !== null && result.produced.overflow > 0 ? '（放入行囊）' : '';
-    hud.toast(`制作了${items.name(recipe.item)} ×${recipe.count}${overflowNote}`, 'good');
+    if (produced > 0) void this.pickupFeedback(confirmation, produced);
+    const overflowNote = overflow > 0 ? '（放入行囊）' : '';
+    hud.toast(crafted === 1
+      ? `制作了${items.name(recipe.item)} ×${recipe.count}${overflowNote}`
+      : `制作了${items.name(recipe.item)} ×${recipe.count * crafted}（${crafted} 批）${overflowNote}`, 'good');
     this.afterInventoryChange();
     this.refreshQuests();
   }

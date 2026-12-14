@@ -1,0 +1,278 @@
+{
+  "at": "2026-12-14T06:13:39.257Z",
+  "base": "http://127.0.0.1:4188/",
+  "viewports": {
+    "852x393": {
+      "mode": "touch",
+      "balls": {
+        "ids": [
+          "swing",
+          "place",
+          "jump"
+        ],
+        "missingCore": [],
+        "unexpected": [],
+        "balls": [
+          {
+            "id": "swing",
+            "visible": true,
+            "box": {
+              "left": 751.390625,
+              "top": 311.390625,
+              "right": 809.390625,
+              "bottom": 369.390625,
+              "width": 58,
+              "height": 58
+            }
+          },
+          {
+            "id": "place",
+            "visible": true,
+            "box": {
+              "left": 671.5,
+              "top": 238.796875,
+              "right": 715.5,
+              "bottom": 282.796875,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "jump",
+            "visible": true,
+            "box": {
+              "left": 783.890625,
+              "top": 203.296875,
+              "right": 827.890625,
+              "bottom": 247.296875,
+              "width": 44,
+              "height": 44
+            }
+          }
+        ]
+      },
+      "issues": [],
+      "cornerChrome": {
+        "utility": [
+          {
+            "left": 212.828125,
+            "top": 61,
+            "right": 248.828125,
+            "bottom": 97
+          },
+          {
+            "left": 212.828125,
+            "top": 61,
+            "right": 248.828125,
+            "bottom": 97
+          }
+        ],
+        "chrome": [
+          {
+            "left": 8,
+            "top": 5,
+            "right": 125.984375,
+            "bottom": 25.84375
+          },
+          {
+            "left": 8,
+            "top": 31,
+            "right": 136,
+            "bottom": 55.1875
+          },
+          {
+            "left": 9,
+            "top": 61,
+            "right": 204.828125,
+            "bottom": 127.921875
+          }
+        ],
+        "overlaps": [],
+        "utilityCount": 2,
+        "ok": true
+      },
+      "toolbarVsStick": {
+        "toolbarBottom": 97,
+        "stickRingTop": 252,
+        "gap": 155,
+        "pass": true
+      },
+      "stick": {
+        "before": {
+          "x": 1223.5,
+          "z": 854.5
+        },
+        "after": {
+          "x": 1222.558154618906,
+          "z": 854.1244058378994
+        },
+        "moved": 1.0139742089876798
+      }
+    },
+    "915x412": {
+      "mode": "touch",
+      "balls": {
+        "ids": [
+          "swing",
+          "place",
+          "jump"
+        ],
+        "missingCore": [],
+        "unexpected": [],
+        "balls": [
+          {
+            "id": "swing",
+            "visible": true,
+            "box": {
+              "left": 813,
+              "top": 329.296875,
+              "right": 871,
+              "bottom": 387.296875,
+              "width": 58,
+              "height": 58
+            }
+          },
+          {
+            "id": "place",
+            "visible": true,
+            "box": {
+              "left": 728.890625,
+              "top": 252.796875,
+              "right": 772.890625,
+              "bottom": 296.796875,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "jump",
+            "visible": true,
+            "box": {
+              "left": 846.796875,
+              "top": 215.59375,
+              "right": 890.796875,
+              "bottom": 259.59375,
+              "width": 44,
+              "height": 44
+            }
+          }
+        ]
+      },
+      "issues": []
+    }
+  },
+  "editor": {
+    "opened": {
+      "open": true,
+      "menuOpen": true,
+      "overlay": true
+    },
+    "paused": {
+      "paused0": {
+        "x": 1222.558154618906,
+        "z": 854.1244058378994
+      },
+      "paused1": {
+        "x": 1222.558154618906,
+        "z": 854.1244058378994
+      }
+    },
+    "swingBeforeDrag": {
+      "cx": 0.9159514377934272,
+      "cy": 0.8661339058524173
+    },
+    "afterSliders": {
+      "cx": 0.8337918133802817,
+      "cy": 0.7389074427480916,
+      "scale": 1.2,
+      "opacity": 0.6
+    },
+    "attackPlaceGap": {
+      "distance": 131.41092534043023,
+      "attackR": 33.0078125,
+      "placeR": 22,
+      "gap": 76.40311284043023
+    },
+    "closed": {
+      "open": false,
+      "menuOpen": false
+    },
+    "reload": {
+      "expected": {
+        "x": 710.390625,
+        "y": 290.390625
+      },
+      "actual": {
+        "x": 710.390625,
+        "y": 290.390625
+      },
+      "scale": 1.2,
+      "opacity": 0.6
+    }
+  },
+  "real": {
+    "qa": [
+      "qaTeleport(soil)",
+      "qaGiveItem(1001,2)",
+      "qaTeleport(monster)"
+    ],
+    "dig": {
+      "plan": {
+        "target": {
+          "x": 1135,
+          "y": 6,
+          "z": 836
+        },
+        "stand": {
+          "x": 1136.5,
+          "y": 6,
+          "z": 836.5
+        }
+      },
+      "dug": true
+    },
+    "place": {
+      "before": 3,
+      "after": 2
+    },
+    "attack": {
+      "monster": 42,
+      "hp0": 23,
+      "hp1": 16
+    }
+  },
+  "checks": {
+    "touchDefaultMode": true,
+    "coreBallSet852": true,
+    "noExtraPersistentBalls852": true,
+    "fanNoOverlap852": true,
+    "cornerNoOverlap": true,
+    "cornerUtilityPresent": true,
+    "singleMenuBadgeOnly": true,
+    "worldIdleBeforeStick": true,
+    "toolbarClearsStick": true,
+    "floatingStickMoves": true,
+    "editorPausesWorld": true,
+    "editorFreezesPlayer": true,
+    "editorDragPersistsBall": true,
+    "editorSlidersPersist": true,
+    "primary120NoGraze": true,
+    "editorCloseUnpauses": true,
+    "editorPersistsAcrossReload": true,
+    "coreBallSet915": true,
+    "noExtraPersistentBalls915": true,
+    "fanNoOverlap915": true,
+    "touchLayerLiveForRealActions": true,
+    "realDig": true,
+    "realPlace": true,
+    "realAttack": true
+  },
+  "errors": [],
+  "qaAssist": [
+    "qaSkipScene() ends the field=1 opening EventScene before the stick is measured (not a natural input).",
+    "Dialogue advance uses .dialogue-btn selector clicks; touch mode has empty keycap labels so text matching is impossible.",
+    "qaSkipScene() used to end the town scene before the real dig/place/attack actions (section C)."
+  ],
+  "ok": true,
+  "failedChecks": []
+}

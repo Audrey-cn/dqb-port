@@ -19,7 +19,8 @@ export type ActionId =
   | 'save' | 'room' | 'journey' | 'gadget' | 'heal' | 'retreat'
   | 'cancel' | 'confirm' | 'decline' | 'menu' | 'hotbar'
   | 'slowWalk' | 'sprint' | 'rideOff' | 'skip' | 'fullscreen'
-  | 'customize' | 'fly' | 'wake' | 'advance' | 'viewmode';
+  | 'customize' | 'fly' | 'wake' | 'advance' | 'viewmode'
+  | 'navGrid' | 'categoryPrev' | 'categoryNext' | 'categorySwitch' | 'make';
 
 interface HintRow {
   label: string;
@@ -67,6 +68,13 @@ const ROWS: Record<ActionId, HintRow> = {
   wake: { label: '起床', key: 'E', pad: 'Ⓧ' },
   advance: { label: '继续', key: 'E', pad: 'Ⓐ' },
   viewmode: { label: '切换视角', key: 'V', pad: 'Menu' },
+  // v2.1 制作工坊网格/页签/制作动作（三态：WASD · 十字键 · 触屏直点）
+  navGrid: { label: '选择配方', key: 'WASD', pad: '十字键' },
+  categoryPrev: { label: '上一分类', key: 'Q', pad: 'LB' },
+  categoryNext: { label: '下一分类', key: 'E', pad: 'RB' },
+  /** 合并提示文案（定稿底栏「Q E 切换分类」）；键徽由 categoryPrev/Next 承担。 */
+  categorySwitch: { label: '切换分类', key: '', pad: '' },
+  make: { label: '制作', key: 'Enter', pad: 'Ⓐ' },
 };
 
 export const ACTIONS = Object.keys(ROWS) as ActionId[];

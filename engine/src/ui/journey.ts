@@ -21,7 +21,8 @@
  *
  * 契约不变：JourneyAction / JourneyView / JourneyMenu.show(view)（play.ts 只读调用方）。
  */
-import { hint, hintBadge, onHintModeChange } from './hints';
+import { hintBadge, onHintModeChange } from './hints';
+import { crestTitle, paintActionHint, shellCorners } from './console-vector';
 
 export interface JourneyAction {
   label: string;
@@ -90,11 +91,32 @@ dialog.journey.dq-journey {
   display: flex; flex-direction: column; gap: 8px; padding: 16px 20px;
   /* 2026-12-14 三硬伤修复 3 尾项：弹窗 max-width 上限，防超宽大屏拉伸变形。 */
   max-width: min(90vw, 660px); box-sizing: border-box;
+  /* v2.1：皇家深蓝双金线壳令牌（console-vector.css）统一 */
+  border: 2px solid var(--dq-shell-border, #d9b85c);
+  border-radius: 14px;
+  background: var(--dq-shell-bg,
+    radial-gradient(ellipse at 20% 0%, rgba(44, 86, 152, 0.34), transparent 58%),
+    radial-gradient(ellipse at 85% 100%, rgba(28, 56, 108, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(16, 29, 52, 0.96) 0%, rgba(10, 19, 36, 0.98) 100%));
+  box-shadow:
+    inset 0 0 0 3px #14223c,
+    inset 0 0 0 4.5px rgba(233, 205, 118, 0.52),
+    0 22px 54px rgba(0, 0, 0, 0.72);
 }
 dialog.journey.dq-journey header h2 {
-  margin: 0; font-size: 18px; color: var(--dq-color-gold-bright, #e2c76a);
+  margin: 0; font-size: 18px; color: var(--dq-gold-text, #fff6d6);
   text-shadow: 0 1px 2px rgba(0,0,0,.7);
 }
+/* v2.1：金/蓝主机按钮令牌（矢量，取代 dq-btn-console 边图） */
+dialog.journey.dq-journey button {
+  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
+  border: 1.5px solid rgba(230, 200, 114, 0.72);
+  border-radius: 8px;
+  color: #fff6dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
+  border-image: none;
+}
+dialog.journey.dq-journey button:is(:hover, :focus-visible):enabled { filter: brightness(1.12); }
 .dq-journey-grid { display: flex; flex-wrap: wrap; gap: 8px; touch-action: manipulation; }
 .dq-journey-grid button { flex: 1 1 190px; min-height: 46px; justify-content: flex-start; text-align: left; }
 .dq-journey-grid button small { display: block; width: 100%; margin-left: 0; }
@@ -155,7 +177,7 @@ export class JourneyMenu {
     const query = modal.querySelector('input')?.value ?? '';
     modal.className = 'journey dq-journey dq-panel dq-panel--navy';
     modal.ariaLabel = '旅行与行囊';
-    modal.replaceChildren();
+    modal.replaceChildren(shellCorners());
     const button = (parent: HTMLElement, action: JourneyAction): HTMLButtonElement => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -173,12 +195,11 @@ export class JourneyMenu {
       return b;
     };
     const header = document.createElement('header');
-    const title = document.createElement('h2');
-    title.textContent = view.title;
+    const title = crestTitle(view.title);
     const close = document.createElement('button');
     close.type = 'button';
-    close.className = 'dq-btn-console';
-    const paintClose = (): void => { close.textContent = hint('cancel'); };
+    close.className = 'dq-btn-console dq-btn';
+    const paintClose = (): void => { paintActionHint(close, 'cancel'); };
     paintClose();
     close.addEventListener('click', () => this.close());
     header.append(title, close);

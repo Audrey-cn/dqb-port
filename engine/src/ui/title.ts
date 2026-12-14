@@ -24,6 +24,7 @@ import type { Adventures } from '../game/adventures';
 import { maybeShowOpeningVideo } from './opening-video';
 import type { SoundSystem } from '../audio';
 import { pressHint, onHintModeChange } from './hints';
+import { shellCorners } from './console-vector';
 import { inputMode } from '../core/input/mode';
 import './console-skin.css';
 
@@ -33,12 +34,13 @@ const CSS = `
   display: flex; flex-direction: column; gap: 10px;
   /* 2026-12-14 三硬伤修复 3 尾项：弹窗 max-width 上限，防超宽大屏拉伸变形。 */
   max-width: min(90vw, 560px);
+  position: relative; /* v2.1：四角矢量浮雕锚点 */
 }
 .title-menu button.dq-title-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;
   min-height: 52px; padding: 8px 18px; box-sizing: border-box;
-  border: 2px solid rgba(168, 149, 68, 0.85); border-radius: 8px;
-  background: linear-gradient(180deg, rgba(46, 52, 66, 0.95), rgba(24, 28, 38, 0.95));
+  border: 1.5px solid rgba(230, 200, 114, 0.72); border-radius: 8px;
+  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
   color: var(--dq-color-text, #fdf6e3); font-size: 17px; font-weight: 700;
   letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(226, 199, 106, 0.22);
@@ -144,6 +146,7 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
     <nav class="title-menu" aria-label="主菜单"></nav>
     <div class="title-copyright" aria-label="© ARMOR PROJECT / BIRD STUDIO / SQUARE ENIX © SUGIYAMA KOBO"></div>`;
   const nav = root.querySelector('nav')!;
+  nav.append(shellCorners()); // v2.1：皇家深蓝壳四角矢量浮雕
   const params = new URLSearchParams(location.search);
   const entries = [1,2,3,4,5].map(id => {
     const chapter = chapters.get(id)!;

@@ -426,7 +426,7 @@ async function boot(): Promise<void> {
       onJourney: () => { hudClick(); sessionRef?.openJourney(); },
       onOpenEquipment: () => { hudClick(); sessionRef?.toggleEquipment(); },
       onOpenCraft: id => { hudClick(); sessionRef?.openCraftList(id); },
-      onCraft: recipeId => sessionRef?.craft(recipeId),
+      onCraft: (recipeId, count) => sessionRef?.craft(recipeId, count),
       onToggleStationless: (enabled) => {
         hudClick();
         sessionRef?.toggleStationless(enabled);

@@ -1,9 +1,10 @@
+import { crestScroll, keycap, paintActionHint, shellCorners } from './console-vector';
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
 import { hint, onHintModeChange } from './hints';
 import {
   buildConsoleCraftPanel, buildMapFrame, buildMenuHub, buildStatusCluster,
-  cycleGraphicsQuality, installHudConsoleSkin, renderConsoleCraftList,
+  cycleCraftCategory, cycleGraphicsQuality, installHudConsoleSkin, renderConsoleCraftList,
   renderConsoleHotbar, renderCraftTabs, sanitizeRoomText, toggleDocumentFullscreen,
   type ConsoleCraftState, type MapFrame, type MenuHub, type StatusCluster,
 } from './hud';
@@ -82,7 +83,6 @@ export class LayoutHud implements Hud {
   private readonly dialogueClose: HTMLButtonElement;
   private readonly menuHub: MenuHub;
   private questFoot!: HTMLElement;
-  private craftFoot!: HTMLElement;
 
   private entries: readonly CraftEntry[] = [];
   private craftState: ConsoleCraftState = { query: '', category: '', selectedRecipe: null };
@@ -177,13 +177,13 @@ export class LayoutHud implements Hud {
     this.dialogueMetaEl.className = 'dialogue-meta';
     this.dialogueNextButton = document.createElement('button');
     this.dialogueNextButton.className = 'dialogue-btn';
-    this.dialogueNextButton.textContent = hint('confirm');
+    paintActionHint(this.dialogueNextButton, 'advance');
     this.dialogueActionButton = document.createElement('button');
     this.dialogueActionButton.className = 'dialogue-btn action';
     this.dialogueActionButton.hidden = true;
     const dialogueClose = document.createElement('button');
     dialogueClose.className = 'dialogue-btn';
-    dialogueClose.textContent = hint('cancel');
+    paintActionHint(dialogueClose, 'cancel');
     this.dialogueClose = dialogueClose;
     const dialogueButtons = document.createElement('div');
     dialogueButtons.className = 'dialogue-buttons';
@@ -192,6 +192,7 @@ export class LayoutHud implements Hud {
     this.dialogueEl.className = 'dialogue-box';
     this.dialogueEl.hidden = true;
     this.dialogueEl.append(
+      shellCorners(),
       this.dialogueSpeakerEl,
       this.dialogueTextEl,
       this.dialogueMetaEl,
@@ -221,7 +222,8 @@ export class LayoutHud implements Hud {
         this.renderCraftList();
       },
       onSelect: (recipeId) => { this.craftState.selectedRecipe = recipeId; this.renderCraftList(); },
-      onCraft: (recipeId) => this.events.onCraft(recipeId),
+      onCraft: (recipeId, count) => this.events.onCraft(recipeId, count),
+      onCycleCategory: (delta) => { cycleCraftCategory(this.entries, this.craftState, delta); this.renderCraftList(); },
     });
     this.craftPanel = craft.panel;
     this.craftList = craft.list;
@@ -229,7 +231,6 @@ export class LayoutHud implements Hud {
     this.craftTabs = craft.tabs;
     this.craftDetail = craft.detail;
     this.craftSearch = craft.search;
-    this.craftFoot = craft.foot;
     this.questPanel = this.buildQuestPanel();
 
     this.root.append(
@@ -426,30 +427,48 @@ export class LayoutHud implements Hud {
 
   private renderCraftList(): void {
     renderConsoleCraftList(this.craftList, this.craftCount, this.entries, this.craftState, {
-      onCraft: (recipeId) => this.events.onCraft(recipeId),
+      onCraft: (recipeId, count) => this.events.onCraft(recipeId, count),
       onSelect: (recipeId) => {
         this.craftState.selectedRecipe = recipeId;
+        this.renderCraftList();
+      },
+      onCycleCategory: (delta) => {
+        cycleCraftCategory(this.entries, this.craftState, delta);
         this.renderCraftList();
       },
     }, this.craftDetail);
   }
 
   private buildQuestPanel(): HTMLElement {
+    // v2.1：委托面板消费同套 --dq-shell-* 令牌（双金线壳 + 四角浮雕 + 矢量钮）。
     const panel = document.createElement('div');
-    panel.className = 'quest-panel dq-console-craft dq-panel--navy';
+    panel.className = 'quest-panel dq-console-craft dq-shell';
     panel.hidden = true;
-
+    panel.append(shellCorners());
     const header = document.createElement('div');
-    header.className = 'craft-header';
+    header.className = 'craft-header dq-shell-header';
+    const group = document.createElement('div');
+    group.className = 'dq-title-group';
+    const crest = document.createElement('div');
+    crest.className = 'dq-crest';
+    crest.append(crestScroll());
     const title = document.createElement('h2');
     title.textContent = '冒险委托';
+    crest.append(title);
+    group.append(crest);
     const close = document.createElement('button');
-    close.className = 'craft-close';
-    close.textContent = hint('cancel');
+    close.className = 'craft-close dq-btn';
+    close.type = 'button';
+    const closeLabel = document.createElement('span');
+    closeLabel.textContent = '关闭';
+    close.append(keycap('cancel'), closeLabel);
     close.addEventListener('click', () => this.toggleQuests(false));
-    header.append(title, close);
+    const actions = document.createElement('div');
+    actions.className = 'dq-header-actions';
+    actions.append(close);
+    header.append(group, actions);
     const foot = document.createElement('div');
-    foot.className = 'craft-foot';
+    foot.className = 'craft-foot dq-foot';
     this.questFoot = foot;
     const list = document.createElement('div');
     list.id = 'quest-list';
@@ -461,11 +480,11 @@ export class LayoutHud implements Hud {
 
   /** v1.5: re-render labels when keyboard/touch/gamepad mode flips. */
   private syncHintLabels(): void {
-    this.dialogueNextButton.textContent = hint('confirm');
+    paintActionHint(this.dialogueNextButton, 'advance');
     this.menuHub.refresh();
-    this.dialogueClose.textContent = hint('cancel');
+    paintActionHint(this.dialogueClose, 'cancel');
     this.questFoot.textContent = '在这里接受或交付委托。' + hint('journey') + '查看所在地可调查的物品与其他地区。';
-    this.craftFoot.textContent = '放置工作台后，本地区即可使用。' + hint('cancel') + '关闭。';
+    // v2.1：craftFoot 为结构化键帽底栏（refreshKeycaps 自维护），不再整体覆写。
   }
 
   private isPointerLocked(): boolean {

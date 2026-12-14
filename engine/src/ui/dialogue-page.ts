@@ -1,6 +1,6 @@
 import type { DialogueView } from './hud';
 import { DialogueReveal } from '../game/dialogue-reveal';
-import { hint } from './hints';
+import { breathingArrow, paintActionHint } from './console-vector';
 
 /** One writer for NPC, tutorial and cinematic text, shared by both HUDs.
  * Simulation time owns the text so hiding a tab cannot finish the page.
@@ -17,9 +17,10 @@ export class DialoguePage {
   constructor(private readonly box:HTMLElement,private text:HTMLElement,private next:HTMLButtonElement,
     private action:HTMLButtonElement) {
     this.cursor=document.createElement('div');
-    this.cursor.className='dialogue-cursor dq-cursor-next';
+    this.cursor.className='dialogue-cursor';
     this.cursor.hidden=true;
     this.cursor.setAttribute('aria-hidden','true');
+    this.cursor.append(breathingArrow());
     box.appendChild(this.cursor);
     box.addEventListener('click',event=>{
       if ((event.target as Element).closest('button') || window.getSelection()?.toString()) return;
@@ -85,7 +86,8 @@ export class DialoguePage {
     if (this.box.classList.contains('is-ready')!==r.done) this.box.classList.toggle('is-ready',r.done);
     if (!r.done) return;
     this.text.setAttribute('aria-busy','false');
-    this.next.textContent=v.decline?.label??hint(v.index>=v.total ? 'cancel' : 'advance');
+    if (v.decline?.label !== undefined) this.next.textContent = v.decline.label;
+    else paintActionHint(this.next, v.index >= v.total ? 'cancel' : 'advance');
     this.next.hidden=v.actionLabel!==null&&!v.decline;
     this.next.onclick=v.decline?.run??v.onNext;
     this.action.hidden=v.actionLabel===null;

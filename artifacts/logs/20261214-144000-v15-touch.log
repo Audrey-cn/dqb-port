@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "failed": [],
+  "checks": {
+    "touchDefaultMode": true,
+    "coreBallSet852": true,
+    "noExtraPersistentBalls852": true,
+    "fanNoOverlap852": true,
+    "cornerNoOverlap": true,
+    "cornerUtilityPresent": true,
+    "singleMenuBadgeOnly": true,
+    "worldIdleBeforeStick": true,
+    "toolbarClearsStick": true,
+    "floatingStickMoves": true,
+    "editorPausesWorld": true,
+    "editorFreezesPlayer": true,
+    "editorDragPersistsBall": true,
+    "editorSlidersPersist": true,
+    "primary120NoGraze": true,
+    "editorCloseUnpauses": true,
+    "editorPersistsAcrossReload": true,
+    "coreBallSet915": true,
+    "noExtraPersistentBalls915": true,
+    "fanNoOverlap915": true,
+    "touchLayerLiveForRealActions": true,
+    "realDig": true,
+    "realPlace": true,
+    "realAttack": true
+  },
+  "errors": []
+}

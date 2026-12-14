@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "failed": [],
+  "errors": [],
+  "checks": {
+    "desktopNarrowPassThrough": true,
+    "touchPortraitNotice": true,
+    "touchPortraitCardLayout": true,
+    "continuePlayHidesNotice": true,
+    "touchLandscapeNoNotice": true,
+    "gamepadModeSwitch": true,
+    "gamepadTutorialUsesStick": true,
+    "gamepadHidesTouchLayer": true,
+    "gamepadStickMoves": true,
+    "gamepadRtAttackAndRumble": true,
+    "gamepadDpadFocus": true,
+    "gamepadBClosesMenu": true,
+    "gamepadViewPages": true,
+    "gamepadBumpersCycleHotbar": true,
+    "gamepadJump": true
+  }
+}

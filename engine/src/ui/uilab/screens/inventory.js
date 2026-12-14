@@ -50,6 +50,8 @@ const STYLES = `
   left: 50%;
   bottom: 4px;
   transform: translateX(-50%);
+  /* v2.1：×N 角标必须浮在选中发光圈之上（z 序裁切修复） */
+  z-index: 2;
   font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
   font-weight: 700;
   font-size: calc(22px * var(--text-boost, 1));
@@ -63,6 +65,7 @@ const STYLES = `
   inset: -8%;
   background-size: 100% 100% !important;
   pointer-events: none;
+  z-index: 1;
 }
 .uilab-inv .lab-inv-name {
   font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
@@ -87,10 +90,13 @@ const STYLES = `
 .uilab-inv .lab-inv-action {
   min-width: 132px;
   height: 52px;
-  padding: 0 14px;
-  border-radius: 0;
-  background: transparent;
-  color: #f6efdc;
+  padding: 0 18px;
+  border-radius: 8px;
+  /* v2.1：矢量主机按钮（深蓝渐变 + 金边令牌，取代 SP_Button70 压扁胶囊） */
+  background: var(--dq-navy-btn);
+  border: 1.5px solid rgba(230, 200, 114, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color: #fff6dc;
   font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
   font-weight: 700;
   font-size: calc(20px * min(var(--text-boost, 1), 1.3));
@@ -99,6 +105,9 @@ const STYLES = `
   pointer-events: auto;
   touch-action: manipulation;
 }
+.uilab-inv .lab-inv-action:not(:disabled):hover,
+.uilab-inv .lab-inv-action:not(:disabled):focus-visible { filter: brightness(1.12); outline: none; }
+.uilab-inv .lab-inv-action:not(:disabled):active { filter: brightness(0.94); }
 .uilab-inv .lab-inv-action:disabled,
 .uilab-inv .lab-inv-action.disabled {
   opacity: 0.5;
@@ -278,13 +287,7 @@ export function createInventoryScreen(host, options = {}) {
       button.className = "lab-inv-action";
       button.type = "button";
       button.dataset.invAction = kind;
-      const frame = chrome.sliceChrome("lab-inv-action-frame", "SP_Button70");
-      for (const prop of [
-        "borderStyle", "borderWidth", "borderImageSource",
-        "borderImageSlice", "borderImageWidth", "borderImageRepeat",
-      ]) {
-        if (frame.style[prop]) button.style[prop] = frame.style[prop];
-      }
+      // v2.1：SP_Button70 边图胶囊废除 → 同套矢量主机按钮（.lab-inv-action CSS）。
       const enabled = spec.enabled !== false;
       button.disabled = !enabled;
       if (!enabled) button.classList.add("disabled");

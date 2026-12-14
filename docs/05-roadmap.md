@@ -1,9 +1,10 @@
 # 05 · 路线图
 
-## 当前（2026-12-14，v2.0 探索版 checkpoint）
+## 当前（2026-12-14，v2.1 主机 UI 重制 checkpoint）
 
-- **v1.5 已验收**（跨端三态输入/触控 3 键/主机 UI/压缩定稿）→ **v2.0 探索增强**（本 checkpoint）：视觉微瑕清零、高档 TSL 画质四件套（`?v2fx` A/B 开关，low/medium 零开销）、Meshopt/体积/批处理三线实测归档（`docs/v2.0-*.md`）。GLB Meshopt 接入（MeshoptDecoder + 渲染级验证）与 opus-only/WebP 发布档切换为**待拍板项**。
-- 下一步重点不变：四章连续自然通关 L1、#10 残余草料、真机 Adreno/Vulkan 终验；v2.0 画质/压缩项按拍板结果决定是否进入发布管线。
+- **v1.5/v2.0 已验收**（三态输入/触控 3 键/主机 UI/压缩定稿；视觉微瑕清零 + TSL 画质四件套 + 压缩调研）→ **v2.1（本 checkpoint）**：全 8 屏矢量主机 UI 重制（废除 9-slice 壳，`console-vector.css/ts` 设计系统 + theme-AB 制作工坊 1:1），12 张双端实拍自检全零，v15 三项回归 0 退化。
+- **待拍板**：GLB Meshopt 接入、opus-only/WebP 发布档切换、废弃 9-slice 贴图排除（72 文件 460.7 KiB，模拟 dist 307.66→307.21 MiB）。
+- 下一步重点不变：四章连续自然通关 L1、#10 残余草料、真机 Adreno/Vulkan 终验。
 
 ## v1.0 准毕业候选（2026-12-14，历史）
 

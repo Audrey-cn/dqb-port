@@ -1,7 +1,8 @@
 import './console-skin.css';
+import './console-vector.css';
+import { shellCorners, keycap, crestHammer, crestScroll, searchGlyph, refreshKeycaps, paintActionHint } from './console-vector';
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
-import { craftSummary } from './item-counts';
 import { hint, hintBadge, hintLabel, onHintModeChange, type ActionId } from './hints';
 import { inputMode } from '../core/input/mode';
 /**
@@ -57,7 +58,8 @@ export interface CraftEntry {
 }
 
 export interface HudEvents {
-  onCraft(recipeId: number): void;
+  /** count>1 = 批量制作 N 批（v2.1 步进器；缺省 1 = 旧单批行为）。 */
+  onCraft(recipeId: number, count?: number): void;
   onOpenCraft?(stationId?:number): void;
   onJourney?(): void;
   onOpenEquipment?(): void;
@@ -426,10 +428,12 @@ const HUD_CONSOLE_CSS = `
   justify-content: flex-start;
   gap: calc(8px * var(--dq-ui-scale));
   padding: 0 calc(12px * var(--dq-ui-scale));
-  border: 1px solid rgba(226, 199, 106, 0.5);
+  /* v2.1：金/蓝主机按钮令牌（矢量，统一 8 屏按钮语言） */
+  border: 1.5px solid rgba(230, 200, 114, 0.72);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(236, 218, 189, 0.92), rgba(214, 190, 152, 0.92));
-  color: var(--dq-color-ink, #2a2118);
+  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
+  color: #fff6dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
   font: 700 calc(15px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
   cursor: pointer;
   touch-action: manipulation;
@@ -453,10 +457,10 @@ const HUD_CONSOLE_CSS = `
   min-height: 44px;
   box-sizing: border-box;
   padding: 0 calc(6px * var(--dq-ui-scale));
-  border: 1px solid rgba(226, 199, 106, 0.45);
+  border: 1.5px solid rgba(230, 200, 114, 0.72);
   border-radius: 8px;
-  background: rgba(236, 218, 189, 0.18);
-  color: var(--dq-color-text, #f6efdc);
+  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
+  color: #fff6dc;
   font: 600 calc(12px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
   cursor: pointer;
   touch-action: manipulation;
@@ -511,22 +515,17 @@ const HUD_CONSOLE_CSS = `
   min-width: 0;
   height: 100%;
   flex: 0 0 auto;
-  border-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale) * 0.08);
-  border-style: solid;
-  border-color: transparent;
-  border-image-source: var(--dq-img-btn);
-  border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;
-  border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale) * 0.08);
-  border-image-repeat: stretch;
-  border-radius: 0;
-  background: rgba(8, 12, 18, 0.45);
+  /* v2.1：SP_Button70 border-image 竖椭圆变形根治 → 矢量深蓝微卡 + 细金边 */
+  border: 1px solid rgba(217, 184, 92, 0.38);
+  border-radius: calc(6px * var(--dq-ui-scale));
+  background: linear-gradient(180deg, rgba(24, 41, 72, 0.72) 0%, rgba(13, 24, 46, 0.78) 100%);
   padding: 0 calc(1.5px * var(--dq-ui-scale));
   box-sizing: border-box;
 }
 .game-hud .hotbar-slot.selected {
-  border-color: transparent;
+  border-color: var(--dq-gold-bright, #f7df8c);
   background: rgba(60, 48, 18, 0.55);
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 224, 0.28);
 }
 .game-hud .hotbar-slot .dq-select-frame {
   inset: calc(-3px * var(--dq-ui-scale));
@@ -557,141 +556,77 @@ const HUD_CONSOLE_CSS = `
   color: var(--dq-color-gold-bright, #ffe08a);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
-/* craft panel console chrome */
-.craft-panel.dq-console-craft,
-.quest-panel.dq-console-craft {
-  border: 0;
-  border-radius: 0;
-  background-color: rgba(10, 15, 23, 0.92);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
-}
-.craft-panel.dq-console-craft .craft-header,
-.quest-panel.dq-console-craft .craft-header {
-  border: 0;
-  background: none;
-}
-.craft-panel.dq-console-craft .craft-header h2 {
-  display: inline-flex;
-  align-items: center;
-  min-height: calc(38px * var(--dq-ui-scale));
-  margin: 0;
-  padding: 0 calc(26px * var(--dq-ui-scale));
-  border-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
-  border-style: solid;
-  border-color: transparent;
-  border-image-source: var(--dq-img-title-plate);
-  border-image-slice: 0 var(--dq-slice-title-l) 0 var(--dq-slice-title-l) fill;
-  border-image-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
-  border-image-repeat: stretch;
-  color: var(--dq-color-gold-bright, #ffe08a);
-  font-size: calc(15px * var(--dq-ui-scale));
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-}
-.craft-panel.dq-console-craft .craft-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(4px * var(--dq-ui-scale));
-  padding: calc(4px * var(--dq-ui-scale)) calc(10px * var(--dq-ui-scale));
-}
-.craft-panel.dq-console-craft .craft-tabs .dq-tab {
-  min-height: calc(30px * var(--dq-ui-scale));
-  padding: 0 calc(12px * var(--dq-ui-scale));
-  font-size: calc(12px * var(--dq-ui-scale));
-}
-.craft-panel.dq-console-craft .craft-body {
-  display: flex;
-  gap: calc(10px * var(--dq-ui-scale));
-  min-height: 0;
-  padding: 0 calc(10px * var(--dq-ui-scale));
-}
-.craft-panel.dq-console-craft .craft-list {
-  flex: 1 1 58%;
-  min-width: 0;
-  border: 0;
-  background-color: rgba(6, 10, 18, 0.55);
-}
-.craft-panel.dq-console-craft .craft-detail {
-  flex: 1 1 42%;
-  min-width: 0;
+/* ===== v2.1 制作工坊：A+B 融合矢量主机面板（令牌见 console-vector.css） =====
+ * 废除 BS_Craft_TitleWindow / SP_Button70 / BS_Craft_Make_Button / BS_TypeColumn
+ * border-image 拉伸（竖椭圆与灰边根因）；窗框 = 皇家深蓝双金线壳 + SVG 四角。
+ * 面板几何（近全屏 inset）与 veil 一并接管；QA 锚点类名保持：.craft-panel /
+ * .craft-tabs .dq-tab / .craft-detail .craft-btn / .craft-close / .craft-meta。 */
+.craft-panel.dq-console-craft.dq-shell {
+  position: fixed;
+  inset: clamp(12px, 4.7dvh, 34px) clamp(14px, 4vw, 52px);
+  transform: none;
+  width: auto;
+  max-width: none;
+  max-height: none;
   display: flex;
   flex-direction: column;
-  gap: calc(6px * var(--dq-ui-scale));
-  padding: calc(12px * var(--dq-ui-scale));
-  background-color: var(--dq-color-parchment, #e7d6ac);
-  background-image: var(--dq-img-panel-tile);
-  background-repeat: repeat;
-  background-size: calc(32px * var(--dq-ui-scale)) calc(32px * var(--dq-ui-scale));
-  color: var(--dq-color-ink, #392916);
-  font-size: calc(12px * var(--dq-ui-scale));
+  gap: calc(12px * var(--dq-ui-scale));
+  padding: calc(18px * var(--dq-ui-scale)) calc(22px * var(--dq-ui-scale)) calc(16px * var(--dq-ui-scale));
+  overflow: hidden;
+  border: 2px solid var(--dq-shell-border);
+  border-radius: var(--dq-shell-radius);
+  background: var(--dq-shell-bg);
+  /* 全屏暗幕（承接 layout-ui 的 100vmax veil）+ 定稿壳投影 */
+  box-shadow:
+    var(--dq-shell-shadow),
+    0 0 0 100vmax rgba(9, 14, 25, 0.43);
 }
-.craft-panel.dq-console-craft .craft-detail .craft-detail-title {
-  font: 700 calc(15px * var(--dq-ui-scale)) / 1.25 var(--dq-font-console, system-ui), sans-serif;
-  color: #392916;
+@media (max-height: 430px), (max-width: 900px) {
+  .craft-panel.dq-console-craft.dq-shell {
+    inset: 10px 14px;
+    gap: 7px;
+    padding: 10px 12px;
+  }
 }
-.craft-panel.dq-console-craft .craft-detail .craft-detail-sub {
-  font-size: calc(11px * var(--dq-ui-scale));
-  color: #6b5432;
-}
-.craft-panel.dq-console-craft .craft-detail .craft-mat-row {
+/* 委托面板：同套壳令牌（双金线+四角浮雕），保留居中卡片几何。 */
+.quest-panel.dq-console-craft.dq-shell {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 900px);
+  max-height: 86dvh;
   display: flex;
-  align-items: center;
-  gap: calc(6px * var(--dq-ui-scale));
-  font-size: calc(12px * var(--dq-ui-scale));
+  flex-direction: column;
+  gap: calc(12px * var(--dq-ui-scale));
+  padding: calc(18px * var(--dq-ui-scale)) calc(22px * var(--dq-ui-scale)) calc(16px * var(--dq-ui-scale));
+  overflow: hidden;
+  border: 2px solid var(--dq-shell-border);
+  border-radius: var(--dq-shell-radius);
+  background: var(--dq-shell-bg);
+  box-shadow:
+    var(--dq-shell-shadow),
+    0 0 0 100vmax rgba(9, 14, 25, 0.43);
 }
-.craft-panel.dq-console-craft .craft-detail .craft-mat-row .mat-count { margin-left: auto; font-weight: 700; }
-.craft-panel.dq-console-craft .craft-detail .craft-mat-row.missing .mat-count,
-.craft-panel.dq-console-craft .craft-detail .craft-mat-row.missing .mat-name { color: #b2261c; }
-.craft-panel.dq-console-craft .craft-detail .craft-mat-row.enough .mat-count { color: #1f7a34; }
-.craft-panel.dq-console-craft .craft-row {
-  border-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale) * 0.4);
-  border-style: solid;
-  border-color: transparent;
-  border-image-source: var(--dq-img-btn);
-  border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;
-  border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale) * 0.4);
-  border-image-repeat: stretch;
-  border-radius: 0;
+@media (max-height: 430px), (max-width: 900px) {
+  .quest-panel.dq-console-craft.dq-shell {
+    width: min(96vw, 820px);
+    max-height: 94dvh;
+    gap: 7px;
+    padding: 10px 12px;
+  }
 }
-.craft-panel.dq-console-craft .craft-row.is-selected {
-  border-image-source: var(--dq-img-select-push);
-  background: rgba(74, 58, 26, 0.5);
-}
-.craft-panel.dq-console-craft .craft-material.missing { color: #ffb3a5; border-color: rgba(255, 120, 100, 0.55); }
-.craft-panel.dq-console-craft .craft-material.enough { color: #b9f0c2; border-color: rgba(110, 220, 140, 0.5); }
-.craft-panel.dq-console-craft .craft-btn {
-  border-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale) * 0.5);
-  border-style: solid;
-  border-color: transparent;
-  border-image-source: var(--dq-img-btn-make);
-  border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;
-  border-image-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale) * 0.5);
-  border-image-repeat: stretch;
-  border-radius: 0;
-  background: none;
-  color: var(--dq-color-gold-bright, #ffe08a);
-  font-weight: 700;
-}
-/* 详情栏（方格纸/羊皮纸浅底）上的「制作」钮：金色字 + 透明底在浅底上对比
- * ~1.5:1，v1.5 复核微瑕 #2c。改为墨色字 + 深描边 + 奶油底（B 网页适配；
- * 原版按钮切片无浅底场景证据），保 9-slice 形体但换高对比配色。 */
-.craft-panel.dq-console-craft .craft-detail .craft-btn {
-  border: 2px solid rgba(57, 41, 22, 0.85);
-  border-image: none;
-  border-radius: calc(10px * var(--dq-ui-scale));
-  background: linear-gradient(180deg, rgba(255, 252, 240, 0.95), rgba(233, 216, 178, 0.95));
-  color: #392916;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-.craft-panel.dq-console-craft .craft-detail .craft-btn:disabled {
-  opacity: 0.55;
-  color: #6b5432;
-}
-.craft-panel.dq-console-craft .craft-detail .craft-btn:not(:disabled):hover {
-  filter: brightness(1.06);
-}
-.craft-panel.dq-console-craft .craft-detail .craft-btn:not(:disabled):active {
-  filter: brightness(0.94);
-}
+/* 顶栏 / 页签 / CTA 布局胶水（视觉本体在 console-vector.css） */
+.craft-panel.dq-console-craft .craft-body.dq-body-grid { min-height: 0; }
+.craft-panel.dq-console-craft .craft-list.dq-pane { min-width: 0; }
+.craft-panel.dq-console-craft .craft-detail.dq-parchment { min-width: 0; }
+.craft-panel.dq-console-craft .craft-foot.dq-foot { margin-top: auto; }
+/* QA 锚点：详情栏「制作」钮 = 黄金主钮（CTA 行内随步进器伸展） */
+.craft-panel.dq-console-craft .dq-cta .craft-btn { flex: 1 1 auto; }
+/* hidden 守卫：display:flex 会压过 UA 的 [hidden] 规则（v2.1 首跑实测双面板
+ * 常显根因），此处以更高特异性归零。 */
+.craft-panel.dq-console-craft.dq-shell[hidden],
+.quest-panel.dq-console-craft.dq-shell[hidden] { display: none; }
 /* 弹窗 max-width 上限：防超宽大屏拉伸变形（2026-12-14 三硬伤修复 3 尾项）。
  * craft/quest 基线 width min(92vw, 860/760px) 已有上限，这里显式再钉一层。 */
 .craft-panel.dq-console-craft,
@@ -915,7 +850,8 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
     icon.textContent = spec.icon;
     const label = document.createElement('span');
     label.className = 'dq-menu-entry__label';
-    button.append(icon, label);
+    const keySlot = document.createElement('span');
+    button.append(icon, keySlot, label);
     button.addEventListener('click', () => {
       hub.setOpen(false);
       spec.run();
@@ -923,8 +859,11 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
     grid.append(button);
     entryButtons.push({
       paint(): void {
-        const text = spec.action === null ? spec.label : hint(spec.action);
+        const text = spec.action === null ? spec.label : hintLabel(spec.action);
         label.textContent = text;
+        // v2.1：三态键帽徽（keyboard 键名 / gamepad 手柄徽 / touch 空自动隐藏）
+        keySlot.replaceChildren();
+        if (spec.action !== null) keySlot.append(keycap(spec.action));
         button.title = text;
         button.setAttribute('aria-label', text);
       },
@@ -970,6 +909,7 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
     hub.setOpen(false);
   });
 
+  drawer.append(shellCorners());
   clusterRoot.append(badge, drawer);
   hub.refresh();
   return hub;
@@ -1205,17 +1145,24 @@ export interface ConsoleCraftState {
   query: string;
   category: string;
   selectedRecipe: number | null;
+  /** v2.1 批量步进器档位（缺省 1 = 旧单批行为）。 */
+  batch?: number;
 }
 
 export interface ConsoleCraftHandlers {
-  onCraft(recipeId: number): void;
+  /** count>1 = 批量制作 N 批（v2.1 步进器，聚合 toast）。 */
+  onCraft(recipeId: number, count?: number): void;
   onSelect(recipeId: number): void;
+  /** Q/E（gamepad LB/RB）页签循环；缺省时渲染器不接管该键。 */
+  onCycleCategory?(delta: -1 | 1): void;
 }
 
+/** 页签显示名缩短（定稿 1:1；全名仍用于详情标签）。 */
+const TAB_LABELS: Record<string, string> = { '半成品材料': '材料' };
+
 /**
- * Console craft list: parchment detail card on the right (product + stations +
- * red/green material gaps + make button), recipe rows on the left. `countEl`
- * gets the "n / total 份配方" readout.
+ * v2.1 4 列主机凹槽方格阵（定稿：持有 N 左上 / 可作 绿丸右上 / 选中金角准星，
+ * 可制作优先排序）。`countEl` = 「配方列表 · 共 N 份（可制作 M 份）」。
  */
 export function renderConsoleCraftList(
   list: HTMLElement,
@@ -1234,74 +1181,110 @@ export function renderConsoleCraftList(
       entry.statusText.toLowerCase().includes(query)
     );
   });
-  countEl.textContent = `${filtered.length} / ${entries.length} 份配方`;
+  // 定稿：按可制作优先排序（稳定排序保留同组相对顺序）。
+  filtered.sort((a, b) => Number(b.canCraft) - Number(a.canCraft));
+  const craftable = entries.filter((entry) => entry.canCraft).length;
+  countEl.textContent = `配方列表 · 共 ${entries.length} 份（可制作 ${craftable} 份）`;
   const oldTop = list.scrollTop;
   list.replaceChildren();
   for (const entry of filtered) {
-    const row = document.createElement('div');
-    row.className = `craft-row ${entry.status}${entry.recipeId === state.selectedRecipe ? ' is-selected' : ''}`;
-    row.dataset.recipe = String(entry.recipeId);
-    row.tabIndex = 0;
-
-    const icon = iconElement(entry.iconUrl ?? null, 'craft-icon');
-    if (icon !== null) row.append(icon);
-    else {
-      const placeholder = document.createElement('div');
-      placeholder.className = 'craft-icon';
-      row.append(placeholder);
+    const slot = document.createElement('div');
+    const selected = entry.recipeId === state.selectedRecipe;
+    slot.className = 'dq-slot'
+      + (entry.canCraft ? ' is-craftable' : ' is-dim')
+      + (selected ? ' is-selected' : '');
+    slot.dataset.recipe = String(entry.recipeId);
+    slot.tabIndex = 0;
+    if (selected) {
+      for (const pos of ['tl', 'tr', 'bl', 'br']) {
+        const brk = document.createElement('span');
+        brk.className = `dq-sel-brk ${pos}`;
+        slot.append(brk);
+      }
     }
-
-    const main = document.createElement('div');
-    main.className = 'craft-main';
-    const title = document.createElement('div');
-    title.className = 'craft-title';
-    title.textContent = `${entry.productName} ×${entry.productCount}`;
-    const meta = document.createElement('div');
-    meta.className = 'craft-meta';
-    const stationText = entry.stations.length === 0
-      ? ''
-      : ` · 工作台 ${entry.stations.slice(0, 3).join(' / ')}${entry.stations.length > 3 ? ` (+${entry.stations.length - 3})` : ''}`;
-    meta.textContent = entry.category + stationText + (entry.productStock > 0 ? ` · 库存 ${entry.productStock}` : '');
-    main.append(title, craftSummary(entry), meta);
-
-    const mats = document.createElement('div');
-    mats.className = 'craft-materials';
-    entry.materials.forEach((material, index) => {
-      const url = entry.materialIcons?.[index] ?? null;
-      const chip = document.createElement('span');
-      chip.className = `craft-material ${material.have >= material.need ? 'enough' : 'missing'}`;
-      const chipIcon = iconElement(url, 'craft-material-icon');
-      if (chipIcon !== null) chip.append(chipIcon);
-      const text = document.createElement('span');
-      text.textContent = materialTextFor(material);
-      chip.append(text);
-      mats.append(chip);
-    });
-
-    const button = document.createElement('button');
-    button.className = 'craft-btn';
-    button.textContent = '制作';
-    button.disabled = !entry.canCraft;
-    button.addEventListener('click', (event) => {
-      event.stopPropagation();
-      handlers.onCraft(entry.recipeId);
-    });
-
-    row.append(main, mats, button);
-    row.addEventListener('click', () => handlers.onSelect(entry.recipeId));
-    row.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
+    const qty = document.createElement('span');
+    qty.className = 'dq-badge-qty';
+    qty.textContent = `持有 ${entry.productStock}`;
+    slot.append(qty);
+    if (entry.canCraft) {
+      const ok = document.createElement('span');
+      ok.className = 'dq-badge-ok';
+      ok.textContent = '可作';
+      slot.append(ok);
+    }
+    const icon = iconElement(entry.iconUrl ?? null, 'dq-slot-icon');
+    if (icon !== null) slot.append(icon);
+    const name = document.createElement('div');
+    name.className = 'dq-slot-name';
+    name.textContent = `${entry.productName} ×${entry.productCount}`;
+    slot.append(name);
+    slot.addEventListener('click', () => handlers.onSelect(entry.recipeId));
+    slot.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
         event.preventDefault();
+        event.stopPropagation();
         handlers.onSelect(entry.recipeId);
       }
     });
-    list.append(row);
+    list.append(slot);
   }
   list.scrollTop = oldTop;
+
+  // WASD / 方向键移动选择，Enter 制作（底栏提示的真实语义）。
+  const cols = 4;
+  const move = (delta: number): void => {
+    if (filtered.length === 0) return;
+    const index = filtered.findIndex((entry) => entry.recipeId === state.selectedRecipe);
+    const base = index < 0 ? 0 : index;
+    const next = Math.max(0, Math.min(filtered.length - 1, base + delta));
+    const target = filtered[next];
+    if (target === undefined || target.recipeId === state.selectedRecipe) return;
+    handlers.onSelect(target.recipeId);
+    queueMicrotask(() => list.querySelector<HTMLElement>('.dq-slot.is-selected')?.focus());
+  };
+  list.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    const key = event.key;
+    const step = key === 'ArrowUp' || key === 'w' || key === 'W' ? -cols
+      : key === 'ArrowDown' || key === 's' || key === 'S' ? cols
+      : key === 'ArrowLeft' || key === 'a' || key === 'A' ? -1
+      : key === 'ArrowRight' || key === 'd' || key === 'D' ? 1
+      : 0;
+    if (step !== 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      move(step);
+      return;
+    }
+    if (key === 'q' || key === 'Q') {
+      event.preventDefault();
+      event.stopPropagation();
+      handlers.onCycleCategory?.(-1);
+      return;
+    }
+    if (key === 'e' || key === 'E') {
+      event.preventDefault();
+      event.stopPropagation();
+      handlers.onCycleCategory?.(1);
+      return;
+    }
+    if (key === 'Enter') {
+      const selected = state.selectedRecipe ?? filtered[0]?.recipeId;
+      if (selected !== undefined && selected !== null) {
+        event.preventDefault();
+        event.stopPropagation();
+        handlers.onCraft(selected, state.batch ?? 1);
+      }
+    }
+  };
+
   if (detailEl !== undefined) renderConsoleCraftDetail(detailEl, entries, state, handlers);
 }
 
-/** Right-hand recipe detail card (ui-lab-craft.png proportions, adapted). */
+/**
+ * v2.1 暖象牙羊皮蓝图详情卡（方向 B 灵魂：深蓝徽章座大图标 + 标签行 + 简介 +
+ * 白卡素材行 + 深蓝步进器 × 黄金制作主钮）。
+ */
 export function renderConsoleCraftDetail(
   detailEl: HTMLElement,
   entries: readonly CraftEntry[],
@@ -1312,55 +1295,142 @@ export function renderConsoleCraftDetail(
   detailEl.replaceChildren();
   if (entry === null) {
     const empty = document.createElement('div');
-    empty.className = 'craft-detail-sub';
+    empty.className = 'dq-hero-desc';
     empty.textContent = '选择左侧配方查看详情。';
     detailEl.append(empty);
     return;
   }
+  const hero = document.createElement('div');
+  hero.className = 'dq-hero';
+  const pedestal = document.createElement('div');
+  pedestal.className = 'dq-hero-pedestal';
+  const heroIcon = iconElement(entry.iconUrl ?? null, 'dq-hero-icon');
+  if (heroIcon !== null) pedestal.append(heroIcon);
+  const info = document.createElement('div');
+  info.className = 'dq-hero-info';
   const title = document.createElement('div');
   title.className = 'craft-detail-title';
   title.textContent = `${entry.productName} ×${entry.productCount}`;
-  const sub = document.createElement('div');
-  sub.className = 'craft-detail-sub';
-  sub.textContent = [entry.category, entry.statusText,
-    entry.stations.length > 0 ? `工作台 ${entry.stations.join(' / ')}` : '',
-    entry.productStock > 0 ? `库存 ${entry.productStock}` : '',
-  ].filter(Boolean).join('　');
-  detailEl.append(title, sub);
-  const head = document.createElement('div');
-  head.className = 'craft-detail-sub';
-  head.textContent = `材料　必要 / 持有`;
-  detailEl.append(head);
+  const tags = document.createElement('div');
+  tags.className = 'craft-meta dq-hero-tags';
+  const categoryTag = document.createElement('span');
+  categoryTag.className = 'dq-tag gold';
+  categoryTag.textContent = entry.category;
+  tags.append(categoryTag);
+  if (entry.stations.length > 0) {
+    const stationTag = document.createElement('span');
+    stationTag.className = 'dq-tag';
+    stationTag.textContent = entry.stations.join(' / ');
+    tags.append(stationTag);
+  }
+  const stockTag = document.createElement('span');
+  stockTag.className = 'dq-tag';
+  stockTag.textContent = `持有 ${entry.productStock}`;
+  tags.append(stockTag);
+  const desc = document.createElement('div');
+  desc.className = 'craft-detail-sub dq-hero-desc';
+  desc.textContent = entry.statusText;
+  info.append(title, tags, desc);
+  hero.append(pedestal, info);
+  detailEl.append(hero);
+
+  const matsTitle = document.createElement('div');
+  matsTitle.className = 'dq-mats-title';
+  const matsLeft = document.createElement('span');
+  matsLeft.textContent = '所需素材';
+  const matsRight = document.createElement('span');
+  matsRight.textContent = '持有 / 需要';
+  matsTitle.append(matsLeft, matsRight);
+  detailEl.append(matsTitle);
+
+  const matsList = document.createElement('div');
+  matsList.className = 'dq-mats-list';
   entry.materials.forEach((material, index) => {
     const row = document.createElement('div');
-    row.className = `craft-mat-row ${material.have >= material.need ? 'enough' : 'missing'}`;
-    const icon = iconElement(entry.materialIcons?.[index] ?? null, 'craft-material-icon');
-    if (icon !== null) row.append(icon);
+    const enough = material.have >= material.need;
+    row.className = `craft-mat-row dq-mat-row ${enough ? 'enough' : 'missing'}`;
+    const left = document.createElement('div');
+    left.className = 'dq-mat-left';
+    const icon = iconElement(entry.materialIcons?.[index] ?? null, 'dq-mat-icon');
+    if (icon !== null) left.append(icon);
     const name = document.createElement('span');
     name.className = 'mat-name';
     name.textContent = material.name;
-    const count = document.createElement('span');
-    count.className = 'mat-count';
-    count.textContent = `${material.need} / ${material.have}${material.have < material.need ? '　缺' : ''}`;
-    row.append(name, count);
-    detailEl.append(row);
+    left.append(name);
+    const right = document.createElement('div');
+    right.className = `mat-count dq-mat-right ${enough ? 'ok' : 'miss'}`;
+    const ratio = document.createElement('span');
+    ratio.textContent = `${material.have} / ${material.need}`;
+    const mark = document.createElement('span');
+    mark.textContent = enough ? '✓' : '缺';
+    right.append(ratio, mark);
+    row.append(left, right);
+    matsList.append(row);
   });
+  detailEl.append(matsList);
+
+  // CTA：批量步进器（1..craftBatchCap）× 黄金制作主钮。
+  const cap = craftBatchCap(entry);
+  const batch = Math.max(1, Math.min(cap, state.batch ?? 1));
+  state.batch = batch;
+  const cta = document.createElement('div');
+  cta.className = 'cta-bar dq-cta';
+  const stepper = document.createElement('div');
+  stepper.className = 'qty-stepper dq-stepper';
+  const minus = document.createElement('button');
+  minus.type = 'button';
+  minus.textContent = '−';
+  minus.disabled = batch <= 1;
+  minus.addEventListener('click', () => {
+    state.batch = Math.max(1, batch - 1);
+    renderConsoleCraftDetail(detailEl, entries, state, handlers);
+  });
+  const qty = document.createElement('span');
+  qty.textContent = `×${batch}`;
+  const plus = document.createElement('button');
+  plus.type = 'button';
+  plus.textContent = '＋';
+  plus.disabled = batch >= cap;
+  plus.addEventListener('click', () => {
+    state.batch = Math.min(cap, batch + 1);
+    renderConsoleCraftDetail(detailEl, entries, state, handlers);
+  });
+  stepper.append(minus, qty, plus);
   const button = document.createElement('button');
-  button.className = 'craft-btn';
-  button.textContent = hintLabel('craft');
+  button.className = 'craft-btn dq-btn-gold';
   button.disabled = !entry.canCraft;
-  button.addEventListener('click', () => handlers.onCraft(entry.recipeId));
-  detailEl.append(button);
+  const buttonLabel = document.createElement('span');
+  buttonLabel.textContent = hintLabel('make');
+  button.append(buttonLabel, keycap('make'));
+  button.addEventListener('click', () => handlers.onCraft(entry.recipeId, state.batch ?? 1));
+  cta.append(stepper, button);
+  detailEl.append(cta);
 }
 
-/** Red/green material chip text ("必要/持有" shape, compact). */
-function materialTextFor(material: CraftMaterialView): string {
-  return `${material.name} ${material.need}/${material.have}`;
+/** 批量步进器上限：min(9, 材料可支持批数)（v2.1 新增行为，见 active 日志 §6）。 */
+export function craftBatchCap(entry: {
+  canCraft: boolean;
+  materials: readonly { need: number; have: number }[];
+}): number {
+  if (!entry.canCraft) return 1;
+  let cap = 9;
+  for (const material of entry.materials) {
+    if (material.need <= 0) continue;
+    cap = Math.min(cap, Math.floor(material.have / material.need));
+  }
+  return Math.max(1, Math.min(9, cap));
 }
 
-/** Build the console craft panel shell (header + tabs + body + detail + foot). */
+/** v2.1 制作工坊壳（顶栏 crest+便携开关+筛选+关闭 / 单行页签 / 格阵+羊皮卡 / 底栏）。 */
 export function buildConsoleCraftPanel(
-  handlers: { onClose(): void; onSearch(text: string): void; onStationless(enabled: boolean): void; onSelect(recipeId: number): void; onCraft(recipeId: number): void },
+  handlers: {
+    onClose(): void;
+    onSearch(text: string): void;
+    onStationless(enabled: boolean): void;
+    onSelect(recipeId: number): void;
+    onCraft(recipeId: number, count?: number): void;
+    onCycleCategory?(delta: -1 | 1): void;
+  },
 ): {
   panel: HTMLElement;
   list: HTMLElement;
@@ -1372,83 +1442,180 @@ export function buildConsoleCraftPanel(
   stationless: HTMLInputElement;
 } {
   const panel = document.createElement('div');
-  panel.className = 'craft-panel dq-console-craft dq-panel--navy';
+  panel.className = 'craft-panel dq-console-craft dq-shell';
   panel.hidden = true;
+  panel.append(shellCorners());
 
   const header = document.createElement('div');
-  header.className = 'craft-header';
+  header.className = 'craft-header dq-shell-header';
+  const group = document.createElement('div');
+  group.className = 'dq-title-group';
+  const crest = document.createElement('div');
+  crest.className = 'dq-crest';
+  crest.append(crestHammer());
   const title = document.createElement('h2');
-  title.textContent = '制作';
-  const close = document.createElement('button');
-  close.className = 'craft-close';
-  close.textContent = hint('cancel');
-  close.addEventListener('click', () => handlers.onClose());
-  header.append(title, close);
+  title.textContent = '制作工坊';
+  crest.append(title);
+  const station = document.createElement('span');
+  station.className = 'dq-pill';
+  station.textContent = '工作台';
+  group.append(crest, station);
 
-  const tabs = document.createElement('div');
-  tabs.className = 'craft-tabs';
-
-  const controls = document.createElement('div');
-  controls.className = 'craft-controls';
-  const search = document.createElement('input');
-  search.id = 'craft-search';
-  search.type = 'search';
-  search.placeholder = '搜索成品名称';
-  search.addEventListener('input', () => handlers.onSearch(search.value));
-  const stationlessWrap = document.createElement('label');
-  stationlessWrap.className = 'craft-stationless';
+  const actions = document.createElement('div');
+  actions.className = 'dq-header-actions';
+  const toggle = document.createElement('label');
+  toggle.className = 'dq-toggle';
+  const toggleText = document.createElement('span');
+  toggleText.textContent = '便携制作';
   const stationless = document.createElement('input');
   stationless.id = 'craft-stationless';
   stationless.type = 'checkbox';
-  stationless.addEventListener('change', () => handlers.onStationless(stationless.checked));
-  stationlessWrap.append(stationless, ' 便携制作（省略工作台）');
-  controls.append(search, stationlessWrap);
+  stationless.addEventListener('change', () => {
+    handlers.onStationless(stationless.checked);
+    station.textContent = stationless.checked ? '工作台 · 便携模式' : '工作台';
+  });
+  const dot = document.createElement('span');
+  dot.className = 'dq-toggle-dot';
+  toggle.append(toggleText, stationless, dot);
 
-  const count = document.createElement('div');
-  count.id = 'craft-count';
-  count.className = 'craft-count';
+  const searchWrap = document.createElement('div');
+  searchWrap.className = 'dq-search';
+  const search = document.createElement('input');
+  search.id = 'craft-search';
+  search.type = 'search';
+  search.placeholder = '筛选配方…';
+  search.setAttribute('aria-label', '筛选配方');
+  search.addEventListener('input', () => handlers.onSearch(search.value));
+  searchWrap.append(searchGlyph(), search);
+
+  const close = document.createElement('button');
+  close.className = 'craft-close dq-btn';
+  close.type = 'button';
+  const closeLabel = document.createElement('span');
+  closeLabel.textContent = '关闭';
+  close.append(keycap('cancel'), closeLabel);
+  close.addEventListener('click', () => handlers.onClose());
+  actions.append(toggle, searchWrap, close);
+  header.append(group, actions);
+
+  const tabs = document.createElement('div');
+  tabs.className = 'craft-tabs dq-tabs';
 
   const body = document.createElement('div');
-  body.className = 'craft-body';
+  body.className = 'craft-body dq-body-grid';
+  const pane = document.createElement('div');
+  pane.className = 'craft-list-wrap dq-pane';
+  const meta = document.createElement('div');
+  meta.className = 'dq-pane-meta';
+  const count = document.createElement('span');
+  count.id = 'craft-count';
+  count.className = 'craft-count';
+  const sortNote = document.createElement('span');
+  sortNote.textContent = '按可制作优先排序';
+  meta.append(count, sortNote);
   const list = document.createElement('div');
   list.id = 'craft-list';
-  list.className = 'craft-list';
+  list.className = 'craft-list dq-grid';
+  pane.append(meta, list);
   const detail = document.createElement('div');
-  detail.className = 'craft-detail';
-  body.append(list, detail);
+  detail.className = 'craft-detail dq-parchment';
+  body.append(pane, detail);
 
   const foot = document.createElement('div');
-  foot.className = 'craft-foot';
+  foot.className = 'craft-foot dq-foot';
+  const status = document.createElement('span');
+  status.className = 'dq-foot-status';
+  status.textContent = '放置工作台后，本地区即可随时制作对应配方';
+  const hintsBar = document.createElement('div');
+  hintsBar.className = 'dq-foot-hints';
+  // 定稿底栏：WASD 选择配方 / Q E 切换分类 / Enter 制作 / Esc 关闭（三态键帽）。
+  for (const [actions, labelAction] of [
+    [['navGrid'], 'navGrid'], [['categoryPrev', 'categoryNext'], 'categorySwitch'],
+    [['make'], 'make'], [['cancel'], 'cancel'],
+  ] as const) {
+    const chip = document.createElement('span');
+    chip.className = 'dq-hint';
+    for (const action of actions) chip.append(keycap(action));
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = hintLabel(labelAction);
+    chip.append(labelSpan);
+    hintsBar.append(chip);
+  }
+  foot.append(status, hintsBar);
 
-  panel.append(header, tabs, controls, count, body, foot);
+  panel.append(header, tabs, body, foot);
   panel.addEventListener('pointerdown', (event) => event.stopPropagation());
+  // 三态键帽随输入模式重绘（keyboard 键名 ↔ gamepad 徽 ↔ touch 空）。
+  onHintModeChange(() => refreshKeycaps(panel));
   return { panel, list, count, tabs, detail, foot, search, stationless };
 }
 
-/** Category tab row over the hidden category select state. */
+/** 单行分类页签（定稿：Q/E 键帽分列两侧，计数小字；touch 自动隐键帽/计数）。 */
 export function renderCraftTabs(
   tabs: HTMLElement,
   entries: readonly CraftEntry[],
   current: string,
   onPick: (category: string) => void,
+  onCycleCategory?: (delta: -1 | 1) => void,
 ): void {
   const counts = new Map<string, number>();
   for (const entry of entries) counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
   tabs.replaceChildren();
+  tabs.append(keycap('categoryPrev'));
   const all = document.createElement('button');
   all.type = 'button';
   all.className = `dq-tab${current === '' ? ' is-current' : ''}`;
-  all.textContent = `全部 (${entries.length})`;
+  all.append('全部', tabCount(entries.length));
   all.addEventListener('click', () => onPick(''));
   tabs.append(all);
   for (const [category, count] of counts) {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = `dq-tab${current === category ? ' is-current' : ''}`;
-    tab.textContent = `${category} (${count})`;
+    tab.append(TAB_LABELS[category] ?? category, tabCount(count));
     tab.addEventListener('click', () => onPick(category));
     tabs.append(tab);
   }
+  tabs.append(keycap('categoryNext'));
+  tabs.onkeydown = (event) => {
+    if (event.key === 'q' || keyOf(event.key) === 'q') {
+      event.preventDefault();
+      event.stopPropagation();
+      (onCycleCategory ?? ((delta) => onPick(prevCategory(counts, current, delta))))(-1);
+    } else if (keyOf(event.key) === 'e') {
+      event.preventDefault();
+      event.stopPropagation();
+      (onCycleCategory ?? ((delta) => onPick(prevCategory(counts, current, delta))))(1);
+    }
+  };
+}
+
+function keyOf(key: string): string {
+  return key.length === 1 ? key.toLowerCase() : key;
+}
+
+function tabCount(count: number): HTMLElement {
+  const span = document.createElement('span');
+  span.className = 'cnt';
+  span.textContent = String(count);
+  return span;
+}
+
+function prevCategory(counts: Map<string, number>, current: string, delta: -1 | 1): string {
+  const order = ['', ...counts.keys()];
+  const index = order.indexOf(current);
+  return order[(index + delta + order.length) % order.length] ?? '';
+}
+
+/** 页签循环（Q/E · LB/RB）：PlainHud 与 LayoutHud 共享。 */
+export function cycleCraftCategory(
+  entries: readonly CraftEntry[],
+  state: ConsoleCraftState,
+  delta: -1 | 1,
+): void {
+  const order = ['', ...new Set(entries.map((entry) => entry.category))];
+  const index = order.indexOf(state.category);
+  state.category = order[(index + delta + order.length) % order.length] ?? '';
 }
 
 /** Wave-3 plain DOM presentation (kept as-is; also the layout-load fallback). */
@@ -1484,7 +1651,6 @@ export class PlainHud implements Hud {
   private readonly questListEl: HTMLElement;
   private readonly dialogueClose: HTMLButtonElement;
   private questFoot!: HTMLElement;
-  private craftFoot!: HTMLElement;
 
   private entries: readonly CraftEntry[] = [];
   private craftState: ConsoleCraftState = { query: '', category: '', selectedRecipe: null };
@@ -1551,13 +1717,13 @@ export class PlainHud implements Hud {
     this.dialogueMetaEl.className = 'dialogue-meta';
     this.dialogueNextButton = document.createElement('button');
     this.dialogueNextButton.className = 'dialogue-btn';
-    this.dialogueNextButton.textContent = hint('confirm');
+    paintActionHint(this.dialogueNextButton, 'advance');
     this.dialogueActionButton = document.createElement('button');
     this.dialogueActionButton.className = 'dialogue-btn action';
     this.dialogueActionButton.hidden = true;
     const dialogueClose = document.createElement('button');
     dialogueClose.className = 'dialogue-btn';
-    dialogueClose.textContent = hint('cancel');
+    paintActionHint(dialogueClose, 'cancel');
     this.dialogueClose = dialogueClose;
     const dialogueButtons = document.createElement('div');
     dialogueButtons.className = 'dialogue-buttons';
@@ -1566,6 +1732,7 @@ export class PlainHud implements Hud {
     this.dialogueEl.className = 'dialogue-box';
     this.dialogueEl.hidden = true;
     this.dialogueEl.append(
+      shellCorners(),
       this.dialogueSpeakerEl,
       this.dialogueTextEl,
       this.dialogueMetaEl,
@@ -1595,7 +1762,8 @@ export class PlainHud implements Hud {
         this.renderCraftList();
       },
       onSelect: (recipeId) => { this.craftState.selectedRecipe = recipeId; this.renderCraftList(); },
-      onCraft: (recipeId) => this.events.onCraft(recipeId),
+      onCraft: (recipeId, count) => this.events.onCraft(recipeId, count),
+      onCycleCategory: (delta) => { cycleCraftCategory(this.entries, this.craftState, delta); this.renderCraftList(); },
     });
     this.craftPanel = craft.panel;
     this.craftList = craft.list;
@@ -1603,7 +1771,6 @@ export class PlainHud implements Hud {
     this.craftTabs = craft.tabs;
     this.craftDetail = craft.detail;
     this.craftSearch = craft.search;
-    this.craftFoot = craft.foot;
     this.questPanel = this.buildQuestPanel();
 
     this.root.append(
@@ -1788,29 +1955,48 @@ export class PlainHud implements Hud {
 
   private renderCraftList(): void {
     renderConsoleCraftList(this.craftList, this.craftCount, this.entries, this.craftState, {
-      onCraft: (recipeId) => this.events.onCraft(recipeId),
+      onCraft: (recipeId, count) => this.events.onCraft(recipeId, count),
       onSelect: (recipeId) => {
         this.craftState.selectedRecipe = recipeId;
+        this.renderCraftList();
+      },
+      onCycleCategory: (delta) => {
+        cycleCraftCategory(this.entries, this.craftState, delta);
         this.renderCraftList();
       },
     }, this.craftDetail);
   }
 
   private buildQuestPanel(): HTMLElement {
+    // v2.1：委托面板消费同套 --dq-shell-* 令牌（双金线壳 + 四角浮雕 + 矢量钮）。
     const panel = document.createElement('div');
-    panel.className = 'quest-panel dq-console-craft dq-panel--navy';
+    panel.className = 'quest-panel dq-console-craft dq-shell';
     panel.hidden = true;
+    panel.append(shellCorners());
     const header = document.createElement('div');
-    header.className = 'craft-header';
+    header.className = 'craft-header dq-shell-header';
+    const group = document.createElement('div');
+    group.className = 'dq-title-group';
+    const crest = document.createElement('div');
+    crest.className = 'dq-crest';
+    crest.append(crestScroll());
     const title = document.createElement('h2');
     title.textContent = '冒险委托';
+    crest.append(title);
+    group.append(crest);
     const close = document.createElement('button');
-    close.className = 'craft-close';
-    close.textContent = hint('cancel');
+    close.className = 'craft-close dq-btn';
+    close.type = 'button';
+    const closeLabel = document.createElement('span');
+    closeLabel.textContent = '关闭';
+    close.append(keycap('cancel'), closeLabel);
     close.addEventListener('click', () => this.toggleQuests(false));
-    header.append(title, close);
+    const actions = document.createElement('div');
+    actions.className = 'dq-header-actions';
+    actions.append(close);
+    header.append(group, actions);
     const foot = document.createElement('div');
-    foot.className = 'craft-foot';
+    foot.className = 'craft-foot dq-foot';
     this.questFoot = foot;
     const list = document.createElement('div');
     list.id = 'quest-list';
@@ -1822,11 +2008,12 @@ export class PlainHud implements Hud {
 
   /** v1.5: re-render keycap/touch/pad labels when the live input mode flips. */
   private syncHintLabels(): void {
-    this.dialogueNextButton.textContent = hint('confirm');
+    paintActionHint(this.dialogueNextButton, 'advance');
     this.menuHub.refresh();
-    this.dialogueClose.textContent = hint('cancel');
+    paintActionHint(this.dialogueClose, 'cancel');
     this.questFoot.textContent = '在这里接受或交付委托。' + hint('journey') + '查看所在地可调查的物品与其他地区。';
-    this.craftFoot.textContent = '放置工作台后，本地区即可使用。' + hint('cancel') + '关闭。';
+    // v2.1：craftFoot 为结构化键帽底栏，重绘由 buildConsoleCraftPanel 的
+    // onHintModeChange → refreshKeycaps 承担，此处不再整体覆写。
   }
 
   private isPointerLocked(): boolean {

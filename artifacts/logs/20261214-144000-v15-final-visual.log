@@ -1,0 +1,332 @@
+{
+  "ok": true,
+  "failed": [],
+  "checks": {
+    "noHudOverlap": [
+      {
+        "viewportName": "desktop-1280x720__keyboard",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad",
+        "hits": [],
+        "pass": true
+      }
+    ],
+    "noViewportOverflow": [
+      {
+        "viewportName": "desktop-1280x720__keyboard",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/journey",
+        "overflowing": [],
+        "pass": true
+      }
+    ],
+    "modalHidesCombat": true,
+    "modalCombatCountZero": true,
+    "worldTapAndCapsules": true,
+    "stickAnalogWalk": true,
+    "noHudOverlapAll": true,
+    "noViewportOverflowAll": true,
+    "zeroPageErrors": true,
+    "ghostPreview3D": true,
+    "placeUseDualState": true,
+    "singleMenuBadge": true,
+    "drawerHidesCombat": true,
+    "soilReadsPlace": true,
+    "jumpAboveSwing": true
+  },
+  "hardCounts": {
+    "modal": 48,
+    "modalOpen": 48,
+    "capsules": 2,
+    "stick": 1,
+    "hud": 6,
+    "overflow": 54
+  },
+  "errors": []
+}

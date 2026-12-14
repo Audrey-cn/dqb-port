@@ -1,8 +1,8 @@
-- updated: 2026-12-14 14:12:00
-- stage: v2.0 Stage 1 判定 PASS（A/B 8 组全齐：bloom 暖光晕/倒角/AO/移轴无破损）；Stage 2-B 已收口（87→86 不采用）；进入最终门禁
-- state: RUNNING
-- active_job: check + 全量 Vitest（启动 14:12）
+- updated: 2026-12-14 15:55:00
+- stage: v2.1 主机原生 UI 全 8 屏矢量重制 — 已完成并 checkpoint（02b1f18，未 push），收板汇报已出
+- state: READY_FOR_REVIEW
+- active_job: none
 - retry_count: 0
-- last_truth: run4 回执 dayFraction 0.32/0.93 实证；手机 high 档 +17 draws；threshold2 实测 87→86 已回退；dist/Meshopt 双报告归档
+- last_truth: 终门禁全绿 — build index-Rxh39l1A.js / check PASS / 119 文件 1072 测试 / v15 三项 false 集合与 5aeb392 基线逐项同位（0 退化）/ v21 run4 12 张截图自检 0 拉伸椭圆·0 灰边·0 裁切·0 重叠（artifacts/qa/v2.1-console-ui/result.json errors:[]）
 - blocker: none
-- next: 门禁（check/测/build/v15×3）→ 文档同步 → checkpoint commit → 7 段式收版汇报
+- next: 待拍板：废弃 9-slice 排除（460.7 KiB）、Meshopt 接入、opus-only/WebP 发布档；然后继续 L1 主线（四章连续自然通关）

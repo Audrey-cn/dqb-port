@@ -1,0 +1,197 @@
+{
+  "at": "2026-12-14T07:59:47.292Z",
+  "base": "http://127.0.0.1:4188/",
+  "screens": {
+    "desktop-1280x720/menu-drawer": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 6,
+        "texts": [
+          "I",
+          "G",
+          "C",
+          "J",
+          "T",
+          "B"
+        ]
+      },
+      "missing": []
+    },
+    "desktop-1280x720/craft": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 9,
+        "texts": [
+          "Esc",
+          "Q",
+          "E",
+          "Enter",
+          "WASD",
+          "Q",
+          "E",
+          "Enter"
+        ]
+      },
+      "missing": []
+    },
+    "desktop-1280x720/inventory": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "desktop-1280x720/equipment": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "desktop-1280x720/journey": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 1,
+        "texts": [
+          "Esc"
+        ]
+      },
+      "missing": []
+    },
+    "desktop-1280x720/dialogue-open": true,
+    "desktop-1280x720/dialogue": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": null,
+      "keycaps": {
+        "mode": "keyboard",
+        "visible": 2,
+        "texts": [
+          "E",
+          "Esc"
+        ]
+      },
+      "missing": []
+    },
+    "phone-852x393/menu-drawer": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "phone-852x393/craft": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "phone-852x393/inventory": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "phone-852x393/equipment": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "phone-852x393/journey": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    },
+    "phone-852x393/dialogue-open": true,
+    "phone-852x393/dialogue": {
+      "borderImages": [],
+      "clipped": [],
+      "overlaps": [],
+      "touchLetters": [],
+      "keycaps": {
+        "mode": "touch",
+        "visible": 0,
+        "texts": []
+      },
+      "missing": []
+    }
+  },
+  "selfCheck": {},
+  "errors": [],
+  "qaAssist": [
+    {
+      "what": "qaTeleport 至难民关 NPC 旁自然开对白（L3 瞬移）",
+      "viewport": "desktop-1280x720",
+      "npc": {
+        "x": 1.5,
+        "y": 1,
+        "z": 2.5,
+        "name": "匹玲"
+      }
+    },
+    {
+      "what": "qaTeleport 至难民关 NPC 旁自然开对白（L3 瞬移）",
+      "viewport": "phone-852x393",
+      "npc": {
+        "x": 1.5,
+        "y": 1,
+        "z": 2.5,
+        "name": "匹玲"
+      }
+    }
+  ]
+}
