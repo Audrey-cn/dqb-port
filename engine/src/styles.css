@@ -222,8 +222,15 @@ body[data-input-mode="touch"] .hint { display: none; }
   top: max(8px, env(safe-area-inset-top));
   color: #f4e6c4;
 }
-.touch-btn.expand { left: max(8px, env(safe-area-inset-left)); }
-.touch-btn.customize { left: max(68px, calc(env(safe-area-inset-left) + 60px)); }
+/* v1.5 Pre-Step: the utility pair used to sit top-left and landed on top of
+ * the chapter badge / quest line / HP stack. Dock it top-right instead; the
+ * menu toolbar slides under it while the touch layer is active, so nothing in
+ * the top row can collide (qa/v15-touch.mjs asserts the geometry). */
+.touch-btn.expand { left: auto; right: max(8px, env(safe-area-inset-right)); }
+.touch-btn.customize { left: auto; right: max(68px, calc(env(safe-area-inset-right) + 60px)); }
+body:has(.touch-ui.active) .hud-buttons {
+  top: calc(max(8px, env(safe-area-inset-top)) + 38px);
+}
 
 /* Editor mode: balls keep their visual size but expose a drag affordance. */
 .touch-ui.editing .touch-btn {
@@ -1290,7 +1297,7 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
 }
 
 .touch-btn.expand {
-  left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));right:auto;
+  left:auto;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));
   min-width:56px;min-height:30px;border-radius:14px;font-size:11px
 }
 @media (orientation:landscape) and (max-height:318px) {

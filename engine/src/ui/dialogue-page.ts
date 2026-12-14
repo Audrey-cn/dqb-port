@@ -3,14 +3,24 @@ import { DialogueReveal } from '../game/dialogue-reveal';
 import { hint } from './hints';
 
 /** One writer for NPC, tutorial and cinematic text, shared by both HUDs.
- * Simulation time owns the text so hiding a tab cannot finish the page. */
+ * Simulation time owns the text so hiding a tab cannot finish the page.
+ *
+ * Stage 3B：写完一页时在框内亮出「跳动继续光标」（HUD_NextArrow 精灵，
+ * `.dq-cursor-next` + `.dialogue-cursor` 弹跳动画，见 cutscene.css），
+ * 并给容器加 `is-ready` 让高光选择框进入聚焦态。 */
 export class DialoguePage {
   private reveal?: DialogueReveal;
   private view?: DialogueView;
   private delay=0;
   private started=false;
-  constructor(box:HTMLElement,private text:HTMLElement,private next:HTMLButtonElement,
+  private readonly cursor:HTMLElement;
+  constructor(private readonly box:HTMLElement,private text:HTMLElement,private next:HTMLButtonElement,
     private action:HTMLButtonElement) {
+    this.cursor=document.createElement('div');
+    this.cursor.className='dialogue-cursor dq-cursor-next';
+    this.cursor.hidden=true;
+    this.cursor.setAttribute('aria-hidden','true');
+    box.appendChild(this.cursor);
     box.addEventListener('click',event=>{
       if ((event.target as Element).closest('button') || window.getSelection()?.toString()) return;
       this.view?.onNext();
@@ -71,6 +81,8 @@ export class DialoguePage {
     const r=this.reveal,v=this.view;
     if (!r || !v) return;
     if (this.text.textContent!==r.visible) this.text.textContent=r.visible;
+    if (this.cursor.hidden===r.done) this.cursor.hidden=!r.done;
+    if (this.box.classList.contains('is-ready')!==r.done) this.box.classList.toggle('is-ready',r.done);
     if (!r.done) return;
     this.text.setAttribute('aria-busy','false');
     this.next.textContent=v.decline?.label??hint(v.index>=v.total ? 'cancel' : 'advance');
@@ -89,6 +101,8 @@ export class DialoguePage {
     this.view=undefined;
     this.reveal=undefined;
     this.action.onclick=this.next.onclick=null;
+    this.cursor.hidden=true;
+    this.box.classList.remove('is-ready');
     this.text.removeAttribute('aria-busy');
   }
 }

@@ -16,6 +16,58 @@
  */
 
 import './cutscene.css';
+import { hintBadge, onHintModeChange } from './hints';
+
+/* Stage 3B 屏幕 8：credits-overlay / cinematic-overlay 主机化（金边标题、羊皮纸滚动）。
+ * 证据分层：金边标题牌 BS_Craft_TitleWindow、羊皮纸平铺 BC_BGTile = A 精灵；
+ * 排版与渐变 = B 网页适配。滚动模型（CreditsScroll）与行高/字号取证不变。 */
+const CREDITS_SKIN_ID = 'dq-menu4-credits';
+const CREDITS_SKIN_CSS = `
+.credits-overlay.dq-credits { background: rgba(12, 15, 22, 0.94); }
+.dq-credits-plate {
+  position: absolute; top: max(10px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  padding: 6px 34px; border-radius: 4px;
+  border: calc(2px * var(--dq-ui-scale, 1)) solid rgba(168, 149, 68, 0.85);
+  background: linear-gradient(180deg, rgba(52, 46, 26, 0.92), rgba(30, 26, 14, 0.92));
+  color: var(--dq-color-gold-bright, #e2c76a);
+  font-weight: 700; letter-spacing: 0.18em; white-space: nowrap;
+  box-shadow: 0 0 14px rgba(226, 199, 106, 0.25), inset 0 0 0 1px rgba(226, 199, 106, 0.28);
+  pointer-events: none;
+}
+.credits-overlay.dq-credits .dq-credits-track {
+  color: #f3e8c8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.credits-overlay.dq-credits .dq-credits-skip.dq-btn-console {
+  position: absolute; right: max(18px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  min-height: 42px; padding: 8px 20px; z-index: 2;
+  color: var(--dq-color-text, #fdf6e3); cursor: pointer;
+  border: 1px solid rgba(226, 199, 106, 0.6); border-radius: 6px;
+  background: rgba(16, 19, 27, 0.82); touch-action: manipulation;
+}
+.cinematic-overlay .cinematic-skip.dq-btn-console {
+  border-color: rgba(226, 199, 106, 0.6);
+  background: rgba(16, 19, 27, 0.82);
+}
+.choice-overlay.dq-choice {
+  background: rgba(21, 24, 30, 0.92);
+  border: 2px solid rgba(168, 149, 68, 0.7);
+  box-shadow: 0 0 18px rgba(226, 199, 106, 0.18);
+}
+.choice-overlay.dq-choice .dq-choice-title { color: var(--dq-color-gold-bright, #e2c76a); }
+@media (max-height: 430px) {
+  .dq-credits-plate { padding: 3px 22px; letter-spacing: 0.12em; }
+}
+`;
+function ensureCreditsSkin(): void {
+  if (typeof document === 'undefined' || document.getElementById(CREDITS_SKIN_ID)) return;
+  const style = document.createElement('style');
+  style.id = CREDITS_SKIN_ID;
+  style.textContent = CREDITS_SKIN_CSS;
+  document.head.append(style);
+}
 
 export const cinematicChinese = new URLSearchParams(globalThis.location?.search).get('lang') === 'zh';
 
@@ -107,6 +159,7 @@ export class CreditsOverlay {
   private root: HTMLElement | null = null;
   private track: HTMLElement | null = null;
   private hint: HTMLElement | null = null;
+  private hintOff: (() => void) | null = null;
   private readonly onDone: () => void;
   private finished = false;
 
@@ -125,14 +178,20 @@ export class CreditsOverlay {
 
   show(): void {
     if (this.root !== null || typeof document === 'undefined') return;
+    ensureCreditsSkin();
     const root = document.createElement('div');
-    root.className = 'credits-overlay';
+    root.className = 'credits-overlay dq-credits';
     root.style.cssText = [
       'position:fixed', 'inset:0', 'z-index:120', 'background:rgba(4,6,10,0.94)',
       'overflow:hidden', 'pointer-events:auto', 'touch-action:manipulation', 'color:#f3e8c8',
       "font-family:'Trebuchet MS',system-ui,sans-serif", 'text-align:center',
     ].join(';');
+    // 金边标题牌（BS_Craft_TitleWindow 切片风格，B 网页适配排版）
+    const plate = document.createElement('div');
+    plate.className = 'dq-credits-plate';
+    plate.textContent = cinematicChinese ? '制作人员名单' : 'STAFF CREDITS';
     const track = document.createElement('div');
+    track.className = 'dq-credits-track';
     track.style.cssText = 'position:absolute;left:4%;right:4%;top:0;will-change:transform';
     const head = document.createElement('div');
     head.style.cssText = 'height:160px';
@@ -151,20 +210,25 @@ export class CreditsOverlay {
     const tail = document.createElement('div');
     tail.style.cssText = 'height:160px';
     track.appendChild(tail);
-    const hint = document.createElement('button');
-    hint.type = 'button';
-    hint.textContent = cinematicChinese ? '跳过制作人员名单' : 'Skip credits';
-    hint.style.cssText =
-      'position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));' +
-      'font:inherit;font-size:14px;padding:10px 14px;color:inherit;cursor:pointer;' +
-      'background:#10131b;border:1px solid currentColor;border-radius:6px';
+    // 跳过按钮走三态 hint 表：键盘键帽 / 触控零字母 / 手柄 Ⓑ。
+    const skipBtn = document.createElement('button');
+    skipBtn.type = 'button';
+    skipBtn.className = 'dq-credits-skip dq-btn-console';
+    const paintSkip = (): void => {
+      const badge = hintBadge('skip');
+      skipBtn.textContent = cinematicChinese
+        ? (badge ? '跳过名单　' + badge : '跳过名单')
+        : 'Skip credits';
+    };
+    paintSkip();
     root.addEventListener('click', () => this.skip());
     root.addEventListener('contextmenu', (event) => { event.preventDefault(); this.skip(); });
-    root.append(track, hint);
+    root.append(plate, track, skipBtn);
     document.body.appendChild(root);
     this.root = root;
     this.track = track;
-    this.hint = hint;
+    this.hint = skipBtn;
+    this.hintOff = onHintModeChange(paintSkip);
     this.paint();
   }
 
@@ -187,6 +251,8 @@ export class CreditsOverlay {
   }
 
   dispose(): void {
+    this.hintOff?.();
+    this.hintOff = null;
     this.root?.remove();
     this.root = null;
     this.track = null;
@@ -227,8 +293,9 @@ export class ChoicePrompt {
 
   show(prompt: string, options: readonly ChoiceOptionView[]): void {
     if (this.root !== null || typeof document === 'undefined') return;
+    ensureCreditsSkin();
     const root = document.createElement('div');
-    root.className = 'choice-overlay';
+    root.className = 'choice-overlay dq-choice';
     root.style.cssText = [
       'position:fixed', 'left:50%', 'bottom:12vh', 'transform:translateX(-50%)',
       'z-index:110', 'pointer-events:auto', 'box-sizing:border-box', 'width:min(520px,94vw)',
@@ -238,6 +305,7 @@ export class ChoicePrompt {
       "font-family:'Trebuchet MS',system-ui,sans-serif", 'text-align:center',
     ].join(';');
     const title = document.createElement('div');
+    title.className = 'dq-choice-title';
     title.textContent = prompt;
     title.style.cssText = 'font-size:17px;line-height:1.45;margin-bottom:12px;white-space:pre-line';
     const row = document.createElement('div');
@@ -286,6 +354,7 @@ export class CinematicOverlay {
 
   show(): void {
     if (this.root !== null || typeof document === 'undefined') return;
+    ensureCreditsSkin();
     const root = document.createElement('div');
     root.className = 'cinematic-overlay';
     root.style.cssText =
@@ -306,11 +375,20 @@ export class CinematicOverlay {
     }
     const skip = document.createElement('button');
     skip.type = 'button';
-    skip.className = 'cinematic-skip';
-    skip.textContent = cinematicChinese ? '跳过' : 'Skip';
+    skip.className = 'cinematic-skip dq-btn-console';
+    {
+      const badge = hintBadge('skip');
+      skip.textContent = cinematicChinese ? (badge ? '跳过　' + badge : '跳过') : 'Skip';
+    }
     skip.hidden = true;
+    /* 2026-12-14 三硬伤修复 1：跳过钮原 right:12px/top:8px 与右上「全屏」
+     * (.touch-btn.expand, right:8px)、「键位」(.touch-btn.customize, right:68px)
+     * 同行同位直接盖住。改停靠到同排左侧、距右缘 200px：
+     *   - 距「键位」左缘 (W−120) 恒为 80px；距「全屏」左缘 (W−64) 136px；
+     *   - 距右上地图小框左缘 (W−8−176·scale) 16px(1280×720)~65px(852×393)；
+     * 三档视口全部 ≥8px 安全距（几何表见 logs/agents/20261214-hud-3fix.md）。 */
     skip.style.cssText = [
-      'position:absolute', 'right:max(12px,env(safe-area-inset-right))',
+      'position:absolute', 'right:calc(max(8px,env(safe-area-inset-right)) + 192px)',
       'top:max(8px,env(safe-area-inset-top))', 'pointer-events:auto', 'touch-action:manipulation',
       'cursor:pointer', 'background:rgba(8,10,16,.78)', 'color:#f3e8c8', 'min-height:44px',
       'padding:8px 18px', 'border-radius:6px', 'border:1px solid rgba(241,220,154,.5)',

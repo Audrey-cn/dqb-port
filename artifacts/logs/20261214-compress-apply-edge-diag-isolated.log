@@ -1,0 +1,112 @@
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+stdout | tests/qa-edge-diagnostic.test.ts > diagnoses the #5 house exit against the real chapter-1 field
+DIAGNOSE start { x: 1125.5, y: 7, z: 837.57 } station { key: 147, x: 1143, y: 8, z: 853, dir: 2 } spots [
+  [ 1145, 853 ],
+  [ 1142, 853 ],
+  [ 1143, 855 ],
+  [ 1143, 852 ],
+  [ 1145, 854 ],
+  [ 1142, 852 ]
+]
+ goal 1145 853 y 8 cell ok
+ goal 1142 853 y null cell block
+ goal 1143 855 y 8 cell ok
+ goal 1143 852 y 8 cell ok
+ goal 1145 854 y 8 cell ok
+ goal 1142 852 y 9 cell ok
+BFS found 1142,9,852 seen 753
+PIPPA found 1137,8,845 goalY 8 from [ 1142, 9, 852 ]
+region x 1120 1151 z 832 860
+near parts 1@1122,7,834 1@1125,7,834 1@1126,7,836 1@1125,7,837 1@1123,7,838 1@1129,7,838 1@1126,7,840 1@1125,7,841 69(door)@1128,7,841 78@1126,7,841
+door edge 1129 841 cell null edgeFromDoor true blocks 0 3 0
+door edge 1127 841 cell null edgeFromDoor true blocks 0 2 0
+door edge 1128 842 cell block edgeFromDoor false blocks 8 2 8
+door edge 1128 840 cell null edgeFromDoor true blocks 0 2 0
+door cell null body false occupants [ { key: 69, x: 1128, y: 7, z: 841, dir: 1 } ]
+door blockers []
+map y7 z838 ..#......#..ooooooo........
+map y7 z839 ..#...####..oooooo......b..
+map y7 z840 ..#........oooooo.........b
+map y7 z841 ..#.......oooooo.........b.
+map y7 z842 b.#####..oooooo............
+map y7 z843 .#....b..ooooo.............
+map y7 z844 .#.......oooo.###..........
+map y7 z845 ........oooo.#####.........
+map y7 z846 .#b......ooo.#####b........
+map y7 z847 .#..........######b........
+map y7 z848 .#........##########.......
+map y7 z849 .##......#############.....
+map y7 z850 .####..w###############....
+map y7 z851 .b........#############....
+map y7 z852 .........###############...
+map y7 z853 .........################..
+map y7 z854 ........##################.
+map y7 z855 .#......###################
+map y7 z856 .##....b###################
+map y8 z838 oo#oooo..#ooooooooooooooooo
+map y8 z839 oo#ooo####.ooooooooooooo.oo
+map y8 z840 oo#oooooo.ooooooooooooooo..
+map y8 z841 oo#..o.oooooooooooooooooo.o
+map y8 z842 .o#####oooooooooooooooooooo
+map y8 z843 .#..o...ooooooooooooooooooo
+map y8 z844 ...ooo.oooooo....oooo.ooooo
+map y8 z845 ooooooooooooo.....oooo.oooo
+map y8 z846 o.boooooooooo......oooooooo
+map y8 z847 o#oooooooooo.......oooooooo
+map y8 z848 o#oooooooo..........oo.oooo
+map y8 z849 o#.oooooo...............ooo
+map y8 z850 o####oo###########.......oo
+map y8 z851 o.w.oooooo..#b...#........o
+map y8 z852 o..oooooo...#....#..b.....o
+map y8 z853 ...oooooo...#...##.bbb.....
+map y8 z854 o.oooooo....#.......bb.....
+map y8 z855 o.oooooo....#..............
+map y8 z856 o##oooo.b...#....##........
+door block sample 7 0 0 255 solid true
+door block sample 7 0.25 0 255 solid true
+door block sample 7 -0.25 0 255 solid true
+door block sample 7 0 0.25 255 solid true
+door block sample 7 0 -0.25 255 solid true
+start cells [
+  '1124.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1125.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1126.5,7,837.57:block 837.57,7,837.57:no-floor'
+]
+cell 1124 6 836 block block 3 below 2
+cell 1124 6 837 block block 2 below 2
+cell 1124 6 838 block block 2 below 2
+cell 1125 6 836 block block 3 below 2
+cell 1125 6 837 block block 2 below 2
+cell 1125 6 838 block block 3 below 2
+cell 1126 6 836 block block 3 below 2
+cell 1126 6 837 block block 2 below 2
+cell 1126 6 838 block block 3 below 2
+cell 1124 7 836 block block 37 below 3
+cell 1124 7 837 block block 37 below 2
+cell 1124 7 838 block block 8 below 2
+cell 1124 8 836 block block 37 below 37
+cell 1124 8 837 block block 8 below 37
+cell 1124 8 838 block block 8 below 8
+cell 1125 8 836 no-floor block 0 below 0
+cell 1125 8 837 no-floor block 0 below 0
+cell 1125 8 838 no-floor block 0 below 0
+cell 1126 8 836 no-floor block 0 below 0
+cell 1126 8 837 no-floor block 0 below 0
+cell 1126 8 838 no-floor block 0 below 0
+cell 1125 9 836 no-floor block 0 below 0
+cell 1125 9 837 no-floor block 0 below 0
+cell 1125 9 838 no-floor block 0 below 0
+cell 1126 9 836 no-floor block 0 below 0
+cell 1126 9 837 no-floor block 0 below 0
+cell 1126 9 838 no-floor block 0 below 0
+
+ ✓ tests/qa-edge-diagnostic.test.ts (1 test) 16509ms
+   ✓ diagnoses the #5 house exit against the real chapter-1 field 16505ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:57:38
+   Duration  17.06s (tests 98%, transform 1%, import 1%)
+

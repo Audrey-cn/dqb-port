@@ -1,8 +1,8 @@
-- updated: 2026-12-14 07:22:00
-- stage: v1.5 Stage 1+2 完成并收版（Stage 3/4 转新会话）
+- updated: 2026-12-14 11:05:00
+- stage: v1.5 终版收口 5 项全部闭环（JRPG 折叠菜单 / 拇指弧 / 幽灵调色 / 压缩拍板 / 收版门禁）
 - state: READY_FOR_REVIEW
 - active_job: none
-- retry_count: 0（Stage2 扇形几何 1 次修正后通过）
-- last_truth: check PASS；113 文件/959 测试 PASS；build index-Dq6wCDBx.js；v1.5-stage1 15/15、v1.5-touch 13/13 PASS
+- retry_count: 0
+- last_truth: check PASS；118 文件/1068 测 PASS；build index-CpK4l3Dw.js；v15-stage1 15/15、v15-touch 24/24、v15-final-visual 13 硬门全过 0 error；70 张截图
 - blocker: none
-- next: 新会话承接 Stage 3（8 屏主机 UI 重制）与 Stage 4（压缩/WebGPU 摸底）
+- next: checkpoint commit（严禁 push）→ 7 段式收版汇报

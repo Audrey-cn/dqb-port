@@ -270,11 +270,29 @@ let entries = []; // manifest entries only
 /** Manifest paths are `real/...`; on-disk paths are relative to outRoot. */
 const diskRel = (rel) => (rel.startsWith('real/') ? rel.slice('real/'.length) : rel);
 
+// Stage 4B web-opt overlay (docs/13 §5.3/§5.4; logs/agents/20261214-asset-compression.md):
+// pipeline/out/web-opt/real/** holds the gate-approved compressed products (GLB
+// embedded PNG -> EXT_texture_webp WebP, re-gzipped .glb.gz). When a product
+// exists for a target path this script writes, ship its bytes instead of the
+// freshly derived ones so re-running sync can never clobber the compressed
+// models back to the originals. The cache only holds .glb/.glb.gz/.webp, so
+// generated table writes never collide with it. No cache entry = unchanged
+// behaviour (fresh bytes are used).
+async function webOptOverride(targetRel) {
+  try {
+    return await readFile(join(pipelineOut, 'web-opt', targetRel));
+  } catch {
+    return null;
+  }
+}
+
 async function copyPack(entry, targetRel) {
   const source = join(packDir, entry.path);
   const target = diskRel(targetRel);
   await mkdir(dirname(join(outRoot, target)), { recursive: true });
-  await copyFile(source, join(outRoot, target));
+  const override = await webOptOverride(targetRel);
+  if (override !== null) await writeFile(join(outRoot, target), override);
+  else await copyFile(source, join(outRoot, target));
   const bytes = await fileSize(join(outRoot, target));
   written.push({ path: targetRel, bytes });
   return bytes;
@@ -283,7 +301,9 @@ async function copyPack(entry, targetRel) {
 async function copySource(sourceAbs, targetRel) {
   const target = diskRel(targetRel);
   await mkdir(dirname(join(outRoot, target)), { recursive: true });
-  await copyFile(sourceAbs, join(outRoot, target));
+  const override = await webOptOverride(targetRel);
+  if (override !== null) await writeFile(join(outRoot, target), override);
+  else await copyFile(sourceAbs, join(outRoot, target));
   const bytes = await fileSize(join(outRoot, target));
   written.push({ path: targetRel, bytes });
   return bytes;
@@ -292,7 +312,8 @@ async function copySource(sourceAbs, targetRel) {
 async function writeFileRecorded(targetRel, body) {
   const target = diskRel(targetRel);
   await mkdir(dirname(join(outRoot, target)), { recursive: true });
-  await writeFile(join(outRoot, target), body);
+  const override = await webOptOverride(targetRel);
+  await writeFile(join(outRoot, target), override ?? body);
   const bytes = await fileSize(join(outRoot, target));
   written.push({ path: targetRel, bytes });
   return bytes;
@@ -908,6 +929,68 @@ for (const model of [...bosses, 'monster/m503/e001', 'human/c003/e004', 'human/c
   manifestEntry({ id: 'ui:title-bg', kind: 'texture', path: bgPath, bytes: bgBytes, source: background.path });
 }
 
+// W15 Stage 3A: original console UI sprites (9-slice) for the 8 major screens.
+// pipeline/ui/export_console_ui.py (idempotent) has already written the lossless
+// WebP files under outRoot/ui/console/; this block only records manifest entries
+// so the engine loader and the size audit see them. Source cites the exporter
+// and the origin sprite index — the pixels are A-grade original data, the
+// export format is lossless WebP (no requantisation).
+{
+  const consoleDir = join(outRoot, 'ui', 'console');
+  const indexRel = 'real/ui/console/console-sprites.json';
+  let spriteIndex = null;
+  try {
+    spriteIndex = JSON.parse(await readFile(join(consoleDir, 'console-sprites.json'), 'utf8'));
+  } catch {
+    spriteIndex = null;
+  }
+  const rows = spriteIndex === null ? []
+    : Array.isArray(spriteIndex.sprites) ? spriteIndex.sprites
+      : Object.values(spriteIndex.sprites ?? {});
+  if (rows.length > 0) {
+    const seen = new Set();
+    for (const row of rows) {
+      const file = row?.file;
+      if (typeof file !== 'string' || seen.has(file)) continue;
+      seen.add(file);
+      const path = `real/ui/console/${file}`;
+      const raw = await readFile(join(consoleDir, file));
+      const bytes = raw.byteLength;
+      if (row.bytes !== undefined && row.bytes !== bytes) {
+        throw new Error(`console sprite ${file}: index bytes ${row.bytes} != on disk ${bytes}`);
+      }
+      manifestEntry({
+        id: `ui:console/${file.replace(/\.webp$/, '')}`,
+        kind: 'texture',
+        path,
+        bytes,
+        source: 'pipeline/ui/export_console_ui.py <- pipeline/out/art/sprites/index.json',
+        meta: {
+          sprite: row.name,
+          category: row.category,
+          pngRect: row.pngRect ?? row.png_rect,
+          border: row.border,
+          cssSlice: row.cssSlice,
+          format: 'webp',
+          lossless: true,
+        },
+      });
+    }
+    const indexBytes = await fileSize(join(consoleDir, 'console-sprites.json'));
+    manifestEntry({
+      id: 'ui:console-index',
+      kind: 'table',
+      path: indexRel,
+      bytes: indexBytes,
+      source: 'pipeline/ui/export_console_ui.py (dqb/console-sprites/1)',
+      meta: { count: rows.length, schema: spriteIndex.schema },
+    });
+    console.log(`console-skins: ${rows.length} 9-slice sprites + index registered`);
+  } else {
+    console.log('console-skins: none found (run pipeline/ui/export_console_ui.py first)');
+  }
+}
+
 await syncHeads({pipelineOut,copySource,writeFileRecorded,manifestEntry,entries});
 await syncEquipment({pipelineOut,copySource,writeFileRecorded,manifestEntry,entries});
 await syncWaves({pipelineOut,copySource,writeFileRecorded,manifestEntry,entries});
@@ -1262,6 +1345,17 @@ entries = await syncUiAssets(entries);
 await mkdir(join(outRoot, 'audio'), { recursive: true });
 const audioStems = [];
 const probeStem = 'se_148';
+// DQB_AUDIO_PROFILE=opus-only|dual (default dual) — docs/13 §4.3/§5.3.
+// opus-only drops the .m4a AAC mirrors from the manifest and from
+// real/audio/index.json (streams keep aac:''/aacBytes:0 so parseAudioIndex
+// still resolves them and otherCodec() reports no mirror to retry). iOS Safari
+// cannot decode Ogg Opus (contract/av/PLAYBACK.md §9): an opus-only build is
+// silent there, so any iOS-capable build must keep the default dual profile.
+const audioProfile = process.env.DQB_AUDIO_PROFILE ?? 'dual';
+if (audioProfile !== 'dual' && audioProfile !== 'opus-only') {
+  throw new Error('DQB_AUDIO_PROFILE must be "dual" or "opus-only": ' + audioProfile);
+}
+const emitMirror = audioProfile !== 'opus-only';
 for (const stream of avAudioIndex.streams) {
   const stem = stream.path.split('/').pop().replace(/\.opus$/, '');
   const mirror = aacStreamByPath.get(stream.path);
@@ -1271,7 +1365,9 @@ for (const stream of avAudioIndex.streams) {
   const opusRel = `real/audio/${stem}.opus`;
   const m4aRel = `real/audio/${stem}.m4a`;
   const opusBytes = await copySource(join(pipelineOut, 'av', 'audio', `${stem}.opus`), opusRel);
-  const m4aBytes = await copySource(join(pipelineOut, 'av', 'audio-aac', `${stem}.m4a`), m4aRel);
+  const m4aBytes = emitMirror
+    ? await copySource(join(pipelineOut, 'av', 'audio-aac', `${stem}.m4a`), m4aRel)
+    : 0;
   const { opus } = audioStreamFor(stem);
   audioStems.push(stem);
   manifestEntry({
@@ -1282,12 +1378,12 @@ for (const stream of avAudioIndex.streams) {
     source: `pipeline/out/av/audio/${stem}.opus (on demand)`,
     meta: {
       format: 'opus',
-      codecFallback: m4aRel,
-      codecFallbackBytes: m4aBytes,
+      ...(emitMirror ? { codecFallback: m4aRel, codecFallbackBytes: m4aBytes } : {}),
       selection: stream.bank,
       durationMs: opus.durationMs,
     },
   });
+  if (!emitMirror) continue; // opus-only: no audio:<stem>_m4a mirror entry
   manifestEntry({
     id: `audio:${stem}_m4a`,
     kind: 'audio',
@@ -1314,8 +1410,10 @@ for (const stem of audioStems) {
     loop: opus.loopStart != null || opus.loopEnd != null ? true : null,
     opus: `${stem}.opus`,
     opusBytes: opus.bytes,
-    aac: `${stem}.m4a`,
-    aacBytes: aac.aacBytes,
+    // opus-only keeps the `aac` key as '' so parseAudioIndex still resolves the
+    // stream and otherCodec() finds no mirror to retry (codec.ts:24).
+    aac: emitMirror ? `${stem}.m4a` : '',
+    aacBytes: emitMirror ? aac.aacBytes : 0,
   };
   streams[path] = entry;
   audioBytes += entry.opusBytes + entry.aacBytes;
@@ -1324,7 +1422,7 @@ for (const stem of audioStems) {
   const { opus } = audioStreamFor(probeStem);
   const probe = {
     opus: `${probeStem}.opus`,
-    aac: `${probeStem}.m4a`,
+    aac: emitMirror ? `${probeStem}.m4a` : '',
     bytes: opus.bytes,
     durationMs: opus.durationMs,
   };
@@ -1332,7 +1430,10 @@ for (const stem of audioStems) {
     $source: 'derived from pipeline/out/av/{cue_map.json,audio/_index.json,audio-aac/_index.json}',
     $note:
       'Streams are keyed by the cue_map `file` (av/audio/<stem>.opus); `opus`/`aac` are file names under ' +
-      'real/audio/. Full on-demand catalog with two encodings for each stream.',
+      'real/audio/. ' + (emitMirror
+        ? 'Full on-demand catalog with two encodings for each stream.'
+        : 'DQB_AUDIO_PROFILE=opus-only: single encoding; `aac` is "" and no .m4a mirror is shipped ' +
+          '(iOS Safari cannot decode Ogg Opus and is silent there — contract/av/PLAYBACK.md §9).'),
     schema: 'dqb-audio-index/1',
     decoder: 'clHCA',
     base: 'real/audio/',
@@ -1341,13 +1442,15 @@ for (const stem of audioStems) {
       se: 'Full 642-stream sound effect bank',
       probe: 'se_148 (354 B, spec §9)',
     },
-    codecFallback: {
-      preferred: 'opus',
-      fallback: 'aac',
-      detectionMime: 'audio/ogg; codecs=opus',
-      opusExtension: '.opus',
-      aacExtension: '.m4a',
-    },
+    ...(emitMirror ? {
+      codecFallback: {
+        preferred: 'opus',
+        fallback: 'aac',
+        detectionMime: 'audio/ogg; codecs=opus',
+        opusExtension: '.opus',
+        aacExtension: '.m4a',
+      },
+    } : {}),
     probe,
     count: Object.keys(streams).length,
     bytes: audioBytes,
@@ -1389,6 +1492,18 @@ for (const entry of entries) {
 }
 const {compressFieldCast}=await import('./compress-field-cast.mjs');
 compressFieldCast(entries);
+// Stage 4B web-opt 收口（docs/13 §5.4）：compressFieldCast 会把部分 model 条目
+// 从 .glb 改名/重打包成 .glb.gz，最终路径在改名后才确定，写入处的覆盖无法命中。
+// 这里在全部写入与改名完成后，凡 web-opt 缓存有同名产物的条目按产物字节收口，
+// 保证落盘与门禁产物逐字节一致、gzip 帧可复现（也顺带修正 written 统计）。
+for (const entry of entries) {
+  const override = await webOptOverride(entry.path);
+  if (override === null) continue;
+  await writeFile(join(outRoot, diskRel(entry.path)), override);
+  entry.bytes = override.byteLength;
+  const record = written.find((item) => item.path === entry.path || item.path === entry.path.replace(/\.gz$/, ''));
+  if (record !== undefined) { record.path = entry.path; record.bytes = override.byteLength; }
+}
 entries.sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id));
 const catalog = JSON.stringify(entries) + '\n';
 await writeFile(join(outRoot, 'manifest.json'), catalog);
@@ -1425,7 +1540,7 @@ console.log(`written files incl. header sidecars: ${written.length} / ${mb(writt
 console.log(`levels: ${shippedLevels.length} (${packLevels.length} pack ch1 + ${EXTRA_LEVELS.length} start/QA + ${islandLevels.length} island stamps, deduped)`);
 console.log(`cast: ${packModels.length - SUPERSEDED_PACK_MODELS.size} trimmed GLBs, ${mb(entries.filter((e) => e.kind === 'model' && e.id.startsWith('character:')).reduce((s, e) => s + e.bytes, 0))} MiB`);
 console.log(`bgp: ${bgpParts.length}/${bgpIndexSource.count} parts, ${mb(bgpParts.reduce((s, p) => s + p.bytes, 0))} MiB GLB + ${mb(bgpTextureBytes)} MiB textures (${bgpTextureRows.length} files, ${webpCount} WebP)`);
-console.log(`audio: ${audioStems.length} cues x opus+aac = ${audioStems.length * 2} files, ${mb(audioBytes)} MiB (index bytes)`);
+console.log(`audio: ${audioStems.length} cues x ${emitMirror ? `opus+aac = ${audioStems.length * 2}` : `opus-only = ${audioStems.length}`} files, ${mb(audioBytes)} MiB (index bytes)`);
 console.log(`icons: ${iconTextures.length} PNG subset, full index ${iconIndex.items.length} item rows`);
 
 const diskBytes = await directoryBytes(outRoot);

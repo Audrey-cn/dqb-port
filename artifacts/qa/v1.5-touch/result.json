@@ -1,172 +1,163 @@
 {
-  "at": "2026-12-13T23:14:52.638Z",
+  "at": "2026-12-14T03:01:38.332Z",
   "base": "http://127.0.0.1:4188/",
   "viewports": {
     "852x393": {
       "mode": "touch",
-      "balls": [
-        {
-          "id": "attack",
-          "visible": true,
-          "box": {
-            "left": 681.5,
-            "top": 230.09375,
-            "right": 775.5,
-            "bottom": 324.09375,
-            "width": 94,
-            "height": 94
+      "balls": {
+        "ids": [
+          "swing",
+          "place",
+          "jump"
+        ],
+        "missingCore": [],
+        "unexpected": [],
+        "balls": [
+          {
+            "id": "swing",
+            "visible": true,
+            "box": {
+              "left": 751.390625,
+              "top": 311.390625,
+              "right": 809.390625,
+              "bottom": 369.390625,
+              "width": 58,
+              "height": 58
+            }
+          },
+          {
+            "id": "place",
+            "visible": true,
+            "box": {
+              "left": 671.5,
+              "top": 238.796875,
+              "right": 715.5,
+              "bottom": 282.796875,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "jump",
+            "visible": true,
+            "box": {
+              "left": 783.890625,
+              "top": 203.296875,
+              "right": 827.890625,
+              "bottom": 247.296875,
+              "width": 44,
+              "height": 44
+            }
           }
-        },
-        {
-          "id": "dig",
-          "visible": true,
-          "box": {
-            "left": 586.59375,
-            "top": 253.09375,
-            "right": 634.59375,
-            "bottom": 301.09375,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "place",
-          "visible": true,
-          "box": {
-            "left": 602.390625,
-            "top": 194.09375,
-            "right": 650.390625,
-            "bottom": 242.09375,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "jump",
-          "visible": true,
-          "box": {
-            "left": 645.5,
-            "top": 151,
-            "right": 693.5,
-            "bottom": 199,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "interact",
-          "visible": true,
-          "box": {
-            "left": 704.5,
-            "top": 135.1875,
-            "right": 752.5,
-            "bottom": 183.1875,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "mode",
-          "visible": true,
-          "box": {
-            "left": 763.390625,
-            "top": 151,
-            "right": 811.390625,
-            "bottom": 199,
-            "width": 48,
-            "height": 48
-          }
-        }
-      ],
+        ]
+      },
       "issues": [],
+      "cornerChrome": {
+        "utility": [
+          {
+            "left": 125,
+            "top": 61,
+            "right": 161,
+            "bottom": 97
+          },
+          {
+            "left": 125,
+            "top": 61,
+            "right": 161,
+            "bottom": 97
+          }
+        ],
+        "chrome": [
+          {
+            "left": 8,
+            "top": 5,
+            "right": 125.984375,
+            "bottom": 25.84375
+          },
+          {
+            "left": 8,
+            "top": 31,
+            "right": 136,
+            "bottom": 55.1875
+          },
+          {
+            "left": 9,
+            "top": 61,
+            "right": 117,
+            "bottom": 97
+          }
+        ],
+        "overlaps": [],
+        "utilityCount": 2,
+        "ok": true
+      },
+      "toolbarVsStick": {
+        "toolbarBottom": 97,
+        "stickRingTop": 252,
+        "gap": 155,
+        "pass": true
+      },
       "stick": {
         "before": {
           "x": 1223.5,
           "z": 854.5
         },
         "after": {
-          "x": 1222.6253996943074,
-          "z": 854.151222190411
+          "x": 1222.6040273216245,
+          "z": 854.1426992007875
         },
-        "moved": 0.9415793408839075
+        "moved": 0.9645884622538652
       }
     },
     "915x412": {
       "mode": "touch",
-      "balls": [
-        {
-          "id": "attack",
-          "visible": true,
-          "box": {
-            "left": 735.296875,
-            "top": 243.5,
-            "right": 829.296875,
-            "bottom": 337.5,
-            "width": 94,
-            "height": 94
+      "balls": {
+        "ids": [
+          "swing",
+          "place",
+          "jump"
+        ],
+        "missingCore": [],
+        "unexpected": [],
+        "balls": [
+          {
+            "id": "swing",
+            "visible": true,
+            "box": {
+              "left": 813,
+              "top": 329.296875,
+              "right": 871,
+              "bottom": 387.296875,
+              "width": 58,
+              "height": 58
+            }
+          },
+          {
+            "id": "place",
+            "visible": true,
+            "box": {
+              "left": 728.890625,
+              "top": 252.796875,
+              "right": 772.890625,
+              "bottom": 296.796875,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "jump",
+            "visible": true,
+            "box": {
+              "left": 846.796875,
+              "top": 215.59375,
+              "right": 890.796875,
+              "bottom": 259.59375,
+              "width": 44,
+              "height": 44
+            }
           }
-        },
-        {
-          "id": "dig",
-          "visible": true,
-          "box": {
-            "left": 634.6875,
-            "top": 266.5,
-            "right": 682.6875,
-            "bottom": 314.5,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "place",
-          "visible": true,
-          "box": {
-            "left": 651.296875,
-            "top": 204.6875,
-            "right": 699.296875,
-            "bottom": 252.6875,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "jump",
-          "visible": true,
-          "box": {
-            "left": 696.5,
-            "top": 159.390625,
-            "right": 744.5,
-            "bottom": 207.390625,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "interact",
-          "visible": true,
-          "box": {
-            "left": 758.296875,
-            "top": 142.890625,
-            "right": 806.296875,
-            "bottom": 190.890625,
-            "width": 48,
-            "height": 48
-          }
-        },
-        {
-          "id": "mode",
-          "visible": true,
-          "box": {
-            "left": 820.09375,
-            "top": 159.390625,
-            "right": 868.09375,
-            "bottom": 207.390625,
-            "width": 48,
-            "height": 48
-          }
-        }
-      ],
+        ]
+      },
       "issues": []
     }
   },
@@ -178,25 +169,29 @@
     },
     "paused": {
       "paused0": {
-        "x": 1222.6253996943074,
-        "z": 854.151222190411
+        "x": 1222.6040273216245,
+        "z": 854.1426992007875
       },
       "paused1": {
-        "x": 1222.6253996943074,
-        "z": 854.151222190411
+        "x": 1222.6040273216245,
+        "z": 854.1426992007875
       }
     },
-    "afterDrag": {
-      "cx": 0.772887323943662,
-      "cy": 0.5778466921119593,
-      "scale": 1,
-      "opacity": 1
+    "swingBeforeDrag": {
+      "cx": 0.9159514377934272,
+      "cy": 0.8661339058524173
     },
     "afterSliders": {
-      "cx": 0.772887323943662,
-      "cy": 0.5778466921119593,
+      "cx": 0.8337918133802817,
+      "cy": 0.7389074427480916,
       "scale": 1.2,
       "opacity": 0.6
+    },
+    "attackPlaceGap": {
+      "distance": 131.41092534043023,
+      "attackR": 33.0078125,
+      "placeR": 22,
+      "gap": 76.40311284043023
     },
     "closed": {
       "open": false,
@@ -204,12 +199,12 @@
     },
     "reload": {
       "expected": {
-        "x": 658.5,
-        "y": 227.09375
+        "x": 710.390625,
+        "y": 290.390625
       },
       "actual": {
-        "x": 658.5,
-        "y": 227.09375
+        "x": 710.390625,
+        "y": 290.390625
       },
       "scale": 1.2,
       "opacity": 0.6
@@ -224,14 +219,14 @@
     "dig": {
       "plan": {
         "target": {
-          "x": 1136,
-          "y": 5,
-          "z": 837
+          "x": 1135,
+          "y": 6,
+          "z": 836
         },
         "stand": {
-          "x": 1137.5,
+          "x": 1136.5,
           "y": 6,
-          "z": 837.5
+          "z": 836.5
         }
       },
       "dug": true
@@ -248,20 +243,36 @@
   },
   "checks": {
     "touchDefaultMode": true,
+    "coreBallSet852": true,
+    "noExtraPersistentBalls852": true,
     "fanNoOverlap852": true,
+    "cornerNoOverlap": true,
+    "cornerUtilityPresent": true,
+    "singleMenuBadgeOnly": true,
+    "worldIdleBeforeStick": true,
+    "toolbarClearsStick": true,
     "floatingStickMoves": true,
     "editorPausesWorld": true,
     "editorFreezesPlayer": true,
     "editorDragPersistsBall": true,
     "editorSlidersPersist": true,
+    "primary120NoGraze": true,
     "editorCloseUnpauses": true,
     "editorPersistsAcrossReload": true,
+    "coreBallSet915": true,
+    "noExtraPersistentBalls915": true,
     "fanNoOverlap915": true,
+    "touchLayerLiveForRealActions": true,
     "realDig": true,
     "realPlace": true,
     "realAttack": true
   },
   "errors": [],
+  "qaAssist": [
+    "qaSkipScene() ends the field=1 opening EventScene before the stick is measured (not a natural input).",
+    "Dialogue advance uses .dialogue-btn selector clicks; touch mode has empty keycap labels so text matching is impossible.",
+    "qaSkipScene() used to end the town scene before the real dig/place/attack actions (section C)."
+  ],
   "ok": true,
   "failedChecks": []
 }

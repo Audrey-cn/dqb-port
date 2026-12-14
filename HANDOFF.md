@@ -4,7 +4,22 @@
 
 **当前是 v1.0 准毕业候选 + v1.5 输入/触控升级：** 四章 + 知晓岛都能进入、移动、存读档；章二–四与自由建造有真实子系统全链仿真；触控挖/放/打在真机仿真中已断言。同一 QA 冒险槽的自然链在本轮最终 L1 里完成 #5+#6+#9，#10 已接取并在料不足处按 1 次止损（3 个离线草锚点中仅 1130,838 在运行时走到，另两处 1094/1093,886 不可达）。四章连续自然通关、真机 Adreno/Vulkan 仍未验收。
 
-**v1.5（2026-12-14）已完成 Stage 1 + Stage 2：** 横屏门不再阻塞启动；`InputMode = keyboard/touch/gamepad` 三态按最后真实设备切换；Xbox 标准手柄全键 + 震动；右侧 120° 扇形触控、浮动摇杆、自定义键位编辑器（拖拽/缩放/透明度/预设/按方向持久化）。证据：`artifacts/qa/v1.5-stage1/stage1.json`（15/15）、`artifacts/qa/v1.5-touch/result.json`（13/13，含 `real-dig/place/attack`）；截图 `artifacts/screenshots/v1.5-inputs/`、`v1.5-touch/`。**Stage 3（8 屏主机 UI 重制）与 Stage 4（压缩/WebGPU 摸底）未开始，转新会话承接。**
+**v1.5（2026-12-14）Stage 1–5 全部闭环（终版收口）：**
+- **输入/触控**：横屏门非阻断；`InputMode = keyboard/touch/gamepad` 三态；Xbox 全键 + 震动；**右侧极致 3 键**（`挥击` 合并攻击+挖掘、动态 `放置/使用`、`跳跃`），拇指弧 `挥击` 右下物理缩进 + `跳跃` 正上偏右（θ77.5°）+ `放置` 左上（θ137.5°），柔边隐融质感，浮动摇杆模拟量（轻推慢走/推满奔跑）+ 世界直点 + 触发式悬浮交互胶囊 + 自定义键位编辑器。
+- **主机 UI**：8 大界面全部按原版 `layouts/*.json` 9-slice 重制（126 张原版精灵 WebP + `console-skin.css`）；左上 **JRPG 单键折叠菜单**（唯一 `菜单` 徽章 + 羊皮纸抽屉 6+3 入口，5 根银条已删除），HP/饱腹温润配色，右上仅跳过 + 小地图。
+- **画质**：`low/medium/high` 三档（`dqb.graphics.quality.v1` 热切换），各向异性过滤 + 昼夜光照 + TSL 动态水面 + high 软投影；`getRenderTelemetry()` 暴露 backend/DPR/FPS/drawCalls。
+- **渲染预览**：近距空洞智能吸附（建造射线 ≤3.5 格、1–2.5 格近洞优先）+ 3D 幽灵方块（valid 清透青白/淡金、invalid 低透明淡珊瑚虚线 `alpha≤0.25`、禁红实心）。
+- **压缩**：586 GLB 内嵌 `EXT_texture_webp` 落盘（模型 169.53→**130.95 MiB**）+ `DQB_AUDIO_PROFILE=dual|opus-only`（`opus-only` 立省 64.92 MiB，**iOS 静音须回 dual**）。dist 实测 **307.66 MiB（dual）/ 约 242.7 MiB（opus-only）**，双后端 PASS。
+
+证据：`artifacts/qa/v1.5-stage1/stage1.json`（15/15）、`artifacts/qa/v1.5-touch/result.json`（24/24，含 `real-dig/place/attack`、单菜单钮、`toolbarClearsStick`）、`artifacts/qa/v1.5-final-visual/result.json`（13 硬门全过、0 error）；截图 `artifacts/screenshots/v1.5-ui/`（66 张，含折叠/抽屉/幽灵/双态/8 屏×三态）、`v1.5-render/`（4 张画质对比）。
+
+```sh
+# 音频 profile（sync 与 build 必须同 profile）
+DQB_AUDIO_PROFILE=dual      node scripts/sync-real-assets.mjs   # 默认；iOS/全平台安全
+DQB_AUDIO_PROFILE=opus-only node scripts/sync-real-assets.mjs   # 省 64.92 MiB；iOS 会静音
+DQB_AUDIO_PROFILE=<p> npm run build                              # vite 已透传
+```
+**iOS 回退条件**：iOS Safari 不解 Ogg Opus（`contract/av/PLAYBACK.md` §9），恢复 iOS 支持前必须切回 `dual` 重新 sync+build。
 
 **接手先做**　读 §2、复跑 §3。若继续主线，从最终 L1 的存档接着做 #10 的 2 草 + 1 树枝（`DQB_SAVE_EXPORT=/tmp/dqb-w27/v1-after-q10.json` 未写出，请先复跑一次并在 `accepted-q10` 后导出），或先把 1094/1093,886 的运行时不可达原因查清。历史 W25/W27/W28/W29 段落保留为考古记录，不再代表当前状态。
 

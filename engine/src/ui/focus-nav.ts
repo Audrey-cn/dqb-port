@@ -7,7 +7,7 @@
  * panels work without a mouse and without per-panel key code.
  */
 const MODAL_SELECTOR =
-  '.craft-panel, .quest-panel, .journey, .equipment-menu, #uilab-screens, .dialogue-box, .title-menu';
+  '.craft-panel, .quest-panel, .journey, .equipment-menu, #uilab-screens, .dialogue-box, .title-menu, .hud-menu-drawer, .dq-menu-drawer';
 
 const FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
 

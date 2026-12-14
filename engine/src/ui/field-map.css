@@ -1,24 +1,100 @@
+/*
+ * field-map.css — 章节大地图主机化皮肤（Stage 3B 屏幕 6）
+ *
+ * 卷轴羊皮纸地图边框（BC_BGFrame / Craft_Frame_item 9-slice）+ 清晰地标图例。
+ * 证据分层：
+ *   A 原数据证实 — 羊皮纸边框/填充精灵与 cssSlice（console-sprites.json）、
+ *     map_time.json 的 HUDMapTime/Base 尺寸（350×300 右上锚定）。
+ *   B 网页适配 — 图例配色、缩放按钮、响应式断点（852×393 / 915×412 横屏）。
+ * 依赖 console-skin.css 的 --dq-img-* / --dq-color-* 令牌；缺失时回退纯色近似。
+ */
+
 .journey.field-map[open] {
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;
-  width:min(94vw,1060px);height:min(90dvh,780px);max-height:94dvh;overflow:hidden
+  width:min(94vw,1060px);height:min(90dvh,780px);max-height:94dvh;overflow:hidden;
+  /* 卷轴羊皮纸边框：BC_BGFrame 9-slice（cssSlice 101/598/128/509，A 精灵） */
+  border:18px solid transparent;
+  border-image-source:var(--dq-img-parchment-frame, none);
+  border-image-slice:101 598 128 509 fill;
+  border-image-width:18px 22px 18px 22px;
+  background-color:#22262e;
+  padding:8px 12px 6px;
 }
 .field-map::backdrop {background:#020e1d9e}
-.field-map header span {color:#ffe8ac;margin-left:auto;margin-right:1em;font-weight:600}
-.atlas-body {display:grid;grid-template-columns:minmax(0,1fr) clamp(205px,23vw,295px);gap:14px;min-height:0}
-.atlas-sheet {position:relative;overflow:hidden;border:2px solid #c8ac70;border-radius:8px;min-height:0}
+.field-map header {
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  border-bottom:2px solid rgba(168,149,68,.5);padding-bottom:4px;
+}
+.field-map header h2 {
+  margin:0;font-size:17px;letter-spacing:.08em;
+  color:var(--dq-color-gold-bright,#e2c76a);
+}
+.field-map header span {color:var(--dq-color-text-dim,#cfc3a4);margin-left:auto;margin-right:.4em;font-weight:600;font-size:13px}
+.field-map header button {min-height:38px;padding:4px 14px}
+.atlas-body {display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,23vw,295px);gap:14px;min-height:0}
+.atlas-sheet {
+  position:relative;overflow:hidden;min-height:0;
+  border:2px solid rgba(168,149,68,.55);border-radius:6px;background:#26688c;
+}
 .atlas-sheet canvas {width:100%;height:100%;touch-action:none;display:block;cursor:grab}
 .atlas-sheet canvas:active {cursor:grabbing}
-.atlas-sheet section {position:absolute;right:8px;bottom:8px}
-.journey.field-map .atlas-sheet button {background:#10253ddb;border:1px solid #d5c49e;min-width:40px;justify-content:center}
-.field-map aside {min-height:0;overflow:auto;padding:0 9px 9px 0}
-.field-map h3 {color:#ffdb82;font-size:20px;margin:.4em 0}
-.field-map aside section button {width:100%;justify-content:center}
-.field-map hr {border:0;border-top:1px solid #efd29f55;margin:1.3em 0}
+.atlas-sheet section {
+  position:absolute;right:8px;top:8px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.journey.field-map .atlas-sheet button {
+  background:#10253ddd;border:1px solid rgba(226,199,106,.6);
+  min-width:44px;min-height:44px;justify-content:center;
+  border-radius:6px;color:#fdf6e3;touch-action:manipulation;
+  font-size:16px;
+}
+.journey.field-map .atlas-sheet button:active {background:rgba(226,199,106,.3)}
+.field-map aside {
+  min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 10px;
+  border:1px solid rgba(168,149,68,.4);border-radius:4px;
+  background:rgba(21,24,30,.66);
+}
+.field-map h3 {color:var(--dq-color-gold-bright,#e2c76a);font-size:17px;margin:.3em 0}
+.field-map aside section {display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.field-map aside section button {
+  width:100%;justify-content:center;min-height:42px;
+  background:rgba(52,46,26,.85);border:1px solid rgba(226,199,106,.55);
+  border-radius:6px;color:#fdf6e3;touch-action:manipulation;
+}
+.field-map aside section button:active {background:rgba(226,199,106,.28)}
+.field-map hr {border:0;border-top:2px solid rgba(168,149,68,.45);margin:1em 0}
 .field-map nav,.field-map footer {font-size:13px;line-height:1.6;color:#ffecc0}
-.field-map nav {margin-top:10px}
-.field-map nav p {margin:6px 0}
+.field-map nav {margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.field-map nav p {margin:4px 0;color:#ffe9b0}
+.field-map nav button {min-height:40px;text-align:left;touch-action:manipulation}
+
+/* 清晰地标图例（footer：符号 + 文案 + 探索计数） */
+.field-map footer {
+  display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;
+  border-top:2px solid rgba(168,149,68,.4);padding-top:4px;
+  color:var(--dq-color-text-dim,#cfc3a4);
+}
+.field-map .atlas-legend {display:inline-flex;align-items:center;gap:4px}
+.field-map .atlas-legend i {
+  display:inline-block;width:12px;height:12px;font-style:normal;
+  text-align:center;line-height:12px;font-size:11px;color:#fff;
+}
+.field-map .atlas-legend .lg-home {background:#ffd160;color:#542e10;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.field-map .atlas-legend .lg-here {background:#e95139;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}
+.field-map .atlas-legend .lg-visited {background:#fff9e5;border-radius:50%}
+.field-map .atlas-legend .lg-unvisited {background:#25556e;border-radius:50%}
+.field-map .atlas-legend .lg-quest {background:#a93427;border-radius:50%;font-weight:700}
+
+/* 手机横屏 852×393 / 915×412：不溢出、不重叠 */
 @media(max-height:500px){
-  .journey.field-map[open]{gap:4px;height:94dvh}
+  .journey.field-map[open]{
+    gap:4px;height:94dvh;width:min(96vw,900px);
+    border-width:12px;border-image-width:12px 14px 12px 14px;padding:6px 10px 4px;
+  }
+  .field-map header h2 {font-size:14px}
   .field-map header span,.field-map footer {font-size:11px}
-  .field-map aside h3 {font-size:16px}
+  .field-map aside h3 {font-size:14px}
+  .field-map aside {padding:5px 7px}
+  .field-map nav p {margin:2px 0}
+  .atlas-body {gap:8px;grid-template-columns:minmax(0,1fr) clamp(158px,22vw,220px)}
 }

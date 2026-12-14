@@ -14,6 +14,8 @@ original/
 
 # 提取产物：由 pipeline/ 从本地原版构建生成，可随时重建
 pipeline/out/
+# Stage 4B 优化缓存（压缩 GLB/WebP 转换产物；已被上一行覆盖，此行显式保留意图）
+pipeline/out/web-opt/
 
 # 第三方工具二进制（按 pipeline/README 下载）
 pipeline/.tools/

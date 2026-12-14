@@ -1,5 +1,6 @@
 import type {ChapterMap,ChapterSite} from '../world/sources';
 import type {MapTimeView} from './uilab/data';
+import {hint,onHintModeChange} from './hints';
 import './field-map.css';
 
 interface AtlasView {
@@ -31,8 +32,11 @@ function paint(label:string){
 export class FieldMap {
   private root?:HTMLDialogElement;
   private observer?:ResizeObserver;
+  private hintOff?:()=>void;
   get open(){return this.root?.open===true;}
   close(){
+    this.hintOff?.();
+    this.hintOff=undefined;
     this.observer?.disconnect();
     this.root?.close();
     this.root?.remove();
@@ -60,7 +64,7 @@ export class FieldMap {
     const modal=this.root=document.createElement('dialog');
     modal.className='journey field-map';
     modal.ariaLabel='章节地图';
-    modal.innerHTML='<header><h2></h2><span></span><button data-action="close">关闭　M</button></header>'+
+    modal.innerHTML='<header><h2></h2><span></span><button data-action="close"></button></header>'+
       '<div class="atlas-body"><div class="atlas-sheet"><canvas aria-label="拖动地图，点选地点"></canvas>'+
       '<section><button aria-label="缩小">−</button><button aria-label="放大">＋</button><button>定位</button></section></div>'+
       '<aside><h3></h3><p></p><section></section><hr><b>正在进行的委托</b><nav></nav></aside></div>'+
@@ -68,8 +72,29 @@ export class FieldMap {
     const el=<T extends HTMLElement>(sel:string)=>modal.querySelector<T>(sel)!;
     el('h2').textContent=info.regionName??'章节地图';
     el('header span').textContent='第 '+info.day+' 天　'+info.time;
-    el('footer').textContent='▲ 当前位置　◆ 据点　● 已到达　○ 未到达　! 委托　　探索 '+field.sites.filter(s=>v.visited.has(s.id)).length+' / '+field.sites.length+'　　种子 '+field.seed;
-    el('header button').onclick=()=>this.close();
+    // 三态关闭提示：键盘键帽 / 触控零字母 / 手柄 Ⓑ（hints.ts 唯一文案面）
+    const closeButton=el<HTMLButtonElement>('header button');
+    const paintClose=()=>{closeButton.textContent=hint('cancel');};
+    paintClose();
+    const hintOff=onHintModeChange(paintClose);
+    // 地标图例（清晰图例；符号无字母，触控态安全）
+    const legend:ReadonlyArray<[string,string,string]>=
+      [['lg-here','▲','当前位置'],['lg-home','◆','据点'],['lg-visited','●','已到达'],
+       ['lg-unvisited','○','未到达'],['lg-quest','!','委托']];
+    const footer=el('footer');
+    for(const [cls,sym,name] of legend){
+      const chip=document.createElement('span');
+      chip.className='atlas-legend';
+      const mark=document.createElement('i');
+      mark.className=cls;mark.textContent=sym;
+      chip.append(mark,document.createTextNode(name));
+      footer.append(chip);
+    }
+    footer.append(document.createTextNode(
+      '　探索 '+field.sites.filter(s=>v.visited.has(s.id)).length+' / '+field.sites.length+
+      '　　种子 '+field.seed));
+    closeButton.onclick=()=>this.close();
+    this.hintOff=hintOff;
     const nav=el('nav');
     const goals=new Set([...v.goals.values()].flat());
     if(!info.quests.length)nav.textContent='暂无委托';

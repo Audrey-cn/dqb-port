@@ -1,19 +1,31 @@
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
 import { hint, onHintModeChange } from './hints';
+import {
+  buildConsoleCraftPanel, buildMapFrame, buildMenuHub, buildStatusCluster,
+  cycleGraphicsQuality, installHudConsoleSkin, renderConsoleCraftList,
+  renderConsoleHotbar, renderCraftTabs, sanitizeRoomText, toggleDocumentFullscreen,
+  type ConsoleCraftState, type MapFrame, type MenuHub, type StatusCluster,
+} from './hud';
 /**
  * Layout-driven HUD presentation: the real uGUI chrome (sprites + node trees
- * from real/ui/ui.json) around the wave-3 behaviour contract (`Hud` in ./hud).
+ * from real/ui/ui.json) around the wave-3 behaviour contract (`Hud` in ./hud),
+ * with the Stage 3B console skin for the four core screens.
  *
- * Presentation mapping (see README-WAVE6.md):
+ * Presentation mapping (see README-WAVE6.md + logs/agents/20261214-console-core4.md):
  *   crosshair        -> hud.json node HUD/HUD_IdleCanvas/Aim (BS_Aim sprite)
  *   pointer banner   -> BS_Build_NameWin pill + the authored ja notice text
- *   buttons          -> SP_Button70 9-slice (quests / craft / save)
- *   hotbar           -> BS_Craft_Make_Window slot frames + BS__Craft_Cursor
- *                       selection cursor; icons + names + counts from PlaySession
- *   craft/quest panel-> Craft_Frame_material parchment + BS_Craft_TitleWindow
- *                       header + BS_PB_itemBtn rows (rows/controls are engine data)
- *   dialogue         -> Action_WinBase1 balloon + BS_Action_WinArrow + SP_Button70
+ *   status cluster   -> console kit: BS_HUD_HP heart + BS_Gauge_HP / BS_Gauge_Bread
+ *                       gauges + BS_HUD_CAMP / BS_HUD_LV badges (top-left)
+ *   map mini frame   -> BS_HUD_Window 9-slice card (top-right, clear of the
+ *                       touch fan and the 全屏/键位 pair)
+ *   menu hub         -> JRPG 单键折叠菜单：左上「菜单」徽章 + 羊皮纸/蓝金抽屉
+ *                       （2026-12-14 终版定稿 #1；5 根银条已删除）
+ *   hotbar           -> BS_HUD_Window strip + SP_Button70 cells + BS_Item_Selected
+ *                       cursor; icons + names + counts from PlaySession
+ *   craft/quest panel-> console kit: BS_Craft_TitleWindow header + TypeColumn
+ *                       tabs + parchment detail card (Craft_Frame_item tiling)
+ *   dialogue         -> cutscene.css console chrome (name plate + next cursor)
  *
  * Layout-derived graphics live on a reference sheet scaled like Unity's
  * CanvasScaler; text-bearing furniture is viewport-anchored with clamped sizes
@@ -22,21 +34,12 @@ import { hint, onHintModeChange } from './hints';
 import type {
   CraftEntry, DialogueView, Hud, HudEvents, HotbarView, QuestEntryView,
 } from './hud';
-import { craftSummary, materialText } from './item-counts';
 import {
-  absoluteBox, findNode, hotbarLayout, scalerScale, tmpPlain, UguiRenderer,
+  absoluteBox, findNode, scalerScale, tmpPlain, UguiRenderer,
   type UiFile,
 } from './layout';
 
 // Chrome sprite names (must exist in the real/ui sprite table).
-const SPR_BUTTON = 'SP_Button70';
-const SPR_SLOT = 'BS_Craft_Make_Window';
-const SPR_CURSOR = 'BS__Craft_Cursor';
-const SPR_PANEL = 'Craft_Frame_material';
-const SPR_TITLE = 'BS_Craft_TitleWindow';
-const SPR_ROW = 'BS_PB_itemBtn';
-const SPR_DIALOG = 'Action_WinBase1';
-const SPR_DIALOG_ARROW = 'BS_Action_WinArrow';
 const SPR_BANNER = 'BS_Build_NameWin';
 
 // Layout node paths inside the hud screen.
@@ -55,17 +58,14 @@ export class LayoutHud implements Hud {
   private readonly targetEl: HTMLElement;
   private readonly toastEl: HTMLElement;
   private readonly roomEl: HTMLElement;
-  private readonly saveEl: HTMLElement;
   private readonly craftPanel: HTMLElement;
   private readonly craftList: HTMLElement;
   private readonly craftSearch: HTMLInputElement;
-  private readonly craftCategory: HTMLSelectElement;
-  private readonly craftStationless: HTMLInputElement;
   private readonly craftCount: HTMLElement;
-  private readonly craftToggle: HTMLButtonElement;
-  private readonly hpEl: HTMLElement;
-  private readonly hpFill: HTMLElement;
-  private readonly hpText: HTMLElement;
+  private readonly craftTabs: HTMLElement;
+  private readonly craftDetail: HTMLElement;
+  private readonly cluster: StatusCluster;
+  private readonly mapFrame: MapFrame;
   private readonly promptEl: HTMLElement;
   private readonly questLineEl: HTMLElement;
   private readonly chapterLabelEl: HTMLElement;
@@ -79,15 +79,13 @@ export class LayoutHud implements Hud {
   private readonly dialogueActionButton: HTMLButtonElement;
   private readonly questPanel: HTMLElement;
   private readonly questListEl: HTMLElement;
-  private readonly questToggle: HTMLButtonElement;
-  private readonly journeyButton: HTMLButtonElement;
-  private readonly equipmentButton: HTMLButtonElement;
-  private readonly saveButton: HTMLButtonElement;
   private readonly dialogueClose: HTMLButtonElement;
+  private readonly menuHub: MenuHub;
   private questFoot!: HTMLElement;
   private craftFoot!: HTMLElement;
 
   private entries: readonly CraftEntry[] = [];
+  private craftState: ConsoleCraftState = { query: '', category: '', selectedRecipe: null };
   private hotbarView: HotbarView | null = null;
   private toastTimer = 0;
   private craftOpen = false;
@@ -101,6 +99,7 @@ export class LayoutHud implements Hud {
     this.ui = ui;
     this.renderer = new UguiRenderer(ui, baseUrl);
     document.body.classList.add('layout-ui');
+    installHudConsoleSkin();
 
     this.root = document.createElement('div');
     this.root.id = 'game-hud';
@@ -133,7 +132,7 @@ export class LayoutHud implements Hud {
     banner.appendChild(bannerLabel);
     this.root.appendChild(banner);
 
-    // ---- behaviour widgets (wave-3 content, same DOM hooks) -----------------
+    // ---- behaviour widgets (wave-3 content, Stage 3B console chrome) --------
     this.targetEl = document.createElement('div');
     this.targetEl.className = 'target-line';
 
@@ -151,20 +150,8 @@ export class LayoutHud implements Hud {
     this.hotbarEl = document.createElement('div');
     this.hotbarEl.className = 'hotbar';
 
-    this.saveEl = document.createElement('div');
-    this.saveEl.className = 'save-status';
-    this.saveEl.textContent = 'save: —';
-
-    this.hpEl = document.createElement('div');
-    this.hpEl.className = 'player-hp';
-    const hpBar = document.createElement('div');
-    hpBar.className = 'player-hp-bar';
-    this.hpFill = document.createElement('div');
-    this.hpFill.className = 'player-hp-fill';
-    hpBar.appendChild(this.hpFill);
-    this.hpText = document.createElement('span');
-    this.hpText.className = 'player-hp-text';
-    this.hpEl.append(hpBar, this.hpText);
+    this.cluster = buildStatusCluster();
+    this.mapFrame = buildMapFrame();
 
     this.promptEl = document.createElement('div');
     this.promptEl.className = 'interact-prompt';
@@ -196,99 +183,69 @@ export class LayoutHud implements Hud {
     this.dialogueActionButton.hidden = true;
     const dialogueClose = document.createElement('button');
     dialogueClose.className = 'dialogue-btn';
-    dialogueClose.textContent = '关闭';
+    dialogueClose.textContent = hint('cancel');
     this.dialogueClose = dialogueClose;
-    for (const button of [this.dialogueNextButton, this.dialogueActionButton, dialogueClose]) {
-      this.renderer.applyNineSlice(button, SPR_BUTTON, { capX: 14, capY: 12 });
-    }
     const dialogueButtons = document.createElement('div');
     dialogueButtons.className = 'dialogue-buttons';
     dialogueButtons.append(this.dialogueNextButton, this.dialogueActionButton, dialogueClose);
     this.dialogueEl = document.createElement('div');
     this.dialogueEl.className = 'dialogue-box';
     this.dialogueEl.hidden = true;
-    if (!this.renderer.applyNineSlice(this.dialogueEl, SPR_DIALOG, { capX: 40, capY: 30 })) {
-      this.dialogueEl.classList.add('uig-frame-fallback');
-    }
     this.dialogueEl.append(
       this.dialogueSpeakerEl,
       this.dialogueTextEl,
       this.dialogueMetaEl,
       dialogueButtons,
     );
-    // Little down-arrow hanging under the balloon (BS_Action_WinArrow decor).
-    const dialogueArrow = document.createElement('div');
-    dialogueArrow.className = 'dialogue-arrow';
-    if (this.renderer.applySpriteImage(dialogueArrow, SPR_DIALOG_ARROW)) {
-      this.dialogueEl.appendChild(dialogueArrow);
-    }
     this.page=new DialoguePage(this.dialogueEl,this.dialogueTextEl,this.dialogueNextButton,this.dialogueActionButton);
     dialogueClose.addEventListener('click', () => this.closeDialogue());
 
-    this.craftToggle = document.createElement('button');
-    this.craftToggle.className = 'hud-btn';
-    this.craftToggle.textContent = hint('craft');
-    this.craftToggle.addEventListener('click', () => this.toggleCraft());
+    // 2026-12-14 终版定稿 #1：5 根银条已删除 → 唯一常驻「菜单」徽章 + 抽屉。
+    this.menuHub = buildMenuHub({
+      onBag: () => window.dispatchEvent(new CustomEvent('dq:open-inventory')),
+      onEquip: () => this.events.onOpenEquipment?.(),
+      onCraft: () => this.toggleCraft(),
+      onQuests: () => this.events.onToggleQuests(),
+      onJourney: () => this.events.onJourney?.(),
+      onSave: () => this.events.onSave(),
+      onCustomize: () => window.dispatchEvent(new CustomEvent('dq:customize-touch')),
+      onQuality: () => cycleGraphicsQuality(),
+      onFullscreen: () => toggleDocumentFullscreen(),
+    }, this.cluster.root);
 
-    const journey = document.createElement('button');
-    journey.className = 'hud-btn';
-    journey.textContent = hint('journey');
-    journey.addEventListener('click', () => this.events.onJourney?.());
-    this.journeyButton = journey;
-    const equipment = document.createElement('button');
-    equipment.className = 'hud-btn';
-    equipment.textContent = hint('equip');
-    equipment.addEventListener('click', () => this.events.onOpenEquipment?.());
-    this.equipmentButton = equipment;
-    this.questToggle = document.createElement('button');
-    this.questToggle.className = 'hud-btn';
-    this.questToggle.textContent = hint('quests');
-    this.questToggle.addEventListener('click', () => this.events.onToggleQuests());
-
-    const saveButton = document.createElement('button');
-    saveButton.className = 'hud-btn';
-    saveButton.textContent = hint('save');
-    saveButton.addEventListener('click', () => this.events.onSave());
-    this.saveButton = saveButton;
-
-    for (const button of [journey, this.questToggle, this.craftToggle, equipment, saveButton]) {
-      this.renderer.applyNineSlice(button, SPR_BUTTON, { capX: 22, capY: 16 });
-    }
-
-    const buttons = document.createElement('div');
-    buttons.className = 'hud-buttons';
-    buttons.append(journey, this.questToggle, this.craftToggle, equipment, saveButton);
-
-    this.craftPanel = this.buildCraftPanel();
+    const craft = buildConsoleCraftPanel({
+      onClose: () => this.toggleCraft(false),
+      onSearch: (text) => { this.craftState.query = text; this.renderCraftList(); },
+      onStationless: (enabled) => {
+        this.events.onToggleStationless(enabled);
+        this.renderCraftList();
+      },
+      onSelect: (recipeId) => { this.craftState.selectedRecipe = recipeId; this.renderCraftList(); },
+      onCraft: (recipeId) => this.events.onCraft(recipeId),
+    });
+    this.craftPanel = craft.panel;
+    this.craftList = craft.list;
+    this.craftCount = craft.count;
+    this.craftTabs = craft.tabs;
+    this.craftDetail = craft.detail;
+    this.craftSearch = craft.search;
+    this.craftFoot = craft.foot;
     this.questPanel = this.buildQuestPanel();
 
     this.root.append(
       this.targetEl,
       this.roomEl,
       this.toastEl,
-      this.saveEl,
-      this.hpEl,
+      this.cluster.root,
+      this.mapFrame.root,
       this.promptEl,
       this.questLineEl,
       this.chapterLabelEl,
-      buttons,
       this.hotbarEl,
     );
     document.body.append(this.root, this.craftPanel, this.questPanel, this.dialogueEl, this.chapterCurtainEl);
 
-    this.craftSearch = requireElement<HTMLInputElement>(this.craftPanel, '#craft-search');
-    this.craftCategory = requireElement<HTMLSelectElement>(this.craftPanel, '#craft-category');
-    this.craftStationless = requireElement<HTMLInputElement>(this.craftPanel, '#craft-stationless');
-    this.craftList = requireElement<HTMLElement>(this.craftPanel, '#craft-list');
-    this.craftCount = requireElement<HTMLElement>(this.craftPanel, '#craft-count');
     this.questListEl = requireElement<HTMLElement>(this.questPanel, '#quest-list');
-
-    this.craftSearch.addEventListener('input', () => this.renderCraftList());
-    this.craftCategory.addEventListener('change', () => this.renderCraftList());
-    this.craftStationless.addEventListener('change', () => {
-      this.events.onToggleStationless(this.craftStationless.checked);
-      this.renderCraftList();
-    });
 
     this.fitSheet();
     window.addEventListener('resize', () => {
@@ -312,20 +269,17 @@ export class LayoutHud implements Hud {
     return this.dialogueOpen;
   }
 
+  /** 2026-12-14 终版定稿 #1：折叠抽屉展开也算菜单态（隐藏战斗触控层）。 */
   get isMenuOpen(): boolean {
-    return this.craftOpen || this.questOpen || this.dialogueOpen;
+    return this.craftOpen || this.questOpen || this.dialogueOpen || this.menuHub.isOpen;
   }
 
   setFullness(percent:number,effects:string):void {
-    this.hpEl.dataset.fullness='饱食 '+percent+'%'+effects;
-    this.hpEl.classList.toggle('hungry',percent<20);
+    this.cluster.setFullness(percent, effects);
   }
 
   setPlayerHp(hp: number, max: number): void {
-    const ratio = max > 0 ? Math.max(0, Math.min(1, hp / max)) : 0;
-    this.hpFill.style.width = `${(ratio * 100).toFixed(0)}%`;
-    this.hpFill.classList.toggle('low', ratio <= 0.3);
-    this.hpText.textContent = `HP ${Math.max(0, hp)} / ${max}`;
+    this.cluster.setHp(hp, max);
   }
 
   setPrompt(text: string): void {
@@ -343,6 +297,8 @@ export class LayoutHud implements Hud {
   setChapterLabel(text: string): void {
     this.chapterLabelEl.textContent = text;
     this.chapterLabelEl.hidden = text.length === 0;
+    this.cluster.setChapter(text);
+    this.mapFrame.setRegion(text.length > 0 ? text : sanitizeRoomText(this.roomEl.textContent ?? ''));
   }
 
   setChapterCurtain(opacity: number, caption = '',color:'black'|'white'='black'): void {
@@ -359,6 +315,7 @@ export class LayoutHud implements Hud {
     this.dialogueOpen = true;
     this.dialogueEl.hidden = false;
     this.dialogueSpeakerEl.textContent = view.speaker;
+    this.dialogueSpeakerEl.hidden = view.speaker.length === 0;
     this.dialogueMetaEl.textContent = view.index + '/' + view.total;
     this.dialogueCloseOnClose = view.onClose;
     this.page.show(view);
@@ -371,6 +328,7 @@ export class LayoutHud implements Hud {
     this.page.clear();
     this.dialogueOpen = false;
     this.dialogueEl.hidden = true;
+    this.dialogueEl.classList.remove('is-ready');
     this.dialogueCloseOnClose = null;
   }
 
@@ -388,7 +346,6 @@ export class LayoutHud implements Hud {
     if (open && this.craftOpen) this.toggleCraft(false);
     this.questOpen = open;
     this.questPanel.hidden = !open;
-    this.questToggle.classList.toggle('active', open);
     if (open) {
       if (this.isPointerLocked()) document.exitPointerLock();
     }
@@ -396,74 +353,7 @@ export class LayoutHud implements Hud {
 
   setHotbar(view: HotbarView): void {
     this.hotbarView = view;
-    this.hotbarEl.replaceChildren();
-    this.hotbarEl.append(this.hotbarNameEl);
-    const narrow = window.innerHeight <= 620 || window.innerWidth <= 1000;
-    const layout = hotbarLayout(view.slots.length, narrow ? Math.min(window.innerHeight<320 ? 430 : 548,window.innerWidth - 234) : window.innerWidth - 200);
-    this.hotbarEl.classList.toggle('compact', !layout.showNames);
-    this.hotbarEl.style.gap = `${layout.gap}px`;
-
-    const selected = view.slots[view.selected] ?? null;
-    const selectedName = selected === null ? '' : view.itemName(selected.item);
-    this.hotbarNameEl.hidden = layout.showNames || selectedName.length === 0;
-    this.hotbarNameEl.textContent = selectedName;
-
-    view.slots.forEach((slot, index) => {
-      const cell = document.createElement('div');
-      cell.className = `hotbar-slot${index === view.selected ? ' selected' : ''}`;
-      cell.style.width = `${layout.slot}px`;
-      const frame = document.createElement('div');
-      frame.className = 'slot-frame';
-      frame.style.width = `${layout.slot}px`;
-      frame.style.height = `${layout.slot}px`;
-      const frameCap = Math.max(8, Math.floor(layout.slot * 0.28));
-      this.renderer.applyNineSlice(frame, SPR_SLOT, { capX: frameCap, capY: frameCap });
-      if (index === view.selected) {
-        const cursor = document.createElement('div');
-        cursor.className = 'slot-cursor';
-        this.renderer.applyNineSlice(cursor, SPR_CURSOR, { capX: 24, capY: 24 });
-        frame.appendChild(cursor);
-      }
-
-      const key = document.createElement('span');
-      key.className = 'slot-key';
-      key.textContent = String(index + 1);
-      const name = document.createElement('span');
-      name.className = 'slot-name';
-      name.style.fontSize = `${layout.nameSize}px`;
-      const count = document.createElement('span');
-      count.className = 'slot-count';
-      let icon: HTMLImageElement | null = null;
-      if (slot === null) {
-        name.textContent = '—';
-      } else {
-        name.textContent = view.itemName(slot.item);
-        count.textContent = `×${slot.count}`;
-        const url = view.iconUrl === undefined ? null : view.iconUrl(slot.item);
-        if (url !== null) {
-          icon = document.createElement('img');
-          icon.className = 'slot-icon';
-          icon.src = url;
-          icon.alt = '';
-          icon.loading = 'lazy';
-          icon.addEventListener('error', () => { icon!.hidden = true; });
-        }
-      }
-      if (icon !== null) frame.appendChild(icon);
-      cell.append(frame, key, name, count);
-      cell.addEventListener('pointerdown', (event) => {
-        event.stopPropagation();
-        event.preventDefault();
-        this.events.onSelectSlot(index);
-      });
-      this.hotbarEl.append(cell);
-    });
-    if (view.overflow > 0) {
-      const overflow = document.createElement('div');
-      overflow.className = 'hotbar-overflow';
-      overflow.textContent = `行囊 ${view.overflow} 种`;
-      this.hotbarEl.append(overflow);
-    }
+    renderConsoleHotbar(this.hotbarEl, view, (index) => this.events.onSelectSlot(index), this.hotbarNameEl);
   }
 
   setTarget(text: string): void {
@@ -471,7 +361,11 @@ export class LayoutHud implements Hud {
   }
 
   setRoom(text: string): void {
+    // 诊断层保留原文；玩家可见层（徽章 / 小地图副行）走 sanitizeRoomText 中文短标签。
     this.roomEl.textContent = text;
+    const clean = sanitizeRoomText(text);
+    this.cluster.setRoom(clean);
+    this.mapFrame.setSub(clean);
   }
 
   toast(text: string, kind: 'info' | 'warn' | 'good' = 'info'): void {
@@ -485,7 +379,7 @@ export class LayoutHud implements Hud {
   }
 
   setSaveStatus(text: string): void {
-    this.saveEl.textContent = text;
+    this.mapFrame.saveEl.textContent = text;
   }
 
   toggleCraft(open: boolean = !this.craftOpen, stationId?:number): void {
@@ -493,13 +387,13 @@ export class LayoutHud implements Hud {
     if (open) {
       if (stationId) {
         this.craftSearch.value = '';
-        this.craftCategory.value = '';
+        this.craftState.query = '';
+        this.craftState.category = '';
       }
       this.events.onOpenCraft?.(stationId);
     }
     this.craftOpen = open;
     this.craftPanel.hidden = !open;
-    this.craftToggle.classList.toggle('active', open);
     this.root.classList.toggle('craft-open', open);
     if (open) {
       if (!window.matchMedia('(pointer:coarse)').matches) this.craftSearch.focus();
@@ -509,21 +403,14 @@ export class LayoutHud implements Hud {
 
   setCraftEntries(entries: readonly CraftEntry[]): void {
     this.entries = entries;
-    const categories = new Map<string, number>();
-    for (const entry of entries) categories.set(entry.category, (categories.get(entry.category) ?? 0) + 1);
-    const current = this.craftCategory.value;
-    this.craftCategory.replaceChildren();
-    const all = document.createElement('option');
-    all.value = '';
-    all.textContent = `全部分类 (${entries.length})`;
-    this.craftCategory.append(all);
-    for (const [category, count] of categories) {
-      const option = document.createElement('option');
-      option.value = category;
-      option.textContent = `${category} (${count})`;
-      this.craftCategory.append(option);
+    if (this.craftState.selectedRecipe === null
+      || !entries.some((entry) => entry.recipeId === this.craftState.selectedRecipe)) {
+      this.craftState.selectedRecipe = entries[0]?.recipeId ?? null;
     }
-    if (categories.has(current)) this.craftCategory.value = current;
+    renderCraftTabs(this.craftTabs, entries, this.craftState.category, (category) => {
+      this.craftState.category = category;
+      this.renderCraftList();
+    });
     this.renderCraftList();
   }
 
@@ -538,87 +425,27 @@ export class LayoutHud implements Hud {
   }
 
   private renderCraftList(): void {
-    const query = this.craftSearch.value.trim().toLowerCase();
-    const category = this.craftCategory.value;
-    const filtered = this.entries.filter((entry) => {
-      if (category !== '' && entry.category !== category) return false;
-      if (query === '') return true;
-      return (
-        entry.productName.toLowerCase().includes(query) ||
-        entry.statusText.toLowerCase().includes(query)
-      );
-    });
-    this.craftCount.textContent = `${filtered.length} / ${this.entries.length} 份配方`;
-    const oldTop = this.craftList.scrollTop;
-    this.craftList.replaceChildren();
-    for (const entry of filtered) {
-      const row = document.createElement('div');
-      row.className = `craft-row ${entry.status}`;
-      row.dataset.recipe = String(entry.recipeId);
-      this.renderer.applyNineSlice(row, SPR_ROW, { capX: 28, capY: 10 });
-
-      const icon = iconElement(entry.iconUrl ?? null, 'craft-icon');
-      if (icon !== null) row.append(icon);
-      else {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'craft-icon';
-        row.append(placeholder);
-      }
-
-      const main = document.createElement('div');
-      main.className = 'craft-main';
-      const title = document.createElement('div');
-      title.className = 'craft-title';
-      title.textContent = `${entry.productName} ×${entry.productCount}`;
-      const meta = document.createElement('div');
-      meta.className = 'craft-meta';
-      const stationText = entry.stations.length === 0
-        ? ''
-        : ` · 工作台 ${entry.stations.slice(0, 3).join(' / ')}${entry.stations.length > 3 ? ` (+${entry.stations.length - 3})` : ''}`;
-      meta.textContent = entry.category + stationText;
-      main.append(title, craftSummary(entry), meta);
-
-      const mats = document.createElement('div');
-      mats.className = 'craft-materials';
-      entry.materials.forEach((material, index) => {
-        const url = entry.materialIcons?.[index] ?? null;
-        const chip = document.createElement('span');
-        chip.className = 'craft-material';
-        const chipIcon = iconElement(url, 'craft-material-icon');
-        if (chipIcon !== null) chip.append(chipIcon);
-        const text = document.createElement('span');
-        text.textContent = materialText(material);
-        chip.append(text);
-        mats.append(chip);
-      });
-
-      const button = document.createElement('button');
-      button.className = 'craft-btn';
-      button.textContent = '制作';
-      button.disabled = !entry.canCraft;
-      this.renderer.applyNineSlice(button, SPR_BUTTON, { capX: 14, capY: 12 });
-      button.addEventListener('click', () => this.events.onCraft(entry.recipeId));
-
-      row.append(main, mats, button);
-      this.craftList.append(row);
-    }
-    this.craftList.scrollTop = oldTop;
+    renderConsoleCraftList(this.craftList, this.craftCount, this.entries, this.craftState, {
+      onCraft: (recipeId) => this.events.onCraft(recipeId),
+      onSelect: (recipeId) => {
+        this.craftState.selectedRecipe = recipeId;
+        this.renderCraftList();
+      },
+    }, this.craftDetail);
   }
 
   private buildQuestPanel(): HTMLElement {
     const panel = document.createElement('div');
-    panel.className = 'quest-panel';
+    panel.className = 'quest-panel dq-console-craft dq-panel--navy';
     panel.hidden = true;
-    this.renderer.applySpriteImage(panel, SPR_PANEL);
 
     const header = document.createElement('div');
     header.className = 'craft-header';
-    this.renderer.applyNineSlice(header, SPR_TITLE, { capX: 48, capY: 20 });
     const title = document.createElement('h2');
     title.textContent = '冒险委托';
     const close = document.createElement('button');
     close.className = 'craft-close';
-    close.textContent = '×';
+    close.textContent = hint('cancel');
     close.addEventListener('click', () => this.toggleQuests(false));
     header.append(title, close);
     const foot = document.createElement('div');
@@ -632,65 +459,10 @@ export class LayoutHud implements Hud {
     return panel;
   }
 
-  private buildCraftPanel(): HTMLElement {
-    const panel = document.createElement('div');
-    panel.className = 'craft-panel';
-    panel.hidden = true;
-    this.renderer.applySpriteImage(panel, SPR_PANEL);
-
-    const header = document.createElement('div');
-    header.className = 'craft-header';
-    this.renderer.applyNineSlice(header, SPR_TITLE, { capX: 48, capY: 20 });
-    const title = document.createElement('h2');
-    title.textContent = '制作';
-    const close = document.createElement('button');
-    close.className = 'craft-close';
-    close.textContent = '×';
-    close.addEventListener('click', () => this.toggleCraft(false));
-    header.append(title, close);
-
-    const controls = document.createElement('div');
-    controls.className = 'craft-controls';
-    const search = document.createElement('input');
-    search.id = 'craft-search';
-    search.type = 'search';
-    search.placeholder = '搜索成品名称';
-    const category = document.createElement('select');
-    category.id = 'craft-category';
-
-    const stationlessWrap = document.createElement('label');
-    stationlessWrap.className = 'craft-stationless';
-    const stationless = document.createElement('input');
-    stationless.id = 'craft-stationless';
-    stationless.type = 'checkbox';
-    stationlessWrap.append(stationless, ' 便携制作（省略工作台）');
-    controls.append(search, category, stationlessWrap);
-
-    const count = document.createElement('div');
-    count.id = 'craft-count';
-    count.className = 'craft-count';
-
-    const list = document.createElement('div');
-    list.id = 'craft-list';
-    list.className = 'craft-list';
-
-    const foot = document.createElement('div');
-    foot.className = 'craft-foot';
-    this.craftFoot = foot;
-
-    panel.append(header, controls, count, list, foot);
-    panel.addEventListener('pointerdown', (event) => event.stopPropagation());
-    return panel;
-  }
-
   /** v1.5: re-render labels when keyboard/touch/gamepad mode flips. */
   private syncHintLabels(): void {
     this.dialogueNextButton.textContent = hint('confirm');
-    this.craftToggle.textContent = hint('craft');
-    this.journeyButton.textContent = hint('journey');
-    this.equipmentButton.textContent = hint('equip');
-    this.questToggle.textContent = hint('quests');
-    this.saveButton.textContent = hint('save');
+    this.menuHub.refresh();
     this.dialogueClose.textContent = hint('cancel');
     this.questFoot.textContent = '在这里接受或交付委托。' + hint('journey') + '查看所在地可调查的物品与其他地区。';
     this.craftFoot.textContent = '放置工作台后，本地区即可使用。' + hint('cancel') + '关闭。';
@@ -713,15 +485,4 @@ function requireElement<T extends HTMLElement>(root: HTMLElement, selector: stri
   const element = root.querySelector(selector);
   if (element === null) throw new Error(`Missing HUD element ${selector}`);
   return element as T;
-}
-
-function iconElement(url: string | null, className: string): HTMLImageElement | null {
-  if (url === null) return null;
-  const img = document.createElement('img');
-  img.className = className;
-  img.src = url;
-  img.alt = '';
-  img.loading = 'lazy';
-  img.addEventListener('error', () => { img.hidden = true; });
-  return img;
 }

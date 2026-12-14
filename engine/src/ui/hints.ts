@@ -71,6 +71,35 @@ const ROWS: Record<ActionId, HintRow> = {
 
 export const ACTIONS = Object.keys(ROWS) as ActionId[];
 
+/**
+ * Dynamic 放置/使用 wording for the place/use action (3-ball touch core,
+ * 用户 2026-12-14 定稿). The label follows the held hotbar item: 方块/家具/蓝图
+ * → 放置, 消耗品 → 使用; keyboard/gamepad hints share the same wording
+ * (`hint()`/`hintLabel()`/`pressHint()`), badges stay per-mode. Touch mode is
+ * still zero-keyboard-letter (guard test scans every action).
+ */
+export type PlaceUseKind = 'place' | 'use' | 'none';
+
+let placeUse: PlaceUseKind = 'place';
+const placeUseListeners = new Set<() => void>();
+
+/** Sets the dynamic place/use wording (fed by TouchControls.setHeldItem). */
+export function setPlaceUseKind(kind: PlaceUseKind): void {
+  if (placeUse === kind) return;
+  placeUse = kind;
+  for (const listener of placeUseListeners) listener();
+}
+
+export function currentPlaceUseKind(): PlaceUseKind {
+  return placeUse;
+}
+
+/** Re-render hook for hint consumers when the wording flips. */
+export function onPlaceUseKindChange(listener: () => void): () => void {
+  placeUseListeners.add(listener);
+  return () => placeUseListeners.delete(listener);
+}
+
 /** Badge text only (keyboard key or pad glyph), empty for touch. */
 export function hintBadge(action: ActionId, mode: InputMode = inputMode()): string {
   if (mode === 'touch') return '';
@@ -79,6 +108,8 @@ export function hintBadge(action: ActionId, mode: InputMode = inputMode()): stri
 
 /** Action label only, always Chinese (safe in every mode). */
 export function hintLabel(action: ActionId): string {
+  // 动态放置/使用文案：随当前热键栏选中物切换（其余动作保持静态表）。
+  if (action === 'place') return placeUse === 'use' ? '使用' : '放置';
   return ROWS[action].label;
 }
 
@@ -87,7 +118,7 @@ export function hintLabel(action: ActionId): string {
  * zero Latin/digit characters (guard test enforces it).
  */
 export function hint(action: ActionId, mode: InputMode = inputMode()): string {
-  const label = ROWS[action].label;
+  const label = hintLabel(action);
   const badge = hintBadge(action, mode);
   return badge.length === 0 ? label : `${label} ${badge}`;
 }

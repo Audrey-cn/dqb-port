@@ -43,29 +43,55 @@ body:has(#uilab-screens[data-screen]) :is(.game-hud,.touch-ui,.pointer-banner) {
 .equipment-menu[open] {display:grid;grid-template-columns:30% 1fr 30%;grid-template-rows:minmax(0,1fr) auto;gap:2.8dvh .8em}
 .equipment-menu::backdrop {background:radial-gradient(ellipse,#0a112006 12%,#020b2585 69%,#050d22ac)}
 .equipment-menu * {box-sizing:border-box}
+/* Stage 3B：深蓝金边主机风（BS_HUD_Window 26 9-slice + 金线内缘；切片 A 原数据） */
 .equipment-menu .gear-window,.equipment-menu .gear-status {
-  background:linear-gradient(160deg,#143858f7,#07172af7);color:white;
-  border:2px solid #fce8ad;border-radius:14px;padding:clamp(10px,1.8dvh,20px);
-  box-shadow:0 0 0 3px #4e3422,0 6px 16px #030b1b77,inset 0 0 0 3px #8e724d;
+  background-color:rgba(11,17,28,.92);color:white;
+  border-width:calc(var(--dq-slice-window,26) * 1px * var(--dq-ui-scale,1));
+  border-style:solid;border-color:transparent;border-radius:0;
+  border-image-source:var(--dq-img-window-base);
+  border-image-slice:var(--dq-slice-window,26) fill;
+  border-image-width:calc(var(--dq-slice-window,26) * 1px * var(--dq-ui-scale,1));
+  border-image-repeat:stretch;
+  padding:clamp(10px,1.8dvh,20px);
+  box-shadow:0 6px 16px #030b1b77,0 0 0 1px rgba(226,199,106,.3);
 }
-.gear-window {display:flex;flex-direction:column;gap:1.2dvh;min-height:0}
+.gear-window {display:flex;flex-direction:column;gap:1.2dvh;min-height:0;position:relative}
 .equipment-menu header {display:flex;align-items:center;justify-content:space-between;gap:6px}
-.equipment-menu h2 {margin:0 .3em;color:#ffdf8f;font-size:1.32em}
+/* 标题牌 BS_Craft_TitleWindow（border 0/122/0/122） */
+.equipment-menu h2 {
+  display:inline-flex;align-items:center;margin:0 .3em;color:#ffe08a;font-size:1.22em;
+  min-height:calc(38px * var(--dq-ui-scale,1));padding:0 calc(22px * var(--dq-ui-scale,1));
+  border-width:0 calc(var(--dq-slice-title-l,122) * 1px * var(--dq-ui-scale,1) * .22);
+  border-style:solid;border-color:transparent;border-radius:0;
+  border-image-source:var(--dq-img-title-plate);
+  border-image-slice:0 var(--dq-slice-title-l,122) 0 var(--dq-slice-title-l,122) fill;
+  border-image-width:0 calc(var(--dq-slice-title-l,122) * 1px * var(--dq-ui-scale,1) * .22);
+  border-image-repeat:stretch;
+  text-shadow:0 1px 2px rgba(0,0,0,.8);
+}
 .equipment-menu button {
-  font:inherit; font-weight:650; color:#fff; cursor:pointer; background:#204563;
+  font:inherit; font-weight:650; color:#f6efdc; cursor:pointer; background:rgba(32,69,99,.55);
   border:1px solid #9b885f; border-radius:7px; min-height:2.4em;
-  text-shadow:0 2px 2px #041324; padding:.4em .7em;
+  text-shadow:0 2px 2px #041324; padding:.4em .7em; touch-action:manipulation;
 }
 .equipment-menu button:disabled {color:#bed0e5;background:#152b41;cursor:default}
 .equipment-menu button:is(:hover,:focus-visible):enabled {outline:2px solid #f8ce72;outline-offset:-2px;color:#ffe89f}
 .equipment-menu nav {overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;padding:2px}
-.equipment-menu nav button {display:flex;align-items:center;gap:.5em;text-align:left;width:100%;border:0;min-height:3.7em;background:transparent}
+/* 触屏大热区：整行可点（min-height 3.4em ≈ >44px @ 852x393） */
+.equipment-menu nav button {display:flex;align-items:center;gap:.5em;text-align:left;width:100%;border:0;min-height:3.4em;background:transparent}
 .equipment-menu nav button + button {border-top:1px solid #7790aa55}
-.equipment-menu nav button[aria-pressed=true] {background:linear-gradient(100deg,#446a90,#285478);box-shadow:inset 4px 0 #f8d864}
+.equipment-menu nav button[aria-pressed=true] {
+  background:linear-gradient(100deg,#446a90,#285478);
+  box-shadow:inset 0 0 0 2px rgba(226,199,106,.85);
+}
 .equipment-menu nav button:enabled:hover {background-color:#345579}
 .equipment-menu nav span {min-width:0;overflow-wrap:anywhere}
 .equipment-menu nav small,.equipment-menu nav strong {display:block}
 .equipment-menu nav small {color:#bed4e9;font-size:.82em;font-weight:500}
+/* 攻防数值对比增量箭头（▲ 绿升 / ▼ 红降） */
+.equipment-menu nav small.gear-delta {font-weight:700;font-size:.86em}
+.equipment-menu nav small.gear-delta.up {color:#8fe6a4}
+.equipment-menu nav small.gear-delta.down {color:#ff9c8c}
 .equipment-menu nav em {margin-left:auto;color:#f7df97;font-style:normal;white-space:nowrap;font-size:.85em}
 .equipment-menu .gear-icon {width:2.6em;height:2.6em;display:grid;place-items:center;flex:none;object-fit:contain;color:#647f98}
 .gear-slots nav {display:grid;grid-template-rows:repeat(6,minmax(min-content,1fr))}
@@ -81,4 +107,11 @@ body:has(#uilab-screens[data-screen]) :is(.game-hud,.touch-ui,.pointer-banner) {
   .equipment-menu .gear-icon {width:2.12em;height:2.12em}
   .equipment-menu nav button {min-height:3em;padding:.26em .52em}
   .equipment-menu .gear-status {padding:8px}
+}
+/* 852x393 手机横屏：两段更矮，右侧候选列表仍留大热区 */
+@media (max-height:430px) {
+  .equipment-menu {font-size:13px;height:94dvh;max-height:none}
+  .equipment-menu[open] {grid-template-columns:31% 1fr 31%;row-gap:1.2dvh;gap:1.2dvh .5em}
+  .equipment-menu nav button {min-height:2.9em}
+  .equipment-menu h2 {font-size:1.05em}
 }

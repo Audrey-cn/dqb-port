@@ -2,7 +2,7 @@ import {accepts, EQUIP_NAMES, type Equipment, type Gear} from '../game/equipment
 import type {Inventory} from '../game/inventory';
 import type {ItemTable} from '../game/items';
 import type {IconTable} from '../game/icons';
-import {hint} from './hints';
+import {hint, hintBadge, pressHint} from './hints';
 import './equipment.css';
 
 interface View {
@@ -22,6 +22,24 @@ export function statLine(gear:Gear):string {
   if (gear.cursed) stats.push('诅咒');
   return stats.join('　');
 }
+
+/**
+ * Stage 3B：攻防数值对比增量箭头（▲ 绿升 / ▼ 红降，仅显示非零项）。
+ * 增量 = 候选装备 − 该槽位当前装备（空手按 0）；数值来自 Gear{attack,defence,hp}
+ * （GOP ItemAsset 派生，见旧 §2.9 检查表），箭头呈现为 B 网页适配。
+ */
+export function statDeltaLine(candidate:Gear,current:Gear|undefined):string {
+  const base={attack:current?.attack??0,defence:current?.defence??0,hp:current?.hp??0};
+  const parts:{label:string;delta:number}[]=[
+    {label:'攻击',delta:candidate.attack-base.attack},
+    {label:'防御',delta:candidate.defence-base.defence},
+    {label:'体力',delta:candidate.hp-base.hp},
+  ];
+  return parts.filter(p=>p.delta!==0)
+    .map(p=>`${p.label} ${p.delta>0?'▲':'▼'}${p.delta>0?'+':''}${p.delta}`)
+    .join('　');
+}
+
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,cls?:string) {
   const n=document.createElement(tag);
   if (text) n.textContent=text;
@@ -107,7 +125,8 @@ export class EquipmentMenu {
       const attack=bonus.attack+(gear.gear(gear.tool)?.attack??0);
       const stats=node('p','装备加成','gear-total');
       stats.append(node('b','攻击 +'+attack),node('b','防御 +'+bonus.defence),node('b','体力 +'+bonus.hp));
-      const toggle=button('切换武器与工具　X',swap,'gear-swap');
+      const swapBadge=hintBadge('weapon');
+      const toggle=button('切换武器与工具'+(swapBadge.length>0?'　'+swapBadge:''),swap,'gear-swap');
       toggle.disabled=!switched;
       left.append(slots,stats,toggle);
 
@@ -125,7 +144,9 @@ export class EquipmentMenu {
         b.dataset.item=String(id);
         b.disabled=active && !ready;
         const info=node('span');
+        const delta=statDeltaLine(g,current!==0?gear.gear(current):undefined);
         info.append(node('strong',name(id)), node('small',['持有 '+bag.count(id)+' 件', statLine(g)].filter(Boolean).join('　')));
+        if (delta.length>0 && !active) info.append(node('small',delta,'gear-delta'+(delta.includes('▲')?' up':' down')));
         b.append(image(id),info,node('em',ready?'手持':active?'已装备':'装备'));
         list.append(b);
       }
@@ -161,7 +182,7 @@ export class EquipmentMenu {
     root.oncancel=e=>{e.preventDefault();view.close();};
     root.append(left,right,footer);
     footer.append(held,status);
-    status.textContent='方向键选择　回车装备　退格卸下';
+    status.textContent=pressHint('confirm')+'装备　'+pressHint('cancel')+'关闭';
     if (document.pointerLockElement) document.exitPointerLock();
     document.body.append(root);
     root.showModal();

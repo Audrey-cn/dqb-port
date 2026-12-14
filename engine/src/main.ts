@@ -1,4 +1,8 @@
 import './styles.css';
+// W15 Stage 3A: original console 9-slice skin (sprites + dq- tokens). Bundled
+// rather than injected via installConsoleTheme() so there is no runtime href
+// deployment edge case; the sprite url()s are public-dir absolute paths.
+import './ui/console-skin.css';
 import { changingMap, prepareArrival, revealMap, leaveMap } from './ui/map-transition';
 import { MAP_FADE_MS } from './game/scene-fade';
 import {
@@ -51,10 +55,17 @@ import { Player } from './player/player';
 import { createHorizon } from './render/horizon';
 import { renderField } from './render/field-visibility';
 import { createBlockMaterials } from './render/block-material';
+// W15 Stage 4A: 3-tier graphics quality (low/medium/high) + day-night drive.
+import {
+  applyRendererQuality, getGraphicsQuality, getRenderTelemetry,
+  setGraphicsQuality, updateRenderFrame,
+} from './render/quality';
 import { StatsOverlay } from './render/overlay';
 import { createRenderer, describeBackend } from './render/renderer';
 import { createHud } from './ui/index';
 import { TouchEditor } from './ui/touch-editor';
+import { TouchCapsules } from './ui/touch-capsules';
+import { WorldTap } from './core/input/world-tap';
 import { createUiScreens, type UiScreens } from './ui/screens';
 import { maybeShowOpeningVideo, type OpeningVideoHandle } from './ui/opening-video';
 import { parseBlockTable } from './world/blocks';
@@ -324,6 +335,16 @@ async function boot(): Promise<void> {
 
   const store = new ChunkStore(config.chunkSize);
   const materials = createBlockMaterials(atlasTexture,realData ? config.atlas : undefined);
+  // Stage 4A: fold the selected quality tier into renderer/materials/sea/horizon.
+  applyRendererQuality({
+    renderer: runtime.renderer,
+    // three's Scene.add(...Object3D[]) is narrower than the structural SceneLike
+    // the quality module declares (it only needs traverse/add/fog).
+    scene: scene as unknown as Parameters<typeof applyRendererQuality>[0]['scene'],
+    textures: [atlasTexture],
+    blockMaterials: materials,
+    horizon: horizon ?? undefined,
+  });
   const atlasImage = atlasTexture.image as { width?: number; height?: number } | null;
   const atlasWidth = atlasImage?.width ?? config.atlas.columns * 16;
   const atlasHeight = atlasImage?.height ?? config.atlas.rows * 16;
@@ -367,6 +388,11 @@ async function boot(): Promise<void> {
   const input = new InputManager(touchContainer);
   // v1.5: custom touch layout editor (ball drag / scale / opacity / presets).
   const touchEditor = new TouchEditor(input.touch, touchContainer);
+  // v1.5 Stage 3F: world direct-tap + contextual capsules (touch mode only).
+  const touchCapsules = new TouchCapsules();
+  touchCapsules.mount(touchContainer);
+  const worldTap = new WorldTap();
+  worldTap.attach(canvas);
   input.attach(canvas);
 
   // Wave 6-E: real audio. The system loads cue_map.json + real/audio/index.json,
@@ -447,6 +473,7 @@ async function boot(): Promise<void> {
       bodies,
       screens,
       touchEditorOpen: () => touchEditor.isOpen,
+      touchCapsules,
       onCustomizeTouch: () => touchEditor.open(),
       chapters: kind === 'real' ? chapters : null,
       chapterScenes,
@@ -480,6 +507,11 @@ async function boot(): Promise<void> {
       audioTown: worldUsesTownBgm(kind, level),
     });
     sessionRef = play;
+    const tapToSession = (x: number, y: number): void => {
+      if (inputMode() === 'touch') sessionRef?.tapWorld(x, y);
+    };
+    worldTap.on(tapToSession);
+    input.touch.onWorldTap = tapToSession;
     const startIntro = !!campaign && level === campaign.startLevel && !saved;
     await play.spawnWorld(source.markers, (done, total) => {
       overlay.setLoading(0.99, `characters/parts ${done}/${total}`);
@@ -497,6 +529,8 @@ async function boot(): Promise<void> {
         dqbDialogue?: DialogueTable | null; dqbBodies?: NpcBodyTable | null;
         dqbTouch?: InputManager['touch'];
         dqbTouchEditor?: TouchEditor;
+        dqbTouchCapsules?: TouchCapsules;
+        dqbWorldTap?: WorldTap;
         dqbRenderer?: unknown;
         dqbCamera?: unknown;
         dqbChase?: ChaseCamera;
@@ -513,9 +547,56 @@ async function boot(): Promise<void> {
       qa.dqbBodies = bodies;
       qa.dqbTouch = input.touch;
       qa.dqbTouchEditor = touchEditor;
+      qa.dqbTouchCapsules = touchCapsules;
+      qa.dqbWorldTap = worldTap;
       qa.dqbRenderer = runtime.renderer;
       qa.dqbCamera = camera;
       qa.dqbChase = chase;
+    }
+
+    // W15 settings-panel bridge (always on, not QA-gated): the journey /
+    // system-settings panel drives graphics quality, gamepad rumble, the
+    // touch-layout editor and manual save through these hooks. The full QA
+    // surface above still requires ?qa=1.
+    {
+      const bridge = window as unknown as {
+        dqbPlay?: unknown;
+        dqbGamepad?: unknown;
+        dqbTouchEditor?: unknown;
+        dqbGraphics?: unknown;
+      };
+      bridge.dqbGamepad = input.gamepad;
+      bridge.dqbTouchEditor = touchEditor;
+      // Stage 4A graphics-quality API (journey settings panel + QA).
+      bridge.dqbGraphics = {
+        get quality(): string { return getGraphicsQuality(); },
+        setQuality: (tier: 'low' | 'medium' | 'high') => { setGraphicsQuality(tier); },
+        telemetry: () => getRenderTelemetry(),
+      };
+      if (bridge.dqbPlay === undefined) {
+        // Minimal always-on session surface for the settings panel. The full
+        // PlaySession (qaGiveItem / qaTeleport / …) remains behind ?qa=1.
+        bridge.dqbPlay = {
+          saveNow: (reason: 'auto' | 'manual' | 'unload' | 'chapter-clear') => play?.saveNow(reason) ?? false,
+          get menuOpen(): boolean { return play?.menuOpen ?? false; },
+        };
+      }
+      window.addEventListener('dq:customize-touch', () => {
+        touchEditor.open();
+      });
+      // Stage 3B/J: the JRPG menu drawer emits these for its bag and quality
+      // quick-actions. Everything else rides the existing events.* surface.
+      window.addEventListener('dq:open-inventory', () => {
+        play?.toggleInventoryScreen?.();
+      });
+      window.addEventListener('dq:cycle-quality', () => {
+        const api = bridge.dqbGraphics as { setQuality?: (t: string) => void; quality?: string } | undefined;
+        if (!api?.setQuality) return;
+        const order: Array<'low' | 'medium' | 'high'> = ['low', 'medium', 'high'];
+        const current = (api.quality as 'low' | 'medium' | 'high') ?? 'medium';
+        const next = order[(order.indexOf(current) + 1) % order.length];
+        api.setQuality(next);
+      });
     }
   }
 
@@ -606,6 +687,9 @@ async function boot(): Promise<void> {
         horizon?.update(camera.position,clock.dayFraction,!!play?.sceneWeather);
         const stage = play?.cinematicScene ?? scene;
         materials.updateLighting(stage,camera.position,frameDt);
+        // Stage 4A: per-frame day-night + water/sea updatables (after lighting so
+        // the eye published by updateLighting is same-frame).
+        updateRenderFrame(frameDt, clock.dayFraction, !!play?.sceneWeather);
         if(source.chapterMap && stage===scene)renderField(scene,manager,()=>runtime.renderer.render(stage,camera));
         else runtime.renderer.render(stage, camera);
 

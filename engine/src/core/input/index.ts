@@ -125,7 +125,7 @@ export class InputManager {
 
   /** RT held feeds the same continuous attack/charge path as the mouse button. */
   get attackHeld(): boolean {
-    return this.pointer.attacking || this.gamepad.attackHeld;
+    return this.pointer.attacking || this.gamepad.attackHeld || this.touch.attackHeld;
   }
 
   /** True on the tick RT is pressed (parallel to a fresh left click). */
@@ -137,7 +137,7 @@ export class InputManager {
   takeAttackRelease(): boolean {
     const mouse = this.pointer.takeRelease();
     const pad = this.gamepad.attackReleaseEdge;
-    return mouse || pad;
+    return mouse || pad || this.touch.takeAttackRelease();
   }
 
   /** Moves accumulated look into `out` and resets the accumulators. */

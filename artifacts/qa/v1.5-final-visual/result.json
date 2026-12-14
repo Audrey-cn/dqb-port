@@ -1,0 +1,2217 @@
+{
+  "at": "2026-12-14T03:51:51.466Z",
+  "base": "http://127.0.0.1:4188/",
+  "matrix": {
+    "desktop-1280x720__keyboard": {
+      "viewport": "desktop-1280x720",
+      "mode": "keyboard",
+      "screens": {
+        "hud": {
+          "shot": "desktop-1280x720__keyboard-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "desktop-1280x720__keyboard-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "desktop-1280x720__keyboard-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "desktop-1280x720__keyboard-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "desktop-1280x720__keyboard-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "desktop-1280x720__keyboard-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "desktop-1280x720__keyboard-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "desktop-1280x720__keyboard-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "desktop-1280x720__keyboard-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "dialogue": {
+          "label": "desktop-1280x720__keyboard/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "desktop-1280x720__keyboard/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "desktop-1280x720__keyboard/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "desktop-1280x720__keyboard/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "desktop-1280x720__keyboard/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "desktop-1280x720__keyboard/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "desktop-1280x720__keyboard/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "desktop-1280x720__keyboard/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "desktop-1280x720__touch": {
+      "viewport": "desktop-1280x720",
+      "mode": "touch",
+      "screens": {
+        "hud": {
+          "shot": "desktop-1280x720__touch-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "desktop-1280x720__touch-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "desktop-1280x720__touch-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "desktop-1280x720__touch-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "desktop-1280x720__touch-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "desktop-1280x720__touch-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "desktop-1280x720__touch-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "desktop-1280x720__touch-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "desktop-1280x720__touch-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "ghostPreview": {
+          "label": "desktop-1280x720__touch",
+          "hasScene": true,
+          "ghostVisible": false,
+          "hasFill": true,
+          "hasEdges": true,
+          "fillVisible": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fillOpacity": 0.16,
+          "edgeOpacity": 0.85,
+          "pass": true
+        },
+        "placeUseToggle": {
+          "label": "desktop-1280x720__touch",
+          "probe": {
+            "empty": "放置",
+            "block": "放置",
+            "consumable": "使用"
+          },
+          "blockShowsPlace": true,
+          "consumableShowsUse": true,
+          "pass": true
+        },
+        "singleMenuBadge": {
+          "label": "desktop-1280x720__touch",
+          "badge": {
+            "left": 248,
+            "top": 60,
+            "right": 292,
+            "bottom": 104,
+            "text": "菜单Esc"
+          },
+          "barCount": 1,
+          "bars": [
+            {
+              "t": "菜单Esc",
+              "l": 248,
+              "r": 292,
+              "w": 44
+            }
+          ],
+          "pass": true
+        },
+        "thumbArc": {
+          "label": "desktop-1280x720__touch",
+          "swing": {
+            "cx": 1200,
+            "cy": 646,
+            "top": 610,
+            "bottom": 682
+          },
+          "jump": {
+            "cx": 1228.59375,
+            "cy": 517.09375,
+            "top": 489.09375,
+            "bottom": 545.09375
+          },
+          "place": {
+            "cx": 1102.6875,
+            "cy": 556.796875,
+            "top": 528.796875,
+            "bottom": 584.796875
+          },
+          "jumpAboveSwing": true,
+          "placeUpperLeft": true,
+          "pass": true
+        },
+        "soilReadsPlace": {
+          "label": "desktop-1280x720__touch",
+          "slot": 1,
+          "texts": "放置",
+          "pass": true
+        },
+        "drawerHidesCombat": {
+          "label": "desktop-1280x720__touch",
+          "open": true,
+          "clicked": true,
+          "drawerOpen": true,
+          "menuOpen": true,
+          "combatVisible": [],
+          "entries": {
+            "bag": true,
+            "equip": true,
+            "craft": true,
+            "quests": true,
+            "journey": true,
+            "save": true,
+            "customize": true,
+            "quality": true,
+            "fullscreen": true
+          },
+          "pass": true
+        },
+        "dialogue": {
+          "label": "desktop-1280x720__touch/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "desktop-1280x720__touch/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "desktop-1280x720__touch/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "desktop-1280x720__touch/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "desktop-1280x720__touch/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "desktop-1280x720__touch/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "desktop-1280x720__touch/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "desktop-1280x720__touch/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "desktop-1280x720__gamepad": {
+      "viewport": "desktop-1280x720",
+      "mode": "gamepad",
+      "screens": {
+        "hud": {
+          "shot": "desktop-1280x720__gamepad-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "desktop-1280x720__gamepad-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "desktop-1280x720__gamepad-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "desktop-1280x720__gamepad-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "desktop-1280x720__gamepad-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "desktop-1280x720__gamepad-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "desktop-1280x720__gamepad-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "desktop-1280x720__gamepad-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "desktop-1280x720__gamepad-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "dialogue": {
+          "label": "desktop-1280x720__gamepad/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "desktop-1280x720__gamepad/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "desktop-1280x720__gamepad/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "desktop-1280x720__gamepad/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "desktop-1280x720__gamepad/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "desktop-1280x720__gamepad/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "desktop-1280x720__gamepad/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "desktop-1280x720__gamepad/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "phone-852x393__keyboard": {
+      "viewport": "phone-852x393",
+      "mode": "keyboard",
+      "screens": {
+        "hud": {
+          "shot": "phone-852x393__keyboard-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "phone-852x393__keyboard-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "phone-852x393__keyboard-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "phone-852x393__keyboard-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "phone-852x393__keyboard-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "phone-852x393__keyboard-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "phone-852x393__keyboard-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "phone-852x393__keyboard-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "phone-852x393__keyboard-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "dialogue": {
+          "label": "phone-852x393__keyboard/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "phone-852x393__keyboard/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "phone-852x393__keyboard/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "phone-852x393__keyboard/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "phone-852x393__keyboard/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "phone-852x393__keyboard/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "phone-852x393__keyboard/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "phone-852x393__keyboard/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "phone-852x393__touch": {
+      "viewport": "phone-852x393",
+      "mode": "touch",
+      "screens": {
+        "hud": {
+          "shot": "phone-852x393__touch-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "phone-852x393__touch-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "phone-852x393__touch-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "phone-852x393__touch-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "phone-852x393__touch-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "phone-852x393__touch-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "phone-852x393__touch-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "phone-852x393__touch-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "phone-852x393__touch-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "stickAnalogWalk": {
+          "label": "phone-852x393__touch",
+          "samples": [
+            {
+              "kind": "light",
+              "dx": 0.08136220138394162,
+              "magnitude": 0
+            },
+            {
+              "kind": "full",
+              "dx": 1.2898639625333825,
+              "magnitude": 0
+            }
+          ],
+          "pass": true,
+          "lightDx": 0.08136220138394162,
+          "fullDx": 1.2898639625333825
+        },
+        "ghostPreview": {
+          "label": "phone-852x393__touch",
+          "hasScene": true,
+          "ghostVisible": false,
+          "hasFill": true,
+          "hasEdges": true,
+          "fillVisible": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fillOpacity": 0.16,
+          "edgeOpacity": 0.85,
+          "pass": true
+        },
+        "placeUseToggle": {
+          "label": "phone-852x393__touch",
+          "probe": {
+            "empty": "放置",
+            "block": "放置",
+            "consumable": "使用"
+          },
+          "blockShowsPlace": true,
+          "consumableShowsUse": true,
+          "pass": true
+        },
+        "singleMenuBadge": {
+          "label": "phone-852x393__touch",
+          "badge": {
+            "left": 125,
+            "top": 61,
+            "right": 161,
+            "bottom": 97,
+            "text": "菜单"
+          },
+          "barCount": 1,
+          "bars": [
+            {
+              "t": "菜单",
+              "l": 125,
+              "r": 161,
+              "w": 36
+            }
+          ],
+          "pass": true
+        },
+        "thumbArc": {
+          "label": "phone-852x393__touch",
+          "swing": {
+            "cx": 780.390625,
+            "cy": 340.390625,
+            "top": 311.390625,
+            "bottom": 369.390625
+          },
+          "jump": {
+            "cx": 805.890625,
+            "cy": 225.296875,
+            "top": 203.296875,
+            "bottom": 247.296875
+          },
+          "place": {
+            "cx": 693.5,
+            "cy": 260.796875,
+            "top": 238.796875,
+            "bottom": 282.796875
+          },
+          "jumpAboveSwing": true,
+          "placeUpperLeft": true,
+          "pass": true
+        },
+        "soilReadsPlace": {
+          "label": "phone-852x393__touch",
+          "slot": 1,
+          "texts": "放置",
+          "pass": true
+        },
+        "drawerHidesCombat": {
+          "label": "phone-852x393__touch",
+          "open": true,
+          "clicked": true,
+          "drawerOpen": true,
+          "menuOpen": true,
+          "combatVisible": [],
+          "entries": {
+            "bag": true,
+            "equip": true,
+            "craft": true,
+            "quests": true,
+            "journey": true,
+            "save": true,
+            "customize": true,
+            "quality": true,
+            "fullscreen": true
+          },
+          "pass": true
+        },
+        "dialogue": {
+          "label": "phone-852x393__touch/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "phone-852x393__touch/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "phone-852x393__touch/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "phone-852x393__touch/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "phone-852x393__touch/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "phone-852x393__touch/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "phone-852x393__touch/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "phone-852x393__touch/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "phone-852x393__gamepad": {
+      "viewport": "phone-852x393",
+      "mode": "gamepad",
+      "screens": {
+        "hud": {
+          "shot": "phone-852x393__gamepad-01-hud",
+          "opened": true
+        },
+        "dialogue": {
+          "shot": "phone-852x393__gamepad-02-dialogue",
+          "opened": false,
+          "label": "对白框 & 交互弹窗"
+        },
+        "inventory": {
+          "shot": "phone-852x393__gamepad-03-inventory",
+          "opened": true,
+          "label": "背包"
+        },
+        "craft": {
+          "shot": "phone-852x393__gamepad-04-craft",
+          "opened": true,
+          "label": "制作台"
+        },
+        "equipment": {
+          "shot": "phone-852x393__gamepad-05-equipment",
+          "opened": true,
+          "label": "装备界面"
+        },
+        "title": {
+          "shot": "phone-852x393__gamepad-06-title",
+          "opened": true,
+          "label": "标题界面 & 冒险存档选单"
+        },
+        "field-map": {
+          "shot": "phone-852x393__gamepad-07-field-map",
+          "opened": true,
+          "label": "大地图 & 昼夜罗盘"
+        },
+        "quest": {
+          "shot": "phone-852x393__gamepad-08-quest",
+          "opened": true,
+          "label": "委托日志 & 蓝图预览"
+        },
+        "journey": {
+          "shot": "phone-852x393__gamepad-09-journey",
+          "opened": true,
+          "label": "旅行 / 系统设置 & 致谢"
+        }
+      },
+      "hard": {
+        "dialogue": {
+          "label": "phone-852x393__gamepad/dialogue",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "inventory": {
+          "label": "phone-852x393__gamepad/inventory",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "craft": {
+          "label": "phone-852x393__gamepad/craft",
+          "openModals": [
+            ".craft-panel",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "equipment": {
+          "label": "phone-852x393__gamepad/equipment",
+          "openModals": [
+            ".equipment-menu",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "title": {
+          "label": "phone-852x393__gamepad/title",
+          "openModals": [
+            ".title-page"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "field-map": {
+          "label": "phone-852x393__gamepad/field-map",
+          "openModals": [
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "quest": {
+          "label": "phone-852x393__gamepad/quest",
+          "openModals": [
+            ".dialogue-box",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        },
+        "journey": {
+          "label": "phone-852x393__gamepad/journey",
+          "openModals": [
+            ".journey",
+            ".cinematic-overlay"
+          ],
+          "visibleCombat": [],
+          "combatCount": 0,
+          "pass": true
+        }
+      }
+    },
+    "town-touch": {
+      "viewport": "phone-852x393",
+      "mode": "touch",
+      "hard": {
+        "worldTapAndCapsules": {
+          "label": "town-touch",
+          "capsule": {
+            "count": 0,
+            "texts": [],
+            "visible": 0
+          },
+          "tap": {
+            "before": {
+              "calls": 0,
+              "prompt": "请点旅行返回出发地，完成出洞教学后领取希望旗帜",
+              "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20"
+            },
+            "after": {
+              "calls": 0,
+              "prompt": "请点旅行返回出发地，完成出洞教学后领取希望旗帜",
+              "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20",
+              "capsules": 0
+            },
+            "canvas": {
+              "x": 0,
+              "y": 0,
+              "width": 852,
+              "height": 393
+            }
+          },
+          "pass": true,
+          "npc": {
+            "total": 10,
+            "real": 0,
+            "name": null
+          },
+          "wired": {
+            "capsules": true,
+            "tap": true,
+            "menuOpen": false,
+            "inputMode": "touch",
+            "aimed": false,
+            "calls": 1,
+            "capsuleItems": 0,
+            "npcDist": null
+          }
+        }
+      }
+    },
+    "town-keyboard": {
+      "viewport": "phone-852x393",
+      "mode": "keyboard",
+      "hard": {
+        "worldTapAndCapsules": {
+          "label": "town-keyboard",
+          "capsule": {
+            "count": 0,
+            "texts": [],
+            "visible": 0
+          },
+          "tap": {
+            "before": {
+              "calls": 0,
+              "prompt": "请按 T返回出发地，完成出洞教学后领取希望旗帜",
+              "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20"
+            },
+            "after": {
+              "calls": 0,
+              "prompt": "请按 T返回出发地，完成出洞教学后领取希望旗帜",
+              "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20",
+              "capsules": 0
+            },
+            "canvas": {
+              "x": 0,
+              "y": 0,
+              "width": 852,
+              "height": 393
+            }
+          },
+          "pass": true,
+          "npc": {
+            "total": 10,
+            "real": 0,
+            "name": null
+          },
+          "wired": {
+            "capsules": true,
+            "tap": true,
+            "menuOpen": false,
+            "inputMode": "keyboard",
+            "aimed": false,
+            "calls": 0,
+            "capsuleItems": 0,
+            "npcDist": null
+          }
+        }
+      }
+    }
+  },
+  "hard": {
+    "modalHidesCombat": [
+      {
+        "label": "desktop-1280x720__keyboard/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__keyboard/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__touch/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "desktop-1280x720__gamepad/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__keyboard/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/dialogue",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/inventory",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/craft",
+        "openModals": [
+          ".craft-panel",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/equipment",
+        "openModals": [
+          ".equipment-menu",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/title",
+        "openModals": [
+          ".title-page"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/field-map",
+        "openModals": [
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/quest",
+        "openModals": [
+          ".dialogue-box",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__gamepad/journey",
+        "openModals": [
+          ".journey",
+          ".cinematic-overlay"
+        ],
+        "visibleCombat": [],
+        "combatCount": 0,
+        "pass": true
+      }
+    ],
+    "ghostPreview": [
+      {
+        "label": "desktop-1280x720__touch",
+        "hasScene": true,
+        "ghostVisible": false,
+        "hasFill": true,
+        "hasEdges": true,
+        "fillVisible": true,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "fillOpacity": 0.16,
+        "edgeOpacity": 0.85,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "hasScene": true,
+        "ghostVisible": false,
+        "hasFill": true,
+        "hasEdges": true,
+        "fillVisible": true,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "fillOpacity": 0.16,
+        "edgeOpacity": 0.85,
+        "pass": true
+      }
+    ],
+    "placeUseToggle": [
+      {
+        "label": "desktop-1280x720__touch",
+        "probe": {
+          "empty": "放置",
+          "block": "放置",
+          "consumable": "使用"
+        },
+        "blockShowsPlace": true,
+        "consumableShowsUse": true,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "probe": {
+          "empty": "放置",
+          "block": "放置",
+          "consumable": "使用"
+        },
+        "blockShowsPlace": true,
+        "consumableShowsUse": true,
+        "pass": true
+      }
+    ],
+    "singleMenuBadge": [
+      {
+        "label": "desktop-1280x720__touch",
+        "badge": {
+          "left": 248,
+          "top": 60,
+          "right": 292,
+          "bottom": 104,
+          "text": "菜单Esc"
+        },
+        "barCount": 1,
+        "bars": [
+          {
+            "t": "菜单Esc",
+            "l": 248,
+            "r": 292,
+            "w": 44
+          }
+        ],
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "badge": {
+          "left": 125,
+          "top": 61,
+          "right": 161,
+          "bottom": 97,
+          "text": "菜单"
+        },
+        "barCount": 1,
+        "bars": [
+          {
+            "t": "菜单",
+            "l": 125,
+            "r": 161,
+            "w": 36
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "thumbArc": [
+      {
+        "label": "desktop-1280x720__touch",
+        "swing": {
+          "cx": 1200,
+          "cy": 646,
+          "top": 610,
+          "bottom": 682
+        },
+        "jump": {
+          "cx": 1228.59375,
+          "cy": 517.09375,
+          "top": 489.09375,
+          "bottom": 545.09375
+        },
+        "place": {
+          "cx": 1102.6875,
+          "cy": 556.796875,
+          "top": 528.796875,
+          "bottom": 584.796875
+        },
+        "jumpAboveSwing": true,
+        "placeUpperLeft": true,
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "swing": {
+          "cx": 780.390625,
+          "cy": 340.390625,
+          "top": 311.390625,
+          "bottom": 369.390625
+        },
+        "jump": {
+          "cx": 805.890625,
+          "cy": 225.296875,
+          "top": 203.296875,
+          "bottom": 247.296875
+        },
+        "place": {
+          "cx": 693.5,
+          "cy": 260.796875,
+          "top": 238.796875,
+          "bottom": 282.796875
+        },
+        "jumpAboveSwing": true,
+        "placeUpperLeft": true,
+        "pass": true
+      }
+    ],
+    "soilReadsPlace": [
+      {
+        "label": "desktop-1280x720__touch",
+        "slot": 1,
+        "texts": "放置",
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "slot": 1,
+        "texts": "放置",
+        "pass": true
+      }
+    ],
+    "drawerHidesCombat": [
+      {
+        "label": "desktop-1280x720__touch",
+        "open": true,
+        "clicked": true,
+        "drawerOpen": true,
+        "menuOpen": true,
+        "combatVisible": [],
+        "entries": {
+          "bag": true,
+          "equip": true,
+          "craft": true,
+          "quests": true,
+          "journey": true,
+          "save": true,
+          "customize": true,
+          "quality": true,
+          "fullscreen": true
+        },
+        "pass": true
+      },
+      {
+        "label": "phone-852x393__touch",
+        "open": true,
+        "clicked": true,
+        "drawerOpen": true,
+        "menuOpen": true,
+        "combatVisible": [],
+        "entries": {
+          "bag": true,
+          "equip": true,
+          "craft": true,
+          "quests": true,
+          "journey": true,
+          "save": true,
+          "customize": true,
+          "quality": true,
+          "fullscreen": true
+        },
+        "pass": true
+      }
+    ],
+    "stickAnalogWalk": [
+      {
+        "label": "phone-852x393__touch",
+        "samples": [
+          {
+            "kind": "light",
+            "dx": 0.08136220138394162,
+            "magnitude": 0
+          },
+          {
+            "kind": "full",
+            "dx": 1.2898639625333825,
+            "magnitude": 0
+          }
+        ],
+        "pass": true,
+        "lightDx": 0.08136220138394162,
+        "fullDx": 1.2898639625333825
+      }
+    ],
+    "worldTapAndCapsules": [
+      {
+        "label": "town-touch",
+        "capsule": {
+          "count": 0,
+          "texts": [],
+          "visible": 0
+        },
+        "tap": {
+          "before": {
+            "calls": 0,
+            "prompt": "请点旅行返回出发地，完成出洞教学后领取希望旗帜",
+            "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20"
+          },
+          "after": {
+            "calls": 0,
+            "prompt": "请点旅行返回出发地，完成出洞教学后领取希望旗帜",
+            "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20",
+            "capsules": 0
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "width": 852,
+            "height": 393
+          }
+        },
+        "pass": true,
+        "npc": {
+          "total": 10,
+          "real": 0,
+          "name": null
+        },
+        "wired": {
+          "capsules": true,
+          "tap": true,
+          "menuOpen": false,
+          "inputMode": "touch",
+          "aimed": false,
+          "calls": 1,
+          "capsuleItems": 0,
+          "npcDist": null
+        }
+      },
+      {
+        "label": "town-keyboard",
+        "capsule": {
+          "count": 0,
+          "texts": [],
+          "visible": 0
+        },
+        "tap": {
+          "before": {
+            "calls": 0,
+            "prompt": "请按 T返回出发地，完成出洞教学后领取希望旗帜",
+            "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20"
+          },
+          "after": {
+            "calls": 0,
+            "prompt": "请按 T返回出发地，完成出洞教学后领取希望旗帜",
+            "target": "土 · 可得 ×1　持有 0 @ 1137,6,842　工具等级 20",
+            "capsules": 0
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "width": 852,
+            "height": 393
+          }
+        },
+        "pass": true,
+        "npc": {
+          "total": 10,
+          "real": 0,
+          "name": null
+        },
+        "wired": {
+          "capsules": true,
+          "tap": true,
+          "menuOpen": false,
+          "inputMode": "keyboard",
+          "aimed": false,
+          "calls": 0,
+          "capsuleItems": 0,
+          "npcDist": null
+        }
+      }
+    ]
+  },
+  "quality": {
+    "desktop-1280x720-low": {
+      "telemetry": null,
+      "shot": "quality-desktop-1280x720-low"
+    },
+    "desktop-1280x720-high": {
+      "telemetry": null,
+      "shot": "quality-desktop-1280x720-high"
+    },
+    "phone-852x393-low": {
+      "telemetry": null,
+      "shot": "quality-phone-852x393-low"
+    },
+    "phone-852x393-high": {
+      "telemetry": null,
+      "shot": "quality-phone-852x393-high"
+    }
+  },
+  "backends": {
+    "desktop-1280x720-low": {
+      "backend": null,
+      "shot": "quality-desktop-1280x720-low"
+    },
+    "desktop-1280x720-high": {
+      "backend": null,
+      "shot": "quality-desktop-1280x720-high"
+    },
+    "phone-852x393-low": {
+      "backend": null,
+      "shot": "quality-phone-852x393-low"
+    },
+    "phone-852x393-high": {
+      "backend": null,
+      "shot": "quality-phone-852x393-high"
+    }
+  },
+  "checks": {
+    "noHudOverlap": [
+      {
+        "viewportName": "desktop-1280x720__keyboard",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch",
+        "hits": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad",
+        "hits": [],
+        "pass": true
+      }
+    ],
+    "noViewportOverflow": [
+      {
+        "viewportName": "desktop-1280x720__keyboard",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__keyboard/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__touch/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "desktop-1280x720__gamepad/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__keyboard/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__touch/journey",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/dialogue",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/inventory",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/craft",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/equipment",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/title",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/field-map",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/quest",
+        "overflowing": [],
+        "pass": true
+      },
+      {
+        "viewportName": "phone-852x393__gamepad/journey",
+        "overflowing": [],
+        "pass": true
+      }
+    ],
+    "modalHidesCombat": true,
+    "modalCombatCountZero": true,
+    "worldTapAndCapsules": true,
+    "stickAnalogWalk": true,
+    "noHudOverlapAll": true,
+    "noViewportOverflowAll": true,
+    "zeroPageErrors": true,
+    "ghostPreview3D": true,
+    "placeUseDualState": true,
+    "singleMenuBadge": true,
+    "drawerHidesCombat": true,
+    "soilReadsPlace": true,
+    "jumpAboveSwing": true
+  },
+  "errors": [],
+  "qaAssist": [],
+  "failed": [],
+  "ok": true
+}

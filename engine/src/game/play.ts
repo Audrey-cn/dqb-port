@@ -6,9 +6,7 @@
  * combat; this file is the three.js + DOM + input wiring.
  */
 import {
-  PlaneGeometry,
   SphereGeometry,
-  DoubleSide,
   Mesh,
   MeshBasicMaterial,
   Vector3,
@@ -130,6 +128,14 @@ import { CutsceneFx } from '../render/cutscene-fx';
 import { ChoicePrompt, CinematicOverlay, CreditsOverlay, cinematicChinese } from '../ui/credits';
 import type { VoxelHit } from './voxel-raycast';
 import { raycastScene } from './part-raycast';
+// W15 Stage 5: near-hole smart snap + 3D ghost block preview (2026-12-14 #2).
+import { GhostPreview } from './ghost-preview';
+import {
+  BUILD_REACH, ghostStateFor, isPlaceableHole, snapPlacement,
+} from './placement-snap';
+// W15 Stage 3F: world direct-tap ray + trigger capsules.
+import { tapRayDirection } from '../core/input/world-tap';
+import type { TouchCapsuleItem, TouchCapsules } from '../ui/touch-capsules';
 import { doorAutoOpen, doorCenter, doorKey, doorShouldClose, doorSpec, lockTarget, stepDoor } from './door-motion';
 
 /** Auto-save interval (engine choice; no GOP table defines one). */
@@ -169,6 +175,8 @@ export interface PlaySessionOptions {
   screens?: UiScreens | null;
   /** v1.5: custom touch-layout editor; open pauses the world. */
   touchEditorOpen?: () => boolean;
+  /** v1.5 Stage 3F: trigger capsules (main.ts injects; reuses aimedInteraction {prompt,use}). */
+  touchCapsules?: TouchCapsules;
   /** v1.5: entry from the journey/system menu. */
   onCustomizeTouch?: () => void;
   /** Wave 7: derived chapter table (`tables/chapters.json`); null = legacy. */
@@ -274,7 +282,8 @@ export class PlaySession {
   }
   readonly inventory: Inventory;
   private readonly options: PlaySessionOptions;
-  private readonly highlight: Mesh;
+  /** Stage 5: 3D glowing ghost block preview (replaces the old 2D face patch). */
+  private readonly ghost: GhostPreview;
   private readonly voxels: VoxelSource;
   private readonly direction = new Vector3();
   private readonly damage = new Map<string, number>();
@@ -529,15 +538,10 @@ export class PlaySession {
         ) !== undefined,
     };
 
-    // Illuminate just the entry face, without exposing triangulation.
-    const geometry = new PlaneGeometry(0.96,0.96);
-    const material = new MeshBasicMaterial({
-      color:0xffe9a3, transparent:true, opacity:0.20, depthTest:true, depthWrite:false, side:DoubleSide,
-    });
-    this.highlight = new Mesh(geometry, material);
-    this.highlight.visible = false;
-    this.highlight.name = 'edit-highlight';
-    options.scene.add(this.highlight);
+    // Stage 5: the whole target cell is previewed as a glowing 3D wireframe
+    // plus translucent fill, so a placement reads as a volume in free camera
+    // instead of a sticker on one wall face. Colour encodes validity.
+    this.ghost = new GhostPreview(options.scene);
 
     this.manualSaveBound = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.code === 'KeyS') {
@@ -1737,6 +1741,9 @@ export class PlaySession {
 
   update(dt: number): void {
     const { input, player, hud, config } = this.options;
+    // v1.5 Stage 3F: hide the combat layer entirely while any menu is open;
+    // the layout editor keeps it visible so the balls stay draggable.
+    input.touch.setCombatLayerVisible(!this.menuOpen || (this.options.touchEditorOpen?.() ?? false));
 
     if(this.menuOpen && (this.strikes.current||this.holdingCharge||this.charge))this.cancelStrike();
     if (this.fade.active) {
@@ -1891,9 +1898,22 @@ export class PlaySession {
     this.direction.set(-Math.sin(player.yaw) * cosPitch, Math.sin(player.pitch), -Math.cos(player.yaw) * cosPitch);
 
     const eye = player.cameraPosition(new Vector3(), 1);
-    this.hover = raycastScene(this.partAtCell,eye,this.direction,config.reach,
-      (x,y,z) => isTargetable(this.options.blockTable,this.voxels.getBlock(x,y,z)),
-      p=>this.doors.get(p.key)?.open===true);
+    // Stage 5: while a placeable is held the effective build ray shrinks to
+    // BUILD_REACH and a near hole (1..2.5 blocks) is preferred over the far
+    // wall the free camera would otherwise shoot through.
+    const placeable = this.placeableGhostState() === 'placeable';
+    if (placeable) {
+      const snapped = snapPlacement(eye, this.direction, config.reach, this.snapWorld());
+      this.hover = snapped === null ? null : {
+        x: snapped.x, y: snapped.y, z: snapped.z,
+        nx: snapped.nx, ny: snapped.ny, nz: snapped.nz,
+        distance: snapped.distance,
+      };
+    } else {
+      this.hover = raycastScene(this.partAtCell,eye,this.direction,config.reach,
+        (x,y,z) => isTargetable(this.options.blockTable,this.voxels.getBlock(x,y,z)),
+        p=>this.doors.get(p.key)?.open===true);
+    }
     const enemy=this.menuOpen?undefined:this.previewEnemy();
     this.paintHighlight(!!enemy);
 
@@ -1907,7 +1927,10 @@ export class PlaySession {
       const padAttack = input.takePad('attack');
       const padPlace = input.takePad('place') ? 1 : 0;
       // Keep deliberate single-cell harvesting distinct from an attack.
-      const precise=!!(clicks.precise||touch.dig||input.keyboard.takeEdge('KeyN'));
+      // 3-ball layout: the dig ball is merged into swing, so `touch.dig` always
+      // arrives together with `touch.attack` on a normal swing. Only a lone dig
+      // (the historical path) counts as precise mining.
+      const precise=!!(clicks.precise||(touch.dig&&!touch.attack)||input.keyboard.takeEdge('KeyN'));
       if(precise||clicks.left||touch.attack||padAttack)this.attackOrDig(precise||!!(clicks.left&&this.tutorial));
       for (let i = 0; i < clicks.right + touch.place + padPlace; i++) this.placeOnce();
       if (this.ride !== null && touch.interact > 0) this.dismountRide();
@@ -1969,6 +1992,7 @@ export class PlaySession {
     }
 
     this.refreshPrompt();
+    this.syncTouchCapsules();
     this.refreshTargetLine(enemy);
   }
 
@@ -2050,9 +2074,7 @@ export class PlaySession {
     this.loadTomb=undefined;
     this.bgRenderer?.dispose();
     this.bgRenderer = null;
-    this.options.scene.remove(this.highlight);
-    this.highlight.geometry.dispose();
-    (this.highlight.material as MeshBasicMaterial).dispose();
+    this.ghost.dispose();
   }
 
   // -------------------------------------------------------------------------
@@ -2768,16 +2790,96 @@ export class PlaySession {
     this.toast(failed?'战斗失败　已恢复生命，'+this.press('journey')+'从头重试本场':'已回到安全地点，生命值已恢复','warn');
   }
 
+  /**
+   * Stage 5 ghost preview. The 2026-12-14 spec:
+   *  - hand holds a block/furniture + target legal  -> cyan-white/bright-gold 3D
+   *    ghost on the target EMPTY cell (x+nx, y+ny, z+nz);
+   *  - target illegal (occupied / player cell / out of the build ray) -> red;
+   *  - hand holds a consumable                      -> no preview;
+   *  - aiming a block to break                      -> full 3D outline of it.
+   * `this.hover` itself is left untouched so the W25–W28 QA hooks keep working.
+   */
   private paintHighlight(enemy:boolean): void {
-    if (enemy || this.hover === null) {
-      this.highlight.visible = false;
+    if (this.menuOpen || this.hover === null) {
+      this.ghost.hide();
       return;
     }
-    const {x,y,z,nx,ny,nz} = this.hover;
-    this.highlight.visible = !this.menuOpen && !!(nx || ny || nz) && this.options.store.getBlock(x,y,z) !== 255
-      && !this.partAtCell.at(x,y,z);
-    this.highlight.rotation.set(-ny * Math.PI/2, nx ? nx * Math.PI/2 : 0, 0);
-    this.highlight.position.set(x+0.5+nx*0.504, y+0.5+ny*0.504, z+0.5+nz*0.504);
+    const hit = this.hover;
+    const state = this.placeableGhostState();
+
+    // Aiming something to mine / a monster: outline the block being broken.
+    if (enemy) {
+      const solid = this.options.store.getBlock(hit.x, hit.y, hit.z) !== 0 && this.options.store.getBlock(hit.x, hit.y, hit.z) !== 255;
+      if (solid) {
+        this.ghost.show(hit.x, hit.y, hit.z, 'break');
+        return;
+      }
+      this.ghost.hide();
+      return;
+    }
+
+    if (state === 'consumable' || state === 'empty' || state === 'tool') {
+      // Nothing to place: no ghost (consumables act on the world directly).
+      this.ghost.hide();
+      return;
+    }
+
+    const { x, y, z, nx, ny, nz } = hit;
+    const anchor = { x: x + nx, y: y + ny, z: z + nz };
+    const inReach = hit.distance <= BUILD_REACH + 0.01;
+    const free = !this.partAtCell.at(anchor.x, anchor.y, anchor.z)
+      && this.options.store.getBlock(anchor.x, anchor.y, anchor.z) === 0;
+    const notPlayer = !this.playerCell(anchor.x, anchor.y, anchor.z);
+    const supported = isPlaceableHole(anchor.x, anchor.y, anchor.z, this.snapWorld());
+    const legal = inReach && free && notPlayer && supported
+      && freeCraftAllows(this.options.chapter, this.activeSite?.bounds, [anchor]);
+
+    this.ghost.show(anchor.x, anchor.y, anchor.z, legal ? 'valid' : 'invalid');
+  }
+
+  /** Ghost classification of whatever sits in the selected hotbar slot. */
+  private placeableGhostState(): 'placeable' | 'consumable' | 'tool' | 'empty' {
+    const { items, bgParts } = this.options;
+    const slot = this.inventory.selectedSlot;
+    if (!slot) return 'empty';
+    const item = slot.item;
+    const blockId = items.blockOf(item);
+    const part = !blockId ? bgParts.get(items.get(item)?.bgPart ?? 0) : undefined;
+    const definition = items.get(item);
+    const useId = definition?.use ?? 0;
+    // Consumables act on the world (eat / heal / holy water / feather / bomb …)
+    // and never show a placement ghost. Mealis, potions and the holy-water
+    // spray are all driven by the `place()` item-use branch, so anything with a
+    // non-zero ItemUse that is not a block/part counts as consumable here.
+    const isConsumable = !blockId && !part && (useId !== 0 || MEALS.has(item)
+      || item === 1 || item === 2 || item === 13 || item === 6 || item === 7 || item === 9);
+    return ghostStateFor(blockId !== 0, part !== undefined, isConsumable, true);
+  }
+
+  /** Snap-world view used by both the ghost preview and the placement ray. */
+  private snapWorld(): {
+    isSolid: (x: number, y: number, z: number) => boolean;
+    isOccupied: (x: number, y: number, z: number) => boolean;
+    isPlayerCell: (x: number, y: number, z: number) => boolean;
+  } {
+    const { store } = this.options;
+    return {
+      isSolid: (x, y, z) => {
+        const id = store.getBlock(x, y, z);
+        return id !== 0 && id !== 255;
+      },
+      isOccupied: (x, y, z) => !!this.partAtCell.at(x, y, z),
+      isPlayerCell: (x, y, z) => this.playerCell(x, y, z),
+    };
+  }
+
+  /** True when the cell overlaps the player's body (never a placement target). */
+  private playerCell(x: number, y: number, z: number): boolean {
+    const p = this.options.player.position;
+    const px = Math.floor(p.x);
+    const py = Math.floor(p.y);
+    const pz = Math.floor(p.z);
+    return x === px && z === pz && (y === py || y === py + 1);
   }
 
   private refreshTargetLine(monster?:MonsterEntity): void {
@@ -2909,7 +3011,7 @@ export class PlaySession {
     if(!anchor || this.townCeremony) return;
     const centre=this.pillarPosition();
     hud.setPrompt(this.promptText='');
-    this.highlight.visible=false;
+    this.ghost.hide();
     hud.setTarget('');
     this.fx?.hideLightPillar();
     this.showCinematicBars(true);
@@ -3126,6 +3228,53 @@ export class PlaySession {
       return;
     }
     this.startDialogue(npc);
+  }
+
+  /** Stage 3F: incremented on every world direct-tap (QA assertion hook). */
+  tapWorldCalls = 0;
+
+  /** Stage 3F world direct-tap: a light tap casts a ray and runs the aimed use(). */
+  tapWorld(x: number, y: number): void {
+    if (this.menuOpen) return;
+    this.tapWorldCalls++;
+    const { player, config } = this.options;
+    const saved = this.hover;
+    const eye = player.cameraPosition(new Vector3(), 1);
+    this.hover = raycastScene(this.partAtCell, eye,
+      tapRayDirection(player.yaw, player.pitch, x, y, innerWidth, innerHeight, config.camera.fov),
+      config.reach,
+      (x1, y1, z1) => isTargetable(this.options.blockTable, this.voxels.getBlock(x1, y1, z1)),
+      (pp) => this.doors.get(pp.key)?.open === true);
+    const object = this.aimedInteraction();
+    if (object) object.use();
+    else {
+      const npc = this.cast?.nearestNpc(
+        { x: player.position.x, y: player.position.y, z: player.position.z },
+        TALK_RANGE,
+      );
+      if (npc) this.startDialogue(npc);
+    }
+    this.hover = saved;
+  }
+
+  /** Stage 3F trigger capsules: 1-2 contextual capsules fed from aimedInteraction. */
+  private syncTouchCapsules(): void {
+    const capsules = this.options.touchCapsules;
+    if (!capsules) return;
+    if (this.menuOpen) { capsules.update([]); return; }
+    const items: TouchCapsuleItem[] = [];
+    const object = this.aimedInteraction();
+    if (object) {
+      items.push({ id: 'aim', text: object.prompt.replace(/^[^　]*　/, ''), run: () => object.use() });
+    }
+    const npc = this.cast?.nearestNpc(
+      { x: this.options.player.position.x, y: this.options.player.position.y, z: this.options.player.position.z },
+      TALK_RANGE,
+    );
+    if (npc && items.length < 2) {
+      items.push({ id: 'talk:' + npc.name, text: '与' + npc.name + '交谈', icon: '💬', run: () => this.startDialogue(npc) });
+    }
+    capsules.update(items);
   }
 
   /**
@@ -4409,7 +4558,7 @@ export class PlaySession {
       onDone: (scene, skipped) => this.onSceneDone(scene, skipped),
     });
     const hud = this.options.hud;
-    this.highlight.visible = false;
+    this.ghost.hide();
     this.promptText = '';
     hud.setPrompt('');
     hud.setTarget('');
@@ -5969,6 +6118,16 @@ export class PlaySession {
       itemName: (itemId) => items.name(itemId),
       iconUrl: (itemId) => icons.url(itemId),
     });
+    // Stage 3F/G: the dynamic 放置/使用 button follows the hotbar selection.
+    // Both inventory contents and the selected slot funnel through here, so the
+    // touch button can never go stale. Facts come straight from ItemDefinition
+    // (ItemUseAsset._Block/_BGParts/_Action + ItemAsset._Kind/_Category).
+    const held = this.inventory.selectedSlot?.item;
+    const def = held ? items.get(held) : undefined;
+    this.options.input.touch.setHeldItem(def ? {
+      id: def.id, block: def.block, bgPart: def.bgPart,
+      action: def.use, kind: def.kind, category: def.category,
+    } : null);
   }
 
   // -------------------------------------------------------------------------

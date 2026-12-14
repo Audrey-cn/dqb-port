@@ -1,4 +1,5 @@
 import { ACESFilmicToneMapping, SRGBColorSpace, WebGPURenderer } from 'three/webgpu';
+import { dprCapFor } from './quality';
 
 export type BackendKind = 'webgpu' | 'webgl2';
 
@@ -10,6 +11,8 @@ export interface RenderRuntime {
 }
 
 export interface RendererHandle extends RenderRuntime {
+  /** Re-apply size + DPR cap (used after a graphics-quality tier switch). */
+  refreshSize(): void;
   dispose(): void;
 }
 
@@ -21,9 +24,6 @@ export function describeBackend(runtime: RendererHandle): string {
     : 'WebGL2 (WebGPU unavailable — fallback)';
 }
 
-/** Cap DPR: high-DPI phones otherwise render 3-4x the pixels for no visual gain. */
-const MAX_PIXEL_RATIO = 2;
-
 /**
  * Creates the WebGPU renderer. WebGPURenderer itself tries WebGPU first and
  * falls back to a WebGL2 backend (with a console warning) when an adapter is
@@ -31,6 +31,10 @@ const MAX_PIXEL_RATIO = 2;
  *
  * Colour management is set explicitly on the renderer so both backends produce
  * the same image: sRGB output and ACES filmic tone mapping.
+ *
+ * Stage 4A: the DPR ceiling now follows the graphics-quality tier
+ * (render/quality.ts: low 1.25 / medium 1.5 / high 2.0) instead of a fixed
+ * 2.0 — high-DPI phones on the low tier render 1.25x pixels, not 3-4x.
  */
 export async function createRenderer(
   canvas: HTMLCanvasElement,
@@ -53,7 +57,7 @@ export async function createRenderer(
   renderer.toneMappingExposure = 1.0;
 
   const applySize = (): void => {
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+    const dpr = Math.min(window.devicePixelRatio || 1, dprCapFor());
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight, true);
   };
@@ -66,7 +70,7 @@ export async function createRenderer(
   };
   const watchDpr = (): void => {
     dprQuery?.removeEventListener('change', onDprChange);
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+    const dpr = Math.min(window.devicePixelRatio || 1, dprCapFor());
     dprQuery = window.matchMedia(`(resolution: ${dpr}dppx)`);
     dprQuery.addEventListener('change', onDprChange);
   };
@@ -82,6 +86,10 @@ export async function createRenderer(
     renderer,
     backend,
     forcedWebGL: forceWebGL,
+    refreshSize(): void {
+      applySize();
+      watchDpr();
+    },
     dispose(): void {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onResize);

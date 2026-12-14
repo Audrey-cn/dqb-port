@@ -142,6 +142,7 @@ declare module 'three/webgpu' {
     parent: Object3D | null;
     add(...objects: Object3D[]): this;
     remove(...objects: Object3D[]): this;
+    removeFromParent(): this;
     clone(recursive?: boolean): Object3D;
     lookAt(x: number, y: number, z: number): void;
     updateMatrixWorld(force?: boolean): void;
@@ -240,6 +241,22 @@ declare module 'three/webgpu' {
     color: Color;
   }
 
+  export class LineBasicMaterial extends Material {
+    constructor(parameters?: Record<string, unknown>);
+    color: Color;
+  }
+
+  export class LineDashedMaterial extends Material {
+    constructor(parameters?: Record<string, unknown>);
+    color: Color;
+    dashSize: number;
+    gapSize: number;
+  }
+
+  export class EdgesGeometry extends BufferGeometry {
+    constructor(geometry?: BufferGeometry, thresholdAngle?: number);
+  }
+
   export class BoxGeometry extends BufferGeometry {
     constructor(
       width?: number,
@@ -314,7 +331,12 @@ declare module 'three/webgpu' {
     instanceMatrix: BufferAttribute;
   }
 
-  export class LineSegments extends Object3D {}
+  export class LineSegments extends Object3D {
+    constructor(geometry?: BufferGeometry, material?: Material | Material[]);
+    geometry: BufferGeometry;
+    material: Material | Material[];
+    computeLineDistances(): this;
+  }
 
   export class Light extends Object3D {
     color: Color;

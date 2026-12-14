@@ -1,3 +1,21 @@
+/**
+ * title.ts — 标题界面 & 冒险存档选单主机化（Stage 3B 屏幕 5）
+ *
+ * 主机级主视觉排版 + 经典 DQ 金边按钮组（console-skin `dq-btn-console` /
+ * `dq-plate`）；冒险存档卡片（章节徽章 / 天数 / 据点进度）淘汰纯文本列表。
+ * 参照 pipeline/out/ui/layouts/main_menu.json（BS_HUDMainMenu 1920×1080，
+ * MainMenuTopController 枢纽）与 BS_ChapterTitle 章节标题牌。
+ *
+ * 证据分层：
+ *   A 原数据证实 — 按钮/标题牌/徽章精灵（SP_Button70、BS_Craft_TitleWindow、
+ *     BS_HUD_Star/NEW/check）与 9-slice 切片（console-sprites.json）；
+ *     main_menu.json 的入口结构（item/equip/craft/save）。
+ *   B 网页适配 — 存档卡片栅版、章节徽章排布、渐变光晕（原版卡片布局未逐节点核对）。
+ *
+ * 契约不变：showTitle(adventures, sound)（main.ts 只读调用方）。
+ * 三态：文案全走中文标签 + hints.ts 键帽/徽章；触控态零键盘字母；
+ * 手柄 D-Pad 由 focus-nav.ts 在 `.title-menu` 内导航；卡片手指直点。
+ */
 import { leaveMap } from './map-transition';
 import { MAP_FADE_MS } from '../game/scene-fade';
 import { parseChapterTable } from '../game/chapters';
@@ -5,8 +23,116 @@ import { resumeLevel } from '../game/journey';
 import type { Adventures } from '../game/adventures';
 import { maybeShowOpeningVideo } from './opening-video';
 import type { SoundSystem } from '../audio';
+import { pressHint, onHintModeChange } from './hints';
+import './console-skin.css';
+
+const STYLE_ID = 'dq-menu4-title';
+const CSS = `
+.title-page .title-menu {
+  display: flex; flex-direction: column; gap: 10px;
+  /* 2026-12-14 三硬伤修复 3 尾项：弹窗 max-width 上限，防超宽大屏拉伸变形。 */
+  max-width: min(90vw, 560px);
+}
+.title-menu button.dq-title-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 52px; padding: 8px 18px; box-sizing: border-box;
+  border: 2px solid rgba(168, 149, 68, 0.85); border-radius: 8px;
+  background: linear-gradient(180deg, rgba(46, 52, 66, 0.95), rgba(24, 28, 38, 0.95));
+  color: var(--dq-color-text, #fdf6e3); font-size: 17px; font-weight: 700;
+  letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(226, 199, 106, 0.22);
+}
+.title-menu button.dq-title-btn::before {
+  content: '◆'; visibility: visible; color: var(--dq-color-gold-bright, #e2c76a);
+  font-size: 0.68em; margin-right: 0.2em;
+}
+.title-menu button.dq-title-btn:hover,
+.title-menu button.dq-title-btn:focus-visible {
+  border-color: var(--dq-color-gold-bright, #e2c76a);
+  background: linear-gradient(180deg, rgba(84, 74, 34, 0.95), rgba(46, 40, 18, 0.95));
+  outline: none;
+  box-shadow: 0 0 14px rgba(226, 199, 106, 0.35), inset 0 0 0 1px rgba(226, 199, 106, 0.5);
+}
+.title-menu button.dq-title-btn small {
+  margin-left: auto; font-size: 0.68em; color: var(--dq-color-text-dim, #cfc3a4);
+  font-weight: 500; text-align: right;
+}
+/* 冒险存档卡片（章节徽章 / 天数 / 据点进度） */
+.dq-save-card {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas:
+    "badge name chip" "badge meta chip";
+  gap: 2px 12px; align-items: center; text-align: left;
+}
+.dq-save-card .dq-save-badge {
+  grid-area: badge; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 2px 8px; border-radius: 6px;
+  background: rgba(226, 199, 106, 0.16); border: 1px solid rgba(226, 199, 106, 0.55);
+  color: var(--dq-color-gold-bright, #e2c76a); font-weight: 800; font-size: 15px;
+}
+.dq-save-card .dq-save-name { grid-area: name; font-size: 16px; }
+.dq-save-card .dq-save-meta {
+  grid-area: meta; font-size: 12px; color: var(--dq-color-text-dim, #cfc3a4);
+  letter-spacing: 0.02em;
+}
+.dq-save-card .dq-save-chip {
+  grid-area: chip; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid rgba(226, 199, 106, 0.55); color: var(--dq-color-gold-bright, #e2c76a);
+  white-space: nowrap;
+}
+.dq-save-card .dq-save-chip.is-empty { opacity: 0.55; border-style: dashed; }
+.title-enter { letter-spacing: 0.12em; }
+@media (max-height: 460px) {
+  .title-menu button.dq-title-btn { min-height: 42px; padding: 4px 12px; font-size: 15px; }
+  .title-page .title-menu { gap: 6px; }
+  .dq-save-card .dq-save-badge { min-width: 36px; min-height: 36px; }
+}
+`;
+
+function ensureStyle(): void {
+  if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = CSS;
+  document.head.append(style);
+}
+
+interface SaveCardData {
+  badge: string;
+  name: string;
+  meta: string;
+  chip: string;
+  saved: boolean;
+}
+
+/** 存档卡片（B 网页适配排版；天数/据点进度取 SaveData.time.day / journey.townScore）。 */
+function saveCardData(
+  badge: string,
+  name: string,
+  saved: { time?: { day?: number }; journey?: { townScore?: number }; quests?: Record<string, string>; savedAt?: number } | null,
+  extra?: string,
+): SaveCardData {
+  const day = saved?.time?.day ?? 0;
+  const town = saved?.journey?.townScore ?? 0;
+  const quests = saved?.quests ?? {};
+  const done = Object.values(quests).filter((p) => p === 'completed').length;
+  const metaParts = [
+    day > 0 ? '第 ' + day + ' 天' : '尚未启程',
+    '据点 ' + town,
+    done > 0 ? '委托 ' + done : '',
+    extra ?? '',
+    saved?.savedAt ? new Date(saved.savedAt).toLocaleString('zh-CN') : '',
+  ].filter(Boolean);
+  return {
+    badge,
+    name,
+    meta: metaParts.join('　'),
+    chip: saved ? '继续' : '新',
+    saved: !!saved,
+  };
+}
 
 export async function showTitle(adventures: Adventures, sound:Promise<SoundSystem|null>): Promise<void> {
+  ensureStyle();
   const { store } = adventures;
   const response = await fetch('/assets/real/tables/chapters.json');
   if (!response.ok) throw new Error('章节目录无法读取，请检查本地资源包');
@@ -36,6 +162,7 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
   const option = (text: string, action: () => void, hint?: string) => {
     const button = document.createElement('button');
     button.type = 'button';
+    button.className = 'dq-title-btn';
     button.textContent = text;
     button.addEventListener('click', action);
     button.addEventListener('pointermove', () => {
@@ -47,13 +174,34 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
       button.append(small);
     }
     nav.append(button);
+    return button;
+  };
+  /** 冒险存档卡片（金边按钮组内的一张卡；手指直点 / 手柄 A 激活）。 */
+  const optionCard = (data: SaveCardData, action: () => void) => {
+    const button = option('', action);
+    button.classList.add('dq-save-card');
+    button.replaceChildren();
+    const badge = document.createElement('span');
+    badge.className = 'dq-save-badge';
+    badge.textContent = data.badge;
+    const name = document.createElement('span');
+    name.className = 'dq-save-name';
+    name.textContent = data.name;
+    const meta = document.createElement('span');
+    meta.className = 'dq-save-meta';
+    meta.textContent = data.meta;
+    const chip = document.createElement('span');
+    chip.className = 'dq-save-chip' + (data.saved ? '' : ' is-empty');
+    chip.textContent = data.chip;
+    button.append(badge, name, meta, chip);
+    return button;
   };
   const focusFirst = () => nav.querySelector('button')?.focus({ preventScroll: true });
   const choose = () => {
     nav.replaceChildren();
     for (const slot of entries) {
-      option(slot.id === 5 ? slot.name : ['','第一章　','第二章　','第三章　','第四章　'][slot.id] + slot.name,
-        () => open(slot), slot.saved ? '继续' : undefined);
+      const label = slot.id === 5 ? slot.name : ['','第一章　','第二章　','第三章　','第四章　'][slot.id] + slot.name;
+      optionCard(saveCardData(String(slot.id), label, slot.saved), () => open(slot));
     }
     option('返回', home);
     focusFirst();
@@ -75,9 +223,10 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
       if (!save) continue;
       const def = chapters.get(save.chapter);
       if (!def) continue;
-      option((def.name.zh ?? '冒险') + (id === adventures.active ? '　当前' : ''),
+      optionCard(
+        saveCardData('存', (def.name.zh ?? '冒险') + (id === adventures.active ? '　当前' : ''), save),
         () => go({chapter: String(save.chapter),level: resumeLevel(def,save),slot:id || 'base'}),
-        new Date(save.savedAt).toLocaleString('zh-CN'));
+      );
     }
     option('返回', home);
     focusFirst();
@@ -141,6 +290,17 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
   enter.focus({preventScroll:true});
   root.addEventListener('click',reveal);
   window.addEventListener('keydown',onKey,true);
+  // 三态键帽条：keyboard 显示键帽 / touch 零键盘字母 / gamepad 显示 ⒶⓍ 徽章。
+  const hintBar = document.createElement('div');
+  hintBar.className = 'dq-title-hints';
+  hintBar.style.cssText = 'display:flex;gap:14px;justify-content:center;margin-top:10px;' +
+    'font-size:12px;color:var(--dq-color-text-dim,#cfc3a4);letter-spacing:.06em';
+  const paintHints = (): void => {
+    hintBar.textContent = [pressHint('confirm'), pressHint('cancel'), pressHint('menu')].join('　');
+  };
+  paintHints();
+  nav.after(hintBar);
+  onHintModeChange(paintHints);
   void sound.then(audio=>{
     audio?.playTitle();
     if(!audio || audio.status.unlocked)reveal();

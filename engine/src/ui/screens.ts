@@ -16,7 +16,7 @@ import { createMapTimeScreen } from './uilab/screens/map-time.js';
 import type { ScreenHandle } from './uilab/screens/inventory';
 import type { MapTimeScreenHandle } from './uilab/screens/map-time';
 import type { InventoryScreenData, MapTimeView } from './uilab/data';
-import { hint } from './hints';
+import { hint, onHintModeChange } from './hints';
 
 export type ActiveScreen = 'inventory' | 'map-time';
 
@@ -48,6 +48,7 @@ export class UiScreens {
   private mapHandle: MapTimeScreenHandle | null = null;
   private lastInventory: InventoryScreenData | null = null;
   private lastMapTime: MapTimeView | null = null;
+  private hintOff: (() => void) | null = null;
   private readonly onResize = (): void => this.scale();
 
   constructor(options: UiScreensOptions = {}) {
@@ -58,6 +59,7 @@ export class UiScreens {
 
     this.overlay = document.createElement('div');
     this.overlay.id = 'uilab-screens';
+    this.overlay.className = 'dq-screens-veil';
     this.overlay.style.position = 'fixed';
     this.overlay.style.inset = '0';
     this.overlay.style.display = 'none';
@@ -68,7 +70,11 @@ export class UiScreens {
     this.host = document.createElement('div');
     this.host.style.transformOrigin = 'center center';
     const close = document.createElement('button');
-    close.textContent = '关闭';
+    close.type = 'button';
+    // 三态关闭提示：keyboard 键帽 / touch 零字母 / gamepad Ⓑ（hints.ts 唯一文案面）
+    const paintClose = (): void => { close.textContent = hint('cancel'); };
+    paintClose();
+    this.hintOff = onHintModeChange(paintClose);
     close.className = 'screen-close';
     close.onclick = () => this.closeAll();
     this.overlay.append(this.host,close);
@@ -136,7 +142,7 @@ export class UiScreens {
       spriteBase: this.spriteBase,
       actions: {
         use: {
-          label:data.actions.use.enabled ? data.actions.use.label??'使用' : '装备 G',
+          label:data.actions.use.enabled ? data.actions.use.label??'使用' : hint('equip'),
           enabled: true,
           hint:data.actions.use.enabled ? data.actions.use.hint : '查看随身武器、工具与服装',
           onClick:()=>this.onInventoryAction?.(data.actions.use.enabled?'use':'equipment'),
@@ -180,15 +186,14 @@ export class UiScreens {
   }
 
   openMapTime(data: MapTimeView): boolean {
-    if (this.mapLayout() === null) {
-      this.hud?.toast('暂时无法打开地图与时钟', 'warn');
-      return false;
-    }
     this.closeAll();
     this.lastMapTime = data;
+    // Stage 3B：布局缺失时 map-time.js 回退「羊皮纸读数栏 + 昼夜表盘」，不再拒开。
+    const layout = this.mapLayout();
+    if (layout === null) this.hud?.toast('原版罗盘布局未载入，已显示简化地图与时钟', 'warn');
     this.mapHandle = createMapTimeScreen(this.host, {
       mapTime: data,
-      layout: this.mapLayout(),
+      layout,
       sprites: this.sprites,
       spriteBase: this.spriteBase,
     });
@@ -223,6 +228,8 @@ export class UiScreens {
 
   destroy(): void {
     window.removeEventListener('resize', this.onResize);
+    this.hintOff?.();
+    this.hintOff = null;
     this.closeAll();
     this.overlay.remove();
   }

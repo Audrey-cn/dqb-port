@@ -8,7 +8,7 @@
  */
 import type { TouchControls } from '../core/input/touch-controls';
 import {
-  clearLayout, currentOrientation, loadLayout, presetLayout, saveLayout,
+  clearLayout, currentOrientation, expandFanRadius, loadLayout, presetLayout, saveLayout,
   type TouchBallId, type TouchLayout, type TouchPreset,
 } from './touch-layout';
 
@@ -24,7 +24,7 @@ export class TouchEditor {
   private readonly container: HTMLElement;
 
   private openFlag = false;
-  private selected: TouchBallId = 'attack';
+  private selected: TouchBallId = 'swing';
   private dragging: { kind: 'ball'; id: TouchBallId } | { kind: 'stick' } | null = null;
 
   constructor(controls: TouchControls, container: HTMLElement) {
@@ -34,8 +34,9 @@ export class TouchEditor {
     this.overlay = document.createElement('div');
     this.overlay.className = 'touch-editor';
     this.overlay.hidden = true;
+    // 弹窗 max-width 上限防大屏拉伸（用户 2026-12-14 定稿）。
     this.overlay.innerHTML = `
-      <div class="te-panel" role="dialog" aria-label="自定义触控键位">
+      <div class="te-panel" role="dialog" aria-label="自定义触控键位" style="max-width:min(92vw, 420px)">
         <h2>自定义触控键位</h2>
         <div class="te-presets">
           <button data-preset="fan">扇形默认</button>
@@ -99,7 +100,7 @@ export class TouchEditor {
     this.container.classList.add('active');
     this.overlay.hidden = false;
     this.controls.setEditing(true);
-    this.select('attack');
+    this.select('swing');
     this.ghost.hidden = this.controls.layout.stickMode !== 'fixed';
     this.placeGhost();
     this.syncStickButton();
@@ -130,7 +131,7 @@ export class TouchEditor {
     this.controls.applyLayout(layout);
     this.placeGhost();
     this.syncStickButton();
-    this.select('attack');
+    this.select('swing');
     this.commit();
   }
 
@@ -152,6 +153,15 @@ export class TouchEditor {
     if (patch.scale !== undefined) ball.scale = patch.scale;
     if (patch.opacity !== undefined) ball.opacity = patch.opacity;
     layout.preset = 'custom';
+    // Scale is per-ball: growing the primary to 120%+ would otherwise close the
+    // edge gap against `place`. Open the fan arc before applying the layout.
+    const resolved = patch.scale !== undefined
+      ? expandFanRadius(layout, window.innerWidth, window.innerHeight)
+      : layout;
+    if (resolved !== layout) {
+      layout.balls = resolved.balls;
+      layout.preset = 'custom';
+    }
     this.controls.applyLayout(layout);
     this.select(this.selected);
     this.commit();

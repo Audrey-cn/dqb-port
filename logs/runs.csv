@@ -50,3 +50,11 @@ run_id,attempt,result,evidence,note
 20261213-1805,blueprint/station RVA decompile,success,artifacts/ghidra,CenteringOffsetBlock/CanPutGimmick/OnCollision
 20261214-0643,v1.5 stage1 input/landscape QA,success,artifacts/qa/v1.5-stage1/stage1.json,12/12 checks; 952 tests; build index-Du-r2UQ0.js
 20261214-0720,v1.5 stage2 touch layout/editor QA,success,artifacts/qa/v1.5-touch/result.json,13/13 checks incl real-dig/place/attack; 959 tests; build index-Dq6wCDBx.js
+20261214-0534,v1.5 stage3a console UI sprites + 9-slice skin,success,engine/public/assets/real/ui/console/,126 sprites/19 tests; console-skin.css + console-theme.ts
+20261214-0610,v1.5 stage4a render quality 3 tiers,success,engine/src/render/quality.ts,23 tests; low/medium/high + day-night + telemetry
+20261214-0700,v1.5 stage4b asset compression apply,success,artifacts/logs/20261214-compress-apply-*,586 GLB EXT_texture_webp 169.53->130.95 MiB; DQB_AUDIO_PROFILE dual|opus-only
+20261214-0820,v1.5 stage3b console 8 screens,success,logs/agents/20261214-console-{core4,menu4}.md,HUD/对白/背包/装备 + 标题/地图/委托/设置 all dq- skin
+20261214-0850,v1.5 stage3f minimal touch interaction,success,logs/agents/20261214-touch-minimal.md,4-ball->3-ball; capsules + world tap + combat-layer hide
+20261214-0935,v1.5 placement snap + 3D ghost preview,success,engine/tests/placement-snap.test.ts,13 tests; BUILD_REACH 3.5 / SNAP_NEAR 2.5 / ghost alpha<=0.25
+20261214-1010,v1.5 final thumb ergo + JRPG menu hub,success,logs/agents/20261214-{thumb-ergo,jrpg-menu}.md,3-ball thumb arc; single 菜单 badge + drawer; kind gate 0 misclassification
+20261214-1100,v1.5 final visual gate,success,artifacts/qa/v1.5-final-visual/result.json,13 hard gates PASS; 0 errors; 70 screenshots; build index-CpK4l3Dw.js; 118 files/1068 tests

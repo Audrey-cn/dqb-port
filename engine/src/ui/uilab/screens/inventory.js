@@ -50,11 +50,11 @@ const STYLES = `
   left: 50%;
   bottom: 4px;
   transform: translateX(-50%);
-  font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
   font-weight: 700;
   font-size: calc(22px * var(--text-boost, 1));
   line-height: 1.1;
-  color: #fff;
+  color: var(--dq-color-gold-bright, #ffe08a);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
   white-space: nowrap;
 }
@@ -65,10 +65,10 @@ const STYLES = `
   pointer-events: none;
 }
 .uilab-inv .lab-inv-name {
-  font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
   font-size: calc(26px * min(var(--text-boost, 1), 1.35));
   line-height: 1.25;
-  color: #fff;
+  color: #f4ecd8;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   overflow: hidden;
   display: -webkit-box;
@@ -90,13 +90,14 @@ const STYLES = `
   padding: 0 14px;
   border-radius: 0;
   background: transparent;
-  color: #fff;
-  font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  color: #f6efdc;
+  font-family: var(--dq-font-console, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
   font-weight: 700;
   font-size: calc(20px * min(var(--text-boost, 1), 1.3));
   letter-spacing: 0.06em;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: manipulation;
 }
 .uilab-inv .lab-inv-action:disabled,
 .uilab-inv .lab-inv-action.disabled {

@@ -87,6 +87,8 @@ export function itemDescription(item: ItemDefinition): string {
     return [g.attack?'攻击 +'+g.attack:'',g.defence?'防御 +'+g.defence:'',g.hp?'体力 +'+g.hp:'',
       pressHint('equip')+'查看装备'].filter(Boolean).join('　');
   }
+  // 数据派生行（ItemAsset 无描述字段，见文件头）；文案形状被
+  // tests/ui-screens-data.test.ts 钉住（"without inventing prose"），不得改写。
   const bits: string[] = [`category ${item.category}`, `kind ${item.kind}`];
   if (item.block > 0) bits.push(`places block ${item.block}`);
   if (item.bgPart > 0) bits.push(`places bgPart ${item.bgPart}`);

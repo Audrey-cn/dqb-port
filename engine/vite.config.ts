@@ -96,7 +96,16 @@ export default defineConfig({
     configureServer(server) { server.middlewares.use(opening); },
     configurePreviewServer(server) { server.middlewares.use(opening); },
   }],
-  define: { 'import.meta.env.VITE_LOCAL_MOVIE': JSON.stringify(existsSync(movie) ? '1' : '0') },
+  define: {
+    'import.meta.env.VITE_LOCAL_MOVIE': JSON.stringify(existsSync(movie) ? '1' : '0'),
+    // DQB_AUDIO_PROFILE 透传（docs/13 §5.3）：sync-real-assets.mjs 按该 profile 决定
+    // manifest 是否打包 .m4a AAC 镜像（dual 默认 / opus-only 省 64.92 MiB）。这里只把
+    // 构建参数透传给 import.meta.env，供运行时/构建侧按 profile 分支；不改音频 loader。
+    // iOS Safari 不解 Ogg Opus（contract/av/PLAYBACK.md §9）：opus-only 出包在 iOS 静音，
+    // iOS 可用构建必须 dual。用法：DQB_AUDIO_PROFILE=<p> node scripts/sync-real-assets.mjs
+    // 与 DQB_AUDIO_PROFILE=<p> npm run build 保持同 profile。
+    'import.meta.env.VITE_AUDIO_PROFILE': JSON.stringify(process.env.DQB_AUDIO_PROFILE ?? 'dual'),
+  },
   build: {
     target: 'es2022',
     // Keep three/webgpu and other node_modules out of the app entry so the
