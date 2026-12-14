@@ -1,3 +1,4 @@
+import { setModalFocus } from './focus-nav';
 /**
  * Wave 9: two portable uGUI screens (inventory grid + map/time compass) vendored
  * from ui-lab (contract/ui/ENGINE-INTEGRATION.md §1). The modules render DOM +
@@ -222,6 +223,7 @@ export class UiScreens {
     this.mapHandle = null;
     this.host.replaceChildren();
     this.overlay.style.display = 'none';
+    setModalFocus(this.overlay, false);
     delete this.overlay.dataset.screen;
     this.active = null;
   }
@@ -237,6 +239,7 @@ export class UiScreens {
   private show(): void {
     this.overlay.dataset.screen=this.active ?? '';
     this.overlay.style.display = 'flex';
+    setModalFocus(this.overlay, true);
     // Same pattern as the craft/quest panels: release the pointer lock while a
     // modal screen is open; closing restores nothing (no re-lock).
     if (document.pointerLockElement !== null) document.exitPointerLock();

@@ -629,3 +629,74 @@
   .dq-stepper { padding: 6px 9px; font-size: 12px; }
   .dq-btn-gold { padding: 8px 12px; font-size: 14px; }
 }
+
+/* The workbench is a single carved plaque. Aim at ink, not at card borders. */
+.craft-panel.dq-console-craft.dq-shell {
+  --craft-ink: #422719;
+  background: radial-gradient(ellipse at 52% 20%, #f7e6bc, #e4bf84 72%, #c79b61);
+  border: 2px solid #8d532d;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 3px #e6c383, inset 0 0 22px #854e2666,
+    0 10px 34px #24170dbb, 0 0 0 100vmax #1f140c66;
+  color: var(--craft-ink);
+}
+.craft-panel .dq-pane, .craft-panel .dq-parchment {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--craft-ink);
+}
+.craft-panel .dq-parchment { border-inline-start: 1px solid #93623450; overflow: auto; }
+.craft-panel .dq-pane-meta, .craft-panel .dq-hero-desc, .craft-panel .dq-foot {
+  color: var(--craft-ink);
+}
+.craft-panel .dq-tabs { background: transparent; border: 0; box-shadow: none; }
+.craft-panel .dq-tabs .dq-tab:not(.is-active):not([aria-selected="true"]) {
+  color: var(--craft-ink); background: transparent; border-color: transparent; box-shadow: none;
+}
+.craft-panel .dq-slot {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  color: var(--craft-ink);
+}
+.craft-panel .dq-slot .dq-slot-name { color: inherit; text-shadow: none; }
+.craft-panel .dq-slot.is-dim { opacity: .9; }
+.craft-panel .dq-slot.is-selected {
+  border-color: #a87529;
+  background: linear-gradient(135deg, #fff3cb, #e6bd74);
+  box-shadow: inset 0 0 0 1px #fff1b7, 0 2px 4px #74492048;
+}
+.craft-panel .dq-slot:focus-visible { outline: 2px solid #57351d; outline-offset: -3px; }
+.craft-panel .dq-slot.is-selected::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; right: 5px;
+  width: 10px; height: 10px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: #8e392b;
+  box-shadow: inset 0 0 0 1px #e8af78;
+  pointer-events: none;
+}
+.craft-panel .dq-mat-row { border: 0; border-radius: 0; background: transparent; border-bottom: 1px solid #93623440; }
+.dq-menu-entry__icon svg {
+  display: block; width: 1.22em; height: 1.22em;
+  fill: #a26d3440; stroke: currentColor; stroke-width: 1.45;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+@media (max-height: 430px), (max-width: 900px) {
+  .craft-panel .dq-body-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .craft-panel .dq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .craft-panel .dq-slot { min-height: 60px; height: auto; padding: 16px 6px 5px; }
+  .craft-panel .dq-slot .dq-slot-name { font-size: 12px; }
+  .craft-panel .dq-hero-desc { display: block; }
+  .craft-panel .dq-tabs { display: flex; overflow-x: auto; }
+  .craft-panel .dq-tabs .dq-tab { min-height: 32px; flex-shrink: 0; }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .craft-panel .dq-body-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .craft-panel .dq-parchment { border-inline-start: 0; border-top: 1px solid #93623450; }
+}

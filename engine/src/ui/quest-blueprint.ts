@@ -1,3 +1,4 @@
+import { closeFocusDialog, setModalFocus, showFocusDialog } from './focus-nav';
 /**
  * quest-blueprint.ts — 蓝图预览主机化（Stage 3B 屏幕 7）
  *
@@ -64,7 +65,7 @@ export function showBlueprint(plan: PlanPreview, heading: string, stock: (id: nu
   close.className = 'dq-btn-console';
   const paintClose = (): void => { close.textContent = hint('cancel'); };
   paintClose();
-  close.onclick = () => modal.close();
+  close.onclick = () => closeFocusDialog(modal);
   header.append(title, close);
   modal.append(header);
 
@@ -175,7 +176,7 @@ export function showBlueprint(plan: PlanPreview, heading: string, stock: (id: nu
     try {
       const message = await apply(() => modal.open);
       if (message) note.textContent = message;
-      else modal.close();
+      else closeFocusDialog(modal);
     } finally {
       if (modal.open) confirm.disabled = false;
     }
@@ -184,7 +185,7 @@ export function showBlueprint(plan: PlanPreview, heading: string, stock: (id: nu
   modal.append(footer);
 
   const off = onHintModeChange(() => { paintClose(); paintConfirm(); });
-  modal.onclose = () => { off(); modal.remove(); };
+  modal.onclose = () => { setModalFocus(modal, false); off(); modal.remove(); };
   document.body.append(modal);
-  modal.showModal();
+  showFocusDialog(modal);
 }

@@ -1,3 +1,4 @@
+import { closeFocusDialog, showFocusDialog } from './focus-nav';
 import type {ChapterMap,ChapterSite} from '../world/sources';
 import type {MapTimeView} from './uilab/data';
 import {hint,onHintModeChange} from './hints';
@@ -38,7 +39,7 @@ export class FieldMap {
     this.hintOff?.();
     this.hintOff=undefined;
     this.observer?.disconnect();
-    this.root?.close();
+    closeFocusDialog(this.root);
     this.root?.remove();
     this.root=undefined;
   }
@@ -223,7 +224,7 @@ export class FieldMap {
     modal.oncancel=()=>this.close();
     if(document.pointerLockElement)document.exitPointerLock();
     document.body.append(modal);
-    modal.showModal();
+    showFocusDialog(modal);
     this.observer=new ResizeObserver(draw);
     this.observer.observe(sheet);
     details();

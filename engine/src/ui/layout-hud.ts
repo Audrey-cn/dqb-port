@@ -1,3 +1,4 @@
+import { setModalFocus } from './focus-nav';
 import { crestScroll, keycap, paintActionHint, shellCorners } from './console-vector';
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
@@ -320,6 +321,7 @@ export class LayoutHud implements Hud {
     this.dialogueMetaEl.textContent = view.index + '/' + view.total;
     this.dialogueCloseOnClose = view.onClose;
     this.page.show(view);
+    setModalFocus(this.dialogueEl, true);
   }
 
   tickDialogue(dt:number):void { this.page.tick(dt); }
@@ -329,6 +331,7 @@ export class LayoutHud implements Hud {
     this.page.clear();
     this.dialogueOpen = false;
     this.dialogueEl.hidden = true;
+    setModalFocus(this.dialogueEl, false);
     this.dialogueEl.classList.remove('is-ready');
     this.dialogueCloseOnClose = null;
   }
@@ -347,6 +350,7 @@ export class LayoutHud implements Hud {
     if (open && this.craftOpen) this.toggleCraft(false);
     this.questOpen = open;
     this.questPanel.hidden = !open;
+    setModalFocus(this.questPanel, open);
     if (open) {
       if (this.isPointerLocked()) document.exitPointerLock();
     }
@@ -395,6 +399,7 @@ export class LayoutHud implements Hud {
     }
     this.craftOpen = open;
     this.craftPanel.hidden = !open;
+    setModalFocus(this.craftPanel, open);
     this.root.classList.toggle('craft-open', open);
     if (open) {
       if (!window.matchMedia('(pointer:coarse)').matches) this.craftSearch.focus();

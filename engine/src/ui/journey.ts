@@ -1,3 +1,4 @@
+import { closeFocusDialog, showFocusDialog } from './focus-nav';
 /**
  * journey.ts — 旅行 / 系统设置主机化面板（Stage 3B 屏幕 8）
  *
@@ -177,7 +178,7 @@ export class JourneyMenu {
   close(): void {
     this.hintOff?.();
     this.hintOff = null;
-    this.root?.close();
+    closeFocusDialog(this.root);
     this.root?.remove();
     this.root = null;
   }
@@ -269,7 +270,7 @@ export class JourneyMenu {
       };
       modal.oncancel = () => this.close();
       document.body.append(modal);
-      modal.showModal();
+      showFocusDialog(modal);
       this.hintOff = onHintModeChange(paintClose);
     }
     scrollBox.scrollTop = savedScroll;

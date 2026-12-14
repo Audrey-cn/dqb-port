@@ -106,7 +106,8 @@ body .dialogue-speaker {
 body .dialogue-speaker[hidden] { display: none; }
 
 body .dialogue-text {
-  min-height: 2.8em;
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 26dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -116,10 +117,24 @@ body .dialogue-text {
 }
 
 /* v2.1：轻呼吸向下箭头（矢量 SVG，取代 HUD_NextArrow 大白三角；上移避开胶囊行） */
+body .dialogue-action-rail {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+  border-top: 1px solid rgba(226, 199, 106, .25);
+}
+body .dialogue-action-rail .dialogue-buttons {
+  grid-column: 2;
+  flex-wrap: wrap;
+}
 body .dialogue-cursor {
-  position: absolute;
-  right: calc(16px * var(--dq-ui-scale, 1));
-  bottom: calc(52px * var(--dq-ui-scale, 1));
+  grid-column: 1;
+  grid-row: 1;
+  position: static;
+  pointer-events: none;
   animation: dq-dialogue-breathe 2.2s ease-in-out infinite;
 }
 body .dialogue-cursor[hidden] { display: none; }
@@ -183,7 +198,7 @@ body .dialogue-meta {
     padding: calc(6px * var(--dq-ui-scale, 1)) calc(12px * var(--dq-ui-scale, 1));
     gap: 2px;
   }
-  body .dialogue-text { min-height: 2.2em; max-height: 24dvh; }
+  body .dialogue-text { max-height: 24dvh; }
   body .dialogue-btn { min-height: 32px; min-width: 76px; }
 }
 

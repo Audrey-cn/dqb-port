@@ -1,3 +1,4 @@
+import { closeFocusDialog, showFocusDialog } from './focus-nav';
 import {accepts, EQUIP_NAMES, type Equipment, type Gear} from '../game/equipment';
 import type {Inventory} from '../game/inventory';
 import type {ItemTable} from '../game/items';
@@ -58,7 +59,7 @@ export class EquipmentMenu {
   private root?:HTMLDialogElement;
   get open() {return this.root?.open===true;}
   close() {
-    this.root?.close();
+    closeFocusDialog(this.root);
     this.root?.remove();
     this.root=undefined;
   }
@@ -187,7 +188,7 @@ export class EquipmentMenu {
     status.textContent=pressHint('confirm')+'装备　'+hint('cancel');
     if (document.pointerLockElement) document.exitPointerLock();
     document.body.append(root);
-    root.showModal();
+    showFocusDialog(root);
     draw();
   }
 }

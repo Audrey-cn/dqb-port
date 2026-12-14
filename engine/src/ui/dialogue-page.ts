@@ -21,7 +21,16 @@ export class DialoguePage {
     this.cursor.hidden=true;
     this.cursor.setAttribute('aria-hidden','true');
     this.cursor.append(breathingArrow());
-    box.appendChild(this.cursor);
+    const buttons = this.next.parentElement;
+    const rail = document.createElement('div');
+    rail.className = 'dialogue-action-rail';
+    if (buttons) {
+      buttons.before(rail);
+      rail.append(this.cursor, buttons);
+    } else {
+      rail.append(this.cursor);
+      box.append(rail);
+    }
     box.addEventListener('click',event=>{
       if ((event.target as Element).closest('button') || window.getSelection()?.toString()) return;
       this.view?.onNext();

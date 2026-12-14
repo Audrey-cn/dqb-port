@@ -1,3 +1,4 @@
+import { setModalFocus } from './focus-nav';
 import './console-skin.css';
 import './console-vector.css';
 import { shellCorners, keycap, crestTitle, crestHammer, crestScroll, searchGlyph, refreshKeycaps, paintActionHint } from './console-vector';
@@ -581,13 +582,7 @@ const HUD_CONSOLE_CSS = `
   gap: calc(12px * var(--dq-ui-scale));
   padding: calc(18px * var(--dq-ui-scale)) calc(22px * var(--dq-ui-scale)) calc(16px * var(--dq-ui-scale));
   overflow: hidden;
-  border: 2px solid var(--dq-shell-border);
-  border-radius: var(--dq-shell-radius);
-  background: var(--dq-shell-bg);
-  /* 全屏暗幕（承接 layout-ui 的 100vmax veil）+ 定稿壳投影 */
-  box-shadow:
-    var(--dq-shell-shadow),
-    0 0 0 100vmax rgba(9, 14, 25, 0.43);
+  /* Single carved workbench surface is owned by console-vector.css. */
 }
 @media (max-height: 430px), (max-width: 900px) {
   .craft-panel.dq-console-craft.dq-shell {
@@ -766,10 +761,29 @@ export function toggleDocumentFullscreen(): void {
   }
 }
 
+const MENU_ICON_PATHS: Record<string, string> = {
+  bag: 'M6 8h12l2 12H4L6 8Zm3 0V6a3 3 0 0 1 6 0v2m-7 5h8v4H8z',
+  equip: 'M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm0 4v10m-4-6h8',
+  craft: 'M4 9 9 4l5 1 4 4-4 4-4-4-5 10-2-1 5-10-4 1Z',
+  quests: 'M6 4h12v13a3 3 0 0 0-3-3H4v3a3 3 0 0 0 3 3h9a2 2 0 0 0 2-2M8 8h6m-6 3h5',
+  journey: 'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Zm0 7 3 3-3 3-3-3 3-3Z',
+  save: 'M5 11h14v8H5zM4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3H4Zm8 5v3',
+};
+export function menuDrawerIcon(id: string): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', MENU_ICON_PATHS[id] ?? MENU_ICON_PATHS.save);
+  svg.append(path);
+  return svg;
+}
+
 interface MenuEntrySpec {
   /** QA 选择器 data-menu / data-entry 值（qa/v15-final-visual.mjs 消费）。 */
   id: string;
-  icon: string;
   action: ActionId | null;
   label: string;
   run: () => void;
@@ -817,6 +831,7 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
       if (open === next) return;
       open = next;
       drawer.hidden = !next;
+      setModalFocus(drawer, next);
       badge.classList.toggle('is-open', next);
       badge.setAttribute('aria-expanded', String(next));
       if (next && document.pointerLockElement !== null) document.exitPointerLock();
@@ -840,12 +855,12 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
   const quickButtons: { paint(): void }[] = [];
 
   const specs: MenuEntrySpec[] = [
-    { id: 'bag', icon: '🎒', action: 'inventory', label: '', run: handlers.onBag },
-    { id: 'equip', icon: '🛡', action: 'equip', label: '', run: handlers.onEquip },
-    { id: 'craft', icon: '🔨', action: 'craft', label: '', run: handlers.onCraft },
-    { id: 'quests', icon: '📜', action: 'quests', label: '', run: handlers.onQuests },
-    { id: 'journey', icon: '🌀', action: 'journey', label: '', run: handlers.onJourney },
-    { id: 'save', icon: '💾', action: 'save', label: '', run: handlers.onSave },
+    { id: 'bag', action: 'inventory', label: '', run: handlers.onBag },
+    { id: 'equip', action: 'equip', label: '', run: handlers.onEquip },
+    { id: 'craft', action: 'craft', label: '', run: handlers.onCraft },
+    { id: 'quests', action: 'quests', label: '', run: handlers.onQuests },
+    { id: 'journey', action: 'journey', label: '', run: handlers.onJourney },
+    { id: 'save', action: 'save', label: '', run: handlers.onSave },
   ];
   for (const spec of specs) {
     const button = document.createElement('button');
@@ -855,7 +870,7 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
     button.dataset.entry = spec.id;
     const icon = document.createElement('span');
     icon.className = 'dq-menu-entry__icon';
-    icon.textContent = spec.icon;
+    icon.append(menuDrawerIcon(spec.id));
     const label = document.createElement('span');
     label.className = 'dq-menu-entry__label';
     const keySlot = document.createElement('span');
@@ -1180,6 +1195,14 @@ const TAB_LABELS: Record<string, string> = { '半成品材料': '材料' };
  * v2.1 4 列主机凹槽方格阵（定稿：持有 N 左上 / 可作 绿丸右上 / 选中金角准星，
  * 可制作优先排序）。`countEl` = 「配方列表 · 共 N 份（可制作 M 份）」。
  */
+export function renderedCraftColumns(list: HTMLElement): number {
+  const cells = Array.from(list.children);
+  if (cells.length < 2) return 1;
+  const first = cells[0].getBoundingClientRect().top;
+  const secondRow = cells.findIndex(cell => Math.abs(cell.getBoundingClientRect().top - first) > 1);
+  return secondRow > 0 ? secondRow : cells.length;
+}
+
 export function renderConsoleCraftList(
   list: HTMLElement,
   countEl: HTMLElement,
@@ -1247,29 +1270,30 @@ export function renderConsoleCraftList(
   list.scrollTop = oldTop;
 
   // WASD / 方向键移动选择，Enter 制作（底栏提示的真实语义）。
-  const cols = 4;
-  const move = (delta: number): void => {
-    if (filtered.length === 0) return;
+  const move = (delta: number): boolean => {
+    if (filtered.length === 0) return false;
     const index = filtered.findIndex((entry) => entry.recipeId === state.selectedRecipe);
     const base = index < 0 ? 0 : index;
     const next = Math.max(0, Math.min(filtered.length - 1, base + delta));
     const target = filtered[next];
-    if (target === undefined || target.recipeId === state.selectedRecipe) return;
+    if (target === undefined || target.recipeId === state.selectedRecipe) return false;
     handlers.onSelect(target.recipeId);
     queueMicrotask(() => list.querySelector<HTMLElement>('.dq-slot.is-selected')?.focus());
+    return true;
   };
   list.onkeydown = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
     const key = event.key;
+    const cols = renderedCraftColumns(list);
     const step = key === 'ArrowUp' || key === 'w' || key === 'W' ? -cols
       : key === 'ArrowDown' || key === 's' || key === 'S' ? cols
       : key === 'ArrowLeft' || key === 'a' || key === 'A' ? -1
       : key === 'ArrowRight' || key === 'd' || key === 'D' ? 1
       : 0;
     if (step !== 0) {
+      move(step);
       event.preventDefault();
       event.stopPropagation();
-      move(step);
       return;
     }
     if (key === 'q' || key === 'Q') {
@@ -1874,6 +1898,7 @@ export class PlainHud implements Hud {
     this.dialogueMetaEl.textContent = view.index + '/' + view.total;
     this.dialogueCloseOnClose = view.onClose;
     this.page.show(view);
+    setModalFocus(this.dialogueEl, true);
   }
 
   tickDialogue(dt:number):void { this.page.tick(dt); }
@@ -1883,6 +1908,7 @@ export class PlainHud implements Hud {
     this.page.clear();
     this.dialogueOpen = false;
     this.dialogueEl.hidden = true;
+    setModalFocus(this.dialogueEl, false);
     this.dialogueEl.classList.remove('is-ready');
     this.dialogueCloseOnClose = null;
   }
@@ -1901,6 +1927,7 @@ export class PlainHud implements Hud {
     if (open && this.craftOpen) this.toggleCraft(false);
     this.questOpen = open;
     this.questPanel.hidden = !open;
+    setModalFocus(this.questPanel, open);
     if (open) {
       if (this.isPointerLocked()) document.exitPointerLock();
     }
@@ -1949,6 +1976,7 @@ export class PlainHud implements Hud {
     }
     this.craftOpen = open;
     this.craftPanel.hidden = !open;
+    setModalFocus(this.craftPanel, open);
     this.root.classList.toggle('craft-open', open);
     if (open) {
       if (!window.matchMedia('(pointer:coarse)').matches) this.craftSearch.focus();
