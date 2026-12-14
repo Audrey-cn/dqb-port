@@ -39,20 +39,30 @@ const opening: Connect.NextHandleFunction = (request, response, next) => {
  * (plus world header sidecars, which QA/tests read directly) and leaves the
  * fixture assets untouched. Source files are never touched.
  */
+export function readCuratedManifest(path: string): { path: string; kind?: string; meta?: { header?: string } }[] {
+  try {
+    const entries: unknown = JSON.parse(readFileSync(path, 'utf8'));
+    if (!Array.isArray(entries) || entries.length === 0 || entries.some(entry =>
+      !entry || typeof entry.path !== 'string' || !entry.path.startsWith('real/'))) {
+      throw new Error('expected a non-empty list of real asset entries');
+    }
+    return entries;
+  } catch (error) {
+    throw new Error(`DQB production build: invalid curated asset manifest (${path})`, { cause: error });
+  }
+}
+
 function shipOnlyCuratedRealAssets(): Plugin {
   let target='dist';
+  let manifest: ReturnType<typeof readCuratedManifest> | null = null;
   return {
     configResolved(config) {target=config.build.outDir;},
     name: 'ship-only-curated-real-assets',
     apply: 'build',
+    buildStart() { manifest = readCuratedManifest(join('public', 'assets', 'real', 'manifest.json')); },
     closeBundle() {
+      if (manifest === null) return;
       const outReal = join(target, 'assets', 'real');
-      let manifest: { path: string; kind: string; meta?: { header?: string } }[];
-      try {
-        manifest = JSON.parse(readFileSync(join('public', 'assets', 'real', 'manifest.json'), 'utf8'));
-      } catch {
-        return;
-      }
       const allowed = new Set<string>(['manifest.json']);
       for (const entry of manifest) {
         allowed.add(entry.path.replace(/^real\//, ''));

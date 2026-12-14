@@ -10,10 +10,11 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(process.env.DQB_PLAYWRIGHT ?? '/tmp/dqb-cold/package.json')('playwright');
 const base = process.env.DQB_BASE ?? 'http://127.0.0.1:4188/';
-const root = '/Users/audrey/项目/dqb-port/artifacts';
+const root = process.env.DQB_ARTIFACTS ?? fileURLToPath(new URL('../../artifacts/', import.meta.url));
 const outDir = join(root, 'qa/v2.3-ui-fixes');
 const shots = join(root, 'screenshots/v2.3-ui-fixes');
 for (const dir of [outDir, shots]) mkdirSync(dir, { recursive: true });
@@ -64,7 +65,11 @@ async function openGame(page, query, touch) {
     await page.waitForTimeout(500);
   }
   await page.waitForTimeout(700);
-  return waitGame(page);
+  if (!(await waitGame(page))) throw new Error('Gameplay did not boot');
+  const expected = new URLSearchParams(query).get('level');
+  const scene = await page.evaluate(() => window.dqbPlay?.options?.levelName ?? null);
+  if (!expected || scene !== expected) throw new Error(`Expected scene ${expected}; loaded ${scene}`);
+  return true;
 }
 
 const TOWN = '?qa=1&world=real&chapter=1&level=stage01_01_town&field=1&fresh=1&video=off&lang=zh&seed=20261214';
@@ -101,13 +106,13 @@ const shot = async (page, name) => {
       if (!crest || !orn) return { ok: false, reason: 'crest/ornament missing' };
       const a = crest.getBoundingClientRect(), b = orn.getBoundingClientRect();
       const hit = a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-      return { ok: !hit, crestText: crest.textContent, intersect: hit };
+      return { ok: a.width > 0 && a.height > 0 && b.width > 0 && b.height > 0 && Boolean(crest.textContent?.trim()) && !hit, crestText: crest.textContent, intersect: hit };
     });
     // B. CAMP/LV 全称
     result.checks.badgeTexts = await page.evaluate(() => {
       const texts = [...document.querySelectorAll('.player-hp .dq-badge-text')]
-        .map((el) => ({ text: el.textContent, clipped: el.scrollWidth > el.clientWidth + 1 }));
-      return { ok: texts.length >= 2 && texts.every((t) => !t.clipped), texts };
+        .map((el) => ({ text: el.textContent?.trim(), visible: el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0, clipped: el.scrollWidth > el.clientWidth + 1 }));
+      return { ok: texts.length >= 2 && texts.every((t) => t.visible && t.text && !t.clipped), texts };
     });
 
     // D. 旅程面板（经抽屉「旅行」）
@@ -119,15 +124,17 @@ const shot = async (page, name) => {
     await shot(page, 'phone-journey');
     result.checks.journeyDetail = await page.evaluate(() => {
       const p = document.querySelector('dialog.journey.dq-journey p');
-      const text = p?.textContent ?? '';
+      const text = p?.textContent?.trim() ?? '';
+      const rect = p?.getBoundingClientRect();
       const dup = /交谈交谈|装备装备|放置放置|切换手持切换|跳跃跳跃/.test(text);
-      return { ok: !dup, text: text.slice(0, 160), duplicate: dup };
+      return { ok: Boolean(rect?.width && rect.height && text && !dup), text: text.slice(0, 160), duplicate: dup };
     });
     result.checks.journeyMask = await page.evaluate(() => {
       const sc = document.querySelector('.dq-journey-scroll');
       if (!sc) return { ok: false, reason: 'no scroll container' };
       const cs = getComputedStyle(sc);
-      return { ok: cs.maskImage !== 'none' || cs.webkitMaskImage !== 'none', mask: cs.maskImage ?? cs.webkitMaskImage };
+      const mask = [cs.maskImage, cs.webkitMaskImage].find(value => value && value !== 'none');
+      return { ok: Boolean(sc.clientWidth && sc.clientHeight && mask), mask };
     });
     // 底缘：滚到底后末排按钮完整可见
     await page.evaluate(() => {
@@ -144,7 +151,7 @@ const shot = async (page, name) => {
       const last = buttons[buttons.length - 1];
       if (!last) return { ok: false, reason: 'no buttons' };
       const r = last.getBoundingClientRect();
-      const inside = r.bottom <= cr.bottom + 1 && r.top >= cr.top - 1;
+      const inside = r.width > 0 && r.height > 0 && cr.width > 0 && cr.height > 0 && Boolean(last.textContent?.trim()) && r.bottom <= cr.bottom + 1 && r.top >= cr.top - 1;
       return { ok: inside, lastLabel: (last.textContent || '').slice(0, 16), lastBottom: r.bottom, containerBottom: cr.bottom };
     });
   } catch (e) {
@@ -171,7 +178,7 @@ const shot = async (page, name) => {
       const quest = document.querySelector('.quest-line');
       const bannerShown = banner !== null && getComputedStyle(banner).display !== 'none';
       return {
-        ok: !bannerShown,
+        ok: !document.body.classList.contains('diagnostics') && !bannerShown && Boolean(quest?.textContent?.trim() && quest.getBoundingClientRect().width && quest.getBoundingClientRect().height),
         diagnostics: document.body.classList.contains('diagnostics'),
         pointerBannerVisible: bannerShown,
         questText: quest?.textContent ?? null,
@@ -194,13 +201,13 @@ const shot = async (page, name) => {
     result.checks.tutorialDiag = await page.evaluate(() => {
       const box = (sel) => {
         const el = document.querySelector(sel);
-        if (!el || el.getClientRects().length === 0) return null;
+        if (!el || !el.textContent?.trim() || el.getClientRects().length === 0) return null;
         const r = el.getBoundingClientRect();
-        return { x: r.x, y: r.y, w: r.width, h: r.height };
+        return r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, w: r.width, h: r.height } : null;
       };
       const a = box('.quest-line'), b = box('.pointer-banner');
       const hit = (a && b) ? (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) : false;
-      return { ok: !hit, diagnostics: document.body.classList.contains('diagnostics'), quest: a, banner: b, intersect: hit };
+      return { ok: Boolean(a && b && !hit && document.body.classList.contains('diagnostics')), diagnostics: document.body.classList.contains('diagnostics'), quest: a, banner: b, intersect: hit };
     });
   } catch (e) {
     fail(`desktop cave: ${e.message}`);
@@ -248,11 +255,13 @@ const shot = async (page, name) => {
 
 await browser.close().catch(() => {});
 writeFileSync(join(outDir, 'result.json'), JSON.stringify(result, null, 2));
-const failed = Object.entries(result.checks).filter(([, v]) => v && v.ok === false);
+const expectedChecks = ['menuTitle', 'badgeTexts', 'journeyDetail', 'journeyMask', 'journeyBottom', 'tutorialNonDiag', 'tutorialDiag', 'audio'];
+const failed = expectedChecks.filter((name) => result.checks[name]?.ok !== true);
 console.log(JSON.stringify({
   checks: Object.fromEntries(Object.entries(result.checks).map(([k, v]) => [k, v?.ok])),
   audio: result.checks.audio,
   errors: result.errors,
+  failed,
   shots: result.shots.length,
 }, null, 2));
 if (result.errors.length > 0 || failed.length > 0) process.exitCode = 1;
