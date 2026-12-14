@@ -1,6 +1,6 @@
 import './console-skin.css';
 import './console-vector.css';
-import { shellCorners, keycap, crestHammer, crestScroll, searchGlyph, refreshKeycaps, paintActionHint } from './console-vector';
+import { shellCorners, keycap, crestTitle, crestHammer, crestScroll, searchGlyph, refreshKeycaps, paintActionHint } from './console-vector';
 import { DialoguePage } from './dialogue-page';
 import { renderQuestList } from './quest-list';
 import { hint, hintBadge, hintLabel, onHintModeChange, type ActionId } from './hints';
@@ -254,20 +254,28 @@ const HUD_CONSOLE_CSS = `
 }
 .game-hud .player-hp .dq-hp-text.dq-hp-low { color: var(--dq-color-hp-text-low, #e08a70); }
 .game-hud .player-hp .dq-badge-row {
+  /* v2.3 紧凑双行：272s 定宽被抽屉锚点几何契约钉死（不可放宽），单行内
+   * CAMP 140s + LV 79s 只剩 ~30s 给两段文本 → 「房…/麦…」一字即截。
+   * CAMP/LV 各占一行后，文本独占徽章右侧剩余宽度（~124s/189s），全称可显。 */
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(1px * var(--dq-ui-scale));
+  margin-top: calc(2px * var(--dq-ui-scale));
+  overflow: hidden;
+}
+.game-hud .player-hp .dq-badge-pair {
   display: flex;
   align-items: center;
   gap: calc(4px * var(--dq-ui-scale));
-  margin-top: calc(2px * var(--dq-ui-scale));
-  overflow: hidden;
 }
 .game-hud .player-hp .dq-badge-row .dq-badge { flex: 0 1 auto; min-width: 0; }
 .game-hud .player-hp .dq-badge-text {
   font: 700 calc(13px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
   color: var(--dq-color-gold-bright, #ffe08a);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  flex: 0 1 auto;
+  /* 双行后文本占满 pair 内剩余宽度；超长名按省略号收口。 */
+  flex: 1 1 auto;
   min-width: 0;
-  max-width: calc(150px * var(--dq-ui-scale));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -406,12 +414,12 @@ const HUD_CONSOLE_CSS = `
   z-index: 30;
 }
 .game-hud .player-hp .hud-menu-drawer[hidden] { display: none; }
-.game-hud .player-hp .dq-menu-title {
-  font: 700 calc(13px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
-  color: var(--dq-color-gold-bright, #e2c76a);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  letter-spacing: 0.18em;
-  padding-left: calc(4px * var(--dq-ui-scale));
+/* v2.3：抽屉标题走 crestTitle（与制作/装备一致的顶框嵌条），并左缩进避开
+ * 左上 22px 金色四角浮雕（旧 .dq-menu-title 裸文本压饰纹，手机实拍微瑕）。
+ * 角饰为固定 22px@6px（不随 --dq-ui-scale），故 margin 用绝对 px。 */
+.game-hud .player-hp .hud-menu-drawer .dq-crest {
+  align-self: flex-start;
+  margin: 4px 0 2px 26px;
 }
 .game-hud .player-hp .dq-menu-grid {
   /* 3 列 × 2 行：852×393 抽屉底缘 y≈288，距热键栏顶（y≈334）≥45px，
@@ -789,9 +797,9 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
   drawer.dataset.menuDrawer = '';
   drawer.hidden = true;
 
-  const title = document.createElement('div');
-  title.className = 'dq-menu-title';
-  title.textContent = '菜单';
+  // v2.3：标题改与制作/装备一致的顶框嵌条纹章（crestTitle），不再用裸文本
+  // 压在四角金色浮雕上（目视微瑕修复，手机实拍 phone-852x393-menu-drawer）。
+  const title = crestTitle('菜单');
   const grid = document.createElement('div');
   grid.className = 'dq-menu-grid';
   const quickRow = document.createElement('div');
@@ -963,7 +971,15 @@ export function buildStatusCluster(): StatusCluster {
   lv.className = 'dq-badge dq-badge--lv';
   const lvText = document.createElement('span');
   lvText.className = 'dq-badge-text';
-  badgeRow.append(camp, campText, lv, lvText);
+  // v2.3：CAMP/LV 各自成行（徽章+文本 pair），文本独占徽章右侧剩余宽度，
+  // 不再被 272s 定宽的 flex 挤压成「房…/麦…」一字即截（手机实拍微瑕）。
+  const campPair = document.createElement('div');
+  campPair.className = 'dq-badge-pair';
+  campPair.append(camp, campText);
+  const lvPair = document.createElement('div');
+  lvPair.className = 'dq-badge-pair';
+  lvPair.append(lv, lvText);
+  badgeRow.append(campPair, lvPair);
 
   root.append(hpRow, fullRow, badgeRow);
 

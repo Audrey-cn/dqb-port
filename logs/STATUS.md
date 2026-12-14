@@ -1,8 +1,8 @@
-- updated: 2026-12-14 18:40:00
-- stage: v2.2 收官精修 — TSL 倒角修偏 + 压缩管线落地（72 件 9-slice 排除/27 张 WebP/BGP Meshopt 101 件/real/real 清理）
-- state: READY_FOR_REVIEW
-- active_job: none（checkpoint commit 即将执行，不 push）
+- updated: 2026-12-14 20:15:00
+- stage: v2.3 Stage1 已收口（opus-only 默认档 + 4 处 UI 维修全清零）→ Stage2 L1 四章连续自然通关
+- state: RUNNING
+- active_job: Stage1 checkpoint commit（20:15）后启动 L1 主线排查
 - retry_count: 0
-- last_truth: 终门禁全绿 — check 0 / Vitest 119 文件 1075 项 / v15-stage1 15/15 + v15-touch 24/24 + v2.1-console-ui 14 屏 0 error 0 退化 / dist dual 304.28 MiB（基线 307.66）· opus-only 239.14 MiB / Meshopt landmark-well 像素平价 0.43%（修坑前 24.7%）/ 倒角白网格与洞顶线框清零（artifacts/screenshots/v2.2-polish/、artifacts/qa/v2.2-*/）
+- last_truth: Stage1 门禁全绿 — 1075 测试（双 profile 分支 40/40）/ v15+v21 三回归 0 退化 / dist 默认 239.14 MiB（opus-only）/ BGM+SFX 实测播放（codec=opus probed=ok missingStreams=[]）/ 4 处 UI 断言 8/8 + 6 图目检清零（artifacts/qa/v2.3-ui-fixes/、artifacts/screenshots/v2.3-ui-fixes/）
 - blocker: none
-- next: 待拍板 opus-only 默认档 / agg 立项（mirror 语义改造）/ KTX2 工具链；随后回主线 L1 四章连续自然通关
+- next: L1 四章连续自然通关（子代理并行排查关卡脚本/房间判定/蓝图门禁，主线程集成跑门禁，每章落盘证据）

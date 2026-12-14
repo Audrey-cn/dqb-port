@@ -6613,16 +6613,19 @@ export class PlaySession {
   /** Movement/verb help for the journey panel, one line per live input state. */
   private controlHelp(): string {
     const mode = inputMode();
+    // v2.3 叠词修复：H()=hint() 已含动作标签（触屏「交谈」/键盘「交谈 E」），
+    // 旧模板在其后再拼裸动词产出「交谈交谈，装备装备」等叠词；只保留组合
+    // 成语式后缀（挖掘平挥 / 攻击平挥），标签短语后仅接标点。
     if (mode === 'touch') {
-      return '左下摇杆移动，右下按钮' + H('jump') + '，' + H('interact') + '交谈，' +
-        H('equip') + '装备，' + H('weapon') + '切换。' + H('dig') + '平挥，长按下打，' + H('place') + '放置。';
+      return '左下摇杆移动，右下按钮' + H('jump') + '，' + H('interact') + '，' +
+        H('equip') + '，' + H('weapon') + '。' + H('dig') + '平挥，长按下打，' + H('place') + '。';
     }
     if (mode === 'gamepad') {
-      return '左摇杆移动，右摇杆视角，' + H('jump') + '跳跃，' + H('interact') + '交谈，' +
-        H('attack') + '平挥，' + H('place') + '放置，' + H('cancel') + '关闭菜单。';
+      return '左摇杆移动，右摇杆视角，' + H('jump') + '，' + H('interact') + '，' +
+        H('attack') + '平挥，' + H('place') + '，' + H('cancel') + '。';
     }
-    return 'WASD 移动，按住 Z 慢走，Shift 冲刺，' + H('jump') + '跳跃，' + H('interact') +
-      '交谈，' + H('equip') + '装备，' + H('weapon') + '切换武器和工具。左键平挥，按住 Q 下打、F 上打，中键精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。';
+    return 'WASD 移动，按住 Z 慢走，Shift 冲刺，' + H('jump') + '，' + H('interact') +
+      '，' + H('equip') + '，' + H('weapon') + '可换武器和工具。左键平挥，按住 Q 下打、F 上打，中键精确采集，右键放置。习得回旋斩后，持剑按住左键蓄满再松开。';
   }
 
   /**

@@ -1,0 +1,2171 @@
+{
+  "run": "2026-12-14T12:11:56.371Z",
+  "tool": "pipeline/tools/v2-dist-audit.mjs",
+  "repo": "/Users/audrey/项目/dqb-port",
+  "trees": {
+    "dist": {
+      "root": "engine/dist",
+      "label": "engine/dist（构建产物）",
+      "files": 2964,
+      "total_bytes": 250753506,
+      "top15_dirs": [
+        {
+          "dir": "assets/real/characters",
+          "files": 142,
+          "bytes": 112488685,
+          "top3": [
+            {
+              "file": "assets/real/characters/monster_m014_e001.glb.gz",
+              "bytes": 2357295
+            },
+            {
+              "file": "assets/real/characters/monster_m508_e001.glb.gz",
+              "bytes": 2326305
+            },
+            {
+              "file": "assets/real/characters/monster_m508_e003.glb.gz",
+              "bytes": 2164344
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/audio",
+          "files": 705,
+          "bytes": 64986579,
+          "top3": [
+            {
+              "file": "assets/real/audio/bgm_7.opus",
+              "bytes": 3845998
+            },
+            {
+              "file": "assets/real/audio/bgm_27.opus",
+              "bytes": 2859317
+            },
+            {
+              "file": "assets/real/audio/bgm_5.opus",
+              "bytes": 2424980
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/bgp/textures",
+          "files": 572,
+          "bytes": 34502029,
+          "top3": [
+            {
+              "file": "assets/real/bgp/textures/604a3ecaaf67621a.webp",
+              "bytes": 676952
+            },
+            {
+              "file": "assets/real/bgp/textures/05155f4b573587a2.webp",
+              "bytes": 659012
+            },
+            {
+              "file": "assets/real/bgp/textures/64ec62ec4e93fbdb.webp",
+              "bytes": 655570
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/equipment",
+          "files": 66,
+          "bytes": 20277428,
+          "top3": [
+            {
+              "file": "assets/real/equipment/body_72.glb",
+              "bytes": 731952
+            },
+            {
+              "file": "assets/real/equipment/body_93.glb",
+              "bytes": 728352
+            },
+            {
+              "file": "assets/real/equipment/body_92.glb",
+              "bytes": 711300
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/bgp",
+          "files": 381,
+          "bytes": 4755011,
+          "top3": [
+            {
+              "file": "assets/real/bgp/fire.webp",
+              "bytes": 252328
+            },
+            {
+              "file": "assets/real/bgp/index.json",
+              "bytes": 162043
+            },
+            {
+              "file": "assets/real/bgp/191.glb.gz",
+              "bytes": 151108
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/world",
+          "files": 685,
+          "bytes": 4518059,
+          "top3": [
+            {
+              "file": "assets/real/world/index.json",
+              "bytes": 128409
+            },
+            {
+              "file": "assets/real/world/stage04_04_boss01.blocks.bin",
+              "bytes": 125352
+            },
+            {
+              "file": "assets/real/world/stage04_04_dragonlordcastle.blocks.bin",
+              "bytes": 125320
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/tables",
+          "files": 30,
+          "bytes": 2273351,
+          "top3": [
+            {
+              "file": "assets/real/tables/quests_all.json.gz",
+              "bytes": 429697
+            },
+            {
+              "file": "assets/real/tables/cutscene_scenes.json",
+              "bytes": 355097
+            },
+            {
+              "file": "assets/real/tables/npc_heads.json",
+              "bytes": 334463
+            }
+          ]
+        },
+        {
+          "dir": "assets",
+          "files": 6,
+          "bytes": 1873470,
+          "top3": [
+            {
+              "file": "assets/three-ifj_SehS.js",
+              "bytes": 951787
+            },
+            {
+              "file": "assets/index-BNx5tF9w.js",
+              "bytes": 830081
+            },
+            {
+              "file": "assets/index-C1GFWNvG.css",
+              "bytes": 83580
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/icons",
+          "files": 165,
+          "bytes": 1309523,
+          "top3": [
+            {
+              "file": "assets/real/icons/index.json",
+              "bytes": 119753
+            },
+            {
+              "file": "assets/real/icons/379.png",
+              "bytes": 12769
+            },
+            {
+              "file": "assets/real/icons/243.png",
+              "bytes": 12673
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/blocks",
+          "files": 1,
+          "bytes": 1175490,
+          "top3": [
+            {
+              "file": "assets/real/blocks/atlas.webp",
+              "bytes": 1175490
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/ui/sprites",
+          "files": 142,
+          "bytes": 877729,
+          "top3": [
+            {
+              "file": "assets/real/ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.webp",
+              "bytes": 63040
+            },
+            {
+              "file": "assets/real/ui/sprites/HUD_MoveCircle_t1__cecb2cd7_HUD_MoveCircle_test.webp",
+              "bytes": 37538
+            },
+            {
+              "file": "assets/real/ui/sprites/hu_tim002__89c0b763_hu_tim000.webp",
+              "bytes": 32984
+            }
+          ]
+        },
+        {
+          "dir": "assets/real",
+          "files": 2,
+          "bytes": 788404,
+          "top3": [
+            {
+              "file": "assets/real/manifest.json",
+              "bytes": 724055
+            },
+            {
+              "file": "assets/real/manifest.json.gz",
+              "bytes": 64349
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/ui",
+          "files": 3,
+          "bytes": 444865,
+          "top3": [
+            {
+              "file": "assets/real/ui/title-bg.webp",
+              "bytes": 208134
+            },
+            {
+              "file": "assets/real/ui/title.webp",
+              "bytes": 205218
+            },
+            {
+              "file": "assets/real/ui/ui.json.gz",
+              "bytes": 31513
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/ui/console",
+          "files": 55,
+          "bytes": 349526,
+          "top3": [
+            {
+              "file": "assets/real/ui/console/console-sprites.json",
+              "bytes": 88234
+            },
+            {
+              "file": "assets/real/ui/console/BC_BGFrame.webp",
+              "bytes": 49652
+            },
+            {
+              "file": "assets/real/ui/console/Craft_Frame_item.webp",
+              "bytes": 37222
+            }
+          ]
+        },
+        {
+          "dir": "assets/real/vfx",
+          "files": 2,
+          "bytes": 91398,
+          "top3": [
+            {
+              "file": "assets/real/vfx/fire_hit.webp",
+              "bytes": 70220
+            },
+            {
+              "file": "assets/real/vfx/fire_orb.webp",
+              "bytes": 21178
+            }
+          ]
+        }
+      ],
+      "top15_files": [
+        {
+          "file": "assets/real/audio/bgm_7.opus",
+          "bytes": 3845998,
+          "type": "audio"
+        },
+        {
+          "file": "assets/real/audio/bgm_27.opus",
+          "bytes": 2859317,
+          "type": "audio"
+        },
+        {
+          "file": "assets/real/audio/bgm_5.opus",
+          "bytes": 2424980,
+          "type": "audio"
+        },
+        {
+          "file": "assets/real/characters/monster_m014_e001.glb.gz",
+          "bytes": 2357295,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m508_e001.glb.gz",
+          "bytes": 2326305,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m508_e003.glb.gz",
+          "bytes": 2164344,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m501_e001.glb.gz",
+          "bytes": 2018232,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/audio/bgm_6.opus",
+          "bytes": 1997539,
+          "type": "audio"
+        },
+        {
+          "file": "assets/real/audio/bgm_1.opus",
+          "bytes": 1930704,
+          "type": "audio"
+        },
+        {
+          "file": "assets/real/characters/monster_m508_e002.glb.gz",
+          "bytes": 1915715,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m504_e001.glb.gz",
+          "bytes": 1912956,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m032_e001.glb.gz",
+          "bytes": 1897224,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m013_e001.glb.gz",
+          "bytes": 1732833,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m018_e001.glb.gz",
+          "bytes": 1716126,
+          "type": "model_glb"
+        },
+        {
+          "file": "assets/real/characters/monster_m018_e003.glb.gz",
+          "bytes": 1701083,
+          "type": "model_glb"
+        }
+      ],
+      "by_type": [
+        {
+          "type": "model_glb",
+          "label": "GLB 模型（含 .glb.gz）",
+          "files": 587,
+          "bytes": 137106124,
+          "pct": 54.68
+        },
+        {
+          "type": "audio",
+          "label": "音频（opus/m4a/ogg/wav…）",
+          "files": 702,
+          "bytes": 64290756,
+          "pct": 25.64
+        },
+        {
+          "type": "texture",
+          "label": "纹理（webp/png/ktx2/jpg）",
+          "files": 939,
+          "bytes": 38673192,
+          "pct": 15.42
+        },
+        {
+          "type": "json",
+          "label": "JSON",
+          "files": 387,
+          "bytes": 5955761,
+          "pct": 2.38
+        },
+        {
+          "type": "other",
+          "label": "其他",
+          "files": 349,
+          "bytes": 4727673,
+          "pct": 1.89
+        }
+      ],
+      "texture_png_candidates": [
+        {
+          "file": "assets/fixtures/textures/atlas.png",
+          "bytes": 17820,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/BS_Return_Btn__6bf23531_-1332287828489807482.png",
+          "bytes": 16140,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/hu_tim002_Hamon__feb84881_790766516963936998.png",
+          "bytes": 16140,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/BS_Craft_TitleWindow__bd3057e0_BS_Craft_parts.png",
+          "bytes": 14790,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/BS_Btn_Undo__ce90007e_BS_HUD_FontButton.png",
+          "bytes": 14315,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/HUD_Baggage__54acf78e_-5326890511386777678.png",
+          "bytes": 13879,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/BS_Btn_Menu__ce90007e_BS_HUD_FontButton.png",
+          "bytes": 13084,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/HUD_Craft_Make_Cursor__499ec5ee_HUD_Craft_parts.png",
+          "bytes": 12992,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/379.png",
+          "bytes": 12769,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/243.png",
+          "bytes": 12673,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/151.png",
+          "bytes": 12665,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/ui/sprites/BS_Font_Notinside__bdbcd3a1_BS_Belongings_Font.png",
+          "bytes": 12552,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/45.png",
+          "bytes": 12492,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/143.png",
+          "bytes": 12336,
+          "type": "png"
+        },
+        {
+          "file": "assets/real/icons/233.png",
+          "bytes": 12329,
+          "type": "png"
+        }
+      ]
+    },
+    "real": {
+      "root": "engine/public/assets/real",
+      "label": "engine/public/assets/real（运行时真实资产）",
+      "files": 5160,
+      "total_bytes": 556812757,
+      "top15_dirs": [
+        {
+          "dir": "characters",
+          "files": 249,
+          "bytes": 282231732,
+          "top3": [
+            {
+              "file": "characters/monster_m014_e001.glb",
+              "bytes": 3494544
+            },
+            {
+              "file": "characters/monster_m508_e001.glb",
+              "bytes": 3316516
+            },
+            {
+              "file": "characters/monster_m032_e001.glb",
+              "bytes": 3272452
+            }
+          ]
+        },
+        {
+          "dir": "audio",
+          "files": 1407,
+          "bytes": 133061345,
+          "top3": [
+            {
+              "file": "audio/bgm_7.m4a",
+              "bytes": 3874120
+            },
+            {
+              "file": "audio/bgm_7.opus",
+              "bytes": 3845998
+            },
+            {
+              "file": "audio/bgm_27.m4a",
+              "bytes": 2878785
+            }
+          ]
+        },
+        {
+          "dir": "bgp/textures",
+          "files": 861,
+          "bytes": 74900874,
+          "top3": [
+            {
+              "file": "bgp/textures/afa4d359d223b6b2.png",
+              "bytes": 1085287
+            },
+            {
+              "file": "bgp/textures/f86297d117dbb94f.png",
+              "bytes": 1061062
+            },
+            {
+              "file": "bgp/textures/7fd44a73da6c2f69.png",
+              "bytes": 1025782
+            }
+          ]
+        },
+        {
+          "dir": "equipment",
+          "files": 66,
+          "bytes": 20277428,
+          "top3": [
+            {
+              "file": "equipment/body_72.glb",
+              "bytes": 731952
+            },
+            {
+              "file": "equipment/body_93.glb",
+              "bytes": 728352
+            },
+            {
+              "file": "equipment/body_92.glb",
+              "bytes": 711300
+            }
+          ]
+        },
+        {
+          "dir": "bgp",
+          "files": 759,
+          "bytes": 19345102,
+          "top3": [
+            {
+              "file": "bgp/fire.png",
+              "bytes": 632131
+            },
+            {
+              "file": "bgp/189.glb",
+              "bytes": 541144
+            },
+            {
+              "file": "bgp/191.glb",
+              "bytes": 538784
+            }
+          ]
+        },
+        {
+          "dir": "icons",
+          "files": 851,
+          "bytes": 6368316,
+          "top3": [
+            {
+              "file": "icons/index.json",
+              "bytes": 119753
+            },
+            {
+              "file": "icons/1084.png",
+              "bytes": 18741
+            },
+            {
+              "file": "icons/922.png",
+              "bytes": 15200
+            }
+          ]
+        },
+        {
+          "dir": "tables",
+          "files": 42,
+          "bytes": 5760348,
+          "top3": [
+            {
+              "file": "tables/quests_all.json",
+              "bytes": 1539181
+            },
+            {
+              "file": "tables/quests_all.json.gz",
+              "bytes": 429697
+            },
+            {
+              "file": "tables/cutscene_scenes.json",
+              "bytes": 355097
+            }
+          ]
+        },
+        {
+          "dir": "world",
+          "files": 689,
+          "bytes": 4641727,
+          "top3": [
+            {
+              "file": "world/index.json",
+              "bytes": 128409
+            },
+            {
+              "file": "world/stage04_04_boss01.blocks.bin",
+              "bytes": 125352
+            },
+            {
+              "file": "world/stage04_04_dragonlordcastle.blocks.bin",
+              "bytes": 125320
+            }
+          ]
+        },
+        {
+          "dir": "blocks",
+          "files": 3,
+          "bytes": 3409450,
+          "top3": [
+            {
+              "file": "blocks/atlas.png",
+              "bytes": 1845860
+            },
+            {
+              "file": "blocks/atlas.webp",
+              "bytes": 1175490
+            },
+            {
+              "file": "blocks/atlas.json",
+              "bytes": 388100
+            }
+          ]
+        },
+        {
+          "dir": "ui",
+          "files": 7,
+          "bytes": 3383254,
+          "top3": [
+            {
+              "file": "ui/title-bg.png",
+              "bytes": 1348776
+            },
+            {
+              "file": "ui/ui.json",
+              "bytes": 921517
+            },
+            {
+              "file": "ui/title.png",
+              "bytes": 641985
+            }
+          ]
+        },
+        {
+          "dir": "ui/sprites",
+          "files": 164,
+          "bytes": 1995854,
+          "top3": [
+            {
+              "file": "ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png",
+              "bytes": 246246
+            },
+            {
+              "file": "ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png",
+              "bytes": 113050
+            },
+            {
+              "file": "ui/sprites/hu_tim002__89c0b763_hu_tim000.png",
+              "bytes": 106765
+            }
+          ]
+        },
+        {
+          "dir": "(root)",
+          "files": 2,
+          "bytes": 788404,
+          "top3": [
+            {
+              "file": "manifest.json",
+              "bytes": 724055
+            },
+            {
+              "file": "manifest.json.gz",
+              "bytes": 64349
+            }
+          ]
+        },
+        {
+          "dir": "ui/console",
+          "files": 55,
+          "bytes": 349526,
+          "top3": [
+            {
+              "file": "ui/console/console-sprites.json",
+              "bytes": 88234
+            },
+            {
+              "file": "ui/console/BC_BGFrame.webp",
+              "bytes": 49652
+            },
+            {
+              "file": "ui/console/Craft_Frame_item.webp",
+              "bytes": 37222
+            }
+          ]
+        },
+        {
+          "dir": "vfx",
+          "files": 4,
+          "bytes": 289531,
+          "top3": [
+            {
+              "file": "vfx/fire_hit.png",
+              "bytes": 157538
+            },
+            {
+              "file": "vfx/fire_hit.webp",
+              "bytes": 70220
+            },
+            {
+              "file": "vfx/fire_orb.png",
+              "bytes": 40595
+            }
+          ]
+        },
+        {
+          "dir": "bgp/levels",
+          "files": 1,
+          "bytes": 9866,
+          "top3": [
+            {
+              "file": "bgp/levels/pub03_1.json",
+              "bytes": 9866
+            }
+          ]
+        }
+      ],
+      "top15_files": [
+        {
+          "file": "audio/bgm_7.m4a",
+          "bytes": 3874120,
+          "type": "audio"
+        },
+        {
+          "file": "audio/bgm_7.opus",
+          "bytes": 3845998,
+          "type": "audio"
+        },
+        {
+          "file": "characters/monster_m014_e001.glb",
+          "bytes": 3494544,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m508_e001.glb",
+          "bytes": 3316516,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m032_e001.glb",
+          "bytes": 3272452,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m501_e001.glb",
+          "bytes": 3221180,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m508_e003.glb",
+          "bytes": 3163792,
+          "type": "model_glb"
+        },
+        {
+          "file": "audio/bgm_27.m4a",
+          "bytes": 2878785,
+          "type": "audio"
+        },
+        {
+          "file": "characters/monster_m508_e002.glb",
+          "bytes": 2868916,
+          "type": "model_glb"
+        },
+        {
+          "file": "audio/bgm_27.opus",
+          "bytes": 2859317,
+          "type": "audio"
+        },
+        {
+          "file": "characters/monster_m504_e001.glb",
+          "bytes": 2819472,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m503_e001.glb",
+          "bytes": 2712280,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m013_e001.glb",
+          "bytes": 2682200,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m509_e001.glb",
+          "bytes": 2512548,
+          "type": "model_glb"
+        },
+        {
+          "file": "characters/monster_m018_e001.glb",
+          "bytes": 2498920,
+          "type": "model_glb"
+        }
+      ],
+      "by_type": [
+        {
+          "type": "model_glb",
+          "label": "GLB 模型（含 .glb.gz）",
+          "files": 1066,
+          "bytes": 320587240,
+          "pct": 57.58
+        },
+        {
+          "type": "audio",
+          "label": "音频（opus/m4a/ogg/wav…）",
+          "files": 1404,
+          "bytes": 132365522,
+          "pct": 23.77
+        },
+        {
+          "type": "texture",
+          "label": "纹理（webp/png/ktx2/jpg）",
+          "files": 1941,
+          "bytes": 89898020,
+          "pct": 16.15
+        },
+        {
+          "type": "json",
+          "label": "JSON",
+          "files": 405,
+          "bytes": 10992650,
+          "pct": 1.97
+        },
+        {
+          "type": "other",
+          "label": "其他",
+          "files": 344,
+          "bytes": 2969325,
+          "pct": 0.53
+        }
+      ],
+      "texture_png_candidates": [
+        {
+          "file": "blocks/atlas.png",
+          "bytes": 1845860,
+          "type": "png"
+        },
+        {
+          "file": "ui/title-bg.png",
+          "bytes": 1348776,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/afa4d359d223b6b2.png",
+          "bytes": 1085287,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/f86297d117dbb94f.png",
+          "bytes": 1061062,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/7fd44a73da6c2f69.png",
+          "bytes": 1025782,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/604a3ecaaf67621a.png",
+          "bytes": 959690,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/83deb97e5eb658c8.png",
+          "bytes": 932566,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/2115962bf581c5b5.png",
+          "bytes": 816470,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/8df9f659890e7604.png",
+          "bytes": 805283,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/f732ea6a2aab8239.png",
+          "bytes": 675951,
+          "type": "png"
+        },
+        {
+          "file": "ui/title.png",
+          "bytes": 641985,
+          "type": "png"
+        },
+        {
+          "file": "bgp/fire.png",
+          "bytes": 632131,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/4166c0abfaa924e7.png",
+          "bytes": 564678,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/96bfe6519f89192f.png",
+          "bytes": 512957,
+          "type": "png"
+        },
+        {
+          "file": "bgp/textures/cb1aeeb2255c0b3f.png",
+          "bytes": 510912,
+          "type": "png"
+        }
+      ]
+    }
+  },
+  "dist_vs_real_overlap": {
+    "real_files": 5160,
+    "dist_real_files": 2952,
+    "same_name_same_bytes": 0,
+    "same_name_bytes": 0
+  },
+  "manifest": {
+    "manifest": "engine/public/assets/real/manifest.json",
+    "items": 2608,
+    "total_bytes": 246516250,
+    "by_chapter": [
+      {
+        "key": "1",
+        "items": 153,
+        "bytes": 9122035
+      },
+      {
+        "key": "4",
+        "items": 3,
+        "bytes": 3058169
+      },
+      {
+        "key": "2",
+        "items": 2,
+        "bytes": 2065646
+      },
+      {
+        "key": "3",
+        "items": 2,
+        "bytes": 2052085
+      }
+    ],
+    "by_priority": [
+      {
+        "key": "cast",
+        "items": 78,
+        "bytes": 80604910
+      },
+      {
+        "key": "first",
+        "items": 18,
+        "bytes": 2106584
+      },
+      {
+        "key": "hud",
+        "items": 127,
+        "bytes": 920130
+      },
+      {
+        "key": "bgp",
+        "items": 1,
+        "bytes": 9866
+      }
+    ],
+    "by_loadedBy": [
+      {
+        "key": "GLTFLoader (relative GLB uri)",
+        "items": 571,
+        "bytes": 34391836
+      },
+      {
+        "key": "HUD sprites (direct URL)",
+        "items": 127,
+        "bytes": 920130
+      },
+      {
+        "key": "HUD + inventory screen (direct URL)",
+        "items": 37,
+        "bytes": 269640
+      }
+    ],
+    "by_kind": [
+      {
+        "key": "model",
+        "items": 586,
+        "bytes": 137104576
+      },
+      {
+        "key": "audio",
+        "items": 702,
+        "bytes": 64290756
+      },
+      {
+        "key": "texture",
+        "items": 938,
+        "bytes": 38655372
+      },
+      {
+        "key": "table",
+        "items": 40,
+        "bytes": 3619185
+      },
+      {
+        "key": "world",
+        "items": 342,
+        "bytes": 2846361
+      }
+    ]
+  },
+  "ui_css_scan": {
+    "count": {
+      "solid-bg": 50,
+      "solid-border": 41,
+      "gradient(self-drawn)": 22,
+      "9-slice": 109
+    },
+    "rows": [
+      {
+        "loc": "engine/src/styles.css:12",
+        "kind": "solid-bg",
+        "text": "background: #0b0e13;"
+      },
+      {
+        "loc": "engine/src/styles.css:88",
+        "kind": "solid-bg",
+        "text": "background: rgba(6, 9, 14, 0.88);"
+      },
+      {
+        "loc": "engine/src/styles.css:107",
+        "kind": "solid-border",
+        "text": "border: 1px solid #ff8a8a;"
+      },
+      {
+        "loc": "engine/src/styles.css:109",
+        "kind": "solid-bg",
+        "text": "background: rgba(48, 10, 10, 0.94);"
+      },
+      {
+        "loc": "engine/src/styles.css:147",
+        "kind": "solid-border",
+        "text": "border: 1px solid #e8d9a855;"
+      },
+      {
+        "loc": "engine/src/styles.css:150",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 50% 50%, #ffffff14 0 55%, #ffffff08 56% 100%),"
+      },
+      {
+        "loc": "engine/src/styles.css:168",
+        "kind": "solid-border",
+        "text": "border: 1px solid #f6eccb88;"
+      },
+      {
+        "loc": "engine/src/styles.css:171",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 34% 28%, #ffffffb0 0 16%, transparent 17%),"
+      },
+      {
+        "loc": "engine/src/styles.css:172",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 50% 50%, #4a6d8a 0 60%, #1e3448 100%);"
+      },
+      {
+        "loc": "engine/src/styles.css:186",
+        "kind": "solid-border",
+        "text": "border: 2px solid #e8d9a8;"
+      },
+      {
+        "loc": "engine/src/styles.css:189",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 34% 28%, #fff7d266 0 14%, transparent 15%),"
+      },
+      {
+        "loc": "engine/src/styles.css:190",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 50% 42%, #355a78 0 58%, #16293c 100%);"
+      },
+      {
+        "loc": "engine/src/styles.css:206",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 32% 26%, #fffbe0aa 0 13%, transparent 14%),"
+      },
+      {
+        "loc": "engine/src/styles.css:207",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(circle at 50% 45%, #4d7396 0 56%, #1a3146 100%);"
+      },
+      {
+        "loc": "engine/src/styles.css:217",
+        "kind": "solid-bg",
+        "text": "background: #14243cee;"
+      },
+      {
+        "loc": "engine/src/styles.css:255",
+        "kind": "solid-bg",
+        "text": "background: #7cffb01a;"
+      },
+      {
+        "loc": "engine/src/styles.css:280",
+        "kind": "solid-border",
+        "text": "border: 2px solid #fae9ba;"
+      },
+      {
+        "loc": "engine/src/styles.css:281",
+        "kind": "gradient(self-drawn)",
+        "text": "background: linear-gradient(160deg, #10284bee, #08182af7);"
+      },
+      {
+        "loc": "engine/src/styles.css:290",
+        "kind": "solid-border",
+        "text": "border: 1px solid #cdb98a;"
+      },
+      {
+        "loc": "engine/src/styles.css:292",
+        "kind": "solid-bg",
+        "text": "background: #17324f;"
+      },
+      {
+        "loc": "engine/src/styles.css:317",
+        "kind": "solid-bg",
+        "text": "background: #05070a;"
+      },
+      {
+        "loc": "engine/src/styles.css:324",
+        "kind": "solid-bg",
+        "text": "background: #05070a;"
+      },
+      {
+        "loc": "engine/src/styles.css:346",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.5);"
+      },
+      {
+        "loc": "engine/src/styles.css:349",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.7);"
+      },
+      {
+        "loc": "engine/src/styles.css:361",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.55);"
+      },
+      {
+        "loc": "engine/src/styles.css:364",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.72);"
+      },
+      {
+        "loc": "engine/src/styles.css:413",
+        "kind": "solid-bg",
+        "text": "background: rgba(255, 255, 255, 0.9);"
+      },
+      {
+        "loc": "engine/src/styles.css:437",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.62);"
+      },
+      {
+        "loc": "engine/src/styles.css:451",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.45);"
+      },
+      {
+        "loc": "engine/src/styles.css:465",
+        "kind": "solid-bg",
+        "text": "background: rgba(10, 16, 24, 0.9);"
+      },
+      {
+        "loc": "engine/src/styles.css:466",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.22);"
+      },
+      {
+        "loc": "engine/src/styles.css:480",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.6);"
+      },
+      {
+        "loc": "engine/src/styles.css:496",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.3);"
+      },
+      {
+        "loc": "engine/src/styles.css:498",
+        "kind": "solid-bg",
+        "text": "background: rgba(12, 20, 30, 0.75);"
+      },
+      {
+        "loc": "engine/src/styles.css:522",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.22);"
+      },
+      {
+        "loc": "engine/src/styles.css:524",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.66);"
+      },
+      {
+        "loc": "engine/src/styles.css:530",
+        "kind": "solid-bg",
+        "text": "background: rgba(60, 48, 18, 0.78);"
+      },
+      {
+        "loc": "engine/src/styles.css:561",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.66);"
+      },
+      {
+        "loc": "engine/src/styles.css:574",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.24);"
+      },
+      {
+        "loc": "engine/src/styles.css:576",
+        "kind": "solid-bg",
+        "text": "background: rgba(10, 15, 23, 0.95);"
+      },
+      {
+        "loc": "engine/src/styles.css:594",
+        "kind": "solid-border",
+        "text": "border-bottom: 1px solid rgba(255, 255, 255, 0.15);"
+      },
+      {
+        "loc": "engine/src/styles.css:620",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.25);"
+      },
+      {
+        "loc": "engine/src/styles.css:622",
+        "kind": "solid-bg",
+        "text": "background: rgba(20, 28, 38, 0.9);"
+      },
+      {
+        "loc": "engine/src/styles.css:647",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.12);"
+      },
+      {
+        "loc": "engine/src/styles.css:649",
+        "kind": "solid-bg",
+        "text": "background: rgba(16, 23, 33, 0.7);"
+      },
+      {
+        "loc": "engine/src/styles.css:696",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.3);"
+      },
+      {
+        "loc": "engine/src/styles.css:698",
+        "kind": "solid-bg",
+        "text": "background: rgba(30, 46, 64, 0.9);"
+      },
+      {
+        "loc": "engine/src/styles.css:706",
+        "kind": "solid-border",
+        "text": "border-top: 1px solid rgba(255, 255, 255, 0.15);"
+      },
+      {
+        "loc": "engine/src/styles.css:726",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.66);"
+      },
+      {
+        "loc": "engine/src/styles.css:731",
+        "kind": "solid-bg",
+        "text": "background: rgba(255, 255, 255, 0.14);"
+      },
+      {
+        "loc": "engine/src/styles.css:738",
+        "kind": "solid-bg",
+        "text": "background: #6fdc8c;"
+      },
+      {
+        "loc": "engine/src/styles.css:753",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 224, 138, 0.65);"
+      },
+      {
+        "loc": "engine/src/styles.css:755",
+        "kind": "solid-bg",
+        "text": "background: rgba(34, 28, 10, 0.82);"
+      },
+      {
+        "loc": "engine/src/styles.css:769",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.6);"
+      },
+      {
+        "loc": "engine/src/styles.css:789",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.55);"
+      },
+      {
+        "loc": "engine/src/styles.css:825",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.24);"
+      },
+      {
+        "loc": "engine/src/styles.css:827",
+        "kind": "solid-bg",
+        "text": "background: rgba(10, 15, 23, 0.95);"
+      },
+      {
+        "loc": "engine/src/styles.css:844",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.12);"
+      },
+      {
+        "loc": "engine/src/styles.css:846",
+        "kind": "solid-bg",
+        "text": "background: rgba(16, 23, 33, 0.7);"
+      },
+      {
+        "loc": "engine/src/styles.css:866",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.3);"
+      },
+      {
+        "loc": "engine/src/styles.css:868",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 13, 20, 0.96);"
+      },
+      {
+        "loc": "engine/src/styles.css:898",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(255, 255, 255, 0.3);"
+      },
+      {
+        "loc": "engine/src/styles.css:900",
+        "kind": "solid-bg",
+        "text": "background: rgba(30, 46, 64, 0.9);"
+      },
+      {
+        "loc": "engine/src/styles.css:918",
+        "kind": "solid-border",
+        "text": "border-style: solid;"
+      },
+      {
+        "loc": "engine/src/styles.css:920",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--uig-sprite);"
+      },
+      {
+        "loc": "engine/src/styles.css:921",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--uig-slice, 0);"
+      },
+      {
+        "loc": "engine/src/styles.css:922",
+        "kind": "9-slice",
+        "text": "border-image-width: var(--uig-widths, 0px);"
+      },
+      {
+        "loc": "engine/src/styles.css:923",
+        "kind": "9-slice",
+        "text": "border-image-repeat: stretch;"
+      },
+      {
+        "loc": "engine/src/styles.css:977",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.72);"
+      },
+      {
+        "loc": "engine/src/styles.css:993",
+        "kind": "solid-bg",
+        "text": "background: rgba(12, 12, 18, 0.35);"
+      },
+      {
+        "loc": "engine/src/styles.css:1018",
+        "kind": "solid-bg",
+        "text": "background: rgba(8, 12, 18, 0.66);"
+      },
+      {
+        "loc": "engine/src/styles.css:1057",
+        "kind": "solid-bg",
+        "text": "background: rgba(22, 30, 22, 0.55);"
+      },
+      {
+        "loc": "engine/src/styles.css:1086",
+        "kind": "solid-bg",
+        "text": "background: rgba(28, 20, 10, 0.82);"
+      },
+      {
+        "loc": "engine/src/styles.css:1123",
+        "kind": "solid-border",
+        "text": "border: 1px solid #fae9ba66;"
+      },
+      {
+        "loc": "engine/src/styles.css:1124",
+        "kind": "solid-bg",
+        "text": "background: #0d2034f2;"
+      },
+      {
+        "loc": "engine/src/styles.css:1135",
+        "kind": "solid-border",
+        "text": "border: 1px solid #fae9ba; border-radius: 8px;"
+      },
+      {
+        "loc": "engine/src/styles.css:1136",
+        "kind": "solid-bg",
+        "text": "background: #183e61; color: #fff3c2;"
+      },
+      {
+        "loc": "engine/src/styles.css:1161",
+        "kind": "gradient(self-drawn)",
+        "text": "background:var(--dq-shell-bg,linear-gradient(160deg,#102c4df2,#0a1628f7));"
+      },
+      {
+        "loc": "engine/src/styles.css:1162",
+        "kind": "solid-border",
+        "text": "border:2px solid var(--dq-shell-border,#d9b85c);"
+      },
+      {
+        "loc": "engine/src/styles.css:1172",
+        "kind": "gradient(self-drawn)",
+        "text": "background:linear-gradient(165deg,#183e61f5,#091a30f7);"
+      },
+      {
+        "loc": "engine/src/styles.css:1173",
+        "kind": "solid-border",
+        "text": "border:2px solid #fae9ba; border-radius:14px; letter-spacing:.08em;"
+      },
+      {
+        "loc": "engine/src/styles.css:1200",
+        "kind": "solid-border",
+        "text": "border:1px solid #ad9464;padding:6px 12px;width:auto;background:#224567;color:white;"
+      },
+      {
+        "loc": "engine/src/styles.css:1232",
+        "kind": "solid-bg",
+        "text": "background-color:#dfcba5;box-shadow:0 0 0 100vmax #090e196e;"
+      },
+      {
+        "loc": "engine/src/styles.css:1257",
+        "kind": "solid-bg",
+        "text": "background:#14243c;color:#fff;border:1px solid #e6d39a;border-radius:8px;padding:10px 16px"
+      },
+      {
+        "loc": "engine/src/styles.css:1354",
+        "kind": "solid-bg",
+        "text": "background:#000;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:10",
+        "kind": "9-slice",
+        "text": "*   CSS border-image-slice 顺序 = [top, right, bottom, left]"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:14",
+        "kind": "9-slice",
+        "text": "*   1. 窗框一律走 border-image；角块厚度用 border-image-width 显式钉住"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:16",
+        "kind": "9-slice",
+        "text": "*   2. 边条用 border-image-repeat: stretch（连续渐变边），不做 repeat 平铺接缝。"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:20",
+        "kind": "9-slice",
+        "text": "*   5. border-image-width 不写 inherit（inherit 取父级值，是错的），"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:231",
+        "kind": "solid-border",
+        "text": "border-style: solid;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:232",
+        "kind": "9-slice",
+        "text": "border-image-repeat: stretch;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:238",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-window-base);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:239",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-window) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:240",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:246",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-window-alias);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:247",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-alias) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:248",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:254",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-window-dark);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:255",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-window) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:256",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:266",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-craft-window);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:267",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-craft-t) var(--dq-slice-craft-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:269",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:279",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-action-win);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:280",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-action-l) 0 var(--dq-slice-action-l) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:281",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:287",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-action-win-frame);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:288",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-action-l) 0 var(--dq-slice-action-l);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:289",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:295",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:296",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:297",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:303",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select-eff);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:304",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select-eff);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:305",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:311",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-item-selected);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:312",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-alias);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:313",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:319",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-btn);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:320",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:321",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:327",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-btn-make);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:328",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:329",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:335",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-title-plate);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:336",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-title-l) 0 var(--dq-slice-title-l) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:337",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:344",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-tab-now);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:345",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-tab-r) 0 var(--dq-slice-tab-l) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:346",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:354",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-tab-around);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:355",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-tab-r) 0 var(--dq-slice-tab-l) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:356",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:367",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-panel-parchment);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:368",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-parchment-t) var(--dq-slice-parchment-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:370",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:384",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-parchment-frame);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:385",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-scroll-frame-t) var(--dq-slice-scroll-frame-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:387",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:401",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-parchment-inner);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:402",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-parchment-inner-t) var(--dq-slice-parchment-inner-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:404",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:418",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-name-plate);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:419",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-name-t) var(--dq-slice-name-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:421",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:431",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-blueprint-pop);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:432",
+        "kind": "9-slice",
+        "text": "border-image-slice: 32 fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:433",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(32 * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:439",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-window-fill);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:440",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-fill) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:441",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-fill) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:442",
+        "kind": "solid-bg",
+        "text": "background-color: rgba(21, 24, 30, 0.55);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:470",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-panel-parchment);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:471",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-parchment-t) var(--dq-slice-parchment-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:473",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:490",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-window-base);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:491",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-window) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:492",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:507",
+        "kind": "solid-border",
+        "text": "border: calc(1px * var(--dq-ui-scale)) solid rgba(168, 149, 68, 0.62);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:555",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-title-plate);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:556",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-title-l) 0 var(--dq-slice-title-l) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:557",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:574",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-name-plate);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:575",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-name-t) var(--dq-slice-name-r)"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:577",
+        "kind": "9-slice",
+        "text": "border-image-width:"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:694",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-btn);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:695",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:696",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:721",
+        "kind": "solid-border",
+        "text": "border: calc(2px * var(--dq-ui-scale)) solid var(--dq-color-focus);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:728",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-btn-make-push);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:729",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:740",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-btn-glow);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:741",
+        "kind": "9-slice",
+        "text": "border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:742",
+        "kind": "9-slice",
+        "text": "border-image-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:833",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:834",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:835",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:840",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select-eff);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:841",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select-eff);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:843",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:847",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select-gray);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:848",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:852",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-select-push);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:853",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-select);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:912",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-scroll-track);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:913",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-scroll-track) 0 var(--dq-slice-scroll-track) 0 fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:914",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-scroll-track) * 1px * var(--dq-ui-scale)) 0;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:940",
+        "kind": "9-slice",
+        "text": "border-image-source: var(--dq-img-scroll-mid);"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:941",
+        "kind": "9-slice",
+        "text": "border-image-slice: var(--dq-slice-scroll-thumb) 0 var(--dq-slice-scroll-thumb) 0 fill;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:942",
+        "kind": "9-slice",
+        "text": "border-image-width: calc(var(--dq-slice-scroll-thumb) * 1px * var(--dq-ui-scale)) 0;"
+      },
+      {
+        "loc": "engine/src/ui/console-skin.css:967",
+        "kind": "gradient(self-drawn)",
+        "text": "background: var(--dq-gold-tab, linear-gradient(180deg, #f5db87 0%, #d4a946 100%));"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:19",
+        "kind": "solid-bg",
+        "text": "background-color: rgba(8, 11, 21, .64);"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:73",
+        "kind": "solid-border",
+        "text": "border: 2px solid var(--dq-shell-border, #d9b85c);"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:76",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(ellipse at 20% 0%, rgba(44, 86, 152, 0.34), transparent 58%),"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:77",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(ellipse at 85% 100%, rgba(28, 56, 108, 0.28), transparent 60%),"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:78",
+        "kind": "gradient(self-drawn)",
+        "text": "linear-gradient(180deg, rgba(16, 29, 52, 0.96) 0%, rgba(10, 19, 36, 0.98) 100%));"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:98",
+        "kind": "solid-border",
+        "text": "border: 1px solid rgba(235, 209, 128, 0.55);"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:100",
+        "kind": "gradient(self-drawn)",
+        "text": "background: linear-gradient(90deg, rgba(226, 199, 106, 0.22), rgba(226, 199, 106, 0.04));"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:144",
+        "kind": "gradient(self-drawn)",
+        "text": "background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:145",
+        "kind": "solid-border",
+        "text": "border: 1.5px solid rgba(230, 200, 114, 0.72);"
+      },
+      {
+        "loc": "engine/src/ui/cutscene.css:154",
+        "kind": "solid-bg",
+        "text": "background: rgba(255, 246, 214, 0.16);"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:8",
+        "kind": "gradient(self-drawn)",
+        "text": "background:linear-gradient(155deg,#173859f7,#06162bf7);"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:44",
+        "kind": "gradient(self-drawn)",
+        "text": ".equipment-menu::backdrop {background:radial-gradient(ellipse,#0a112006 12%,#020b2585 69%,#050d22ac)}"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:50",
+        "kind": "gradient(self-drawn)",
+        "text": "radial-gradient(ellipse at 20% 0%, rgba(44,86,152,.30), transparent 58%),"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:51",
+        "kind": "gradient(self-drawn)",
+        "text": "linear-gradient(180deg, rgba(16,29,52,.96) 0%, rgba(10,19,36,.98) 100%);"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:53",
+        "kind": "solid-border",
+        "text": "border:2px solid var(--dq-shell-border, #d9b85c);"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:72",
+        "kind": "gradient(self-drawn)",
+        "text": "background:linear-gradient(180deg,#273e66 0%,#172744 100%);"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:73",
+        "kind": "solid-border",
+        "text": "border:1.5px solid rgba(230,200,114,.72); border-radius:8px; min-height:2.4em;"
+      },
+      {
+        "loc": "engine/src/ui/equipment.css:84",
+        "kind": "gradient(self-drawn)",
+        "text": "background:linear-gradient(100deg,#446a90,#285478);"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:16",
+        "kind": "solid-border",
+        "text": "border:18px solid transparent;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:17",
+        "kind": "9-slice",
+        "text": "border-image-source:var(--dq-img-parchment-frame, none);"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:18",
+        "kind": "9-slice",
+        "text": "border-image-slice:101 598 128 509 fill;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:19",
+        "kind": "9-slice",
+        "text": "border-image-width:18px 22px 18px 22px;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:20",
+        "kind": "solid-bg",
+        "text": "background-color:#22262e;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:26",
+        "kind": "solid-border",
+        "text": "border-bottom:2px solid rgba(168,149,68,.5);padding-bottom:4px;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:37",
+        "kind": "solid-border",
+        "text": "border:2px solid rgba(168,149,68,.55);border-radius:6px;background:#26688c;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:46",
+        "kind": "solid-bg",
+        "text": "background:#10253ddd;border:1px solid rgba(226,199,106,.6);"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:54",
+        "kind": "solid-border",
+        "text": "border:1px solid rgba(168,149,68,.4);border-radius:4px;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:55",
+        "kind": "solid-bg",
+        "text": "background:rgba(21,24,30,.66);"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:61",
+        "kind": "solid-bg",
+        "text": "background:rgba(52,46,26,.85);border:1px solid rgba(226,199,106,.55);"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:74",
+        "kind": "solid-border",
+        "text": "border-top:2px solid rgba(168,149,68,.4);padding-top:4px;"
+      },
+      {
+        "loc": "engine/src/ui/field-map.css:92",
+        "kind": "9-slice",
+        "text": "border-width:12px;border-image-width:12px 14px 12px 14px;padding:6px 10px 4px;"
+      }
+    ]
+  },
+  "notes": [
+    "只读审计；未改任何引擎/资产文件。",
+    "类型聚合口径：.glb/.glb.gz→GLB；webp/png/ktx2/jpg→纹理；opus/m4a/ogg/wav→音频；json(/json.gz)→JSON；mp4/webm→视频；其余→其他。",
+    "Top15 目录按目录直接子文件聚合（不含递归子目录），便于逐目录定位大头。"
+  ]
+}

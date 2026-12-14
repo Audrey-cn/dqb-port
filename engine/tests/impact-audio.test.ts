@@ -158,6 +158,11 @@ it.skipIf(!existsSync(root + 'audio/cue_map.json'))('resolves every cue and both
     const stream = streams.get(file);
     assert.ok(stream && stream.durationMs > 0, file);
     assert.equal(statSync(root + 'audio/' + stream.opus).size, stream.opusBytes);
-    assert.equal(statSync(root + 'audio/' + stream.aac).size, stream.aacBytes);
+    // v2.3：opus-only 默认档无 m4a 镜像（aac '' / aacBytes 0）；dual 档核对镜像字节。
+    if (stream.aac !== '') {
+      assert.equal(statSync(root + 'audio/' + stream.aac).size, stream.aacBytes);
+    } else {
+      assert.equal(stream.aacBytes, 0);
+    }
   }
 });

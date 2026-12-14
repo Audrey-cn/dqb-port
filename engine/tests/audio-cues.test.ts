@@ -96,6 +96,9 @@ describe('parse: real cue map + audio index', () => {
     if (!hasAudio) return;
     const index = parseAudioIndex(JSON.parse(readFileSync(join(REAL, 'index.json'), 'utf8')));
     expect(index.streams.size).toBe(702);
+    // v2.3 起默认发布档 = opus-only（DQB_AUDIO_PROFILE，manifest 无 m4a 镜像行，
+    // aac 空串/aacBytes 0）；dual 档仍保持双编码强契约，按实装档分支断言。
+    const dual = [...index.streams.values()].some((s) => s.aac !== '');
     const cues = parseCueMap(JSON.parse(readFileSync(join(REAL, 'cue_map.json'), 'utf8')));
     for (const cue of cues.entries) {
       for (const variant of [cue, ...cue.variants]) {
@@ -104,11 +107,11 @@ describe('parse: real cue map + audio index', () => {
     }
     const stream = index.streams.get('av/audio/bgm_22.opus');
     expect(stream?.opus).toBe('bgm_22.opus');
-    expect(stream?.aac).toBe('bgm_22.m4a');
+    expect(stream?.aac).toBe(dual ? 'bgm_22.m4a' : '');
     expect(stream?.durationMs).toBe(74315);
     expect(stream!.durationMs).toBeGreaterThanOrEqual(cues.bgm(1)!.loopEndMs!);
     expect(streamFile(stream!, 'opus')).toBe('bgm_22.opus');
-    expect(streamFile(stream!, 'aac')).toBe('bgm_22.m4a');
+    expect(streamFile(stream!, 'aac')).toBe(dual ? 'bgm_22.m4a' : '');
     expect(index.probe?.opus).toBe('se_148.opus');
     expect(resolveAudioUrl('/assets/', index.base, stream!.opus)).toBe('/assets/real/audio/bgm_22.opus');
   });
@@ -118,7 +121,8 @@ describe('parse: real cue map + audio index', () => {
     const index = parseAudioIndex(JSON.parse(readFileSync(join(REAL, 'index.json'), 'utf8')));
     for (const stream of index.streams.values()) {
       expect(existsSync(join(REAL, stream.opus)), stream.opus).toBe(true);
-      expect(existsSync(join(REAL, stream.aac)), stream.aac).toBe(true);
+      // opus-only 档（v2.3 默认）无镜像文件；dual 档逐件核对 m4a 在盘。
+      if (stream.aac !== '') expect(existsSync(join(REAL, stream.aac)), stream.aac).toBe(true);
     }
   });
 });

@@ -190,11 +190,13 @@ it('covers every published binding and both codec files without a runtime table 
   expect(Object.values(combatTracks).flat()).toHaveLength(92);
   expect(Object.keys(combatCues)).toHaveLength(75);
   // Three additional cues come from ActionObjectEvent and ChargeAttackModule.
+  // v2.3：默认发布档 opus-only（manifest 无 m4a 行）；dual 档保持双编码强契约。
+  const dual = [...paths].some((p) => p.endsWith('.m4a'));
   for(const [key,name] of Object.entries({...combatCues,128:'se_mera1',179:'se_charge',180:'se_charge_ok'})){
     const row=se.get(Number(key))!;
     expect(row.cueName).toBe(name);
     const path='real/audio/'+row.file.split('/').at(-1);
     expect(paths.has(path)).toBe(true);
-    expect(paths.has(path.replace(/\.opus$/,'.m4a'))).toBe(true);
+    expect(paths.has(path.replace(/\.opus$/,'.m4a'))).toBe(dual);
   }
 });

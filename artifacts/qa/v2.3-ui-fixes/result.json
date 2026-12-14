@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-14T11:56:58.492Z",
+  "base": "http://127.0.0.1:4188/",
+  "checks": {
+    "menuTitle": {
+      "ok": true,
+      "crestText": "菜单",
+      "intersect": false
+    },
+    "badgeTexts": {
+      "ok": true,
+      "texts": [
+        {
+          "text": "房间：—",
+          "clipped": false
+        },
+        {
+          "text": "第一章　麦尔基德篇",
+          "clipped": false
+        }
+      ]
+    },
+    "journeyDetail": {
+      "ok": true,
+      "text": "据点尚未建立　左下摇杆移动，右下按钮跳跃，交谈，装备，切换手持。挖掘平挥，长按下打，放置。",
+      "duplicate": false
+    },
+    "journeyMask": {
+      "ok": true,
+      "mask": "linear-gradient(rgb(0, 0, 0) calc(100% - 30px), rgba(0, 0, 0, 0) 100%)"
+    },
+    "journeyBottom": {
+      "ok": true,
+      "lastLabel": "#53　大木槌之家5标记路线　→",
+      "lastBottom": 328.078125,
+      "containerBottom": 361.34375
+    },
+    "tutorialNonDiag": {
+      "ok": true,
+      "diagnostics": false,
+      "pointerBannerVisible": false,
+      "questText": "洞穴教学　点击跳过"
+    },
+    "tutorialDiag": {
+      "ok": true,
+      "diagnostics": true,
+      "quest": {
+        "x": 576.234375,
+        "y": 64,
+        "w": 127.53125,
+        "h": 24.1875
+      },
+      "banner": {
+        "x": 508.234375,
+        "y": 10,
+        "w": 263.53125,
+        "h": 40
+      },
+      "intersect": false
+    },
+    "audio": {
+      "ok": true,
+      "codec": "opus",
+      "probed": "ok",
+      "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+      "voices": 0,
+      "missingStreams": []
+    }
+  },
+  "shots": [
+    "phone-menu-drawer.png",
+    "phone-journey.png",
+    "phone-journey-bottom.png",
+    "phone-tutorial-nondiag.png",
+    "desktop-tutorial-diag.png",
+    "desktop-audio-town.png"
+  ],
+  "audio": {
+    "before": {
+      "ready": true,
+      "codec": "opus",
+      "probed": "ok",
+      "unlocked": true,
+      "contextState": "running",
+      "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+      "bgmBindingRole": "_FieldDaytimeBGM",
+      "bgmSilent": false,
+      "chapterBgmChapters": 3,
+      "voices": 0,
+      "voiceCap": 32,
+      "stepTravelled": 0,
+      "stepsTriggered": 0,
+      "missingStreams": []
+    },
+    "se": {
+      "played": true,
+      "voicesAfter": 1
+    },
+    "after": {
+      "ready": true,
+      "codec": "opus",
+      "probed": "ok",
+      "unlocked": true,
+      "contextState": "running",
+      "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+      "bgmBindingRole": "_FieldDaytimeBGM",
+      "bgmSilent": false,
+      "chapterBgmChapters": 3,
+      "voices": 0,
+      "voiceCap": 32,
+      "stepTravelled": 0,
+      "stepsTriggered": 0,
+      "missingStreams": []
+    }
+  },
+  "errors": [],
+  "qaAssist": []
+}

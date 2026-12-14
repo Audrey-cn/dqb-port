@@ -161,13 +161,18 @@ describe('source voice resolution', () => {
     expect(sounds.get(1)).toBe('se_kettei');
     const real = join(process.cwd(), 'public/assets/real');
     const manifest = read(join(real, 'manifest.json'));
+    // v2.3：opus-only 默认档（manifest 无 codecFallback 镜像行）与 dual 档分支
+    // 断言——dual 保持双编码强契约，opus-only 钉镜像缺席 + opus 在盘。
+    const dual = manifest.some((r: { meta?: { codecFallback?: string } }) => r.meta?.codecFallback !== undefined);
     for (const [i, cue] of DIALOGUE_CUES.entries()) {
       const stream = [441, 445, 443, 442, 446, 444][i];
       expect(cueMap[cue].streamIndex).toBe(stream);
       const row = manifest.find((r: { id: string }) => r.id === 'audio:se_' + stream);
       expect(row.path).toBe('real/audio/se_' + stream + '.opus');
-      expect(row.meta.codecFallback).toBe('real/audio/se_' + stream + '.m4a');
-      for (const file of [row.path, row.meta.codecFallback]) expect(existsSync(join(real, '..', file))).toBe(true);
+      if (dual) expect(row.meta.codecFallback).toBe('real/audio/se_' + stream + '.m4a');
+      else expect(row.meta.codecFallback).toBeUndefined();
+      expect(existsSync(join(real, '..', row.path))).toBe(true);
+      if (dual) expect(existsSync(join(real, '..', row.meta.codecFallback))).toBe(true);
     }
   });
 });

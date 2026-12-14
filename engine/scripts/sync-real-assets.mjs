@@ -1364,13 +1364,14 @@ entries = await syncUiAssets(entries);
 await mkdir(join(outRoot, 'audio'), { recursive: true });
 const audioStems = [];
 const probeStem = 'se_148';
-// DQB_AUDIO_PROFILE=opus-only|dual (default dual) — docs/13 §4.3/§5.3.
-// opus-only drops the .m4a AAC mirrors from the manifest and from
-// real/audio/index.json (streams keep aac:''/aacBytes:0 so parseAudioIndex
+// DQB_AUDIO_PROFILE=opus-only|dual (default opus-only since v2.3, 用户拍板) —
+// docs/13 §4.3/§5.3. opus-only drops the .m4a AAC mirrors from the manifest and
+// from real/audio/index.json (streams keep aac:''/aacBytes:0 so parseAudioIndex
 // still resolves them and otherCodec() reports no mirror to retry). iOS Safari
 // cannot decode Ogg Opus (contract/av/PLAYBACK.md §9): an opus-only build is
-// silent there, so any iOS-capable build must keep the default dual profile.
-const audioProfile = process.env.DQB_AUDIO_PROFILE ?? 'dual';
+// silent there, so any iOS-capable build must pass DQB_AUDIO_PROFILE=dual to
+// BOTH this script and `npm run build`.
+const audioProfile = process.env.DQB_AUDIO_PROFILE ?? 'opus-only';
 if (audioProfile !== 'dual' && audioProfile !== 'opus-only') {
   throw new Error('DQB_AUDIO_PROFILE must be "dual" or "opus-only": ' + audioProfile);
 }

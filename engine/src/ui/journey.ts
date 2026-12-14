@@ -91,6 +91,8 @@ dialog.journey.dq-journey {
   display: flex; flex-direction: column; gap: 8px; padding: 16px 20px;
   /* 2026-12-14 三硬伤修复 3 尾项：弹窗 max-width 上限，防超宽大屏拉伸变形。 */
   max-width: min(90vw, 660px); box-sizing: border-box;
+  /* v2.3：滚动移到内层 .dq-journey-scroll，外层收口防末排按钮半裁露头。 */
+  overflow: hidden;
   /* v2.1：皇家深蓝双金线壳令牌（console-vector.css）统一 */
   border: 2px solid var(--dq-shell-border, #d9b85c);
   border-radius: 14px;
@@ -106,6 +108,16 @@ dialog.journey.dq-journey {
 dialog.journey.dq-journey header h2 {
   margin: 0; font-size: 18px; color: var(--dq-gold-text, #fff6d6);
   text-shadow: 0 1px 2px rgba(0,0,0,.7);
+}
+/* v2.3：内层滚动容器 + 底距（≥渐隐带）+ 底缘渐隐遮罩——折叠线上的半排
+ * 按钮渐隐为「可滚动」暗示，不再硬切露头；滚到底时末排完整可点。 */
+.dq-journey-scroll {
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 1; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding-bottom: 34px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent 100%);
 }
 /* v2.1：金/蓝主机按钮令牌（矢量，取代 dq-btn-console 边图） */
 dialog.journey.dq-journey button {
@@ -173,11 +185,15 @@ export class JourneyMenu {
   show(view: JourneyView): void {
     ensureStyle();
     const modal = this.root ?? document.createElement('dialog');
-    const scroll = modal.scrollTop;
+    // v2.3：滚动收进内层容器（外层 dialog overflow:hidden），底缘加渐隐遮罩
+    // + 底距，末排按钮不再「顶部半裁切露头」（手机实拍 phone-852x393-journey）。
+    const savedScroll = modal.querySelector('.dq-journey-scroll')?.scrollTop ?? 0;
     const query = modal.querySelector('input')?.value ?? '';
     modal.className = 'journey dq-journey dq-panel dq-panel--navy';
     modal.ariaLabel = '旅行与行囊';
-    modal.replaceChildren(shellCorners());
+    const scrollBox = document.createElement('div');
+    scrollBox.className = 'dq-journey-scroll';
+    modal.replaceChildren(shellCorners(), scrollBox);
     const button = (parent: HTMLElement, action: JourneyAction): HTMLButtonElement => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -209,10 +225,10 @@ export class JourneyMenu {
     const controls = document.createElement('section');
     controls.className = 'dq-journey-grid';
     view.controls.forEach((a) => button(controls, a));
-    modal.append(header, details, controls);
+    scrollBox.append(header, details, controls);
 
     // 系统设置区（画质 / 震动 / 自定义触控键位 / 存档 / 切章）
-    modal.append(this.buildSettings());
+    scrollBox.append(this.buildSettings());
 
     if (view.local.length) {
       const here = document.createElement('p');
@@ -220,7 +236,7 @@ export class JourneyMenu {
       const actions = document.createElement('section');
       actions.className = 'dq-journey-grid';
       view.local.forEach((a) => button(actions, a));
-      modal.append(here, actions);
+      scrollBox.append(here, actions);
     }
     if (view.destinations.length) {
       const search = document.createElement('input');
@@ -239,7 +255,7 @@ export class JourneyMenu {
       };
       search.oninput = filter;
       filter();
-      modal.append(search, list);
+      scrollBox.append(search, list);
     }
     if (!this.root) {
       this.root = modal;
@@ -256,7 +272,7 @@ export class JourneyMenu {
       modal.showModal();
       this.hintOff = onHintModeChange(paintClose);
     }
-    modal.scrollTop = scroll;
+    scrollBox.scrollTop = savedScroll;
   }
 
   /** 画质 / 震动 / 自定义键位 / 存档 / 切章（B 网页适配分区）。 */

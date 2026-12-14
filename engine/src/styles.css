@@ -773,6 +773,10 @@ body:has(.touch-ui.active) .hud-buttons {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* v2.3：非调试态已由下文 :not(.diagnostics) 规则隐藏 pointer-banner（实拍核查
+ * 无重叠）；诊断态（?qa=1 桌面）二者同驻顶栏会叠字，这里把教学横幅下移错开，
+ * 保持 QA 取证截图可读。 */
+body.diagnostics .quest-line { top: 64px; }
 
 /* Wave 7: persistent chapter label + full-screen chapter-clear curtain. */
 .chapter-label {

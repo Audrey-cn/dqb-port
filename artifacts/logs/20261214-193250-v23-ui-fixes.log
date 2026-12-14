@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "menuTitle": false,
+    "badgeTexts": true,
+    "journeyDetail": false,
+    "journeyMask": true,
+    "journeyBottom": true,
+    "tutorialNonDiag": true,
+    "tutorialDiag": true,
+    "audio": true
+  },
+  "audio": {
+    "ok": true,
+    "codec": "opus",
+    "probed": "ok",
+    "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+    "voices": 0,
+    "missingStreams": []
+  },
+  "errors": [],
+  "shots": 6
+}
