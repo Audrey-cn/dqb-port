@@ -58,3 +58,6 @@ run_id,attempt,result,evidence,note
 20261214-0935,v1.5 placement snap + 3D ghost preview,success,engine/tests/placement-snap.test.ts,13 tests; BUILD_REACH 3.5 / SNAP_NEAR 2.5 / ghost alpha<=0.25
 20261214-1010,v1.5 final thumb ergo + JRPG menu hub,success,logs/agents/20261214-{thumb-ergo,jrpg-menu}.md,3-ball thumb arc; single 菜单 badge + drawer; kind gate 0 misclassification
 20261214-1100,v1.5 final visual gate,success,artifacts/qa/v1.5-final-visual/result.json,13 hard gates PASS; 0 errors; 70 screenshots; build index-CpK4l3Dw.js; 118 files/1068 tests
+20261214-1252,v2.0 Stage 0 visual fixes (HP/craft/title),success,artifacts/qa/v2.0-stage0-visual/,Before/After 4 defects quantified; v15×3 zero regression after touch-editor root-cause fix
+20261214-1355,v2.0 Stage 1 TSL v2fx quality bundle,success,artifacts/qa/v2.0-stage1-ab/result.json,8 same-seed A/B pairs; +17 draws/frame at high; +0 at medium; 60fps; ?v2fx=0|1
+20261214-1408,v2.0 Stage 2 compression research (meshopt/dist/batching),success,docs/v2.0-stage2-report.md,Meshopt safe 11/11 zero-change; threshold 4→2 = -1 draw reverted; dist 307.66 MiB Top15 + levers

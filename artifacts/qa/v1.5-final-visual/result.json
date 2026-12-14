@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T03:51:51.466Z",
+  "at": "2026-12-14T06:14:25.002Z",
   "base": "http://127.0.0.1:4188/",
   "matrix": {
     "desktop-1280x720__keyboard": {
@@ -210,9 +210,9 @@
         "singleMenuBadge": {
           "label": "desktop-1280x720__touch",
           "badge": {
-            "left": 248,
+            "left": 288,
             "top": 60,
-            "right": 292,
+            "right": 332,
             "bottom": 104,
             "text": "菜单Esc"
           },
@@ -220,8 +220,8 @@
           "bars": [
             {
               "t": "菜单Esc",
-              "l": 248,
-              "r": 292,
+              "l": 288,
+              "r": 332,
               "w": 44
             }
           ],
@@ -671,13 +671,13 @@
             },
             {
               "kind": "full",
-              "dx": 1.2898639625333825,
+              "dx": 1.2989390940992367,
               "magnitude": 0
             }
           ],
           "pass": true,
           "lightDx": 0.08136220138394162,
-          "fullDx": 1.2898639625333825
+          "fullDx": 1.2989390940992367
         },
         "ghostPreview": {
           "label": "phone-852x393__touch",
@@ -709,9 +709,9 @@
         "singleMenuBadge": {
           "label": "phone-852x393__touch",
           "badge": {
-            "left": 125,
+            "left": 212,
             "top": 61,
-            "right": 161,
+            "right": 248,
             "bottom": 97,
             "text": "菜单"
           },
@@ -719,8 +719,8 @@
           "bars": [
             {
               "t": "菜单",
-              "l": 125,
-              "r": 161,
+              "l": 212,
+              "r": 248,
               "w": 36
             }
           ],
@@ -1602,9 +1602,9 @@
       {
         "label": "desktop-1280x720__touch",
         "badge": {
-          "left": 248,
+          "left": 288,
           "top": 60,
-          "right": 292,
+          "right": 332,
           "bottom": 104,
           "text": "菜单Esc"
         },
@@ -1612,8 +1612,8 @@
         "bars": [
           {
             "t": "菜单Esc",
-            "l": 248,
-            "r": 292,
+            "l": 288,
+            "r": 332,
             "w": 44
           }
         ],
@@ -1622,9 +1622,9 @@
       {
         "label": "phone-852x393__touch",
         "badge": {
-          "left": 125,
+          "left": 212,
           "top": 61,
-          "right": 161,
+          "right": 248,
           "bottom": 97,
           "text": "菜单"
         },
@@ -1632,8 +1632,8 @@
         "bars": [
           {
             "t": "菜单",
-            "l": 125,
-            "r": 161,
+            "l": 212,
+            "r": 248,
             "w": 36
           }
         ],
@@ -1757,13 +1757,13 @@
           },
           {
             "kind": "full",
-            "dx": 1.2898639625333825,
+            "dx": 1.2989390940992367,
             "magnitude": 0
           }
         ],
         "pass": true,
         "lightDx": 0.08136220138394162,
-        "fullDx": 1.2898639625333825
+        "fullDx": 1.2989390940992367
       }
     ],
     "worldTapAndCapsules": [

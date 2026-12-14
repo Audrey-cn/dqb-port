@@ -100,6 +100,14 @@
 - **Step 4**：离线 `qa-grass-diagnostic` 找到 #10 三个未消耗草锚点（1130,838 / 1094,886 / 1093,886）；最终 L1 仅 1130,838 在运行时可达，#5/#6/#9 completed、#10 active（草 1/3），按 1 次止损；全门禁（check/test/build/guard/wave8/wave9/progression/quest-events/五世界/移动）全绿。
 - 剩余：四章连续自然通关、#10 2 草+1 树枝、真机 Adreno/Vulkan 终验。
 
+## 阶段 14 · v1.5 跨端输入/主机 UI + v2.0 探索增强（2026-12-14）
+
+- **v1.5**（详见 `logs/active/20261214-053434-v15.md`）：三态输入（键盘/触屏/手柄）、非阻塞横屏、扇形触控+浮动摇杆+自定义布局编辑器、Xbox 全键映射+震动静音、JRPG 单折叠菜单、拇指弧三键、3D 幽灵预览、126 原版精灵 9-slice 主机皮肤、压缩定稿（GLB 内嵌 WebP 169.53→130.95 MiB、dist 307.66 dual/≈242.7 opus-only）。
+- **v2.0 Stage 0**：v1.5 复核 3 处微瑕清零——HP 数字裁切（簇定宽 232s→272s + 横屏旧基线 98px 压扁移除）、制作面板（分类日文→官方简中 TextAssetCH 译名、跳过钮 z42 穿透模态防穿、详情栏「制作」钮高对比）、标题页（触屏移除右缘「点确认 点关闭 点菜单」、桌面/手柄底部深色单行提示条）。
+- **v2.0 Stage 1**：高档 TSL 画质四件套（`?v2fx=0|1` A/B、low/medium 零开销）——方块微法线+边缘倒角、角隅 AO 加深（复用 mesher 逐顶点 AO）、选择性 Bloom（MRT emissive：火焰 SpriteNodeMaterial + 希望之旗徽记）、移轴景深（`?v2fxdof` 独立关）；8 组同机位 A/B 实证 60fps 稳定、高档 +17 draws/帧、无过曝无破损。
+- **v2.0 Stage 2**：Meshopt PoC（safe 11/11 结构零变化、动画角色 gzip −18%、BGP agg −38%、**未接入引擎**）、dist 审计（307.66 MiB 构成 Top15 + opus-only/WebP/清理三杠杆）、批处理阈值 PoC（87→86 不采用回退）；报告 `docs/v2.0-*.md`。
+- 门禁：check PASS、119 文件 / 1072 测试、v15-stage1/touch/final-visual 与基线逐项一致、`index-CKEhaMyA.js`。
+
 ## 被推翻 / 修正的假设（供考古）
 
 | 假设 | 实际 | 记录 |
@@ -112,3 +120,7 @@
 | 蓝图需手工摆 843 锚点 | 每张图有「按图施工」自动提交 | `README-WAVE27-WEB.md` |
 | 史莱姆可稳定击杀取蓝油 | 会游走出可达区；#10 用了标注 QA 给予 | `logs/2026-12-13-w28-q10.md` |
 | 测试必须开可见 Edge 才可靠 | headless 可完成；前台窗口改为需申请 | `AGENTS.md` |
+| `.touch-editor` 应随模态隐藏 `.touch-ui` 防教学浮条穿透 | 触控编辑器要在原位拖球，隐藏吞指针事件（v15-touch 回归实测）；只隐藏 `.quest-line`+跳过钮 | `logs/active/20261214-125116-v20-explore.md` §9.3 |
+| `renderer.info.render.calls` 可作每帧 draw 口径 | 该字段是自启动累计；每帧用 `render.drawCalls` | 同上 §10.3 |
+| `?fresh=1` 多次加载可作同机位 A/B | 世界种子每次随机（seed 949… vs 119…）；须 `?seed=` 固定 | 同上 §10.3 |
+| 批处理门槛 4→2 能显著降 draw | 村庄实测仅省 1 draw（重复刚体已被 101 组实例吸收），已回退 | `docs/v2.0-stage2-report.md` §3.2 |

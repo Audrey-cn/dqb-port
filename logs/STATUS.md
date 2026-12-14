@@ -1,8 +1,8 @@
-- updated: 2026-12-14 11:05:00
-- stage: v1.5 终版收口 5 项全部闭环（JRPG 折叠菜单 / 拇指弧 / 幽灵调色 / 压缩拍板 / 收版门禁）
-- state: READY_FOR_REVIEW
-- active_job: none
+- updated: 2026-12-14 14:12:00
+- stage: v2.0 Stage 1 判定 PASS（A/B 8 组全齐：bloom 暖光晕/倒角/AO/移轴无破损）；Stage 2-B 已收口（87→86 不采用）；进入最终门禁
+- state: RUNNING
+- active_job: check + 全量 Vitest（启动 14:12）
 - retry_count: 0
-- last_truth: check PASS；118 文件/1068 测 PASS；build index-CpK4l3Dw.js；v15-stage1 15/15、v15-touch 24/24、v15-final-visual 13 硬门全过 0 error；70 张截图
+- last_truth: run4 回执 dayFraction 0.32/0.93 实证；手机 high 档 +17 draws；threshold2 实测 87→86 已回退；dist/Meshopt 双报告归档
 - blocker: none
-- next: checkpoint commit（严禁 push）→ 7 段式收版汇报
+- next: 门禁（check/测/build/v15×3）→ 文档同步 → checkpoint commit → 7 段式收版汇报

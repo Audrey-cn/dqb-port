@@ -1,0 +1,205 @@
+{
+  "at": "2026-12-14T05:55:32.701Z",
+  "base": "http://127.0.0.1:4188/",
+  "rows": [
+    {
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 87,
+      "tris": 84275,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 28,
+      "tris": 53845,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 104,
+      "tris": 84292,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 45,
+      "tris": 53862,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    },
+    {
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 96,
+      "tris": 86511,
+      "quality": "medium",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 29,
+      "tris": 52253,
+      "quality": "medium",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 96,
+      "tris": 86511,
+      "quality": "medium",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 29,
+      "tris": 52253,
+      "quality": "medium",
+      "v2fx": false,
+      "v2fxLive": false
+    }
+  ],
+  "errors": [],
+  "qaAssist": [
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "off"
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 传至火焰前并锁定视角（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "flame": {
+        "count": 9,
+        "near": {
+          "x": 1209.4,
+          "y": 8.5,
+          "z": 863.5
+        }
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "on"
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 传至火焰前并锁定视角（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "flame": {
+        "count": 9,
+        "near": {
+          "x": 1209.4,
+          "y": 8.5,
+          "z": 863.5
+        }
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "off"
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 传至火焰前并锁定视角（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "flame": {
+        "count": 9,
+        "near": {
+          "x": 1209.4,
+          "y": 8.5,
+          "z": 863.5
+        }
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "on"
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 传至火焰前并锁定视角（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "flame": {
+        "count": 9,
+        "near": {
+          "x": 1209.4,
+          "y": 8.5,
+          "z": 863.5
+        }
+      }
+    }
+  ]
+}

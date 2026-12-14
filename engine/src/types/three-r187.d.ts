@@ -159,8 +159,8 @@ declare module 'three/webgpu' {
   export class Group extends Object3D {}
 
   export class Sprite extends Object3D {
-    constructor(material?: SpriteMaterial);
-    material: SpriteMaterial;
+    constructor(material?: SpriteMaterial | SpriteNodeMaterial);
+    material: SpriteMaterial | SpriteNodeMaterial;
   }
   export class SpriteMaterial extends Material {
     color:Color;
@@ -229,7 +229,32 @@ declare module 'three/webgpu' {
   export class NodeMaterial extends Material {
     colorNode: any;
     opacityNode: any;
+    /** Generic emissive output (also feeds the MRT `emissive` channel). */
+    emissiveNode: any;
+    map: any;
     needsUpdate: boolean;
+  }
+
+  export class SpriteNodeMaterial extends NodeMaterial {
+    constructor(parameters?: Record<string, unknown>);
+    readonly isSpriteNodeMaterial: true;
+    rotation: number;
+    /** Copied from SpriteMaterial defaults via setDefaultValues(). */
+    color: Color;
+    map: Texture | null;
+    needsUpdate: boolean;
+  }
+
+  /** r187 render-pipeline (PostProcessing was renamed in r183). */
+  export class RenderPipeline {
+    constructor(renderer: WebGPURenderer, outputNode?: any);
+    readonly isRenderPipeline: true;
+    renderer: WebGPURenderer;
+    outputNode: any;
+    outputColorTransform: boolean;
+    needsUpdate: boolean;
+    render(): void;
+    dispose(): void;
   }
 
   export class MeshBasicNodeMaterial extends NodeMaterial {
@@ -472,6 +497,29 @@ declare module 'three/tsl' {
   export function dot(a: any, b: any): any;
   export const normalWorld: any;
   export const positionWorld: any;
+  // v2.0 render-pipeline surface (verified against node_modules/three/build/three.tsl.js).
+  export function pass(scene: any, camera: any): any;
+  export function mrt(config: Record<string, any>): any;
+  export const output: any;
+  export const emissive: any;
+  export function abs(node: any): any;
+  export function smoothstep(a: any, b: any, x: any): any;
+  export function fract(node: any): any;
+  export function sin(node: any): any;
+  export function pow(a: any, b: any): any;
+  export function clamp(a: any, b: any, c: any): any;
+  export function Fn(fn: (...args: any[]) => any, options?: Record<string, unknown>): any;
+  export function Loop(...args: any[]): any;
+}
+
+declare module 'three/addons/tsl/display/BloomNode.js' {
+  /** bloom(node, strength=1, radius=0, threshold=0) */
+  export function bloom(node: any, strength?: any, radius?: any, threshold?: any): any;
+}
+
+declare module 'three/addons/tsl/display/GaussianBlurNode.js' {
+  /** gaussianBlur(node, directionNode, sigma, options={}) — separable; call twice. */
+  export function gaussianBlur(node: any, directionNode: any, sigma: any, options?: Record<string, unknown>): any;
 }
 
 declare module 'three/addons/loaders/GLTFLoader.js' {

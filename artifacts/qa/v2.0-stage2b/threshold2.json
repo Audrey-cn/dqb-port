@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T06:08:43.651Z",
+  "label": "threshold2",
+  "errors": [],
+  "census": {
+    "instanced": 101,
+    "ordinaryMeshes": 75,
+    "distinctMaterials": 25,
+    "sprites": 10,
+    "flames": 0
+  },
+  "frames": {
+    "draws": 86,
+    "tris": 84275,
+    "fps": 60
+  }
+}

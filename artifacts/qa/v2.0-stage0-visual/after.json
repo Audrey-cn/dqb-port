@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-14T05:30:35.095Z",
+  "tag": "after",
+  "base": "http://127.0.0.1:4188/",
+  "shots": [
+    "(state) desktop-1280x720/title: {\"present\":true,\"text\":\"按 Y　按 Esc　按 Esc\",\"lines\":null,\"background\":\"rgba(10, 14, 22, 0.72)\",\"box\":{\"x\":556,\"y\":679,\"w\":167,\"h\":29},\"visible\":true}",
+    "after/desktop-1280x720-title.png",
+    "(state) desktop-1280x720/hp: [{\"text\":\"15/50\",\"clipped\":false,\"box\":{\"w\":40,\"h\":16}},{\"text\":\"\",\"clipped\":false,\"box\":{\"w\":0,\"h\":0}}]",
+    "after/desktop-1280x720-hud.png",
+    "(state) desktop-1280x720/craftOpen: true",
+    "after/desktop-1280x720-craft.png",
+    "(state) desktop-1280x720/craftDetail: {\"tabs\":[\"全部 (91)\",\"道具 (7)\",\"照明 (5)\",\"半成品材料 (7)\",\"武器 (9)\",\"防具 (8)\",\"建材 (18)\",\"家具 (20)\",\"工作台 (7)\",\"食物 (10)\"],\"meta\":\"道具 · 工作台 神铁炉及铁砧\",\"btnColor\":\"rgb(107, 84, 50)\",\"btnBg\":\"rgba(0, 0, 0, 0)\",\"detailBg\":\"rgb(236, 218, 189)\"}",
+    "(state) desktop-1280x720/penetration(L3 synthetic): {\"overlapped\":true,\"onTop\":false,\"skipZ\":\"auto\",\"panelZ\":\"20\",\"penetrated\":false}",
+    "after/desktop-1280x720-craft-skip-penetration.png",
+    "(state) phone-852x393/title: {\"present\":true,\"text\":\"\",\"lines\":null,\"background\":\"rgba(10, 14, 22, 0.72)\",\"box\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0},\"visible\":false}",
+    "after/phone-852x393-title.png",
+    "(state) phone-852x393/hp: [{\"text\":\"15/50\",\"clipped\":false,\"box\":{\"w\":29,\"h\":11}},{\"text\":\"\",\"clipped\":false,\"box\":{\"w\":0,\"h\":0}}]",
+    "after/phone-852x393-hud.png",
+    "(state) phone-852x393/craftOpen: true",
+    "after/phone-852x393-craft.png",
+    "(state) phone-852x393/craftDetail: {\"tabs\":[\"全部 (91)\",\"道具 (7)\",\"照明 (5)\",\"半成品材料 (7)\",\"武器 (9)\",\"防具 (8)\",\"建材 (18)\",\"家具 (20)\",\"工作台 (7)\",\"食物 (10)\"],\"meta\":\"道具 · 工作台 神铁炉及铁砧\",\"btnColor\":\"rgb(107, 84, 50)\",\"btnBg\":\"rgba(0, 0, 0, 0)\",\"detailBg\":\"rgb(236, 218, 189)\"}",
+    "(state) phone-852x393/penetration(L3 synthetic): {\"overlapped\":true,\"onTop\":false,\"skipZ\":\"auto\",\"panelZ\":\"20\",\"penetrated\":false}",
+    "after/phone-852x393-craft-skip-penetration.png"
+  ],
+  "errors": [],
+  "qaAssist": [
+    {
+      "what": "force .cinematic-skip visible over craft modal (L3 synthetic repro)",
+      "viewport": "desktop-1280x720",
+      "penetration": {
+        "overlapped": true,
+        "onTop": false,
+        "skipZ": "auto",
+        "panelZ": "20",
+        "penetrated": false
+      }
+    },
+    {
+      "what": "force .cinematic-skip visible over craft modal (L3 synthetic repro)",
+      "viewport": "phone-852x393",
+      "penetration": {
+        "overlapped": true,
+        "onTop": false,
+        "skipZ": "auto",
+        "panelZ": "20",
+        "penetrated": false
+      }
+    }
+  ]
+}

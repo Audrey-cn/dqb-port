@@ -1,0 +1,2154 @@
+{
+  "tool": {
+    "name": "gltf-transform + meshoptimizer",
+    "versions": {
+      "@gltf-transform/core": "4.5.1",
+      "@gltf-transform/extensions": "4.5.1",
+      "@gltf-transform/functions": "4.5.1",
+      "meshoptimizer": "0.22.0"
+    },
+    "license": "MIT (all)",
+    "install": "npm install --prefix /tmp/dqb-meshopt (仓库内不加依赖)",
+    "node": "v26.12.1"
+  },
+  "method": {
+    "safe": "quantize(pattern=NORMAL|TEXCOORD_*|COLOR_*, n=10/tc=12/c=8) + EXT_meshopt_compression(QUANTIZE)",
+    "agg": "safe + quantizePosition=14（POSITION 量化，Skin IBM 做等价补偿）",
+    "decode_ms": "NodeIO.parseBinary 中位数(3 次)，含 meshopt 解码（Node 环境，非浏览器）",
+    "normal_err": "decode 回读 accessor 逐顶点对比：|‖n‖−1| 与夹角误差（度）"
+  },
+  "rows": [
+    {
+      "path": "engine/public/assets/real/characters/c004_h302.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 328052,
+          "gzip_after": 291466,
+          "write_mode": "glb",
+          "ratio": 0.9356,
+          "gzip_ratio": 0.9867,
+          "decode_ms": 1.61,
+          "stats_after": {
+            "tris": 610,
+            "verts": 541,
+            "prims": 1,
+            "skins": 1,
+            "joints": 9,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001376,
+            "normal_max_angle_err_deg": 0.0736,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 326100,
+          "gzip_after": 290057,
+          "write_mode": "glb",
+          "ratio": 0.93,
+          "gzip_ratio": 0.9819,
+          "decode_ms": 0.96,
+          "stats_after": {
+            "tris": 610,
+            "verts": 541,
+            "prims": 1,
+            "skins": 1,
+            "joints": 9,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 1.3798422813415527,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001376,
+            "normal_max_angle_err_deg": 0.0736,
+            "position_max_err": 1.661544,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 350636,
+      "gzip_before": 295392,
+      "stats_before": {
+        "tris": 610,
+        "verts": 541,
+        "prims": 1,
+        "skins": 1,
+        "joints": 9,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 3.65,
+      "anim_clips": 0,
+      "tris": 610,
+      "verts": 541
+    },
+    {
+      "path": "engine/public/assets/real/characters/c003_h205.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 318940,
+          "gzip_after": 282590,
+          "write_mode": "glb",
+          "ratio": 0.9364,
+          "gzip_ratio": 0.9841,
+          "decode_ms": 0.75,
+          "stats_after": {
+            "tris": 602,
+            "verts": 481,
+            "prims": 1,
+            "skins": 1,
+            "joints": 9,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001251,
+            "normal_max_angle_err_deg": 0.0816,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 317240,
+          "gzip_after": 281496,
+          "write_mode": "glb",
+          "ratio": 0.9314,
+          "gzip_ratio": 0.9803,
+          "decode_ms": 0.73,
+          "stats_after": {
+            "tris": 602,
+            "verts": 481,
+            "prims": 1,
+            "skins": 1,
+            "joints": 9,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 1.2678277492523193,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001251,
+            "normal_max_angle_err_deg": 0.0816,
+            "position_max_err": 1.620928,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 340600,
+      "gzip_before": 287156,
+      "stats_before": {
+        "tris": 602,
+        "verts": 481,
+        "prims": 1,
+        "skins": 1,
+        "joints": 9,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 1.23,
+      "anim_clips": 0,
+      "tris": 602,
+      "verts": 481
+    },
+    {
+      "path": "engine/public/assets/real/equipment/body_72.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 660580,
+          "gzip_after": 608566,
+          "write_mode": "glb",
+          "ratio": 0.9025,
+          "gzip_ratio": 0.9885,
+          "decode_ms": 1.61,
+          "stats_after": {
+            "tris": 2056,
+            "verts": 1989,
+            "prims": 1,
+            "skins": 1,
+            "joints": 33,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001546,
+            "normal_max_angle_err_deg": 0.0889,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 652828,
+          "gzip_after": 602769,
+          "write_mode": "glb",
+          "ratio": 0.8919,
+          "gzip_ratio": 0.9791,
+          "decode_ms": 0.9,
+          "stats_after": {
+            "tris": 2056,
+            "verts": 1989,
+            "prims": 1,
+            "skins": 1,
+            "joints": 33,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 0.5913604497909546,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001546,
+            "normal_max_angle_err_deg": 0.0889,
+            "position_max_err": 1.040035,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 731952,
+      "gzip_before": 615637,
+      "stats_before": {
+        "tris": 2056,
+        "verts": 1989,
+        "prims": 1,
+        "skins": 1,
+        "joints": 33,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 1.53,
+      "anim_clips": 0,
+      "tris": 2056,
+      "verts": 1989
+    },
+    {
+      "path": "engine/public/assets/real/equipment/body_93.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 656556,
+          "gzip_after": 604712,
+          "write_mode": "glb",
+          "ratio": 0.9014,
+          "gzip_ratio": 0.9887,
+          "decode_ms": 0.99,
+          "stats_after": {
+            "tris": 2056,
+            "verts": 1998,
+            "prims": 1,
+            "skins": 1,
+            "joints": 33,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001457,
+            "normal_max_angle_err_deg": 0.0889,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 648800,
+          "gzip_after": 598759,
+          "write_mode": "glb",
+          "ratio": 0.8908,
+          "gzip_ratio": 0.9789,
+          "decode_ms": 0.97,
+          "stats_after": {
+            "tris": 2056,
+            "verts": 1998,
+            "prims": 1,
+            "skins": 1,
+            "joints": 33,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 0.5769397020339966,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001457,
+            "normal_max_angle_err_deg": 0.0889,
+            "position_max_err": 1.0311,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 728352,
+      "gzip_before": 611640,
+      "stats_before": {
+        "tris": 2056,
+        "verts": 1998,
+        "prims": 1,
+        "skins": 1,
+        "joints": 33,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 0.85,
+      "anim_clips": 0,
+      "tris": 2056,
+      "verts": 1998
+    },
+    {
+      "path": "engine/public/assets/real/equipment/hand_42.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 186276,
+          "gzip_after": 181501,
+          "write_mode": "glb",
+          "ratio": 0.9709,
+          "gzip_ratio": 1.0039,
+          "decode_ms": 0.22,
+          "stats_after": {
+            "tris": 126,
+            "verts": 186,
+            "prims": 1,
+            "skins": 1,
+            "joints": 1,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.00099,
+            "normal_max_angle_err_deg": 0.0772,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 185280,
+          "gzip_after": 180805,
+          "write_mode": "glb",
+          "ratio": 0.9657,
+          "gzip_ratio": 1.0001,
+          "decode_ms": 0.27,
+          "stats_after": {
+            "tris": 126,
+            "verts": 186,
+            "prims": 1,
+            "skins": 1,
+            "joints": 1,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 0.392540842294693,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.00099,
+            "normal_max_angle_err_deg": 0.0772,
+            "position_max_err": 0.759472,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 191852,
+      "gzip_before": 180790,
+      "stats_before": {
+        "tris": 126,
+        "verts": 186,
+        "prims": 1,
+        "skins": 1,
+        "joints": 1,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 0.29,
+      "anim_clips": 0,
+      "tris": 126,
+      "verts": 186
+    },
+    {
+      "path": "engine/public/assets/real/characters/human_c001_e001_e001.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 959836,
+          "gzip_after": 484161,
+          "write_mode": "glb",
+          "ratio": 0.6811,
+          "gzip_ratio": 0.822,
+          "decode_ms": 20.09,
+          "stats_after": {
+            "tris": 2038,
+            "verts": 1619,
+            "prims": 1,
+            "skins": 1,
+            "joints": 35,
+            "animClips": 28,
+            "animChannels": 1519,
+            "animKeyframes": 14316,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 52,
+                "keyframes": 388
+              },
+              {
+                "name": "cbnm_walk",
+                "channels": 54,
+                "keyframes": 404
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 54,
+                "keyframes": 640
+              },
+              {
+                "name": "cbnm_run",
+                "channels": 54,
+                "keyframes": 654
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 48,
+                "keyframes": 172
+              },
+              {
+                "name": "cbbm_lid0",
+                "channels": 48,
+                "keyframes": 116
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 54,
+                "keyframes": 658
+              },
+              {
+                "name": "cbnm_atk1",
+                "channels": 57,
+                "keyframes": 660
+              },
+              {
+                "name": "cbbm_jump_1",
+                "channels": 54,
+                "keyframes": 231
+              },
+              {
+                "name": "cbbm_jump_1_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_2",
+                "channels": 54,
+                "keyframes": 154
+              },
+              {
+                "name": "cbbm_jump_2_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_a_3",
+                "channels": 54,
+                "keyframes": 316
+              },
+              {
+                "name": "cbbm_jump_b_3",
+                "channels": 54,
+                "keyframes": 384
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 54,
+                "keyframes": 509
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 57,
+                "keyframes": 755
+              },
+              {
+                "name": "cbbm_dokkan_1",
+                "channels": 46,
+                "keyframes": 244
+              },
+              {
+                "name": "cbbm_dokkan_2",
+                "channels": 46,
+                "keyframes": 873
+              },
+              {
+                "name": "cbbm_jatk",
+                "channels": 57,
+                "keyframes": 495
+              },
+              {
+                "name": "cbbm_jpick",
+                "channels": 61,
+                "keyframes": 880
+              },
+              {
+                "name": "cbbm_pick1",
+                "channels": 54,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_put",
+                "channels": 62,
+                "keyframes": 559
+              },
+              {
+                "name": "cbbm_shovel",
+                "channels": 61,
+                "keyframes": 1606
+              },
+              {
+                "name": "cbbm_sht_carve2",
+                "channels": 54,
+                "keyframes": 1008
+              },
+              {
+                "name": "cbnm_jatk",
+                "channels": 57,
+                "keyframes": 440
+              },
+              {
+                "name": "cbnm_ladder_down",
+                "channels": 55,
+                "keyframes": 700
+              },
+              {
+                "name": "cbnm_ladder_id",
+                "channels": 55,
+                "keyframes": 136
+              },
+              {
+                "name": "cbnm_ladder_up",
+                "channels": 55,
+                "keyframes": 712
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001385,
+            "normal_max_angle_err_deg": 0.0851,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 952936,
+          "gzip_after": 479035,
+          "write_mode": "glb",
+          "ratio": 0.6762,
+          "gzip_ratio": 0.8133,
+          "decode_ms": 21.63,
+          "stats_after": {
+            "tris": 2038,
+            "verts": 1619,
+            "prims": 1,
+            "skins": 1,
+            "joints": 35,
+            "animClips": 28,
+            "animChannels": 1519,
+            "animKeyframes": 14316,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 52,
+                "keyframes": 388
+              },
+              {
+                "name": "cbnm_walk",
+                "channels": 54,
+                "keyframes": 404
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 54,
+                "keyframes": 640
+              },
+              {
+                "name": "cbnm_run",
+                "channels": 54,
+                "keyframes": 654
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 48,
+                "keyframes": 172
+              },
+              {
+                "name": "cbbm_lid0",
+                "channels": 48,
+                "keyframes": 116
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 54,
+                "keyframes": 658
+              },
+              {
+                "name": "cbnm_atk1",
+                "channels": 57,
+                "keyframes": 660
+              },
+              {
+                "name": "cbbm_jump_1",
+                "channels": 54,
+                "keyframes": 231
+              },
+              {
+                "name": "cbbm_jump_1_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_2",
+                "channels": 54,
+                "keyframes": 154
+              },
+              {
+                "name": "cbbm_jump_2_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_a_3",
+                "channels": 54,
+                "keyframes": 316
+              },
+              {
+                "name": "cbbm_jump_b_3",
+                "channels": 54,
+                "keyframes": 384
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 54,
+                "keyframes": 509
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 57,
+                "keyframes": 755
+              },
+              {
+                "name": "cbbm_dokkan_1",
+                "channels": 46,
+                "keyframes": 244
+              },
+              {
+                "name": "cbbm_dokkan_2",
+                "channels": 46,
+                "keyframes": 873
+              },
+              {
+                "name": "cbbm_jatk",
+                "channels": 57,
+                "keyframes": 495
+              },
+              {
+                "name": "cbbm_jpick",
+                "channels": 61,
+                "keyframes": 880
+              },
+              {
+                "name": "cbbm_pick1",
+                "channels": 54,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_put",
+                "channels": 62,
+                "keyframes": 559
+              },
+              {
+                "name": "cbbm_shovel",
+                "channels": 61,
+                "keyframes": 1606
+              },
+              {
+                "name": "cbbm_sht_carve2",
+                "channels": 54,
+                "keyframes": 1008
+              },
+              {
+                "name": "cbnm_jatk",
+                "channels": 57,
+                "keyframes": 440
+              },
+              {
+                "name": "cbnm_ladder_down",
+                "channels": 55,
+                "keyframes": 700
+              },
+              {
+                "name": "cbnm_ladder_id",
+                "channels": 55,
+                "keyframes": 136
+              },
+              {
+                "name": "cbnm_ladder_up",
+                "channels": 55,
+                "keyframes": 712
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 0.5160417202860117,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001385,
+            "normal_max_angle_err_deg": 0.0851,
+            "position_max_err": 1.033613,
+            "weights_max_err": 0
+          }
+        },
+        "resample_0.001": {
+          "tolerance_s": 0.001,
+          "bytes_after": 945532,
+          "gzip_after": 473233,
+          "write_mode": "glb",
+          "ratio": 0.6709,
+          "keyframes_before": 14316,
+          "keyframes_after": 13007,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        },
+        "resample_0.01": {
+          "tolerance_s": 0.01,
+          "bytes_after": 909784,
+          "gzip_after": 448420,
+          "write_mode": "glb",
+          "ratio": 0.6456,
+          "keyframes_before": 14316,
+          "keyframes_after": 10700,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        }
+      },
+      "bytes_before": 1409292,
+      "gzip_before": 589003,
+      "stats_before": {
+        "tris": 2038,
+        "verts": 1619,
+        "prims": 1,
+        "skins": 1,
+        "joints": 35,
+        "animClips": 28,
+        "animChannels": 1519,
+        "animKeyframes": 14316,
+        "clips": [
+          {
+            "name": "cbbm_walk",
+            "channels": 52,
+            "keyframes": 388
+          },
+          {
+            "name": "cbnm_walk",
+            "channels": 54,
+            "keyframes": 404
+          },
+          {
+            "name": "cbbm_run",
+            "channels": 54,
+            "keyframes": 640
+          },
+          {
+            "name": "cbnm_run",
+            "channels": 54,
+            "keyframes": 654
+          },
+          {
+            "name": "cbbm_id0",
+            "channels": 48,
+            "keyframes": 172
+          },
+          {
+            "name": "cbbm_lid0",
+            "channels": 48,
+            "keyframes": 116
+          },
+          {
+            "name": "cbbm_atk1",
+            "channels": 54,
+            "keyframes": 658
+          },
+          {
+            "name": "cbnm_atk1",
+            "channels": 57,
+            "keyframes": 660
+          },
+          {
+            "name": "cbbm_jump_1",
+            "channels": 54,
+            "keyframes": 231
+          },
+          {
+            "name": "cbbm_jump_1_lp",
+            "channels": 54,
+            "keyframes": 55
+          },
+          {
+            "name": "cbbm_jump_2",
+            "channels": 54,
+            "keyframes": 154
+          },
+          {
+            "name": "cbbm_jump_2_lp",
+            "channels": 54,
+            "keyframes": 55
+          },
+          {
+            "name": "cbbm_jump_a_3",
+            "channels": 54,
+            "keyframes": 316
+          },
+          {
+            "name": "cbbm_jump_b_3",
+            "channels": 54,
+            "keyframes": 384
+          },
+          {
+            "name": "cbbm_dmg",
+            "channels": 54,
+            "keyframes": 509
+          },
+          {
+            "name": "cbbm_atk2",
+            "channels": 57,
+            "keyframes": 755
+          },
+          {
+            "name": "cbbm_dokkan_1",
+            "channels": 46,
+            "keyframes": 244
+          },
+          {
+            "name": "cbbm_dokkan_2",
+            "channels": 46,
+            "keyframes": 873
+          },
+          {
+            "name": "cbbm_jatk",
+            "channels": 57,
+            "keyframes": 495
+          },
+          {
+            "name": "cbbm_jpick",
+            "channels": 61,
+            "keyframes": 880
+          },
+          {
+            "name": "cbbm_pick1",
+            "channels": 54,
+            "keyframes": 512
+          },
+          {
+            "name": "cbbm_put",
+            "channels": 62,
+            "keyframes": 559
+          },
+          {
+            "name": "cbbm_shovel",
+            "channels": 61,
+            "keyframes": 1606
+          },
+          {
+            "name": "cbbm_sht_carve2",
+            "channels": 54,
+            "keyframes": 1008
+          },
+          {
+            "name": "cbnm_jatk",
+            "channels": 57,
+            "keyframes": 440
+          },
+          {
+            "name": "cbnm_ladder_down",
+            "channels": 55,
+            "keyframes": 700
+          },
+          {
+            "name": "cbnm_ladder_id",
+            "channels": 55,
+            "keyframes": 136
+          },
+          {
+            "name": "cbnm_ladder_up",
+            "channels": 55,
+            "keyframes": 712
+          }
+        ]
+      },
+      "decode_ms_before": 24.62,
+      "anim_clips": 28,
+      "tris": 2038,
+      "verts": 1619
+    },
+    {
+      "path": "engine/public/assets/real/characters/human_c002_e001_e001.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 968108,
+          "gzip_after": 493191,
+          "write_mode": "glb",
+          "ratio": 0.6829,
+          "gzip_ratio": 0.8257,
+          "decode_ms": 19.87,
+          "stats_after": {
+            "tris": 1982,
+            "verts": 1599,
+            "prims": 1,
+            "skins": 1,
+            "joints": 35,
+            "animClips": 28,
+            "animChannels": 1519,
+            "animKeyframes": 14316,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 52,
+                "keyframes": 388
+              },
+              {
+                "name": "cbnm_walk",
+                "channels": 54,
+                "keyframes": 404
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 54,
+                "keyframes": 640
+              },
+              {
+                "name": "cbnm_run",
+                "channels": 54,
+                "keyframes": 654
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 48,
+                "keyframes": 172
+              },
+              {
+                "name": "cbbm_lid0",
+                "channels": 48,
+                "keyframes": 116
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 54,
+                "keyframes": 658
+              },
+              {
+                "name": "cbnm_atk1",
+                "channels": 57,
+                "keyframes": 660
+              },
+              {
+                "name": "cbbm_jump_1",
+                "channels": 54,
+                "keyframes": 231
+              },
+              {
+                "name": "cbbm_jump_1_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_2",
+                "channels": 54,
+                "keyframes": 154
+              },
+              {
+                "name": "cbbm_jump_2_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_a_3",
+                "channels": 54,
+                "keyframes": 316
+              },
+              {
+                "name": "cbbm_jump_b_3",
+                "channels": 54,
+                "keyframes": 384
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 54,
+                "keyframes": 509
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 57,
+                "keyframes": 755
+              },
+              {
+                "name": "cbbm_dokkan_1",
+                "channels": 46,
+                "keyframes": 244
+              },
+              {
+                "name": "cbbm_dokkan_2",
+                "channels": 46,
+                "keyframes": 873
+              },
+              {
+                "name": "cbbm_jatk",
+                "channels": 57,
+                "keyframes": 495
+              },
+              {
+                "name": "cbbm_jpick",
+                "channels": 61,
+                "keyframes": 880
+              },
+              {
+                "name": "cbbm_pick1",
+                "channels": 54,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_put",
+                "channels": 62,
+                "keyframes": 559
+              },
+              {
+                "name": "cbbm_shovel",
+                "channels": 61,
+                "keyframes": 1606
+              },
+              {
+                "name": "cbbm_sht_carve2",
+                "channels": 54,
+                "keyframes": 1008
+              },
+              {
+                "name": "cbnm_jatk",
+                "channels": 57,
+                "keyframes": 440
+              },
+              {
+                "name": "cbnm_ladder_down",
+                "channels": 55,
+                "keyframes": 700
+              },
+              {
+                "name": "cbnm_ladder_id",
+                "channels": 55,
+                "keyframes": 136
+              },
+              {
+                "name": "cbnm_ladder_up",
+                "channels": 55,
+                "keyframes": 712
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001385,
+            "normal_max_angle_err_deg": 0.0851,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 961348,
+          "gzip_after": 488198,
+          "write_mode": "glb",
+          "ratio": 0.6781,
+          "gzip_ratio": 0.8174,
+          "decode_ms": 19.82,
+          "stats_after": {
+            "tris": 1982,
+            "verts": 1599,
+            "prims": 1,
+            "skins": 1,
+            "joints": 35,
+            "animClips": 28,
+            "animChannels": 1519,
+            "animKeyframes": 14316,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 52,
+                "keyframes": 388
+              },
+              {
+                "name": "cbnm_walk",
+                "channels": 54,
+                "keyframes": 404
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 54,
+                "keyframes": 640
+              },
+              {
+                "name": "cbnm_run",
+                "channels": 54,
+                "keyframes": 654
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 48,
+                "keyframes": 172
+              },
+              {
+                "name": "cbbm_lid0",
+                "channels": 48,
+                "keyframes": 116
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 54,
+                "keyframes": 658
+              },
+              {
+                "name": "cbnm_atk1",
+                "channels": 57,
+                "keyframes": 660
+              },
+              {
+                "name": "cbbm_jump_1",
+                "channels": 54,
+                "keyframes": 231
+              },
+              {
+                "name": "cbbm_jump_1_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_2",
+                "channels": 54,
+                "keyframes": 154
+              },
+              {
+                "name": "cbbm_jump_2_lp",
+                "channels": 54,
+                "keyframes": 55
+              },
+              {
+                "name": "cbbm_jump_a_3",
+                "channels": 54,
+                "keyframes": 316
+              },
+              {
+                "name": "cbbm_jump_b_3",
+                "channels": 54,
+                "keyframes": 384
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 54,
+                "keyframes": 509
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 57,
+                "keyframes": 755
+              },
+              {
+                "name": "cbbm_dokkan_1",
+                "channels": 46,
+                "keyframes": 244
+              },
+              {
+                "name": "cbbm_dokkan_2",
+                "channels": 46,
+                "keyframes": 873
+              },
+              {
+                "name": "cbbm_jatk",
+                "channels": 57,
+                "keyframes": 495
+              },
+              {
+                "name": "cbbm_jpick",
+                "channels": 61,
+                "keyframes": 880
+              },
+              {
+                "name": "cbbm_pick1",
+                "channels": 54,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_put",
+                "channels": 62,
+                "keyframes": 559
+              },
+              {
+                "name": "cbbm_shovel",
+                "channels": 61,
+                "keyframes": 1606
+              },
+              {
+                "name": "cbbm_sht_carve2",
+                "channels": 54,
+                "keyframes": 1008
+              },
+              {
+                "name": "cbnm_jatk",
+                "channels": 57,
+                "keyframes": 440
+              },
+              {
+                "name": "cbnm_ladder_down",
+                "channels": 55,
+                "keyframes": 700
+              },
+              {
+                "name": "cbnm_ladder_id",
+                "channels": 55,
+                "keyframes": 136
+              },
+              {
+                "name": "cbnm_ladder_up",
+                "channels": 55,
+                "keyframes": 712
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 0.5160417202860117,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001385,
+            "normal_max_angle_err_deg": 0.0851,
+            "position_max_err": 1.036933,
+            "weights_max_err": 0
+          }
+        },
+        "resample_0.001": {
+          "tolerance_s": 0.001,
+          "bytes_after": 953804,
+          "gzip_after": 482286,
+          "write_mode": "glb",
+          "ratio": 0.6728,
+          "keyframes_before": 14316,
+          "keyframes_after": 13007,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        },
+        "resample_0.01": {
+          "tolerance_s": 0.01,
+          "bytes_after": 918056,
+          "gzip_after": 457187,
+          "write_mode": "glb",
+          "ratio": 0.6476,
+          "keyframes_before": 14316,
+          "keyframes_after": 10700,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        }
+      },
+      "bytes_before": 1417684,
+      "gzip_before": 597286,
+      "stats_before": {
+        "tris": 1982,
+        "verts": 1599,
+        "prims": 1,
+        "skins": 1,
+        "joints": 35,
+        "animClips": 28,
+        "animChannels": 1519,
+        "animKeyframes": 14316,
+        "clips": [
+          {
+            "name": "cbbm_walk",
+            "channels": 52,
+            "keyframes": 388
+          },
+          {
+            "name": "cbnm_walk",
+            "channels": 54,
+            "keyframes": 404
+          },
+          {
+            "name": "cbbm_run",
+            "channels": 54,
+            "keyframes": 640
+          },
+          {
+            "name": "cbnm_run",
+            "channels": 54,
+            "keyframes": 654
+          },
+          {
+            "name": "cbbm_id0",
+            "channels": 48,
+            "keyframes": 172
+          },
+          {
+            "name": "cbbm_lid0",
+            "channels": 48,
+            "keyframes": 116
+          },
+          {
+            "name": "cbbm_atk1",
+            "channels": 54,
+            "keyframes": 658
+          },
+          {
+            "name": "cbnm_atk1",
+            "channels": 57,
+            "keyframes": 660
+          },
+          {
+            "name": "cbbm_jump_1",
+            "channels": 54,
+            "keyframes": 231
+          },
+          {
+            "name": "cbbm_jump_1_lp",
+            "channels": 54,
+            "keyframes": 55
+          },
+          {
+            "name": "cbbm_jump_2",
+            "channels": 54,
+            "keyframes": 154
+          },
+          {
+            "name": "cbbm_jump_2_lp",
+            "channels": 54,
+            "keyframes": 55
+          },
+          {
+            "name": "cbbm_jump_a_3",
+            "channels": 54,
+            "keyframes": 316
+          },
+          {
+            "name": "cbbm_jump_b_3",
+            "channels": 54,
+            "keyframes": 384
+          },
+          {
+            "name": "cbbm_dmg",
+            "channels": 54,
+            "keyframes": 509
+          },
+          {
+            "name": "cbbm_atk2",
+            "channels": 57,
+            "keyframes": 755
+          },
+          {
+            "name": "cbbm_dokkan_1",
+            "channels": 46,
+            "keyframes": 244
+          },
+          {
+            "name": "cbbm_dokkan_2",
+            "channels": 46,
+            "keyframes": 873
+          },
+          {
+            "name": "cbbm_jatk",
+            "channels": 57,
+            "keyframes": 495
+          },
+          {
+            "name": "cbbm_jpick",
+            "channels": 61,
+            "keyframes": 880
+          },
+          {
+            "name": "cbbm_pick1",
+            "channels": 54,
+            "keyframes": 512
+          },
+          {
+            "name": "cbbm_put",
+            "channels": 62,
+            "keyframes": 559
+          },
+          {
+            "name": "cbbm_shovel",
+            "channels": 61,
+            "keyframes": 1606
+          },
+          {
+            "name": "cbbm_sht_carve2",
+            "channels": 54,
+            "keyframes": 1008
+          },
+          {
+            "name": "cbnm_jatk",
+            "channels": 57,
+            "keyframes": 440
+          },
+          {
+            "name": "cbnm_ladder_down",
+            "channels": 55,
+            "keyframes": 700
+          },
+          {
+            "name": "cbnm_ladder_id",
+            "channels": 55,
+            "keyframes": 136
+          },
+          {
+            "name": "cbnm_ladder_up",
+            "channels": 55,
+            "keyframes": 712
+          }
+        ]
+      },
+      "decode_ms_before": 21.71,
+      "anim_clips": 28,
+      "tris": 1982,
+      "verts": 1599
+    },
+    {
+      "path": "engine/public/assets/real/characters/monster_m504_e001.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 2518352,
+          "gzip_after": 2298983,
+          "write_mode": "glb",
+          "ratio": 0.8932,
+          "gzip_ratio": 0.9701,
+          "decode_ms": 6.68,
+          "stats_after": {
+            "tris": 5868,
+            "verts": 4204,
+            "prims": 1,
+            "skins": 1,
+            "joints": 78,
+            "animClips": 7,
+            "animChannels": 533,
+            "animKeyframes": 8986,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 78,
+                "keyframes": 1010
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 78,
+                "keyframes": 1049
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 67,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 78,
+                "keyframes": 1433
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 73,
+                "keyframes": 671
+              },
+              {
+                "name": "cbbm_ded",
+                "channels": 81,
+                "keyframes": 2884
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 78,
+                "keyframes": 1427
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001422,
+            "normal_max_angle_err_deg": 0.0887,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 2500512,
+          "gzip_after": 2288253,
+          "write_mode": "glb",
+          "ratio": 0.8869,
+          "gzip_ratio": 0.9656,
+          "decode_ms": 6.79,
+          "stats_after": {
+            "tris": 5868,
+            "verts": 4204,
+            "prims": 1,
+            "skins": 1,
+            "joints": 78,
+            "animClips": 7,
+            "animChannels": 533,
+            "animKeyframes": 8986,
+            "clips": [
+              {
+                "name": "cbbm_walk",
+                "channels": 78,
+                "keyframes": 1010
+              },
+              {
+                "name": "cbbm_run",
+                "channels": 78,
+                "keyframes": 1049
+              },
+              {
+                "name": "cbbm_id0",
+                "channels": 67,
+                "keyframes": 512
+              },
+              {
+                "name": "cbbm_atk1",
+                "channels": 78,
+                "keyframes": 1433
+              },
+              {
+                "name": "cbbm_dmg",
+                "channels": 73,
+                "keyframes": 671
+              },
+              {
+                "name": "cbbm_ded",
+                "channels": 81,
+                "keyframes": 2884
+              },
+              {
+                "name": "cbbm_atk2",
+                "channels": 78,
+                "keyframes": 1427
+              }
+            ]
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": false,
+            "ibm_max_delta": 50.73981285095215,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001422,
+            "normal_max_angle_err_deg": 0.0887,
+            "position_max_err": 9.451484,
+            "weights_max_err": 0
+          }
+        },
+        "resample_0.001": {
+          "tolerance_s": 0.001,
+          "bytes_after": 2515428,
+          "gzip_after": 2296721,
+          "write_mode": "glb",
+          "ratio": 0.8922,
+          "keyframes_before": 8986,
+          "keyframes_after": 8715,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        },
+        "resample_0.01": {
+          "tolerance_s": 0.01,
+          "bytes_after": 2494912,
+          "gzip_after": 2279727,
+          "write_mode": "glb",
+          "ratio": 0.8849,
+          "keyframes_before": 8986,
+          "keyframes_after": 6921,
+          "note": "推测/近似 (unverified)：容差无原版依据"
+        }
+      },
+      "bytes_before": 2819472,
+      "gzip_before": 2369881,
+      "stats_before": {
+        "tris": 5868,
+        "verts": 4204,
+        "prims": 1,
+        "skins": 1,
+        "joints": 78,
+        "animClips": 7,
+        "animChannels": 533,
+        "animKeyframes": 8986,
+        "clips": [
+          {
+            "name": "cbbm_walk",
+            "channels": 78,
+            "keyframes": 1010
+          },
+          {
+            "name": "cbbm_run",
+            "channels": 78,
+            "keyframes": 1049
+          },
+          {
+            "name": "cbbm_id0",
+            "channels": 67,
+            "keyframes": 512
+          },
+          {
+            "name": "cbbm_atk1",
+            "channels": 78,
+            "keyframes": 1433
+          },
+          {
+            "name": "cbbm_dmg",
+            "channels": 73,
+            "keyframes": 671
+          },
+          {
+            "name": "cbbm_ded",
+            "channels": 81,
+            "keyframes": 2884
+          },
+          {
+            "name": "cbbm_atk2",
+            "channels": 78,
+            "keyframes": 1427
+          }
+        ]
+      },
+      "decode_ms_before": 6.7,
+      "anim_clips": 7,
+      "tris": 5868,
+      "verts": 4204
+    },
+    {
+      "path": "engine/public/assets/real/bgp/189.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 325556,
+          "gzip_after": 149800,
+          "write_mode": "gltf+bin",
+          "ratio": 0.6016,
+          "gzip_ratio": 0.8558,
+          "decode_ms": 2.68,
+          "stats_after": {
+            "tris": 13876,
+            "verts": 23063,
+            "prims": 31,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001523,
+            "normal_max_angle_err_deg": 0.0852,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 258499,
+          "gzip_after": 107809,
+          "write_mode": "gltf+bin",
+          "ratio": 0.4777,
+          "gzip_ratio": 0.6159,
+          "decode_ms": 2.53,
+          "stats_after": {
+            "tris": 13876,
+            "verts": 23063,
+            "prims": 31,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001523,
+            "normal_max_angle_err_deg": 0.0852,
+            "position_max_err": 3.668577,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 541144,
+      "gzip_before": 175036,
+      "stats_before": {
+        "tris": 13876,
+        "verts": 31165,
+        "prims": 31,
+        "skins": 0,
+        "joints": 0,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 2.56,
+      "anim_clips": 0,
+      "tris": 13876,
+      "verts": 31165
+    },
+    {
+      "path": "engine/public/assets/real/bgp/191.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 323765,
+          "gzip_after": 151790,
+          "write_mode": "gltf+bin",
+          "ratio": 0.6009,
+          "gzip_ratio": 0.8635,
+          "decode_ms": 2.38,
+          "stats_after": {
+            "tris": 10881,
+            "verts": 17199,
+            "prims": 23,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001523,
+            "normal_max_angle_err_deg": 0.0852,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 256799,
+          "gzip_after": 108557,
+          "write_mode": "gltf+bin",
+          "ratio": 0.4766,
+          "gzip_ratio": 0.6175,
+          "decode_ms": 2.18,
+          "stats_after": {
+            "tris": 10881,
+            "verts": 17199,
+            "prims": 23,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.001523,
+            "normal_max_angle_err_deg": 0.0852,
+            "position_max_err": 3.668577,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 538784,
+      "gzip_before": 175787,
+      "stats_before": {
+        "tris": 10881,
+        "verts": 25287,
+        "prims": 23,
+        "skins": 0,
+        "joints": 0,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 1.14,
+      "anim_clips": 0,
+      "tris": 10881,
+      "verts": 25287
+    },
+    {
+      "path": "engine/public/assets/real/bgp/1.glb",
+      "variants": {
+        "safe": {
+          "bytes_after": 11143,
+          "gzip_after": 2999,
+          "write_mode": "gltf+bin",
+          "ratio": 1.8255,
+          "gzip_ratio": 1.1038,
+          "decode_ms": 0.54,
+          "stats_after": {
+            "tris": 44,
+            "verts": 64,
+            "prims": 3,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.000958,
+            "normal_max_angle_err_deg": 0.0729,
+            "position_max_err": 0,
+            "weights_max_err": 0
+          }
+        },
+        "agg": {
+          "bytes_after": 10842,
+          "gzip_after": 2572,
+          "write_mode": "gltf+bin",
+          "ratio": 1.7762,
+          "gzip_ratio": 0.9466,
+          "decode_ms": 0.35,
+          "stats_after": {
+            "tris": 44,
+            "verts": 64,
+            "prims": 3,
+            "skins": 0,
+            "joints": 0,
+            "animClips": 0,
+            "animChannels": 0,
+            "animKeyframes": 0,
+            "clips": []
+          },
+          "struct": {
+            "skins_unchanged": true,
+            "joints_unchanged": true,
+            "anim_clips_unchanged": true,
+            "anim_channels_unchanged": true,
+            "anim_keyframes_unchanged": true,
+            "ibm_hash_equal": true,
+            "ibm_max_delta": 0,
+            "anim_sampler_hash_equal": true
+          },
+          "geom": {
+            "normal_max_len_err_before": 0,
+            "normal_max_len_err_after": 0.000958,
+            "normal_max_angle_err_deg": 0.0729,
+            "position_max_err": 0.458174,
+            "weights_max_err": 0
+          }
+        }
+      },
+      "bytes_before": 6104,
+      "gzip_before": 2717,
+      "stats_before": {
+        "tris": 44,
+        "verts": 64,
+        "prims": 3,
+        "skins": 0,
+        "joints": 0,
+        "animClips": 0,
+        "animChannels": 0,
+        "animKeyframes": 0,
+        "clips": []
+      },
+      "decode_ms_before": 0.39,
+      "anim_clips": 0,
+      "tris": 44,
+      "verts": 64
+    }
+  ],
+  "errors": [],
+  "unverified": [
+    "渲染级 0 裂纹/0 抖动未验证（本 PoC 只做 decode 回读静态对比；需浏览器 QA）",
+    "iOS Safari meshopt wasm 解码兼容性未验证",
+    "解码耗时为 Node 环境数据，浏览器/移动端需另测",
+    "resample 容差无原版依据，数据仅供参考（推测/近似 unverified）",
+    "agg 变体 IBM 行列/字节序语义补偿仅做数值等价校验，引擎 repairBindPose 启发式对 IBM 字节敏感，需引擎侧联测"
+  ],
+  "inventory": {
+    "manifest_model_entries": 586,
+    "glb_entries": 112,
+    "glb_bytes": 30021228,
+    "glb_gz_entries": 474,
+    "glb_gz_bytes": 107288487,
+    "by_dir": [
+      {
+        "dir": "real/characters",
+        "files": 142,
+        "bytes": 112488685
+      },
+      {
+        "dir": "real/equipment",
+        "files": 66,
+        "bytes": 20277428
+      },
+      {
+        "dir": "real/bgp",
+        "files": 378,
+        "bytes": 4543602
+      }
+    ],
+    "top10": [
+      {
+        "path": "real/characters/human_c002_e001_e001.glb",
+        "bytes": 1417684,
+        "id": "character:hero_c002"
+      },
+      {
+        "path": "real/characters/human_c001_e001_e001.glb",
+        "bytes": 1409292,
+        "id": "character:hero_c001"
+      },
+      {
+        "path": "real/equipment/body_72.glb",
+        "bytes": 731952,
+        "id": "equipment:body_72"
+      },
+      {
+        "path": "real/equipment/body_93.glb",
+        "bytes": 728352,
+        "id": "equipment:body_93"
+      },
+      {
+        "path": "real/equipment/body_92.glb",
+        "bytes": 711300,
+        "id": "equipment:body_92"
+      },
+      {
+        "path": "real/equipment/body_69.glb",
+        "bytes": 706132,
+        "id": "equipment:body_69"
+      },
+      {
+        "path": "real/equipment/body_90.glb",
+        "bytes": 702844,
+        "id": "equipment:body_90"
+      },
+      {
+        "path": "real/equipment/body_85.glb",
+        "bytes": 697944,
+        "id": "equipment:body_85"
+      },
+      {
+        "path": "real/equipment/body_66.glb",
+        "bytes": 697772,
+        "id": "equipment:body_66"
+      },
+      {
+        "path": "real/equipment/body_71.glb",
+        "bytes": 696504,
+        "id": "equipment:body_71"
+      }
+    ]
+  }
+}

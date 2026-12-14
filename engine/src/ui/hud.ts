@@ -168,9 +168,12 @@ const HUD_CONSOLE_CSS = `
   /* styles.css 基线遗留 bottom:92px（(0,2,1) 特异性压过本块）；top+bottom 同时
    * 生效会把盒子拉伸到 y≈301，破坏几何 QA 盒模型；显式归零。 */
   bottom: auto;
-  /* 定宽 232s：菜单徽章/抽屉以 left:calc(100% + 8px) 锚定在簇右侧，
-   * 宽度固定后其盒坐标可解析推算（几何安全距表见 logs/agents/20261214-jrpg-menu.md）。 */
-  width: calc(232px * var(--dq-ui-scale));
+  /* 定宽 272s（v2.0 起自 232s 放宽 +40s）：HP/饱腹数字行在 232s 内仅剩 28s，
+   * 「15/50」≈40s 被 ellipsis 截成「1·」（2026-12-14 v1.5 复核微瑕 #1）。272s 下
+   * HP 行文本区 68s、饱腹行 94s，「255/255」/「饱食 100%」均全显。菜单徽章/抽屉以
+   * left:calc(100% + 8px) 锚定在簇右侧，宽度固定后其盒坐标可解析推算
+   * （几何安全距表见 logs/agents/20261214-jrpg-menu.md，Wc 以本值为准）。 */
+  width: calc(272px * var(--dq-ui-scale));
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -667,6 +670,27 @@ const HUD_CONSOLE_CSS = `
   background: none;
   color: var(--dq-color-gold-bright, #ffe08a);
   font-weight: 700;
+}
+/* 详情栏（方格纸/羊皮纸浅底）上的「制作」钮：金色字 + 透明底在浅底上对比
+ * ~1.5:1，v1.5 复核微瑕 #2c。改为墨色字 + 深描边 + 奶油底（B 网页适配；
+ * 原版按钮切片无浅底场景证据），保 9-slice 形体但换高对比配色。 */
+.craft-panel.dq-console-craft .craft-detail .craft-btn {
+  border: 2px solid rgba(57, 41, 22, 0.85);
+  border-image: none;
+  border-radius: calc(10px * var(--dq-ui-scale));
+  background: linear-gradient(180deg, rgba(255, 252, 240, 0.95), rgba(233, 216, 178, 0.95));
+  color: #392916;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.craft-panel.dq-console-craft .craft-detail .craft-btn:disabled {
+  opacity: 0.55;
+  color: #6b5432;
+}
+.craft-panel.dq-console-craft .craft-detail .craft-btn:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+.craft-panel.dq-console-craft .craft-detail .craft-btn:not(:disabled):active {
+  filter: brightness(0.94);
 }
 /* 弹窗 max-width 上限：防超宽大屏拉伸变形（2026-12-14 三硬伤修复 3 尾项）。
  * craft/quest 基线 width min(92vw, 860/760px) 已有上限，这里显式再钉一层。 */

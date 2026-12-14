@@ -1,0 +1,24 @@
+
+> dqb-engine@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 194 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.89 kB │ gzip:   0.49 kB
+dist/assets/mesher.worker-Bj_Le5VJ.js    3.71 kB
+dist/assets/index-COXXX45M.css          73.47 kB │ gzip:  14.22 kB
+dist/assets/index-bU5BgXvj.js          819.05 kB │ gzip: 278.20 kB
+dist/assets/three-B4mwuI1K.js          902.77 kB │ gzip: 244.63 kB
+
+✓ built in 4.35s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.5s, longer than the 4.3s build.
+Hooks like `closeBundle` run after the build ends.
+
+  total  %build  calls   avg   max  callback
+   4.0s     93%      1  4.0s  4.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+

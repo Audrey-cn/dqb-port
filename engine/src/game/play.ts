@@ -6301,7 +6301,6 @@ export class PlaySession {
   private craftEntry(recipe: RecipeDefinition): CraftEntry {
     const { recipes, items, icons } = this.options;
     const check = recipes.check(recipe, this.inventory, this.craftOptions());
-    const category = recipes.categories.find((entry) => entry.id === recipe.category);
     const materials = check.quantities.map(({item,need,have,reservedFor}) => ({
       name: items.name(item), need, have, reservedFor,
     }));
@@ -6311,7 +6310,8 @@ export class PlaySession {
       productName: items.name(recipe.item),
       productCount: recipe.count,
       productStock: this.inventory.count(recipe.item),
-      category: category?.ja ?? `category ${recipe.category}`,
+      // 分类名走 TextAssetCH 官方简中映射（A 原数据）；zh 兜底 ja，再兜底占位。
+      category: recipes.categoryName(recipe.category, items.locale) ?? `category ${recipe.category}`,
       status: check.status,
       statusText,
       canCraft: check.status === 'ok',

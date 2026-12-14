@@ -24,6 +24,7 @@ import type { Adventures } from '../game/adventures';
 import { maybeShowOpeningVideo } from './opening-video';
 import type { SoundSystem } from '../audio';
 import { pressHint, onHintModeChange } from './hints';
+import { inputMode } from '../core/input/mode';
 import './console-skin.css';
 
 const STYLE_ID = 'dq-menu4-title';
@@ -290,12 +291,19 @@ export async function showTitle(adventures: Adventures, sound:Promise<SoundSyste
   enter.focus({preventScroll:true});
   root.addEventListener('click',reveal);
   window.addEventListener('keydown',onKey,true);
-  // 三态键帽条：keyboard 显示键帽 / touch 零键盘字母 / gamepad 显示 ⒶⓍ 徽章。
+  // 三态键帽条（v2.0 微瑕 #3）：触屏整体移除（菜单按钮自解释，旧版在标题页
+  // 右缘折出无衬底「点确认 点关闭 点菜单」）；keyboard/gamepad 改为底部
+  // 单行深色半透明提示条。
   const hintBar = document.createElement('div');
   hintBar.className = 'dq-title-hints';
-  hintBar.style.cssText = 'display:flex;gap:14px;justify-content:center;margin-top:10px;' +
-    'font-size:12px;color:var(--dq-color-text-dim,#cfc3a4);letter-spacing:.06em';
+  hintBar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' +
+    'bottom:max(12px,env(safe-area-inset-bottom));white-space:nowrap;' +
+    'padding:6px 18px;border-radius:8px;background:rgba(10,14,22,0.72);' +
+    'font-size:12px;color:#f0e6c8;letter-spacing:.06em;z-index:6';
   const paintHints = (): void => {
+    const touch = inputMode() === 'touch';
+    hintBar.hidden = touch;
+    if (touch) return;
     hintBar.textContent = [pressHint('confirm'), pressHint('cancel'), pressHint('menu')].join('　');
   };
   paintHints();

@@ -51,7 +51,33 @@ export interface StationDefinition {
 export interface CraftCategory {
   id: number;
   ja: string | null;
+  /** Official Simplified Chinese label (A 原数据：TextAssetCH `_jlabel`
+   * `レシピカテゴリ：*` 行，_key 429-439/5140)；源表仅存 ja，zh 由
+   * `CATEGORY_ZH` 映射，未命中为 null。 */
+  zh: string | null;
 }
+
+/** ja 标签 -> 官方简中（`pipeline/out/data/gop/TextAssetCH.json`）。
+ * ついか↔追加、トラップ↔ワナ 为同义异写，两键同映。
+ * 終わり 为收尾 sentinel：TextAsset 无对应行且 0 配方引用（B 推测，按「无效」处理）。 */
+const CATEGORY_ZH: Record<string, string> = {
+  '開始': '无效',
+  '道具': '道具',
+  '食料': '食物',
+  'あかり': '照明',
+  '中間素材': '半成品材料',
+  '武器': '武器',
+  '防具': '防具',
+  '建材': '建材',
+  '家具': '家具',
+  'トラップ': '陷阱',
+  'ワナ': '陷阱',
+  '作業台': '工作台',
+  'おまけ': '其他',
+  'ついか': '追加道具',
+  '追加': '追加道具',
+  '終わり': '无效',
+};
 
 export type CraftStatus = 'ok' | 'locked-stage' | 'missing-materials' | 'missing-station';
 
@@ -190,6 +216,14 @@ export class RecipeBook {
   stationNamesOf(recipe: RecipeDefinition, locale: 'en' | 'ja' | 'zh' = 'en'): readonly string[] {
     const names = recipe.stations.map((id) => this.stationName(id, locale));
     return [...new Set(names)];
+  }
+
+  /** Display name for one craft category id (zh uses the TextAssetCH map). */
+  categoryName(id: number, locale: 'en' | 'ja' | 'zh' = 'en'): string | undefined {
+    const category = this.categories.find((entry) => entry.id === id);
+    if (category === undefined) return undefined;
+    if (locale === 'zh') return category.zh ?? category.ja ?? undefined;
+    return category.ja ?? undefined;
   }
 
   /** Stage/station/material gate for one recipe. */
@@ -335,7 +369,8 @@ export function parseRecipeBook(recipesData: unknown, stationsData: unknown, ite
   if (Array.isArray(categoriesRaw)) {
     for (const raw of categoriesRaw) {
       const record = asObject(raw, 'category');
-      categories.push({ id: integerField(record, 'id'), ja: textOrNull(record.ja) });
+      const ja = textOrNull(record.ja);
+      categories.push({ id: integerField(record, 'id'), ja, zh: ja !== null ? CATEGORY_ZH[ja] ?? null : null });
     }
   }
 

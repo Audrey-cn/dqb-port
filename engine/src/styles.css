@@ -1253,7 +1253,19 @@ body.layout-ui .quest-meta {font-size:13px;color:#e6d2a9}
 body.layout-ui .quest-row:is(.active,.ready) {background:#16374b}
 .quest-row summary {cursor:pointer;color:#ffdf95;margin-top:4px;font-size:13px}
 .quest-row details p {margin:4px 0;font-size:13px}
+/* v2.0：模态集维持 craft/quest/dialogue/journey（equipment/uilab 由
+ * equipment.css 各自规则覆盖）。注意：.touch-editor 不能进本条——触控编辑器
+ * 要在原位拖动 .touch-ui 的触控球，隐藏会吞掉指针事件
+ * （2026-12-14 v15-touch editorDragPersistsBall 回归实测）。 */
 body:has(:is(.craft-panel,.quest-panel,.dialogue-box):not([hidden]),.journey[open]) :is(.game-hud,.touch-ui) {visibility:hidden}
+/* v2.0 微瑕 #2b：全屏模态面板打开时隐藏底层教学/过场「跳过」悬浮钮
+ * （.cinematic-skip 在 cinematic-overlay z42 > craft/quest z20，会盖在模态上；
+ * 2026-12-14 v2.0-before 手机实拍穿透复现）。对话盒不在此列——过场对白与
+ * 跳过钮共存是设计态。 */
+body:has(:is(.craft-panel,.quest-panel,.touch-editor):not([hidden]),.journey[open],.equipment-menu[open]) .cinematic-skip {visibility:hidden;pointer-events:none}
+/* 教学「点击跳过」quest-line 浮条单独对触控编辑器防穿透（编辑器保持
+ * .touch-ui 可交互，但底层教学浮条不再压在其面板上）。 */
+body:has(.touch-editor:not([hidden])) .quest-line {visibility:hidden}
 body.layout-ui .craft-row {background-color:#2d3643;flex-shrink:0}
 body.layout-ui .craft-row.ok {background-color:#165143}
 body.layout-ui .craft-close {font-size:25px;min-width:42px;min-height:40px}
@@ -1271,7 +1283,10 @@ body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
   body.layout-ui .quest-line {top:31px;max-width:38vw}
   body.layout-ui .hotbar {bottom:max(7px,env(safe-area-inset-bottom));gap:3px}
   body.layout-ui .player-hp,.game-hud .player-hp {
-    left:max(9px,env(safe-area-inset-left));top:61px;width:98px;height:26px;bottom:auto;padding:5px
+    /* v2.0：移除旧基线 width:98px/height:26px/padding:5px（把 v1.5 三行状态簇
+     * 压成 26px 高小条，HP 数字被截成 `1·`/`5·`，复核微瑕 #1 手机侧根因）。
+     * 仅保留横屏紧凑档的 top/left 位移；尺寸回归 console 皮肤定宽 272s。 */
+    left:max(9px,env(safe-area-inset-left));top:61px;bottom:auto
   }
   .interact-prompt,body:not(.diagnostics) .interact-prompt {top:16%;bottom:auto;max-width:42vw}
   /* Touch ball positions come from the persisted layout (Style now only

@@ -1,0 +1,15 @@
+=== v15-stage1 ===
+    "gamepadJump": true
+  }
+}
+=== v15-final-visual ===
+  },
+  "errors": []
+}
+=== v20-stage0 after(recapture) ===
+{
+  "tag": "after",
+  "shots": 18,
+  "errors": [],
+  "dir": "/Users/audrey/项目/dqb-port/artifacts/screenshots/v2.0-explore/after"
+}

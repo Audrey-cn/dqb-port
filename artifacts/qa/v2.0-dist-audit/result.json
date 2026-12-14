@@ -1,0 +1,1197 @@
+{
+  "run": "2026-12-14T12:51:16+08:00",
+  "run_id": "20261214-125116",
+  "tool": "pipeline/tools/v2-dist-audit.mjs",
+  "top15_files": {
+    "dist": [
+      {
+        "file": "assets/real/audio/bgm_7.m4a",
+        "bytes": 3874120,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_7.opus",
+        "bytes": 3845998,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_27.m4a",
+        "bytes": 2878785,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_27.opus",
+        "bytes": 2859317,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_5.m4a",
+        "bytes": 2443464,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_5.opus",
+        "bytes": 2424980,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/characters/monster_m014_e001.glb.gz",
+        "bytes": 2357295,
+        "type": "model_glb"
+      },
+      {
+        "file": "assets/real/characters/monster_m508_e001.glb.gz",
+        "bytes": 2326305,
+        "type": "model_glb"
+      },
+      {
+        "file": "assets/real/characters/monster_m508_e003.glb.gz",
+        "bytes": 2164344,
+        "type": "model_glb"
+      },
+      {
+        "file": "assets/real/characters/monster_m501_e001.glb.gz",
+        "bytes": 2018232,
+        "type": "model_glb"
+      },
+      {
+        "file": "assets/real/audio/bgm_6.m4a",
+        "bytes": 2012189,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_6.opus",
+        "bytes": 1997539,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_1.m4a",
+        "bytes": 1944599,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/audio/bgm_1.opus",
+        "bytes": 1930704,
+        "type": "audio"
+      },
+      {
+        "file": "assets/real/characters/monster_m508_e002.glb.gz",
+        "bytes": 1915715,
+        "type": "model_glb"
+      }
+    ],
+    "real": [
+      {
+        "file": "audio/bgm_7.m4a",
+        "bytes": 3874120,
+        "type": "audio"
+      },
+      {
+        "file": "audio/bgm_7.opus",
+        "bytes": 3845998,
+        "type": "audio"
+      },
+      {
+        "file": "characters/monster_m014_e001.glb",
+        "bytes": 3494544,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m508_e001.glb",
+        "bytes": 3316516,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m032_e001.glb",
+        "bytes": 3272452,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m501_e001.glb",
+        "bytes": 3221180,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m508_e003.glb",
+        "bytes": 3163792,
+        "type": "model_glb"
+      },
+      {
+        "file": "audio/bgm_27.m4a",
+        "bytes": 2878785,
+        "type": "audio"
+      },
+      {
+        "file": "characters/monster_m508_e002.glb",
+        "bytes": 2868916,
+        "type": "model_glb"
+      },
+      {
+        "file": "audio/bgm_27.opus",
+        "bytes": 2859317,
+        "type": "audio"
+      },
+      {
+        "file": "characters/monster_m504_e001.glb",
+        "bytes": 2819472,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m503_e001.glb",
+        "bytes": 2712280,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m013_e001.glb",
+        "bytes": 2682200,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m509_e001.glb",
+        "bytes": 2512548,
+        "type": "model_glb"
+      },
+      {
+        "file": "characters/monster_m018_e001.glb",
+        "bytes": 2498920,
+        "type": "model_glb"
+      }
+    ]
+  },
+  "top15_dirs": {
+    "dist": [
+      {
+        "dir": "assets/real/audio",
+        "files": 1407,
+        "bytes": 133070911,
+        "top3": [
+          {
+            "file": "assets/real/audio/bgm_7.m4a",
+            "bytes": 3874120
+          },
+          {
+            "file": "assets/real/audio/bgm_7.opus",
+            "bytes": 3845998
+          },
+          {
+            "file": "assets/real/audio/bgm_27.m4a",
+            "bytes": 2878785
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/characters",
+        "files": 142,
+        "bytes": 112488685,
+        "top3": [
+          {
+            "file": "assets/real/characters/monster_m014_e001.glb.gz",
+            "bytes": 2357295
+          },
+          {
+            "file": "assets/real/characters/monster_m508_e001.glb.gz",
+            "bytes": 2326305
+          },
+          {
+            "file": "assets/real/characters/monster_m508_e003.glb.gz",
+            "bytes": 2164344
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/bgp/textures",
+        "files": 572,
+        "bytes": 34502029,
+        "top3": [
+          {
+            "file": "assets/real/bgp/textures/604a3ecaaf67621a.webp",
+            "bytes": 676952
+          },
+          {
+            "file": "assets/real/bgp/textures/05155f4b573587a2.webp",
+            "bytes": 659012
+          },
+          {
+            "file": "assets/real/bgp/textures/64ec62ec4e93fbdb.webp",
+            "bytes": 655570
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/equipment",
+        "files": 66,
+        "bytes": 20277428,
+        "top3": [
+          {
+            "file": "assets/real/equipment/body_72.glb",
+            "bytes": 731952
+          },
+          {
+            "file": "assets/real/equipment/body_93.glb",
+            "bytes": 728352
+          },
+          {
+            "file": "assets/real/equipment/body_92.glb",
+            "bytes": 711300
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/bgp",
+        "files": 381,
+        "bytes": 5339955,
+        "top3": [
+          {
+            "file": "assets/real/bgp/fire.png",
+            "bytes": 632131
+          },
+          {
+            "file": "assets/real/bgp/191.glb.gz",
+            "bytes": 164022
+          },
+          {
+            "file": "assets/real/bgp/189.glb.gz",
+            "bytes": 163059
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/world",
+        "files": 685,
+        "bytes": 4518059,
+        "top3": [
+          {
+            "file": "assets/real/world/index.json",
+            "bytes": 128409
+          },
+          {
+            "file": "assets/real/world/stage04_04_boss01.blocks.bin",
+            "bytes": 125352
+          },
+          {
+            "file": "assets/real/world/stage04_04_dragonlordcastle.blocks.bin",
+            "bytes": 125320
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/tables",
+        "files": 30,
+        "bytes": 2273351,
+        "top3": [
+          {
+            "file": "assets/real/tables/quests_all.json.gz",
+            "bytes": 429697
+          },
+          {
+            "file": "assets/real/tables/cutscene_scenes.json",
+            "bytes": 355097
+          },
+          {
+            "file": "assets/real/tables/npc_heads.json",
+            "bytes": 334463
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/ui",
+        "files": 3,
+        "bytes": 2022206,
+        "top3": [
+          {
+            "file": "assets/real/ui/title-bg.png",
+            "bytes": 1348776
+          },
+          {
+            "file": "assets/real/ui/title.png",
+            "bytes": 641985
+          },
+          {
+            "file": "assets/real/ui/ui.json.gz",
+            "bytes": 31445
+          }
+        ]
+      },
+      {
+        "dir": "assets",
+        "files": 6,
+        "bytes": 1803379,
+        "top3": [
+          {
+            "file": "assets/three-B4mwuI1K.js",
+            "bytes": 902776
+          },
+          {
+            "file": "assets/index-DUlylEfJ.js",
+            "bytes": 819054
+          },
+          {
+            "file": "assets/index-nrZE91WV.css",
+            "bytes": 73527
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/ui/sprites",
+        "files": 142,
+        "bytes": 1578490,
+        "top3": [
+          {
+            "file": "assets/real/ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png",
+            "bytes": 246246
+          },
+          {
+            "file": "assets/real/ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png",
+            "bytes": 113050
+          },
+          {
+            "file": "assets/real/ui/sprites/hu_tim002__89c0b763_hu_tim000.png",
+            "bytes": 106765
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/icons",
+        "files": 165,
+        "bytes": 1309523,
+        "top3": [
+          {
+            "file": "assets/real/icons/index.json",
+            "bytes": 119753
+          },
+          {
+            "file": "assets/real/icons/379.png",
+            "bytes": 12769
+          },
+          {
+            "file": "assets/real/icons/243.png",
+            "bytes": 12673
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/blocks",
+        "files": 1,
+        "bytes": 1175490,
+        "top3": [
+          {
+            "file": "assets/real/blocks/atlas.webp",
+            "bytes": 1175490
+          }
+        ]
+      },
+      {
+        "dir": "assets/real",
+        "files": 2,
+        "bytes": 1042505,
+        "top3": [
+          {
+            "file": "assets/real/manifest.json",
+            "bytes": 959130
+          },
+          {
+            "file": "assets/real/manifest.json.gz",
+            "bytes": 83375
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/ui/console",
+        "files": 127,
+        "bytes": 966827,
+        "top3": [
+          {
+            "file": "assets/real/ui/console/console-sprites.json",
+            "bytes": 233813
+          },
+          {
+            "file": "assets/real/ui/console/Craft_Frame_material.webp",
+            "bytes": 210198
+          },
+          {
+            "file": "assets/real/ui/console/BC_BGFrame.webp",
+            "bytes": 49652
+          }
+        ]
+      },
+      {
+        "dir": "assets/real/vfx",
+        "files": 2,
+        "bytes": 198133,
+        "top3": [
+          {
+            "file": "assets/real/vfx/fire_hit.png",
+            "bytes": 157538
+          },
+          {
+            "file": "assets/real/vfx/fire_orb.png",
+            "bytes": 40595
+          }
+        ]
+      }
+    ],
+    "real": [
+      {
+        "dir": "characters",
+        "files": 249,
+        "bytes": 282231732,
+        "top3": [
+          {
+            "file": "characters/monster_m014_e001.glb",
+            "bytes": 3494544
+          },
+          {
+            "file": "characters/monster_m508_e001.glb",
+            "bytes": 3316516
+          },
+          {
+            "file": "characters/monster_m032_e001.glb",
+            "bytes": 3272452
+          }
+        ]
+      },
+      {
+        "dir": "audio",
+        "files": 1407,
+        "bytes": 133070911,
+        "top3": [
+          {
+            "file": "audio/bgm_7.m4a",
+            "bytes": 3874120
+          },
+          {
+            "file": "audio/bgm_7.opus",
+            "bytes": 3845998
+          },
+          {
+            "file": "audio/bgm_27.m4a",
+            "bytes": 2878785
+          }
+        ]
+      },
+      {
+        "dir": "bgp/textures",
+        "files": 861,
+        "bytes": 74900874,
+        "top3": [
+          {
+            "file": "bgp/textures/afa4d359d223b6b2.png",
+            "bytes": 1085287
+          },
+          {
+            "file": "bgp/textures/f86297d117dbb94f.png",
+            "bytes": 1061062
+          },
+          {
+            "file": "bgp/textures/7fd44a73da6c2f69.png",
+            "bytes": 1025782
+          }
+        ]
+      },
+      {
+        "dir": "equipment",
+        "files": 66,
+        "bytes": 20277428,
+        "top3": [
+          {
+            "file": "equipment/body_72.glb",
+            "bytes": 731952
+          },
+          {
+            "file": "equipment/body_93.glb",
+            "bytes": 728352
+          },
+          {
+            "file": "equipment/body_92.glb",
+            "bytes": 711300
+          }
+        ]
+      },
+      {
+        "dir": "bgp",
+        "files": 758,
+        "bytes": 19297915,
+        "top3": [
+          {
+            "file": "bgp/fire.png",
+            "bytes": 632131
+          },
+          {
+            "file": "bgp/189.glb",
+            "bytes": 541144
+          },
+          {
+            "file": "bgp/191.glb",
+            "bytes": 538784
+          }
+        ]
+      },
+      {
+        "dir": "real/bgp/textures",
+        "files": 114,
+        "bytes": 14437408,
+        "top3": [
+          {
+            "file": "real/bgp/textures/afa4d359d223b6b2.png",
+            "bytes": 1085287
+          },
+          {
+            "file": "real/bgp/textures/604a3ecaaf67621a.png",
+            "bytes": 959690
+          },
+          {
+            "file": "real/bgp/textures/83deb97e5eb658c8.png",
+            "bytes": 932566
+          }
+        ]
+      },
+      {
+        "dir": "real/audio",
+        "files": 54,
+        "bytes": 13425893,
+        "top3": [
+          {
+            "file": "real/audio/bgm_5.m4a",
+            "bytes": 2476468
+          },
+          {
+            "file": "real/audio/bgm_5.opus",
+            "bytes": 2425104
+          },
+          {
+            "file": "real/audio/bgm_3.m4a",
+            "bytes": 1683880
+          }
+        ]
+      },
+      {
+        "dir": "real/characters",
+        "files": 8,
+        "bytes": 10036884,
+        "top3": [
+          {
+            "file": "real/characters/npc_c004_e008.glb",
+            "bytes": 1564384
+          },
+          {
+            "file": "real/characters/npc_c003_e008.glb",
+            "bytes": 1563836
+          },
+          {
+            "file": "real/characters/npc_c003_e204.glb",
+            "bytes": 1474140
+          }
+        ]
+      },
+      {
+        "dir": "icons",
+        "files": 851,
+        "bytes": 6368316,
+        "top3": [
+          {
+            "file": "icons/index.json",
+            "bytes": 119753
+          },
+          {
+            "file": "icons/1084.png",
+            "bytes": 18741
+          },
+          {
+            "file": "icons/922.png",
+            "bytes": 15200
+          }
+        ]
+      },
+      {
+        "dir": "tables",
+        "files": 42,
+        "bytes": 5760348,
+        "top3": [
+          {
+            "file": "tables/quests_all.json",
+            "bytes": 1539181
+          },
+          {
+            "file": "tables/quests_all.json.gz",
+            "bytes": 429697
+          },
+          {
+            "file": "tables/cutscene_scenes.json",
+            "bytes": 355097
+          }
+        ]
+      },
+      {
+        "dir": "world",
+        "files": 689,
+        "bytes": 4641727,
+        "top3": [
+          {
+            "file": "world/index.json",
+            "bytes": 128409
+          },
+          {
+            "file": "world/stage04_04_boss01.blocks.bin",
+            "bytes": 125352
+          },
+          {
+            "file": "world/stage04_04_dragonlordcastle.blocks.bin",
+            "bytes": 125320
+          }
+        ]
+      },
+      {
+        "dir": "blocks",
+        "files": 3,
+        "bytes": 3409450,
+        "top3": [
+          {
+            "file": "blocks/atlas.png",
+            "bytes": 1845860
+          },
+          {
+            "file": "blocks/atlas.webp",
+            "bytes": 1175490
+          },
+          {
+            "file": "blocks/atlas.json",
+            "bytes": 388100
+          }
+        ]
+      },
+      {
+        "dir": "ui",
+        "files": 5,
+        "bytes": 2969738,
+        "top3": [
+          {
+            "file": "ui/title-bg.png",
+            "bytes": 1348776
+          },
+          {
+            "file": "ui/ui.json",
+            "bytes": 921433
+          },
+          {
+            "file": "ui/title.png",
+            "bytes": 641985
+          }
+        ]
+      },
+      {
+        "dir": "real/tables",
+        "files": 19,
+        "bytes": 2160806,
+        "top3": [
+          {
+            "file": "real/tables/quests_all.json",
+            "bytes": 361278
+          },
+          {
+            "file": "real/tables/blocks.json",
+            "bytes": 307679
+          },
+          {
+            "file": "real/tables/biomemaps.json",
+            "bytes": 298211
+          }
+        ]
+      },
+      {
+        "dir": "real/blocks",
+        "files": 1,
+        "bytes": 1845860,
+        "top3": [
+          {
+            "file": "real/blocks/atlas.png",
+            "bytes": 1845860
+          }
+        ]
+      }
+    ]
+  },
+  "by_type": {
+    "dist": [
+      {
+        "type": "model_glb",
+        "label": "GLB 模型（含 .glb.gz）",
+        "files": 587,
+        "bytes": 137311263,
+        "pct": 42.56
+      },
+      {
+        "type": "audio",
+        "label": "音频（opus/m4a/ogg/wav…）",
+        "files": 1404,
+        "bytes": 132365522,
+        "pct": 41.03
+      },
+      {
+        "type": "texture",
+        "label": "纹理（webp/png/ktx2/jpg）",
+        "files": 1011,
+        "bytes": 41909622,
+        "pct": 12.99
+      },
+      {
+        "type": "json",
+        "label": "JSON",
+        "files": 387,
+        "bytes": 6364941,
+        "pct": 1.97
+      },
+      {
+        "type": "other",
+        "label": "其他",
+        "files": 349,
+        "bytes": 4657582,
+        "pct": 1.44
+      }
+    ],
+    "real": [
+      {
+        "type": "model_glb",
+        "label": "GLB 模型（含 .glb.gz）",
+        "files": 1128,
+        "bytes": 332220975,
+        "pct": 55.04
+      },
+      {
+        "type": "audio",
+        "label": "音频（opus/m4a/ogg/wav…）",
+        "files": 1456,
+        "bytes": 145121319,
+        "pct": 24.04
+      },
+      {
+        "type": "texture",
+        "label": "纹理（webp/png/ktx2/jpg）",
+        "files": 2320,
+        "bytes": 107657430,
+        "pct": 17.84
+      },
+      {
+        "type": "json",
+        "label": "JSON",
+        "files": 516,
+        "bytes": 15110241,
+        "pct": 2.5
+      },
+      {
+        "type": "other",
+        "label": "其他",
+        "files": 428,
+        "bytes": 3449744,
+        "pct": 0.57
+      }
+    ],
+    "audio_split_dist": {
+      "opus_bytes": 64290756,
+      "m4a_bytes": 68074766,
+      "dual_total": 132365522,
+      "opus_only_saving": 68074766,
+      "evidence": "A 实测 pipeline/out/web-opt/audio-profiles.json"
+    }
+  },
+  "ui_vector_candidates": {
+    "scan_counts": {
+      "solid-bg": 53,
+      "solid-border": 44,
+      "gradient(self-drawn)": 13,
+      "9-slice": 134
+    },
+    "contract_note": "console-skin.css 的 126 张原版精灵契约（CSS border-image-slice 顺序=[top,right,bottom,left] 与 Unity border 相反；禁整图拉伸）——原版精灵本体不得替换；仅评估引擎自绘部分。",
+    "candidates": [
+      {
+        "id": "ui-1",
+        "target": "engine/src/styles.css 自绘按钮/面板（radial-gradient+box-shadow+solid border）",
+        "file_lines": "engine/src/styles.css:147-290（代表行 150/171/186/204/280-284）",
+        "current_impl": "radial/linear-gradient + box-shadow + solid border 纯 CSS",
+        "verdict": "已是 CSS 矢量，无需改",
+        "expected_saved_bytes": 0,
+        "visual_risk": "无",
+        "disposition": "仅归档",
+        "evidence": "A 原数据可证（源码扫描 53 solid-bg / 44 solid-border / 13 gradient）"
+      },
+      {
+        "id": "ui-2",
+        "target": "console-skin.css 9-slice 窗框（134 处 border-image 声明 → 126 张原版精灵）",
+        "file_lines": "engine/src/ui/console-skin.css:239-330（代表行 247/256/263/275/288/304）",
+        "current_impl": "border-image-source/slice/width 显式钉角 + stretch",
+        "verdict": "原版精灵契约保护，禁止替换为矢量",
+        "expected_saved_bytes": 0,
+        "visual_risk": "替换=视觉零劣化不可能（原版手绘边框纹理），违反 IP/契约红线",
+        "disposition": "仅归档",
+        "evidence": "A 原数据可证（contract/console-skin 契约 + console-theme.ts:27-63 映射）"
+      },
+      {
+        "id": "ui-3",
+        "target": "引擎自绘窗口若改纯 CSS 平底（如提示条/加载层等非原版 UI）",
+        "file_lines": "engine/src/styles.css:88,217（rgba 平底示例）",
+        "current_impl": "solid rgba 平底（已是 CSS）",
+        "verdict": "已 CSS；即使换成 CSS 面板也不删共享精灵文件，字节节省≈0",
+        "expected_saved_bytes": 0,
+        "visual_risk": "低",
+        "disposition": "仅归档",
+        "evidence": "B 近似（共享精灵无文件删除→无下载节省）"
+      },
+      {
+        "id": "ui-4",
+        "target": "styles.css 标题图（title-bg.png / title.png）",
+        "file_lines": "engine/src/styles.css:1164,1168,1173",
+        "current_impl": "url(/assets/real/ui/title-bg.png)、title.png 背景定位",
+        "verdict": "原版标题美术，禁矢量化（矢量=重画≠原版）；正确杠杆是 WebP（见 texture_candidates T-1/T-2）",
+        "expected_saved_bytes": 0,
+        "visual_risk": "矢量化=视觉劣化，禁改",
+        "disposition": "仅归档",
+        "evidence": "A 原数据可证"
+      },
+      {
+        "id": "ui-5",
+        "target": "ui/sprites/*（142 张，W9 inventory/map-time sprite closure）",
+        "file_lines": "engine/src/ui/hud.ts 等经 ui.json sprites 引用（ui.json sprites 字段）",
+        "current_impl": "位图精灵（多为原版 HUD_* / Craft_* / PB_* 命名）",
+        "verdict": "原版 HUD 精灵，禁矢量化；字节杠杆走 WebP（texture_candidates T-3…）",
+        "expected_saved_bytes": 0,
+        "visual_risk": "矢量化=视觉劣化",
+        "disposition": "仅归档",
+        "evidence": "A 原数据可证（manifest source: ui-lab/assets/sprites W9 closure）"
+      }
+    ]
+  },
+  "lazyload": {
+    "manifest": "engine/public/assets/real/manifest.json",
+    "total_items": 3382,
+    "total_bytes": 318187664,
+    "by_chapter": [
+      {
+        "key": "1",
+        "items": 153,
+        "bytes": 9122035
+      },
+      {
+        "key": "4",
+        "items": 3,
+        "bytes": 3058169
+      },
+      {
+        "key": "2",
+        "items": 2,
+        "bytes": 2065646
+      },
+      {
+        "key": "3",
+        "items": 2,
+        "bytes": 2052085
+      }
+    ],
+    "by_priority": [
+      {
+        "key": "cast",
+        "items": 78,
+        "bytes": 80604910
+      },
+      {
+        "key": "first",
+        "items": 18,
+        "bytes": 2106584
+      },
+      {
+        "key": "hud",
+        "items": 127,
+        "bytes": 920130
+      },
+      {
+        "key": "bgp",
+        "items": 1,
+        "bytes": 9866
+      }
+    ],
+    "by_loadedBy": [
+      {
+        "key": "GLTFLoader (relative GLB uri)",
+        "items": 571,
+        "bytes": 34391836
+      },
+      {
+        "key": "HUD sprites (direct URL)",
+        "items": 127,
+        "bytes": 920130
+      },
+      {
+        "key": "HUD + inventory screen (direct URL)",
+        "items": 37,
+        "bytes": 269640
+      }
+    ],
+    "world_stage_heuristic": {
+      "note": "world/*.blocks.bin 按 stageNN 前缀聚合（启发式，非 manifest 字段）",
+      "stage01": {
+        "files": 110,
+        "bytes": 713031
+      },
+      "stage02": {
+        "files": 150,
+        "bytes": 786432
+      },
+      "stage03": {
+        "files": 176,
+        "bytes": 692060
+      },
+      "stage04": {
+        "files": 120,
+        "bytes": 1740636
+      }
+    },
+    "evaluation": [
+      {
+        "id": "lz-1",
+        "finding": "manifest chapter 字段仅覆盖 160 项；章 2/3/4 专属（meta.chapter∈{2,3,4}）合计 7 项 / 6.85 MiB（全部 character NPC glb.gz，priority=cast）",
+        "saving_if_lazy": "≈6.85 MiB 首载剔除",
+        "entry": "已有 priority=cast 角色池按需载入路径；建议按 meta.chapter 在关卡进入时才请求这 7 项",
+        "feasibility": "可行（字段已存在，加载器按 priority 过滤即可）",
+        "evidence": "A 原数据可证（manifest meta.chapter/priority）"
+      },
+      {
+        "id": "lz-2",
+        "finding": "priority=first 先载包仅 18 项 / 2.01 MiB；priority=cast 78 项 / 76.87 MiB 是最大可推迟池",
+        "saving_if_lazy": "先载包基线可压到 ~2 MiB + HUD 0.9 MiB + 首屏纹理",
+        "entry": "manifest priority 字段已齐（first/cast/hud/bgp）",
+        "feasibility": "可行，需核对当前加载器是否已按 priority 分批（未在本轮验证）",
+        "evidence": "A 原数据可证（统计）/ 未验证（加载器行为）"
+      },
+      {
+        "id": "lz-3",
+        "finding": "未打 chapter 标签的共享资产 287 MiB（占 manifest 94.6%）无法按章切分",
+        "saving_if_lazy": "n/a",
+        "entry": "需反向补 chapter 标签（从 stage/block 引用反推）才能进一步懒加载",
+        "feasibility": "需补数据标注工作量",
+        "evidence": "A 原数据可证（标签缺口统计）"
+      },
+      {
+        "id": "lz-4",
+        "finding": "世界数据 stage02/03/04 合计 ≈3.1 MiB（启发式按文件名 stage 前缀）",
+        "saving_if_lazy": "≈2.4 MiB（剔除 stage03/04）",
+        "entry": "world/index.json 已按 stage 切块（stage04_04_* 独立 blocks.bin）",
+        "feasibility": "可行",
+        "evidence": "B 近似（文件名启发式）"
+      }
+    ]
+  },
+  "texture_candidates": {
+    "dist_png_total_bytes": 5591462,
+    "dist_png_files": 312,
+    "measured_webp_report": {
+      "tool": "pipeline/tools/compress_web_assets.py --standalone-png",
+      "params": "q90+aq100",
+      "files": 27,
+      "src_total": 3939150,
+      "dst_total": 1174442,
+      "saving_pct": 70.2,
+      "evidence": "A 实测（PSNR 逐张记录，alpha_exact=true）"
+    },
+    "glb_embedded_tex_report": {
+      "tool": "pipeline/tools/compress_web_assets.py",
+      "params": "quality=90 alpha_quality=100 method=6",
+      "files": 586,
+      "src_bytes": 177760762,
+      "dst_bytes": 137309715,
+      "saving_pct": 22.76,
+      "evidence": "A 实测 pipeline/out/web-opt/batch-report.json"
+    },
+    "png_webp_twin_measured": {
+      "pairs": 290,
+      "png_total": 42244705,
+      "webp_total": 17368020,
+      "webp_ratio": 0.411,
+      "evidence": "A 实测（real 树同干 png/webp 双份文件逐对比对）"
+    },
+    "ktx2": {
+      "exists_in_repo": false,
+      "docs_projection": "docs/03-mobile.md:12 与 docs/01-data-and-assets.md:32：bgp 108Mpx→549MB GPU，KTX2/S3TC 变体≈51.5MB（文档估算，非实测）",
+      "tooling": "本机无 toktx/gltfpack/cwebp；sips 不支持 webp 写出（已实测失败 exit=13）",
+      "evidence": "未验证（KTX2 预期体积为文档口径 B 级）"
+    },
+    "candidates": [
+      {
+        "file": "assets/real/ui/title-bg.png",
+        "png_bytes": 1348776,
+        "source": "dist",
+        "expected_webp_bytes": 208134,
+        "psnr_db": 40.79,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 1140642
+      },
+      {
+        "file": "assets/real/ui/title.png",
+        "png_bytes": 641985,
+        "source": "dist",
+        "expected_webp_bytes": 205218,
+        "psnr_db": 33.28,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 436767
+      },
+      {
+        "file": "assets/real/bgp/fire.png",
+        "png_bytes": 632131,
+        "source": "dist",
+        "expected_webp_bytes": 252328,
+        "psnr_db": 39.34,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 379803
+      },
+      {
+        "file": "assets/real/ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png",
+        "png_bytes": 246246,
+        "source": "dist",
+        "expected_webp_bytes": 63040,
+        "psnr_db": 44.23,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 183206
+      },
+      {
+        "file": "assets/real/vfx/fire_hit.png",
+        "png_bytes": 157538,
+        "source": "dist",
+        "expected_webp_bytes": 70220,
+        "psnr_db": 35.68,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 87318
+      },
+      {
+        "file": "assets/real/ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png",
+        "png_bytes": 113050,
+        "source": "dist",
+        "expected_webp_bytes": 19330,
+        "psnr_db": 41.86,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 93720
+      },
+      {
+        "file": "assets/real/ui/sprites/hu_tim002__89c0b763_hu_tim000.png",
+        "png_bytes": 106765,
+        "source": "dist",
+        "expected_webp_bytes": 32984,
+        "psnr_db": 36.79,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 73781
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_MoveCircle_t1__cecb2cd7_HUD_MoveCircle_test.png",
+        "png_bytes": 68949,
+        "source": "dist",
+        "expected_webp_bytes": 37538,
+        "psnr_db": 39.0,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 31411
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_MoveCircle_t2__cecb2cd7_HUD_MoveCircle_test.png",
+        "png_bytes": 66366,
+        "source": "dist",
+        "expected_webp_bytes": 32122,
+        "psnr_db": 42.45,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 34244
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_MoveCircle_t__cecb2cd7_HUD_MoveCircle_test.png",
+        "png_bytes": 61705,
+        "source": "dist",
+        "expected_webp_bytes": 32500,
+        "psnr_db": 44.98,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 29205
+      },
+      {
+        "file": "assets/real/ui/sprites/Craft_Frame_item__0a6e49e5_3589550373944890844.png",
+        "png_bytes": 49771,
+        "source": "dist",
+        "expected_webp_bytes": 16354,
+        "psnr_db": 44.95,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 33417
+      },
+      {
+        "file": "assets/real/vfx/fire_orb.png",
+        "png_bytes": 40595,
+        "source": "dist",
+        "expected_webp_bytes": 21178,
+        "psnr_db": 32.16,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 19417
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_Btn_Jump__dd183556_3036833173035245675.png",
+        "png_bytes": 39233,
+        "source": "dist",
+        "expected_webp_bytes": 13154,
+        "psnr_db": 43.72,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 26079
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_MoveCarpet_2__f2185b2f_HUD_MoveCarpet.png",
+        "png_bytes": 35868,
+        "source": "dist",
+        "expected_webp_bytes": 23742,
+        "psnr_db": 36.52,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 12126
+      },
+      {
+        "file": "assets/real/ui/sprites/HUD_MoveCarpet_0__f2185b2f_HUD_MoveCarpet.png",
+        "png_bytes": 35820,
+        "source": "dist",
+        "expected_webp_bytes": 23412,
+        "psnr_db": 39.8,
+        "alpha_exact": true,
+        "quality": 90,
+        "evidence": "A 实测 (compress_web_assets.py --standalone-png, pipeline/out/web-opt/standalone-png-report.json)",
+        "expected_saved_bytes": 12408
+      }
+    ]
+  },
+  "errors": [
+    {
+      "step": "sips webp 样本实测",
+      "detail": "sips -s format webp atlas.png → \"Error: Can't write format: org.webmproject.webp\" exit=13；本机 cwebp 缺失。已改用仓内 compress_web_assets.py 实测报告 + real 树 png/webp 同干变体实测。",
+      "impact": "无（A 级实测数据已由仓内报告覆盖）"
+    }
+  ],
+  "unverified": [
+    "加载器当前是否已按 manifest priority=first/cast 分批懒加载（只统计了字段，未读 engine/src 加载路径）",
+    "KTX2/S3TC 实际压缩体积与 GPU 占用（本机无 toktx/gltfpack；docs 51.5MB 为文档估算）",
+    "章 2/3/4 未打标签共享资产的真实专属归属（287 MiB 未标注）",
+    "webp lossy q90 在低端安卓 GPU 的采样质量（本轮只引 PSNR/alpha_exact，未做真机目验）",
+    "icons/（164 张 png / 1.19 MiB）WebP 化的逐张 PSNR（未实测，仅比例外推 B 级）"
+  ]
+}

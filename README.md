@@ -4,7 +4,11 @@
 
 > 运行时说明见 [`engine/README.md`](engine/README.md)；当前可玩基线、陷阱与复测命令见 [`HANDOFF.md`](HANDOFF.md)；时间线见 [`HISTORY.md`](HISTORY.md)。所有 Agent 必读 [`AGENTS.md`](AGENTS.md)。
 
-## 当前状态（2026-12-14，v1.0 准毕业候选）
+## 当前状态（2026-12-14，v2.0 探索版 checkpoint）
+
+- **v1.5（已验收）**：三态输入（键盘/触屏/手柄）、非阻塞横屏、扇形触控+浮动摇杆+自定义布局编辑器、Xbox 全键映射、JRPG 单折叠菜单、拇指弧三键、幽灵预览、主机 UI 皮肤（126 原版精灵 9-slice）、压缩定稿（dist 307.66 MiB dual / ≈242.7 opus-only）；详见 `logs/active/20261214-053434-v15.md`。
+- **v2.0（本 checkpoint）**：Stage 0 视觉微瑕清零（HP 数字/制作面板简中分类/跳过钮穿透/标题提示）；Stage 1 TSL 画质跃迁高档位四件套（微法线+倒角、深 AO、选择性 Bloom、移轴）A/B 实测 8 组、60fps 稳定、medium/low 零开销实证（`?v2fx=0|1` A/B 开关）；Stage 2 极限压缩调研（Meshopt safe 11/11 零变化、dist Top15/瘦身报告、批处理阈值 PoC 87→86 不采用）；报告 `docs/v2.0-{meshopt-report,dist-audit,stage2-report}.md`。
+- 构建基线 `index-CKEhaMyA.js`（v2.0 checkpoint）；119 文件 / 1072 测试、v15-stage1/touch/final-visual 回归 0 退化。
 
 - 构建入口 `index-DbJ1aOUX.js` 723.51 kB + `three-Bd0V5MFw.js` 901.40 kB（拆分前单包 1,625 kB；零 chunk 告警）；`npm run check` 通过；109 文件 / 936 测试通过；资产 3255 项 / 341.10 MiB。
 - Step 1：圣水按 Ghidra `HolyWaterEffect.ConvertObject`（RVA 0x5C3FA0）实现 `_HolyWaters[0]`/顶面列全表净化；大炮 1369 点火/抛物线/爆炸/怪物伤害、矿车 1387/1388 上车/行驶/下车已接入 `play.ts`。

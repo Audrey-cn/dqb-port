@@ -20,8 +20,11 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
+  MeshBasicNodeMaterial,
   PlaneGeometry,
 } from 'three/webgpu';
+import { vec3 } from 'three/tsl';
+import { v2fxShadingEnabled } from './v2fx';
 import type { Object3D, Scene } from 'three/webgpu';
 
 /** THREE.AdditiveBlending (three r187 constant; the shim exports no enum). */
@@ -147,7 +150,16 @@ export class CutsceneFx {
     banner.position.set(0.58, 2.7, 0);
     const emblem = new Mesh(
       new BoxGeometry(0.28, 0.28, 0.03),
-      new MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.9 }),
+      // v2.0 选择性 Bloom 覆盖「希望之旗」徽记（暖金 0xffe9a8）：colorNode=0 +
+      // emissiveNode=徽记色 → 输出观感等价、MRT emissive 通道携带暖光供 bloom。
+      v2fxShadingEnabled()
+        ? (() => {
+            const m = new MeshBasicNodeMaterial({ transparent: true, opacity: 0.9 });
+            m.colorNode = vec3(0, 0, 0);
+            m.emissiveNode = vec3(1, 0.914, 0.659);
+            return m;
+          })()
+        : new MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.9 }),
     );
     emblem.position.set(0.58, 2.7, 0.01);
     group.add(pole, banner, emblem);

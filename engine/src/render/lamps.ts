@@ -1,5 +1,7 @@
-import { Mesh, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector3,
+import { Mesh, Sprite, SpriteMaterial, SpriteNodeMaterial, SRGBColorSpace, TextureLoader, Vector3,
   type Object3D, type Scene, type Texture, type Vector2 } from 'three/webgpu';
+import { texture as textureNode, uv, vec3 } from 'three/tsl';
+import { v2fxShadingEnabled } from './v2fx';
 import { bgPartFootprint, type BgPartCellCoord } from '../game/bgpart-geometry';
 import type { BgPartDefinition } from '../game/bgparts';
 
@@ -34,9 +36,10 @@ export interface Lamp {
 }
 
 const byScene=new WeakMap<Scene,Lamps>();
+type FlameMaterial=SpriteMaterial|SpriteNodeMaterial;
 export class Lamps {
-  private fire?:SpriteMaterial;
-  private candle?:SpriteMaterial;
+  private fire?:FlameMaterial;
+  private candle?:FlameMaterial;
   private readonly sources=new Map<string,Lamp>();
   private readonly buttons=new Map<Object3D,Button>();
 
@@ -44,7 +47,7 @@ export class Lamps {
     byScene.set(scene,this);
   }
 
-  private material(candle:boolean) {
+  private material(candle:boolean):FlameMaterial {
     const old=candle?this.candle:this.fire;
     if (old) return old;
     // One atlas per scene. Headless geometry tests have no image loader.
@@ -58,8 +61,25 @@ export class Lamps {
         map.offset.set(0,.75);
       }
     }
-    const material=new SpriteMaterial({map,transparent:true,depthWrite:false,
-      blending:additive,toneMapped:false});
+    let material:FlameMaterial;
+    if (map!==null && v2fxShadingEnabled()) {
+      // v2.0 选择性 Bloom（1-C）：colorNode=0 + emissiveNode=火焰贴图 →
+      // 输出与 SpriteMaterial 观感一致（outgoing 0 + emissive = 贴图），
+      // 同时把火焰形状写入 MRT emissive 通道供 bloom 采样。
+      // texture(matrix) 跟随 map.repeat/offset（火焰 8×4 逐帧动画在 nearby()）。
+      const tex=textureNode(map,uv());
+      tex.updateMatrix=true;
+      const nodeMaterial=new SpriteNodeMaterial({transparent:true,depthWrite:false,
+        blending:additive});
+      nodeMaterial.map=map;
+      nodeMaterial.colorNode=vec3(0,0,0);
+      nodeMaterial.opacityNode=tex.a;
+      nodeMaterial.emissiveNode=tex.rgb;
+      material=nodeMaterial;
+    } else {
+      material=new SpriteMaterial({map,transparent:true,depthWrite:false,
+        blending:additive,toneMapped:false});
+    }
     if (candle) this.candle=material;
     else this.fire=material;
     return material;

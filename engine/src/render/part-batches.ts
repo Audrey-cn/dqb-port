@@ -26,6 +26,8 @@ export class PartBatches {
   constructor(private readonly scene:Scene) {}
 
   add(root:Object3D, cell:BgPartCell, records:Marker[]):boolean {
+    // v2.0 Stage 2-B PoC（2026-12-14）：门槛 4→2 实测村庄 draws 87→86 仅省 1，
+    // 收益不明确已回退保持 4；数据见 docs/v2.0-stage2-report.md §3.2。
     if (records.length < 4) return false;
     const sources:Mesh[] = [];
     let supported = true;

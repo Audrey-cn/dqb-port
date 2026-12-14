@@ -62,6 +62,7 @@ import {
 } from './render/quality';
 import { StatsOverlay } from './render/overlay';
 import { createRenderer, describeBackend } from './render/renderer';
+import { createV2Fx, v2fxConfig, setV2FxPreference, setV2FxDofPreference, type V2FxHandle } from './render/v2fx';
 import { createHud } from './ui/index';
 import { TouchEditor } from './ui/touch-editor';
 import { TouchCapsules } from './ui/touch-capsules';
@@ -121,6 +122,13 @@ async function boot(): Promise<void> {
   const audioPromise = params.get('world') === 'fixture' || params.has('demo')
     ? Promise.resolve(null) : SoundSystem.create({ assetBase: '/assets/' });
   const runtime = await createRenderer(canvas, forceWebGL);
+  // v2.0 Stage 1：仅 high 档 + v2fx 开关（?v2fx / dqb.graphics.v2fx.v1）构建
+  // 画质链（选择性 Bloom + 移轴）；low/medium 恒为 null（零开销，直出）。
+  const v2fxSetup = v2fxConfig();
+  const v2fx: V2FxHandle | null = v2fxSetup.enabled
+    ? createV2Fx(runtime.renderer, { dof: v2fxSetup.dof })
+    : null;
+  let v2fxLiveOn = true;
 
   const registry = new AssetRegistry('/assets/');
   const unsubscribeProgress = registry.onProgress((p) => {
@@ -571,7 +579,23 @@ async function boot(): Promise<void> {
       bridge.dqbGraphics = {
         get quality(): string { return getGraphicsQuality(); },
         setQuality: (tier: 'low' | 'medium' | 'high') => { setGraphicsQuality(tier); },
-        telemetry: () => getRenderTelemetry(),
+        telemetry: () => ({
+          ...getRenderTelemetry(),
+          // v2.0 Stage 2-B 实测口径：每帧 draw calls / 三角形（renderer.info；
+          // render.calls 是自启动累计值，不可作每帧口径）。
+          draws: runtime.renderer.info.render.drawCalls,
+          tris: runtime.renderer.info.render.triangles,
+        }),
+        // v2.0 Stage 1 A/B：URL ?v2fx=0|1 为全量对照（编译期材质变体 + post 链）；
+        // setV2Fx/setV2FxDof 为运行时 post-FX 开关（持久化，重载后影响材质变体）。
+        get v2fx(): boolean { return v2fx !== null; },
+        get v2fxLive(): boolean { return v2fx !== null && v2fxLiveOn; },
+        setV2Fx: (on: boolean) => {
+          setV2FxPreference(on);
+          if (v2fx) { v2fxLiveOn = on; v2fx.setLive(on); }
+        },
+        get v2fxDof(): boolean { return v2fx?.dof ?? false; },
+        setV2FxDof: (on: boolean) => { setV2FxDofPreference(on); v2fx?.setDof(on); },
       };
       if (bridge.dqbPlay === undefined) {
         // Minimal always-on session surface for the settings panel. The full
@@ -690,8 +714,9 @@ async function boot(): Promise<void> {
         // Stage 4A: per-frame day-night + water/sea updatables (after lighting so
         // the eye published by updateLighting is same-frame).
         updateRenderFrame(frameDt, clock.dayFraction, !!play?.sceneWeather);
-        if(source.chapterMap && stage===scene)renderField(scene,manager,()=>runtime.renderer.render(stage,camera));
-        else runtime.renderer.render(stage, camera);
+        const renderStage = () => { if (v2fx) v2fx.render(stage, camera); else runtime.renderer.render(stage, camera); };
+        if(source.chapterMap && stage===scene)renderField(scene,manager,renderStage);
+        else renderStage();
 
         const instantFps = frameDt > 0 ? 1 / frameDt : 0;
         fps = fps * 0.9 + instantFps * 0.1;
