@@ -42,7 +42,7 @@ import { parseBgPartTable, type BgPartTable } from './game/bgparts';
 import { parseIconTable, type IconTable } from './game/icons';
 import { parseStageTable, type StageTable } from './game/stages';
 import { stageIdForLevel } from './game/stages';
-import { adventures } from './game/adventures';
+import { adventures, qaSaveOptions } from './game/adventures';
 import { EditJournal } from './game/save';
 import {chooseSeed,migrateAreas} from './game/chapter-field';
 import { areaKey, enterArea, fieldKey, islandKey, levelInChapter } from './game/journey';
@@ -80,7 +80,7 @@ const SKY_COLOR = 0x9ec9e8;
 const CONTROLS =
   'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · ' +
   'F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · ' +
-  'Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save';
+  'Esc release · ?webgl=1 forces WebGL2 · QA reset requires QA mode';
 const HINT = `${CONTROLS} · URLs: (default fixture) · ?world=island&stage=1..5&scale=1|16 · ?chapter=1..5&world=real (chapter start level + quest set) · ?world=real&level=<name> · ?demo=character`;
 const MARKER_LEGEND = 'markers: yellow NPC · red monster · cyan bgPart';
 
@@ -104,6 +104,7 @@ async function boot(): Promise<void> {
 
   const params = new URLSearchParams(window.location.search);
   const qaMode = params.get('qa') === '1';
+  const { reset: qaReset, seed: qaSeed } = qaSaveOptions(params);
   const slots = adventures(browserStorage(),params);
   const saveStore = slots.store;
   if (!params.has('world') && !params.has('chapter') && !params.has('level') && !params.has('demo')) {
@@ -261,23 +262,23 @@ async function boot(): Promise<void> {
   const islandScale = [1, 2, 4, 8, 16].includes(scaleParam) ? scaleParam : 1;
   // Choose the terrain revision before stamping. Replay a saved island over
   // its original terrain, including when the old slot has no journal entries.
-  const islandSave = kind === 'island' && params.get('fresh') !== '1'
+  const islandSave = kind === 'island' && !qaReset
     ? saveStore.load(islandKey(islandStage, islandScale)) : null;
   const definition = kind === 'real' && chapter ? chapters?.get(chapter) : null;
   const campaign = definition && levelInChapter(definition, level) ? definition : null;
   const field=campaign && params.get('standalone')!=='1' && (!qaMode || params.get('field')==='1') ? campaign:null;
-  const fieldSave=field && params.get('fresh')!=='1'?saveStore.load(fieldKey(field.id)):null;
+  const fieldSave=field && !qaReset?saveStore.load(fieldKey(field.id)):null;
   const stageId=field?.stageId??islandStage;
   const source = await createWorldSource({
     kind, level, registry, config, blockTable, rawStamps: qaMode, stage: stageId, scale: islandScale, bgParts,
-    chapterSeed:field?chooseSeed(fieldSave,params.get('seed')):undefined,
+    chapterSeed:field?chooseSeed(fieldSave,qaSeed):undefined,
     islandStamps: islandSave === null || islandSave.journey?.islandStamps === true,
     islandDioramas: stages?.get(stageId)?.dioramas,
   });
 
   const worldId = source.chapterMap && field ? fieldKey(field.id) : kind === 'island' ? islandKey(islandStage, islandScale)
     : campaign ? areaKey(campaign, level!) : kind === 'real' ? `real:${level ?? 'none'}` : kind;
-  if (params.get('fresh') === '1') {
+  if (qaReset) {
     saveStore.clear(worldId);
     // ?fresh=1 also resets the cross-chapter system layer so chapter QA runs
     // are deterministic (chapter clears, tips, flags).
@@ -287,9 +288,9 @@ async function boot(): Promise<void> {
     history.replaceState(null,'',clean);
   }
   const journal = new EditJournal();
-  const latest = campaign && params.get('fresh') !== '1' ? saveStore.lastArea(campaign.id) : null;
+  const latest = campaign && !qaReset ? saveStore.lastArea(campaign.id) : null;
   const local = source.chapterMap && field
-    ? fieldSave ?? (params.get('fresh')==='1'?null:migrateAreas(field,source.chapterMap,saveStore))
+    ? fieldSave ?? (qaReset?null:migrateAreas(field,source.chapterMap,saveStore))
     : kind === 'island' ? islandSave : saveStore.load(worldId);
   // Detached event rooms share chapter progress but retain their own coordinates.
   const transferable=latest && (field || !latest.journey?.field) ? latest:null;
@@ -299,7 +300,14 @@ async function boot(): Promise<void> {
     level=source.chapterMap.at(p.x,p.z)?.level??null;
   }
   if (saved !== null) journal.load(saved.edits);
-  const system = saveStore.loadSystem();
+  const systemRead = saveStore.readSystem();
+  const system = systemRead.state === 'ok' ? systemRead.data : null;
+  const worldRead = saveStore.readWorld(worldId);
+  const saveBootWarning = [worldRead.state, systemRead.state].includes('corrupt')
+    ? '存档已损坏；已保留原始数据，暂停自动覆盖。'
+    : [worldRead.state, systemRead.state].includes('read-error')
+      ? '无法读取存档；为保护原档，本次不会覆盖受影响的进度。'
+      : null;
   const provider = realData ? providerWithEdits(source.provider, journal, config.chunkSize) : source.provider;
 
   let marker: Object3D | null = null;
@@ -446,6 +454,7 @@ async function boot(): Promise<void> {
     });
     // Wave 9: inventory (I) + map/time (M) screens. Independent of the HUD
     // presentation, so `?ui=plain` keeps them (they need real/ui/ui.json only).
+    if (saveBootWarning) hud.setSaveStatus(saveBootWarning);
     const screens: UiScreens = await createUiScreens('/assets/', hud, (action) => {
       sessionRef?.inventoryItemAction(action);
     }, index => sessionRef?.selectSlot(index));

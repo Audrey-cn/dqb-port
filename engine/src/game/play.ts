@@ -2044,9 +2044,11 @@ export class PlaySession {
   }
 
   /** Persists the cross-chapter system layer (chapter clears/flags). */
-  saveSystem(): void {
+  saveSystem(): boolean {
     const saved = this.options.save.saveSystem(this.system);
-    if (saved !== null) this.system = saved;
+    if (saved === null) return false;
+    this.system = saved;
+    return true;
   }
 
   dispose(save = true): void {
@@ -5988,9 +5990,13 @@ export class PlaySession {
     if (chapter <= 0) return;
     this.system = applyChapterClear(this.system, chapter);
     this.system = applyFreeCraftUnlock(this.system, this.options.recipes.freeCraftFor(chapter));
-    this.saveSystem();
-    this.saveNow('chapter-clear');
+    const systemSaved = this.saveSystem();
+    const worldSaved = this.saveNow('chapter-clear');
     this.options.hud.setChapterLabel(this.chapterLabelText());
+    if (!systemSaved || !worldSaved) {
+      this.options.hud.toast(cinematicChinese ? '通关记录未完整保存，请检查存储空间' : 'Chapter clear was not fully saved. Check storage.', 'warn');
+      return;
+    }
     this.options.hud.toast(
       cinematicChinese ? `已保存第 ${chapter} 章通关记录` : `Chapter ${chapter} clear saved`,
       'good',

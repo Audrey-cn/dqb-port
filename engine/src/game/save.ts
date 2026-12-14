@@ -598,7 +598,19 @@ export function validateSave(value: unknown, world: string): SaveData | null {
 // Storage
 // ---------------------------------------------------------------------------
 
+export type SaveRead<T> =
+  | { state: 'ok'; data: T }
+  | { state: 'empty' }
+  | { state: 'corrupt' }
+  | { state: 'read-error' };
+
 export class SaveStore {
+  // Once a session loaded fallback state, it must not write it over the old
+  // slot, even if storage later starts responding. Explicit clear is the
+  // only way to unlock that slot for this session.
+  private readonly blockedWorlds = new Set<string>();
+  private blockedSystem = false;
+  private readonly validatedWorldBytes = new Map<string, string>();
   private readonly storage: StorageLike | null;
   private readonly prefix: string;
   private readonly systemPrefix: string;
@@ -638,32 +650,47 @@ export class SaveStore {
     } catch { /* The individual world save remains usable. */ }
   }
 
+  readWorld(world: string): SaveRead<SaveData> {
+    const result = this.readValidated(
+      [this.keyFor(world), ...(this.prefix === SAVE_PREFIX ? LEGACY_SAVE_PREFIXES.map(prefix => `${prefix}:${world}`) : [])],
+      value => validateSave(value, world),
+      (key, raw) => { if (key === this.keyFor(world)) this.validatedWorldBytes.set(world, raw); },
+    );
+    if (result.state === 'corrupt' || result.state === 'read-error') this.blockedWorlds.add(world);
+    return result;
+  }
+
+  private readValidated<T>(keys: string[], validate: (value: unknown) => T | null, onValid?: (key: string, raw: string) => void): SaveRead<T> {
+    if (this.storage === null) return { state: 'read-error' };
+    for (const key of keys) {
+      let raw: string | null;
+      try { raw = this.storage.getItem(key); } catch { return { state: 'read-error' }; }
+      if (raw === null) continue;
+      try {
+        const data = validate(JSON.parse(raw));
+        if (data === null) return { state: 'corrupt' };
+        onValid?.(key, raw);
+        return { state: 'ok', data };
+      } catch { return { state: 'corrupt' }; }
+    }
+    return { state: 'empty' };
+  }
+
   load(world: string): SaveData | null {
-    if (this.storage === null) return null;
-    let raw: string | null = null;
-    try {
-      raw = this.storage.getItem(this.keyFor(world));
-      for (const prefix of this.prefix === SAVE_PREFIX ? LEGACY_SAVE_PREFIXES : []) {
-        if (raw !== null) break;
-        raw = this.storage.getItem(`${prefix}:${world}`);
-      }
-    } catch {
-      return null;
+    const result = this.readWorld(world);
+    if (result.state !== 'ok') return null;
+    // Keep the legacy bytes; promote only after a clean read and never on a
+    // blocked session or on storage exceptions.
+    if (!this.blockedWorlds.has(world) && this.storage !== null) {
+      try {
+        const key = this.keyFor(world);
+        const current = this.storage.getItem(key);
+        if (current === null || JSON.parse(current).version !== SAVE_VERSION) {
+          this.storage.setItem(key, JSON.stringify(serializeSave(result.data)));
+        }
+      } catch { /* read remains usable; do not require migration to succeed */ }
     }
-    if (raw === null) return null;
-    try {
-      const parsed: unknown = JSON.parse(raw);
-      const loaded = validateSave(parsed, world);
-      // A successful legacy migration replaces the legacy key with v4 so the
-      // next boot reads the new container (the old key is left in place as a
-      // read-only backup until ?fresh=1).
-      if (loaded !== null && (parsed as { version?: unknown }).version !== SAVE_VERSION) {
-        try { this.storage.setItem(this.keyFor(world), JSON.stringify(serializeSave(loaded))); } catch { /* quota */ }
-      }
-      return loaded;
-    } catch {
-      return null;
-    }
+    return result.data;
   }
 
   save(world: string, data: {
@@ -684,7 +711,19 @@ export class SaveStore {
     journey?: JourneyState;
     tutorial?: number;
   }): SaveData | null {
-    if (this.storage === null) return null;
+    if (this.storage === null || this.blockedWorlds.has(world)) return null;
+    // A normal repeated autosave checks bytes but does not decode the old
+    // chunk pages again. Changed bytes from another tab go through validation.
+    try {
+      const current = this.storage.getItem(this.keyFor(world));
+      if (current === null || current !== this.validatedWorldBytes.get(world)) {
+        const status = this.readWorld(world).state;
+        if (status === 'corrupt' || status === 'read-error') return null;
+      }
+    } catch {
+      this.blockedWorlds.add(world);
+      return null;
+    }
     const chunkSize = data.chunkSize ?? SAVE_CHUNK_SIZE;
     let edits: EditTuple[];
     let pages: ChunkPageMap;
@@ -719,7 +758,9 @@ export class SaveStore {
       time: data.time ?? { day: 0, fraction: 0 },
     };
     try {
-      this.storage.setItem(this.keyFor(world), JSON.stringify(serializeSave(payload)));
+      const raw = JSON.stringify(serializeSave(payload));
+      this.storage.setItem(this.keyFor(world), raw);
+      this.validatedWorldBytes.set(world, raw);
       return payload;
     } catch {
       return null;
@@ -731,6 +772,8 @@ export class SaveStore {
     try {
       this.storage.removeItem(this.keyFor(world));
       for (const prefix of this.prefix === SAVE_PREFIX ? LEGACY_SAVE_PREFIXES : []) this.storage.removeItem(`${prefix}:${world}`);
+      this.blockedWorlds.delete(world);
+      this.validatedWorldBytes.delete(world);
     } catch {
       // storage unavailable; nothing to clear
     }
@@ -738,25 +781,21 @@ export class SaveStore {
 
   // -- cross-chapter system layer -------------------------------------------
 
+  readSystem(): SaveRead<SystemSaveData> {
+    const result = this.readValidated([this.systemPrefix], validateSystem);
+    if (result.state === 'corrupt' || result.state === 'read-error') this.blockedSystem = true;
+    return result;
+  }
+
   loadSystem(): SystemSaveData | null {
-    if (this.storage === null) return null;
-    let raw: string | null = null;
-    try {
-      raw = this.storage.getItem(this.systemPrefix);
-    } catch {
-      return null;
-    }
-    if (raw === null) return null;
-    try {
-      return validateSystem(JSON.parse(raw));
-    } catch {
-      return null;
-    }
+    const result = this.readSystem();
+    return result.state === 'ok' ? result.data : null;
   }
 
   saveSystem(data: Partial<Omit<SystemSaveData, 'version' | 'savedAt'>> = {}): SystemSaveData | null {
-    if (this.storage === null) return null;
+    if (this.storage === null || this.blockedSystem) return null;
     const current = this.loadSystem();
+    if (this.blockedSystem) return null;
     const payload: SystemSaveData = {
       version: SAVE_VERSION,
       savedAt: Date.now(),
@@ -779,6 +818,7 @@ export class SaveStore {
     if (this.storage === null) return;
     try {
       this.storage.removeItem(this.systemPrefix);
+      this.blockedSystem = false;
     } catch {
       // storage unavailable
     }

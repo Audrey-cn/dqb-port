@@ -3,6 +3,11 @@ import { SaveStore, type StorageLike, SAVE_PREFIX, SYSTEM_SAVE_PREFIX, OPENING_S
 const LIST = 'dqb.adventures.v1';
 const valid = (s: unknown): s is string => typeof s === 'string' && /^a[0-9a-z]{6,24}$/.test(s);
 
+export function qaSaveOptions(params: URLSearchParams): { reset: boolean; seed: string | null } {
+  const qa = params.get('qa') === '1';
+  return { reset: qa && params.get('fresh') === '1', seed: qa ? params.get('seed') : null };
+}
+
 /** Never overwrite a previous journey to replay the tutorial. The original
  * unscoped v4 slot remains selectable and is the only legacy migration target. */
 export function adventures(storage: StorageLike | null, params: URLSearchParams) {
