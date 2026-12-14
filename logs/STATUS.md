@@ -1,8 +1,8 @@
-- updated: 2026-12-14 20:15:00
-- stage: v2.3 Stage1 已收口（opus-only 默认档 + 4 处 UI 维修全清零）→ Stage2 L1 四章连续自然通关
+- updated: 2026-12-14 21:05:00
+- stage: v2.3 Stage1 已收口 → Stage2 L1 已触发两轮止损（#11 远程 site 步行），进入终门禁收板
 - state: RUNNING
-- active_job: Stage1 checkpoint commit（20:15）后启动 L1 主线排查
-- retry_count: 0
-- last_truth: Stage1 门禁全绿 — 1075 测试（双 profile 分支 40/40）/ v15+v21 三回归 0 退化 / dist 默认 239.14 MiB（opus-only）/ BGM+SFX 实测播放（codec=opus probed=ok missingStreams=[]）/ 4 处 UI 断言 8/8 + 6 图目检清零（artifacts/qa/v2.3-ui-fixes/、artifacts/screenshots/v2.3-ui-fixes/）
-- blocker: none
-- next: L1 四章连续自然通关（子代理并行排查关卡脚本/房间判定/蓝图门禁，主线程集成跑门禁，每章落盘证据）
+- active_job: 终门禁 npm run check + Vitest + 五审计
+- retry_count: 2 (run12/13 site 接近同类失败，已止损不再微调)
+- last_truth: #10 干净闭环（receipts l1f 纯自然）；#11 末次尝试 run13：出镇走廊 5 点全 blocked、farWalk 3 跳未动、罗隆多未入 cast roster（failure=罗隆多 NPC not spawned near site#12）
+- blocker: none（止损收口，非阻塞）
+- next: 终门禁全绿后封板 commit（不 push）+ 7 段收板汇报；#11 远程 site 载入机制按链地图 P2-P9 交后续

@@ -1,0 +1,463 @@
+step {"name":"resume","level":"stage01_01_town","world":"real:field:v1:1","pos":[1151.75,7,850.4999999999994],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"避难者2　↑ 213 格　地图 M","phases":{"1":"completed","2":"completed","3":"completed","5":"completed","6":"completed","7":"locked","9":"completed","10":"completed","11":"active","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":1,"blueOil":0,"torch":4,"straw":0,"bed":0,"berry":3,"soil":0,"workbench":0,"storage":0,"campfire":0,"door":0,"feather":0,"wing":0},"selected":{"item":438,"count":1},"equipped":310,"items":[[355,1],[310,1],[714,1],[406,5],[1278,4],null,[13,1],[124,3],[438,1]],"npc":[1139.5,8,847.5],"room":"","bgpPlaced":7,"at":"2026-12-14T13:01:15.728Z"}
+EDGE-DIAG cell=1152.5,850.5 y=7 player=1151.75,7.00,850.50
+  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true
+  parts: 210@1152,7,850/d3
+  edges: E=false W=false S=false N=false
+  step: blocked {"status":"blocked","distance":0.7500000000002509,"prompt":"避难者2　↑ 213 格　地图 M"}
+EDGE-DIAG cell=1152.5,850.5 y=7 player=1151.75,7.00,850.50
+  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true
+  parts: 210@1152,7,850/d3
+  edges: E=false W=false S=false N=false
+  step: blocked {"status":"blocked","distance":0.75,"prompt":"避难者2　↑ 213 格　地图 M"}
+EDGE-DIAG cell=1152.5,850.5 y=7 player=1151.75,7.00,850.50
+  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true
+  parts: 210@1152,7,850/d3
+  edges: E=false W=false S=false N=false
+  step: blocked {"status":"blocked","distance":0.75,"prompt":"避难者2　↑ 213 格　地图 M"}
+{
+  savePath: '/tmp/dqb-w29-l1m/after-q11e.json',
+  saveKeys: [ 'dqb.save.v4.qa:real:field:v1:1', 'dqb.save.v4.qa:last-area:1' ],
+  headless: true,
+  errors: [],
+  steps: [ 'resume' ],
+  initial: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  afterQ2: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  afterQ3deliver: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q5Already: true,
+  afterQ5: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q6Already: true,
+  afterQ6: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q9Already: true,
+  afterQ9: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.4999999999994 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q11Travel: { travelled: true, level: 'stage01_01_town' },
+  q11Site: [ 1349, 917 ],
+  q11Exit: [
+    { at: [Array], status: 'blocked' },
+    { at: [Array], status: 'blocked' },
+    { at: [Array], status: 'blocked' },
+    { at: [Array], status: 'blocked' },
+    { at: [Array], status: 'blocked' }
+  ],
+  edgeDiag: {
+    cell: [ 1152.5, 850.5 ],
+    lines: [
+      'EDGE-DIAG cell=1152.5,850.5 y=7 player=1151.75,7.00,850.50',
+      '  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true',
+      '  parts: 210@1152,7,850/d3',
+      '  edges: E=false W=false S=false N=false',
+      '  step: blocked {"status":"blocked","distance":0.75,"prompt":"避难者2　↑ 213 格　地图 M"}'
+    ],
+    info: {
+      cell: [Array],
+      block: undefined,
+      below: undefined,
+      head: undefined,
+      fluidBelow: false,
+      bodyBlocked: true,
+      parts: [Array],
+      player: [Object]
+    },
+    edges: [ [Array], [Array], [Array], [Array] ]
+  },
+  q11FarWalk: {
+    status: 'no-goal',
+    trace: [ [Object], [Object], [Object] ],
+    goal: null
+  },
+  q11NpcScan: [],
+  failure: 'AssertionError [ERR_ASSERTION]: 罗隆多 NPC not spawned near site#12; cast roster=[[4,"汎用座標3"],[5,"汎用座標4"],[7,"汎用座標6"],[3,"汎用座標2"],[2,"汎用座標1"],[1,"汎用座標0"],[34,"ダミー２"],[6,"汎用座標5"],[8,"汎用座標7"],[28,"ピリン"],[1,"汎用座標0"]]',
+  last: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1151.75, 7, 850.5000000000006 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '避难者2　↑ 213 格　地图 M',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved',
+    bgpPlaced: 7
+  },
+  screen: 'WebGPU  |  60 fps  16.66 ms\n' +
+    'draws 92  tris 75994\n' +
+    'chunks 98 loaded / 50 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0\n' +
+    'walk  x 1151.8 y 7.0 z 850.5  day 2 09:44\n' +
+    'assets 78/2608\n' +
+    'chapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 84/84 bgPart models (9 part keys)  · audio opus\n' +
+    'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n' +
+    'ポインタモード：ＯＮ\n' +
+    '土 · 可得 ×1　持有 0 @ 1153,8,850　工具等级 30\n' +
+    'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved\n' +
+    '47/50\n' +
+    '饱食 69%\n' +
+    '房间：铺干草的寝室\n' +
+    '第一章　麦尔基德篇'
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 罗隆多 NPC not spawned near site#12; cast roster=[[4,"汎用座標3"],[5,"汎用座標4"],[7,"汎用座標6"],[3,"汎用座標2"],[2,"汎用座標1"],[1,"汎用座標0"],[34,"ダミー２"],[6,"汎用座標5"],[8,"汎用座標7"],[28,"ピリン"],[1,"汎用座標0"]]
+    at file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:1696:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: undefined,
+  operator: 'fail',
+  diff: 'simple'
+}
+
+Node.js v26.12.1

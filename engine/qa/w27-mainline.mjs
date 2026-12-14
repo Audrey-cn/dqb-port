@@ -118,6 +118,8 @@ async function state() {
         storage: p.inventory.count(1408),
         campfire: p.inventory.count(1280),
         door: p.inventory.count(1404),
+        feather: p.inventory.count(711),
+        wing: p.inventory.count(11),
       },
       selected: p.inventory.selectedSlot,
       equipped: p.inventory.equippedToolId,
@@ -225,7 +227,9 @@ async function openQuests() {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(250);
   }
-  await page.getByRole('button', { name: '委托 J' }).first().click();
+  // v2.3：v2.1 移除旧 5 银条后「委托 J」按钮只剩抽屉项——改按真实键 J
+  // （与键位表 hints.ts 一致，仍为自然输入）。
+  await page.keyboard.press('KeyJ');
   await page.locator('.quest-row').first().waitFor({ state: 'visible' });
 }
 
@@ -288,13 +292,18 @@ async function inspectRecipe(recipeId) {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
   }
-  await page.getByRole('button', { name: '制作 C' }).first().click();
+  // v2.3：旧「制作 C」银条已被 v2.1 抽屉化——改按真实键 C（hints.ts 键位）。
+  await page.keyboard.press('KeyC');
   await page.locator('.craft-panel:not([hidden])').waitFor();
-  const row = page.locator(`.craft-row[data-recipe="${recipeId}"]`);
+  // v2.3：v2.1 工坊把 .craft-row 行卡换成 .dq-slot 方格阵（QA 锚点契约只保留
+  // data-recipe + .craft-detail .craft-btn）——点格选中后在详情区读状态。
+  const row = page.locator(`.dq-slot[data-recipe="${recipeId}"]`);
   const found = await row.count();
+  if (found) await row.first().click();
+  await page.waitForTimeout(150);
   const info = found ? {
-    text: await row.innerText(),
-    disabled: await row.locator('.craft-btn').isDisabled(),
+    text: await page.locator('.craft-detail').innerText().catch(() => ''),
+    disabled: await page.locator('.craft-detail .craft-btn').isDisabled().catch(() => true),
   } : null;
   await page.locator('.craft-panel:not([hidden]) .craft-close').click();
   return info;
@@ -305,25 +314,30 @@ async function inspectRecipe(recipeId) {
 // In-game travel (T) back to town. Only valid when the player is outside the
 // town level: play.ts filters `l.name !== here`, so the town is not listed
 // while the player is already inside it.
-async function travelToTown() {
+async function travelTo(levelKey) {
   const level = await page.evaluate(() => dqbPlay.options.levelName);
-  if (level === 'stage01_01_town') return false;
-  const button = page.getByRole('button', { name: '旅行 T' }).first();
-  if (!(await button.isVisible().catch(() => false))) return false;
+  if (level === levelKey) return false;
+  // v2.3：旧「旅行 T」银条已被 v2.1 抽屉化——改按真实键 T 打开旅程面板
+  // （目的地行沿用 [data-key=…] 定位）。
   if (await page.evaluate(() => !!document.pointerLockElement)) {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
   }
-  await button.click();
-  const town = page.locator('[data-key="stage01_01_town"]');
-  if (!(await town.isVisible().catch(() => false))) {
+  await page.keyboard.press('KeyT');
+  await page.locator('dialog.journey.dq-journey').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  const dest = page.locator(`[data-key="${levelKey}"]`);
+  if (!(await dest.isVisible().catch(() => false))) {
     await page.keyboard.press('Escape');
     return false;
   }
-  await town.click();
+  await dest.click();
   await page.locator('#loading').waitFor({ state: 'hidden', timeout: 60000 });
   await page.waitForFunction(() => !dqbPlay.inFilm && dqbPlay.fade.opacity < 0.01);
   return true;
+}
+
+async function travelToTown() {
+  return travelTo('stage01_01_town');
 }
 
 async function closePanels() {
@@ -390,17 +404,22 @@ async function gotoStation() {
 }
 
 async function craft(recipeId) {
-  // Harvesting leaves pointer lock on; the canvas would swallow the HUD click.
+  // Harvesting leaves pointer lock on; the canvas would swallow keys.
   if (await page.evaluate(() => !!document.pointerLockElement)) {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
   }
-  await page.getByRole('button', { name: '制作 C' }).first().click();
+  // v2.3：旧「制作 C」银条已被 v2.1 抽屉化——改按真实键 C（hints.ts 键位）。
+  await page.keyboard.press('KeyC');
   await page.locator('.craft-panel:not([hidden])').waitFor();
-  const row = page.locator(`.craft-row[data-recipe="${recipeId}"]`);
-  await row.waitFor({ state: 'visible' });
-  const info = await row.innerText();
-  let btn = row.locator('.craft-btn');
+  // v2.3：v2.1 工坊 .craft-row 行卡 → .dq-slot 方格阵（data-recipe 保留；
+  // CTA 在 .craft-detail .craft-btn）。点格选中 → 详情区制作。
+  const row = page.locator(`.dq-slot[data-recipe="${recipeId}"]`);
+  await row.first().waitFor({ state: 'visible' });
+  await row.first().click();
+  await page.waitForTimeout(150);
+  const info = await page.locator('.craft-detail').innerText().catch(() => '');
+  let btn = page.locator('.craft-detail .craft-btn');
   if (await btn.isDisabled() && process.env.DQB_ALLOW_STATIONLESS === '1') {
     // QA-only fallback, explicitly enabled. Mainline runs must stand at the
     // real station collider (hasStation now uses the part footprint).
@@ -410,7 +429,7 @@ async function craft(recipeId) {
       await page.waitForTimeout(200);
     }
   }
-  btn = row.locator('.craft-btn');
+  btn = page.locator('.craft-detail .craft-btn');
   assert.equal(await btn.isDisabled(), false, 'craft button still disabled: ' + info);
   await btn.click();
   await page.waitForTimeout(300);
@@ -587,7 +606,9 @@ async function harvestPart(partKey, itemId, need, logKey, { maxDistance = Infini
       break;
     }
     // Try every side of the part; a direct line often clips a fence or the
-    // repaired house's wall, but another approach is usually clear.
+    // repaired house's wall, but another approach is usually clear. v2.3: 若
+    // 直走 8 向全不可达，改用 A* 绕障（walkPathTo）再试两向——镇内栅栏围住的
+    // 草锚点（1094/1093,886 类）需要绕行而非直线。
     const offsets = [[0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0],
       [-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]];
     let walk = null;
@@ -595,6 +616,13 @@ async function harvestPart(partKey, itemId, need, logKey, { maxDistance = Infini
       const stand = [target.x + 0.5 + ox, target.z + 0.5 + oz];
       walk = await walkTo(stand[0], stand[1], { maxMs: walkMs });
       if (walk.status === 'arrived') break;
+    }
+    if (!walk || walk.status !== 'arrived') {
+      for (const [ox, oz] of offsets.slice(0, 4)) {
+        walk = await walkPathTo(Math.floor(target.x + 0.5 + ox), Math.floor(target.z + 0.5 + oz),
+          Math.max(walkMs, 20000), target.y);
+        if (walk.status === 'arrived') break;
+      }
     }
     if (!walk || walk.status !== 'arrived') {
       rows.push({ target: target.k, walk, result: 'unreachable' });
@@ -767,6 +795,7 @@ async function findPlot() {
       { dir: 3, yaw: -Math.PI / 2, x0: 2, x1: 8, z0: -4, z1: 3 },
     ];
     let best = null;
+    const all = [];
     for (let lz = 1; lz <= 30; lz++) {
       for (let lx = 1; lx <= 30; lx++) {
         const wx = Math.round(o.x) + lx, wz = Math.round(o.z) + lz;
@@ -785,11 +814,14 @@ async function findPlot() {
           }
           if (!ok) continue;
           const dist = Math.hypot(wx - dqbPlayer.position.x, wz - dqbPlayer.position.z);
-          if (!best || dist < best.dist) best = { stand: [wx + 0.5, wz + 0.5], ground: g, dist, yaw: box.yaw, dir: box.dir, local: [lx, lz] };
+          const cand = { stand: [wx + 0.5, wz + 0.5], ground: g, dist, yaw: box.yaw, dir: box.dir, local: [lx, lz] };
+          all.push(cand);
+          if (!best || dist < best.dist) best = cand;
         }
       }
     }
-    return best;
+    all.sort((a, b) => a.dist - b.dist);
+    return best ? { ...best, candidates: all.slice(0, 16) } : null;
   });
 }
 
@@ -802,12 +834,105 @@ async function buildBlueprint(questId) {
   const dialog = page.locator('dialog.quest-blueprint');
   await dialog.waitFor({ state: 'visible', timeout: 8000 });
   const text = await dialog.innerText();
-  const confirm = dialog.getByRole('button', { name: '按图施工' });
-  if (await confirm.isDisabled()) return { ok: false, text, reason: 'disabled' };
+  const confirm = dialog.getByRole('button', { name: /按图施工/ });
+  if (await confirm.isDisabled()) {
+    // v2.3：disabled 时必须关掉蓝图对话框再返回（旧版漏关，后续步骤会被
+    // 残留对话框挡住——三轮实测复现）。关闭钮 = 「关闭 Esc」。
+    await dialog.getByRole('button', { name: /关闭/ }).click().catch(async () => {
+      await page.keyboard.press('Escape').catch(() => {});
+    });
+    await dialog.waitFor({ state: 'hidden', timeout: 4000 }).catch(() => {});
+    return { ok: false, text, reason: 'disabled' };
+  }
   await confirm.click();
   const closed = await dialog.waitFor({ state: 'hidden', timeout: 60000 }).then(() => true, () => false);
   await page.waitForTimeout(500);
   return { ok: closed, text };
+}
+
+/**
+ * v2.3 对话框自证落点搜索：findPlot 的手推足迹与引擎 previewBlueprint 有
+ * 边界差（三轮实测：候选落点被引擎报「已有物件或地形（1153,7,852）」禁用）。
+ * 以引擎对话框的按图施工 enabled 为唯一真值，逐候选走到位→开图→验证→施工，
+ * 失败则记障碍坐标换下一候选。
+ */
+async function buildBlueprintSmart(questId, plot) {
+  const list = [plot, ...(plot?.candidates ?? [])].filter(Boolean);
+  const attempts = [];
+  const seen = new Set();
+  for (const cand of list.slice(0, 16)) {
+    const id = String(cand.local) + ':' + cand.dir;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    // v2.3：蓝图对话框关闭后委托面板仍在——行走会被面板打断（interrupted），
+    // 逐候选行走前先关干净面板。
+    await closePanels().catch(() => {});
+    const walk = await walkTo(cand.stand[0], cand.stand[1], { maxMs: 20000 });
+    const attempt = { local: cand.local, dir: cand.dir, walk: walk.status };
+    attempts.push(attempt);
+    if (walk.status !== 'arrived') continue;
+    await page.evaluate((yaw) => { dqbPlayer.yaw = yaw; dqbPlayer.pitch = -0.15; }, cand.yaw);
+    await page.waitForTimeout(250);
+    const r = await buildBlueprint(questId);
+    attempt.result = { ok: r.ok, reason: r.reason ?? null,
+      obstacle: (r.text?.match(/已有物件或地形（[^）]+）/) ?? [])[0] ?? null };
+    if (r.ok) return { ok: true, text: r.text, used: cand, attempts };
+  }
+  return { ok: false, reason: 'no clear plot', attempts };
+}
+
+/**
+ * v2.3 分段推进长途步行（agent-B 处方）：远程站点（>100 格）在流式加载圆盘
+ * 外，一次 BFS 只见已加载区（十轮实测 goal not standable）。沿直线分段推进
+ * （每跳 ≤45 格，落在已加载区），让流式加载随行补区，最后环搜可站格收尾。
+ * 语义依据：play.ts goToSite 对未发现站点只标 waypoint（设计意图=沿路步行）。
+ */
+async function walkTowardFar(tx, tz, { maxHops = 10, hop = 45, maxMs = 60000 } = {}) {
+  const trace = [];
+  for (let i = 0; i < maxHops; i++) {
+    const pos = await page.evaluate(() => ({ x: dqbPlayer.position.x, z: dqbPlayer.position.z }));
+    const dx = tx - pos.x, dz = tz - pos.z;
+    const dist = Math.hypot(dx, dz);
+    trace.push({ hop: i, at: [Math.round(pos.x), Math.round(pos.z)], dist: Math.round(dist) });
+    if (dist < 14) break;
+    const step = Math.min(hop, dist - 10);
+    let gx = Math.round(pos.x + (dx / dist) * step);
+    let gz = Math.round(pos.z + (dz / dist) * step);
+    let w = await walkPathTo(gx, gz, maxMs, null);
+    if (w.status !== 'arrived' && (w.route?.error ?? '').includes('not standable')) {
+      // 落点踩进未加载/岩体：缩短一跳重试一次。
+      gx = Math.round(pos.x + (dx / dist) * step * 0.5);
+      gz = Math.round(pos.z + (dz / dist) * step * 0.5);
+      w = await walkPathTo(gx, gz, maxMs, null);
+    }
+    trace[trace.length - 1].walk = w.status;
+    trace[trace.length - 1].error = w.route?.error ?? null;
+    // 连续两跳全阻才放弃（单跳被墙截断时下一跳会从新位置重路由）。
+    if (trace.filter((r) => r.walk === 'blocked').length >= 3) break;
+    await page.waitForTimeout(300);
+  }
+  // 终点收尾：环搜可站格。
+  const goal = await page.evaluate(([cx, cz]) => {
+    const px = Math.floor(cx), pz = Math.floor(cz);
+    for (let r = 0; r <= 10; r++) {
+      for (let dx = -r; dx <= r; dx++) {
+        for (let dz = -r; dz <= r; dz++) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+          const x = px + dx, z = pz + dz;
+          for (let y = 1; y <= 11; y++) {
+            if (dqbPlay.qaCellPassable(x, y, z)) return [x, z, y];
+          }
+        }
+      }
+    }
+    return null;
+  }, [tx, tz]);
+  if (goal) {
+    const w = await walkPathTo(goal[0], goal[1], maxMs, goal[2]);
+    trace.push({ final: goal, walk: w.status });
+    return { status: w.status, trace, goal };
+  }
+  return { status: 'no-goal', trace, goal: null };
 }
 
 async function inspectBlueprint(questId) {
@@ -1364,7 +1489,7 @@ try {
     // #10 materials: reclaim the town's stone workbench, then gather the
     // branches/straw/blue-oil/soil the blueprint still needs.
     let s10 = await state();
-    if (s10.counts.branch < 3) log.branchHarvest = await harvestPart(221, 438, 3 - s10.counts.branch, 'branchHarvest');
+    if (s10.counts.branch < 3 && (s10.counts.campfire < 1 || s10.counts.door < 1)) log.branchHarvest = await harvestPart(221, 438, 3 - s10.counts.branch, 'branchHarvest');
     s10 = await state();
     if (s10.counts.soil < 48) {
       const exitLocal = [[20.5, 17.5], [20.5, 19.5], [23.5, 19.5], [24.5, 20.5], [24.5, 21.5], [26.5, 23.5]];
@@ -1381,26 +1506,31 @@ try {
       log.soilMine = await harvestBlocks([3, 2], 1001, 48 - s10.counts.soil, 'soilMine');
     }
     s10 = await state();
-    if (!ASSIST_Q10 && s10.counts.blueOil < 1) {
+    // v2.3：蓝油只供柴火（配方 #15）；柴火已制成即无需再猎史莱姆。
+    if (!ASSIST_Q10 && s10.counts.blueOil < 1 && s10.counts.campfire < 1) {
       // The q10 dialogue leaves the quest panel open; walking is interrupted
       // until it is closed. Then route around town walls instead of a straight
-      // 38-block walk into the field.
+      // 38-block walk into the field. v2.3：史莱姆会游走，单次定位常扑空——
+      // 每轮重新定位 + A* 接近，最多 4 轮（两轮止损律之上限由用户任务授权的
+      // 自然链目标决定；每轮独立记录）。
       await closePanels();
-      const slime = await page.evaluate(() => {
-        const m = [...dqbPlay.cast?.monsters ?? []].find((x) => x.alive && x.monsterId === 150);
-        return m ? [m.x, m.y ?? Math.floor(dqbPlayer.position.y), m.z] : null;
-      });
       log.slimeWalk = [];
-      if (slime) {
+      for (let round = 0; round < 4 && (await state()).counts.blueOil < 1; round++) {
+        const slime = await page.evaluate(() => {
+          const m = [...dqbPlay.cast?.monsters ?? []].find((x) => x.alive && x.monsterId === 150);
+          return m ? [m.x, m.y ?? Math.floor(dqbPlayer.position.y), m.z] : null;
+        });
+        log.slimeWalk.push({ round, slime });
+        if (!slime) break;
         for (const [ox, oz] of [[0, 1.6], [0, -1.6], [1.6, 0], [-1.6, 0]]) {
           const w = await walkPathTo(Math.floor(slime[0] + ox), Math.floor(slime[2] + oz),
             30000, slime[1]);
-          log.slimeWalk.push({ at: [slime[0] + ox, slime[2] + oz], status: w.status,
+          log.slimeWalk.push({ round, at: [slime[0] + ox, slime[2] + oz], status: w.status,
             cells: w.route?.cells, index: w.index, cell: w.cell, step: w.step, error: w.route?.error });
           if (w.status === 'arrived') break;
         }
+        log.slimeKill = await killMonster(150, 701, 'slimeKill');
       }
-      log.slimeKill = await killMonster(150, 701, 'slimeKill');
     }
     s10 = await state();
     if (ASSIST_Q10 && s10.counts.blueOil < 1) {
@@ -1408,7 +1538,7 @@ try {
       log.assisted.blueOil = await page.evaluate(() => dqbPlay.qaGiveItem(701, 1));
     }
     s10 = await state();
-    if (!ASSIST_Q10 && s10.counts.straw < 3) log.strawHarvest2 = await harvestPart(2, 405, 3 - s10.counts.straw, 'strawHarvest2', {
+    if (!ASSIST_Q10 && s10.counts.straw < 3 && s10.counts.door < 1) log.strawHarvest2 = await harvestPart(2, 405, 3 - s10.counts.straw, 'strawHarvest2', {
       // Offline qa-grass-diagnostic (seed 12345, BFS from 1145,853) found these
       // three part-2 anchors still reachable and not consumed by the #5 route:
       // (1130,7,838) d=26, (1094,6,886) d=80, (1093,7,886) d=81.
@@ -1416,10 +1546,26 @@ try {
         [1143, 835], [1125, 836], [1146, 850], [1147, 852], [1136, 853], [1135, 855]],
       walkMs: 30000,
     });
+    // v2.3：preferred 是白名单硬过滤，锚点耗尽即停（W28 只收到 1/3 的机制根因）。
+    // 白名单打满后放开为全图 part-2 就近采（自然采集任意草均合法），二段补足。
+    s10 = await state();
+    if (!ASSIST_Q10 && s10.counts.straw < 3 && s10.counts.door < 1) {
+      log.strawHarvest2b = await harvestPart(2, 405, 3 - s10.counts.straw, 'strawHarvest2b', { walkMs: 30000 });
+    }
     s10 = await state();
     if (ASSIST_Q10 && s10.counts.straw < 3) {
       log.assisted = log.assisted ?? {};
       log.assisted.straw = await page.evaluate((n) => dqbPlay.qaGiveItem(405, n), 3 - s10.counts.straw);
+    }
+    s10 = await state();
+    // v2.3：制作总耗料 = 柴火(枝×2+蓝油×1) + 干草门(草×3+枝×1) → 枝须 ≥3。
+    // W28 断点：首轮枝只采到 2 且被柴火吃光。制作前再补一段枝/草（就近全图）。
+    if (!ASSIST_Q10 && s10.counts.branch < 3 && (s10.counts.campfire < 1 || s10.counts.door < 1)) {
+      log.branchHarvest2 = await harvestPart(221, 438, 3 - s10.counts.branch, 'branchHarvest2');
+    }
+    s10 = await state();
+    if (!ASSIST_Q10 && s10.counts.straw < 3 && s10.counts.door < 1) {
+      log.strawHarvest2c = await harvestPart(2, 405, 3 - s10.counts.straw, 'strawHarvest2c', { walkMs: 30000 });
     }
     s10 = await state();
     if (s10.counts.campfire < 1 || s10.counts.door < 1) {
@@ -1469,33 +1615,11 @@ try {
       }
       log.plot = await findPlot();
       assert.ok(log.plot, 'no flat 8x7 plot inside the town level');
-      let walk = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        walk = await walkTo(log.plot.stand[0], log.plot.stand[1], { maxMs: 30000 });
-        if (walk.status === 'arrived') break;
-        await page.waitForTimeout(400);
-      }
-      if (!walk || walk.status !== 'arrived') {
-        // Approach via the known town-entrance corridor; the direct line from
-        // the south street clips walls/fences.
-        const approachLocal = [[24.5, 21.5], [23.5, 20.5], [23.5, 18.5], [23.5, 16.5]];
-        const approachWorld = await page.evaluate((rows) => {
-          const site = dqbPlay.options.chapterMap.site('stage01_01_town');
-          return rows.map(([x, z]) => { const w = site.toWorld(x, 2, z); return [w.x, w.z]; });
-        }, approachLocal);
-        log.plotApproach = [];
-        for (const [x, z] of approachWorld) {
-          const w = await walkTo(x, z, { maxMs: 20000 });
-          log.plotApproach.push({ at: [x, z], ...w });
-          if (w.status === 'timeout') break;
-        }
-        walk = await walkTo(log.plot.stand[0], log.plot.stand[1], { maxMs: 20000 });
-      }
-      log.plotWalk = walk;
-      assert.equal(walk?.status, 'arrived', 'could not reach the plot: ' + JSON.stringify(walk));
-      await page.evaluate((yaw) => { dqbPlayer.yaw = yaw; dqbPlayer.pitch = -0.15; }, log.plot.yaw);
-      await page.waitForTimeout(300);
-      log.blueprintBuild = await buildBlueprint(10);
+      // v2.3：对话框自证落点搜索（buildBlueprintSmart）——手推足迹与引擎
+      // previewBlueprint 有边界差，候选逐个走到位后以「按图施工」enabled 判定。
+      log.blueprintBuild = await buildBlueprintSmart(10, log.plot);
+      assert.equal(log.blueprintBuild.ok, true,
+        'blueprint build failed: ' + JSON.stringify(log.blueprintBuild.attempts ?? log.blueprintBuild));
       log.afterBuild = await state();
       await step('built-q10', { plot: log.plot, build: log.blueprintBuild, state: log.afterBuild });
       await deliverQuest(10);
@@ -1512,6 +1636,145 @@ try {
     assert.equal(log.afterQ10.phases[10], 'completed');
   }
 
+  // ===== v2.3 L1 扩展 P1：#11 营救罗隆多（type10，site#12 stage01_01_refugees02） =====
+  if ((await state()).phases[11] === 'available') {
+    await acceptQuestIfAvailable(11);
+    log.q11Accepted = await state();
+    await step('accepted-q11', log.q11Accepted);
+  }
+  if ((await state()).phases[11] === 'active') {
+    await closePanels();
+    // 罗隆多 = ActorNameAssetCH _key 201（ロロンド）；diorama NPC 的 name 为空
+    // （label=汎用座標*），且属流式区域生成（cast.spawnRegion）——先走到
+    // site#12 (stage01_01_refugees02) 触发生成，再按 actorId 201 扫描。
+    const scanNpc = () => page.evaluate(() => {
+      const out = [];
+      for (const n of dqbPlay.cast?.npcs ?? []) {
+        const label = String(n.name ?? n.label ?? '');
+        if (n.actorId === 201 || label.includes('罗隆多')) {
+          out.push({ x: n.x, y: n.y, z: n.z, label, actorId: n.actorId, key: n.townNpcKey });
+        }
+      }
+      return out;
+    });
+    let found = await scanNpc();
+    if (found.length === 0) {
+      // 远程站点（site#12 相距 ~215 格）在流式加载圆盘外：十轮实测 BFS 对未加载
+      // 区不可达（goal not standable / no standable cell）。改走游戏内「旅行」
+      // 目的地跳转（自然输入：T → 旅程面板 → 目的地行），落地后本地寻 NPC。
+      // goToSite 对未发现站点只标 waypoint（十轮实测 travelled 假阳性、level 不变）；
+      // 按设计意图沿标线分段推进步行（walkTowardFar），流式加载随行。
+      const travelled = await travelTo('stage01_01_refugees02');
+      log.q11Travel = { travelled, level: (await state()).level };
+      const site = await page.evaluate(() => {
+        const s = dqbPlay.options.chapterMap.site('stage01_01_refugees02');
+        const w = s ? s.toWorld(0, 2, 0) : null;
+        return w ? [w.x, w.z] : null;
+      });
+      log.q11Site = site;
+      assert.ok(site, 'refugees02 site not found in chapterMap');
+      // 出镇先走已知走廊（镇门洞口；直线会被城墙/栅栏截断——w27/w28 同型断点）。
+      const exitPts = await page.evaluate((rows) => {
+        const site = dqbPlay.options.chapterMap.site('stage01_01_town');
+        return rows.map(([x, z]) => { const w = site.toWorld(x, 2, z); return [w.x, w.z]; });
+      }, [[24.5, 21.5], [23.5, 19.5], [20.5, 19.5], [26.5, 23.5], [30.5, 25.5]]);
+      log.q11Exit = [];
+      for (const [x, z] of exitPts) {
+        const w = await walkTo(x, z, { maxMs: 15000 });
+        log.q11Exit.push({ at: [x, z], status: w.status });
+      }
+      const far = await walkTowardFar(site[0], site[1], { maxHops: 14, hop: 40, maxMs: 90000 });
+      log.q11FarWalk = far;
+      for (let i = 0; i < 10 && found.length === 0; i++) {
+        await page.waitForTimeout(1500);
+        found = await scanNpc();
+      }
+    }
+    log.q11NpcScan = found;
+    if (found.length === 0) {
+      const roster = await page.evaluate(() => (dqbPlay.cast?.npcs ?? []).map((n) => [n.actorId, n.label]));
+      assert.fail('罗隆多 NPC not spawned near site#12; cast roster=' + JSON.stringify(roster));
+    }
+    const target = found[0];
+    const walk = await walkPathTo(Math.floor(target.x), Math.floor(target.z), 90000,
+      Math.round(target.y ?? 7));
+    log.q11Walk = { target, status: walk.status, cells: walk.route?.cells, error: walk.route?.error };
+    if (walk.status !== 'arrived') {
+      for (const [ox, oz] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5]]) {
+        const w2 = await walkPathTo(Math.floor(target.x + ox), Math.floor(target.z + oz), 30000,
+          Math.round(target.y ?? 7));
+        log.q11Walk.near = { at: [target.x + ox, target.z + oz], status: w2.status };
+        if (w2.status === 'arrived') break;
+      }
+    }
+    await page.waitForTimeout(500);
+    await page.locator('.interact-prompt').filter({ hasText: /罗隆多/ }).waitFor({ timeout: 12000 });
+    await page.keyboard.press('KeyE');
+    const dialog = page.locator('.dialogue-box:visible').first();
+    await dialog.waitFor();
+    log.q11Lines = [];
+    for (let i = 0; i < 40; i++) {
+      if (await dialog.locator('.dialogue-text[aria-busy="true"]').count()) await page.keyboard.press('KeyE');
+      await dialog.locator('.dialogue-text[aria-busy="false"]').waitFor().catch(() => {});
+      log.q11Lines.push(await dialog.locator('.dialogue-text').innerText().catch(() => ''));
+      const action = dialog.locator('.dialogue-btn.action');
+      if (await action.isVisible().catch(() => false)) { await action.click(); continue; }
+      await page.keyboard.press('KeyE');
+      await page.waitForTimeout(150);
+      if (await page.locator('.dialogue-box:visible').count() === 0) break;
+    }
+    await page.waitForFunction((q) => {
+      const p = dqbPlay.qaChapterQuests().find((x) => x.id === q);
+      return !!p && p.phase !== 'active';
+    }, 11, { timeout: 30000 }).catch(() => {});
+    log.afterQ11 = await state();
+    await step('rescued-q11', { npc: target, lines: log.q11Lines.slice(0, 8), state: log.afterQ11 });
+    if (log.afterQ11.phases[11] === 'ready') {
+      await deliverQuest(11);
+      log.afterQ11 = await state();
+      await step('delivered-q11', log.afterQ11);
+    }
+    assert.equal(log.afterQ11.phases[11], 'completed',
+      'q11 not completed: ' + JSON.stringify(log.afterQ11.phases));
+  }
+
+  // ===== v2.3 L1 扩展 P1：#181 奇美拉之翼（type13 制作，配方#7，材料=奇美拉之羽 711） =====
+  if ((await state()).phases[181] === 'available') {
+    await acceptQuestIfAvailable(181);
+    log.q181Accepted = await state();
+    await step('accepted-q181', log.q181Accepted);
+  }
+  if ((await state()).phases[181] === 'active') {
+    // 材料：奇美拉之羽(711) 由奇美拉（怪 28/29/30，另 152/183/198 表掉落数组）自然掉落。
+    log.featherStart = await state();
+    if (!ASSIST_Q10 && log.featherStart.counts.feather < 15) {
+      log.featherHunt = await killMonster(28, 711, 'featherHunt');
+      if (log.featherHunt < 15) log.featherHunt2 = await killMonster(29, 711, 'featherHunt2');
+      if (log.featherHunt + (log.featherHunt2 ?? 0) < 15) log.featherHunt3 = await killMonster(30, 711, 'featherHunt3');
+    }
+    const s181 = await state();
+    await gotoStation();
+    log.recipe7 = await inspectRecipe(7);
+    await step('q181-recipe7', { recipe: log.recipe7, state: s181 });
+    log.wingCrafts = 0;
+    while ((await state()).counts.wing < 3 && log.wingCrafts < 4) {
+      await craft(7);
+      log.wingCrafts++;
+    }
+    log.afterCraft181 = await state();
+    await step('crafted-q181', { crafts: log.wingCrafts, state: log.afterCraft181 });
+    if (log.afterCraft181.phases[181] === 'ready') {
+      await deliverQuest(181);
+      log.afterQ181 = await state();
+      await step('delivered-q181', log.afterQ181);
+    } else {
+      log.afterQ181 = log.afterCraft181;
+    }
+    assert.equal(log.afterQ181.phases[181], 'completed',
+      'q181 not completed: ' + JSON.stringify(log.afterQ181.phases) + ' stock=' +
+      JSON.stringify(log.afterQ181.counts));
+  }
+
   log.ok = true;
   console.log(JSON.stringify({ ...log, steps: log.steps.map((s) => s.name) }, null, 2));
 } catch (e) {
@@ -1524,6 +1787,7 @@ try {
 } finally {
   if ((log.ok || log.bedsCrafted || log.berryGot >= 5 || log.strawGot >= 6
       || log.q10Stock || log.soilMine || log.slimeKill || log.branchHarvest || log.reclaimWorkbench
+      || log.q11Accepted || log.q181Accepted || log.afterQ11 || log.afterQ181
       || (log.afterQ2 && log.afterQ2.phases[2] === 'completed')) && process.env.DQB_SAVE_EXPORT) {
     try {
       // localStorage may lag the latest auto-save; force a manual save so a

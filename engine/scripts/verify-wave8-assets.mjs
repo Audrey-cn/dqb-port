@@ -75,6 +75,9 @@ if (byPath.size !== 702 || audioIndex.decoder !== 'clHCA') fail('unexpected audi
 for (const [cue, stream] of Object.entries(audioIndex.streams)) {
   const original = byPath.get(cue);
   for (const codec of ['opus', 'aac']) {
+    // v2.3：opus-only 默认档（DQB_AUDIO_PROFILE）无 m4a 镜像（aac ''/aacBytes 0），
+    // 只核对实装编码；dual 档仍逐件核对两编码散列。
+    if (codec === 'aac' && stream.aac === '') continue;
     const file = join(realRoot, 'audio', stream[codec]);
     if (!existsSync(file)) { fail('missing audio file ' + file); continue; }
     const data = await readFile(file);

@@ -28,3 +28,4 @@
 | D22 | 默认发布档切 opus-only（vite.config + sync 默认回退），dual 保留为 iOS 按需档（DQB_AUDIO_PROFILE=dual） | 用户 2026-12-14 拍板（总工程师验收反馈）；dist 304.28→239.14 MiB，BGM/SFX 桌面实测正常 | 已执行（v2.3） |
 | D23 | v2.3 四处 UI 维修：抽屉标题 crestTitle 化、CAMP/LV 紧凑双行、教学横幅×指针模式错开（非调试已隐藏，诊断态 top=64px）、旅程 controlHelp 叠词修复 + 内层滚动/渐隐遮罩 | 总工程师目视清单逐项 100% 清零（artifacts/screenshots/v2.3-ui-fixes/） | 已执行（v2.3） |
 | D24 | 双编码测试契约（audio-cues/combat-sounds/dialogue-reveal/impact-audio）改按实装 audio profile 分支断言 | opus-only 为默认后「both codecs」硬断言必红；dual 档仍强契约（40/40 复测） | 已执行（v2.3） |
+| D25 | L1 #10 干净闭环定案：材料采集→配方→蓝图「对话框自证候选循环」→交付全链纯自然输入可复现；#11 远程 site 走法裁决为「标记路线分段推进 + 流式载入」待无浏览器仿真验证后回填 harness | run12/13 两轮止损（出镇走廊手推坐标全 blocked + 罗隆多未入 cast roster）；禁止再对 site 直线接近/走廊坐标做同类微调；链地图 P2–P9 为后续路径 | 已执行（v2.3 Stage2） |

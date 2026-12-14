@@ -144,3 +144,8 @@
 | gltf-transform doc 层可判断 POSITION 存储类型 | readJSON 会把 normalized int 反量化成 Float32Array（doc 恒显 float）；须手工解析 GLB JSON chunk 的 componentType | `pipeline/tools/v22-meshopt-bgp.mjs` positionQuantizable |
 | quantize 即使 pattern 不含 POSITION 也保顶点布局 | quantize 对 render<upload/2 的共享 accessor primitive 无条件 compactPrimitive（顶点压紧重排）；裸 float 字节对照测试须读 pipeline 原件 | `engine/tests/{tree-props,model-layout}.test.ts` |
 | 废旧 9-slice 光栅排除只是「留档参考」 | D18 已拍板执行：72 件 460.7 KiB 排除 + 7 名单永久回归；dist 实收 −0.45 MiB | `engine/tests/console-ui-sprites.test.ts`、`artifacts/qa/v2.2-ui-cleanup/` |
+| 远程 site（>200 格）可用直线/单次 BFS 步行到达 | 流式世界盘外格全不可通行；`goToSite` 只对未发现 site 标记路线点，设计内走法=沿标记路线分段推进触发载入；run12/13 两轮止损 | `logs/active/20261214-193250.md`、链地图 `logs/agents/20261214-l1-chain-map.md` |
+| 手推出镇走廊坐标可复用 | run13 五点全 blocked——手推格与真实可通行格不一致；走廊/路线须从引擎 `isPassablePart`/标记路线现算，不得硬编码记忆坐标 | `engine/qa/w27-mainline.mjs` q11Exit |
+| 蓝图落点可用 findPlot 手推足迹判定 | 引擎 `previewBlueprint` 边界比手推盒大一格（障碍(1153,7,852) 在盒外）；正确真值=「按图施工」对话框 enabled，用对话框自证候选循环 | `engine/qa/w27-mainline.mjs` buildBlueprintSmart、D25 |
+| NPC 名字扫描可定位任务主 | diorama NPC name 字段为空；须按 `actorId`（罗隆多=201 / ActorNameAssetCH `_jlabel`）扫，且 NPC 随流式 cast roster 生成 | run7–13 回执 |
+| v2.1 银条「制作 C」/`.craft-row` 仍在 harness | 旧构建断言超时；真实键 KeyC/KeyJ/KeyT + `.dq-slot[data-recipe]` + `.craft-detail .craft-btn` | `engine/qa/w27-mainline.mjs` craft() |
