@@ -342,144 +342,135 @@ const HUD_CONSOLE_CSS = `
   font-size: calc(10px * var(--dq-ui-scale));
   color: var(--dq-color-text-dim, #9fb4c7);
 }
-/* ===== 2026-12-14 终版定稿 #1：JRPG 单键折叠菜单（Skill §1 Principle 6）=====
- * 5 根横屏银条（旅行/委托/制作/装备/保存，旧 .hud-btn × 5）已从常态 HUD 彻底
- * 删除；常态只剩 1 颗「菜单」徽章钮（clamp(36px,9vmin,44px)），锚定在左上
- * 血条/徽章簇右侧（同簇、不独占一行），点击展开羊皮纸/蓝金抽屉。 */
-/* The badge and drawer live inside .game-hud (pointer-events: none); they must
- * re-enable hit-testing themselves. The deleted .hud-buttons container used to
- * provide this for the 5 silver bars — losing it made the badge unclickable and
- * the floating stick zone swallowed every tap (2026-12-14 收版 QA 实测). */
+/* One compact console plaque; the HUD parent itself ignores pointer input. */
 .game-hud .hud-btn.hud-menu-badge,
-.game-hud .hud-menu-drawer {
-  pointer-events: auto;
-}
-
+.game-hud .hud-menu-drawer { pointer-events: auto; }
 .game-hud .hud-btn.hud-menu-badge {
   position: absolute;
   left: calc(100% + 8px);
   top: 0;
-  width: clamp(36px, 9vmin, 44px);
-  min-width: 0;
-  height: clamp(36px, 9vmin, 44px);
-  min-height: 0;
-  padding: 0;
-  border: 1px solid rgba(226, 199, 106, 0.45);
-  border-image: none;
-  border-radius: 10px;
-  /* DQ 复古柔和：羊皮纸/暖金、羽化微边、低透明不抢戏（fill ≈0.55）。 */
-  background: linear-gradient(180deg, rgba(236, 218, 189, 0.55), rgba(160, 142, 116, 0.5));
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(236, 218, 189, 0.18);
-  color: var(--dq-color-ink, #2a2118);
-  font: 700 calc(12px * var(--dq-ui-scale)) / 1 var(--dq-font-console, system-ui), sans-serif;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
+  width: max-content;
+  min-width: 62px;
+  min-height: 36px;
+  padding: 3px 8px;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
+  gap: 5px;
+  border: 1px solid #d8b35a;
+  border-image: none;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #29446c, #13264a 62%, #0e1e3d);
+  box-shadow: inset 0 0 0 2px #0e1d35, inset 0 0 0 3px #d8b35a88,
+    inset 0 5px 6px #dce8fa22, 0 3px 7px #03081299;
+  color: #f8e8bd;
+  font: 700 12px/1 var(--dq-font-console, system-ui), sans-serif;
+  text-shadow: 0 1px 2px #060d19;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }
 .game-hud .hud-btn.hud-menu-badge .dq-menu-badge__key {
-  font: 700 calc(8px * var(--dq-ui-scale)) / 1 var(--dq-font-console, system-ui), sans-serif;
-  color: var(--dq-color-gold-deep, #6b5a1f);
-  background: rgba(236, 218, 189, 0.55);
-  border-radius: 4px;
-  padding: 1px 3px;
+  font: 700 9px/1 var(--dq-font-console, system-ui), sans-serif;
+  color: #f2da9b;
+  padding: 2px 3px;
 }
-.game-hud .hud-btn.hud-menu-badge .dq-menu-badge__key:empty { display: none; }
-.game-hud .hud-btn.hud-menu-badge:hover,
-.game-hud .hud-btn.hud-menu-badge:focus-visible { filter: brightness(1.1); outline: none; }
-.game-hud .hud-btn.hud-menu-badge:active { filter: brightness(1.18); }
-.game-hud .hud-btn.hud-menu-badge.is-open {
-  background: linear-gradient(180deg, rgba(236, 218, 189, 0.8), rgba(160, 142, 116, 0.72));
-  box-shadow: 0 0 0 1px rgba(226, 199, 106, 0.85), 0 4px 12px rgba(0, 0, 0, 0.4);
+.game-hud .hud-btn.hud-menu-badge .dq-menu-badge__key:empty,
+.game-hud .hud-btn.hud-menu-badge .dq-menu-badge__key[hidden] { display: none; }
+.game-hud .hud-btn.hud-menu-badge:is(:hover, :focus-visible, .is-open) {
+  background: linear-gradient(180deg, #36547c, #152949 70%);
 }
-/* 抽屉：DQ 羊皮纸/蓝金主机面板；max-width 上限防大屏拉伸。 */
+.game-hud .hud-btn.hud-menu-badge:focus-visible { outline: 2px solid #f6dfa0; outline-offset: 2px; }
+.game-hud .hud-menu-drawer .dq-crest {
+  align-self: flex-start;
+  margin: 3px 0 3px 26px;
+}
 .game-hud .player-hp .hud-menu-drawer {
   position: absolute;
-  left: calc(100% + 8px);
-  top: calc(clamp(36px, 9vmin, 44px) + 6px);
-  width: min(92vw, 420px);
-  max-width: min(92vw, 420px);
+  left: 0;
+  top: max(calc(100% + 7px), 43px);
+  width: min(calc(100vw - 40px), 290px);
+  max-height: max(124px, calc(100dvh - 144px));
+  overflow: auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: calc(6px * var(--dq-ui-scale));
-  padding: calc(8px * var(--dq-ui-scale));
-  border: calc(2px * var(--dq-ui-scale)) solid rgba(168, 149, 68, 0.85);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(22, 26, 34, 0.96), rgba(13, 18, 26, 0.96));
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  gap: 4px;
+  padding: 8px 10px 10px;
+  border: 1px solid #d8b35a;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #20375b, #13264a 46%, #0d1d38);
+  box-shadow: inset 0 0 0 3px #101c35, inset 0 0 0 4px #d8b35a55, 0 8px 20px #03081299;
   z-index: 30;
 }
 .game-hud .player-hp .hud-menu-drawer[hidden] { display: none; }
-/* v2.3：抽屉标题走 crestTitle（与制作/装备一致的顶框嵌条），并左缩进避开
- * 左上 22px 金色四角浮雕（旧 .dq-menu-title 裸文本压饰纹，手机实拍微瑕）。
- * 角饰为固定 22px@6px（不随 --dq-ui-scale），故 margin 用绝对 px。 */
-.game-hud .player-hp .hud-menu-drawer .dq-crest {
-  align-self: flex-start;
-  margin: 4px 0 2px 26px;
-}
 .game-hud .player-hp .dq-menu-grid {
-  /* 3 列 × 2 行：852×393 抽屉底缘 y≈288，距热键栏顶（y≈334）≥45px，
-   * 不与底部热键栏相交（2 列 × 3 行会压进热键栏 ~16px，弃用）。 */
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: calc(6px * var(--dq-ui-scale));
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2px 6px;
 }
-.game-hud .player-hp .dq-menu-entry {
-  min-height: 56px;
+.game-hud .player-hp .dq-menu-entry,
+.game-hud .player-hp .dq-menu-quick {
+  min-width: 0;
+  min-height: 37px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: calc(8px * var(--dq-ui-scale));
-  padding: 0 calc(12px * var(--dq-ui-scale));
-  /* v2.1：金/蓝主机按钮令牌（矢量，统一 8 屏按钮语言） */
-  border: 1.5px solid rgba(230, 200, 114, 0.72);
-  border-radius: 10px;
-  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
-  color: #fff6dc;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
-  font: 700 calc(15px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
+  gap: 6px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #f1e0ba;
+  box-shadow: none;
+  font: 700 13px/1.2 var(--dq-font-console, system-ui), sans-serif;
+  text-shadow: 0 1px 2px #071023;
   cursor: pointer;
   touch-action: manipulation;
-}
-.game-hud .player-hp .dq-menu-entry:hover,
-.game-hud .player-hp .dq-menu-entry:focus-visible { filter: brightness(1.08); outline: none; }
-.game-hud .player-hp .dq-menu-entry:active { filter: brightness(1.15); }
-.game-hud .player-hp .dq-menu-entry__icon { font-size: calc(18px * var(--dq-ui-scale)); line-height: 1; }
-.game-hud .player-hp .dq-menu-entry__label {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
+.game-hud .player-hp .dq-menu-entry::before,
+.game-hud .player-hp .dq-menu-quick::before {
+  content: '▸';
+  color: #ffe0a0;
+  width: 7px;
+  flex: 0 0 7px;
+  line-height: 1;
+  visibility: hidden;
+}
+.game-hud .player-hp :is(.dq-menu-entry,.dq-menu-quick):is(:hover,:focus-visible,:active) {
+  color: #fff1cb;
+  background: linear-gradient(90deg, #d8b35a53, #d8b35a0b);
+  box-shadow: inset 0 -1px #d8b35a6b;
+  outline: none;
+}
+.game-hud .player-hp :is(.dq-menu-entry,.dq-menu-quick):is(:hover,:focus-visible,:active)::before { visibility: visible; }
+.game-hud .player-hp :is(.dq-menu-entry,.dq-menu-quick):focus-visible { outline: 1px solid #f6dfa0; outline-offset: -2px; }
+.game-hud :is(.dq-menu-entry__icon,.dq-menu-badge__icon) {
+  flex: none;
+  color: #dfbd75;
+  font-size: 14px;
+}
+.game-hud .dq-menu-badge__icon svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.game-hud .dq-menu-badge__label { flex: none; }
+.game-hud .dq-menu-entry__key:not(:empty) { margin-inline-start: auto; }
+.game-hud .dq-menu-entry__key:empty { display: none; }
+.game-hud .dq-menu-entry__key .dq-keycap { font-size: 9px; min-width: 0; padding: 0 3px; }
 .game-hud .player-hp .dq-menu-quick-row {
   display: flex;
-  gap: calc(6px * var(--dq-ui-scale));
+  justify-content: space-between;
+  gap: 2px;
+  padding-top: 4px;
+  margin-top: 1px;
+  border-top: 1px solid #d8b35a4d;
 }
-.game-hud .player-hp .dq-menu-quick {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 44px;
-  box-sizing: border-box;
-  padding: 0 calc(6px * var(--dq-ui-scale));
-  border: 1.5px solid rgba(230, 200, 114, 0.72);
-  border-radius: 8px;
-  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
-  color: #fff6dc;
-  font: 600 calc(12px * var(--dq-ui-scale)) / 1.2 var(--dq-font-console, system-ui), sans-serif;
-  cursor: pointer;
-  touch-action: manipulation;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.game-hud .player-hp .dq-menu-quick:hover,
-.game-hud .player-hp .dq-menu-quick:focus-visible { filter: brightness(1.12); outline: none; }
-.game-hud .player-hp .dq-menu-quick:active { filter: brightness(1.2); }
+.game-hud .player-hp .dq-menu-quick { min-height: 32px; flex: 1 1 auto; gap: 4px; padding-inline: 2px; font-size: 11px; }
+.game-hud .player-hp .dq-menu-quick::before { display: none; }
+.game-hud .player-hp .dq-menu-quick .dq-menu-entry__icon { font-size: 11px; }
+.game-hud .player-hp .dq-menu-quick .dq-menu-entry__key .dq-keycap { font-size: 8px; }
+/* Utility labels should stay whole; on a crowded keyboard/gamepad panel, wrap the utility row. */
+.game-hud .player-hp .dq-menu-quick-row { flex-wrap: wrap; }
 /* bottom hotbar: wood-gold 9-slice strip (BS_HUD_Window) + SP_Button70 cells.
  * 2026-12-14 三硬伤修复 3（定稿规格）：height clamp(42px,11vh,54px) +
  * max-width min(56vw,460px) 居中底部（border-box，含 9-slice 边框）。
@@ -762,6 +753,10 @@ export function toggleDocumentFullscreen(): void {
 }
 
 const MENU_ICON_PATHS: Record<string, string> = {
+  menu: 'M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-6 1v4',
+  customize: 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4',
+  quality: 'M3 19h18M5 15l5-7 4 5 3-8 3 10M18 3v3',
+  fullscreen: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
   bag: 'M6 8h12l2 12H4L6 8Zm3 0V6a3 3 0 0 1 6 0v2m-7 5h8v4H8z',
   equip: 'M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm0 4v10m-4-6h8',
   craft: 'M4 9 9 4l5 1 4 4-4 4-4-4-5 10-2-1 5-10-4 1Z',
@@ -791,8 +786,8 @@ interface MenuEntrySpec {
 
 /**
  * Build the collapsible menu hub: ONE 菜单 badge beside the top-left status
- * cluster + a parchment/blue-gold drawer (6 main entries ≥56px + 3 quick
- * chips). Tap outside or the badge again closes; open state feeds `isMenuOpen`
+ * cluster + a compact blue-gold drawer (six commands and three utility
+ * actions). Tap outside or the badge again closes; open state feeds `isMenuOpen`
  * so the combat touch layer hides 100% (play.ts:1736/1746 聚合消费)。
  */
 export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement): MenuHub {
@@ -804,7 +799,11 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
   badgeLabel.className = 'dq-menu-badge__label';
   const badgeKey = document.createElement('span');
   badgeKey.className = 'dq-menu-badge__key';
-  badge.append(badgeLabel, badgeKey);
+  const badgeIcon = document.createElement('span');
+  badgeIcon.className = 'dq-menu-badge__icon';
+  badgeIcon.append(menuDrawerIcon('menu'));
+  badge.setAttribute('aria-expanded', 'false');
+  badge.append(badgeIcon, badgeLabel, badgeKey);
 
   const drawer = document.createElement('div');
   drawer.className = 'hud-menu-drawer dq-menu-drawer';
@@ -843,6 +842,7 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
       badgeLabel.textContent = hintLabel('menu');
       const key = hintBadge('menu');
       if (badgeKey.textContent !== key) badgeKey.textContent = key;
+      badgeKey.hidden = key === '';
       const label = hint('menu');
       badge.title = label;
       badge.setAttribute('aria-label', label);
@@ -874,7 +874,8 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
     const label = document.createElement('span');
     label.className = 'dq-menu-entry__label';
     const keySlot = document.createElement('span');
-    button.append(icon, keySlot, label);
+    keySlot.className = 'dq-menu-entry__key';
+    button.append(icon, label, keySlot);
     button.addEventListener('click', () => {
       hub.setOpen(false);
       spec.run();
@@ -886,7 +887,7 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
         label.textContent = text;
         // v2.1：三态键帽徽（keyboard 键名 / gamepad 手柄徽 / touch 空自动隐藏）
         keySlot.replaceChildren();
-        if (spec.action !== null) keySlot.append(keycap(spec.action));
+        if (spec.action !== null && hintBadge(spec.action) !== '') keySlot.append(keycap(spec.action));
         button.title = text;
         button.setAttribute('aria-label', text);
       },
@@ -908,11 +909,20 @@ export function buildMenuHub(handlers: MenuHubHandlers, clusterRoot: HTMLElement
       hub.setOpen(false);
       spec.run();
     });
+    const icon = document.createElement('span');
+    icon.className = 'dq-menu-entry__icon';
+    icon.append(menuDrawerIcon(spec.id));
+    const label = document.createElement('span');
+    const keySlot = document.createElement('span');
+    keySlot.className = 'dq-menu-entry__key';
+    button.append(icon, label, keySlot);
     quickRow.append(button);
     quickButtons.push({
       paint(): void {
-        const text = spec.action === null ? spec.label : hint(spec.action);
-        button.textContent = text;
+        const text = spec.action === null ? spec.label : hintLabel(spec.action);
+        label.textContent = text;
+        keySlot.replaceChildren();
+        if (spec.action !== null && hintBadge(spec.action) !== '') keySlot.append(keycap(spec.action));
         button.title = text;
         button.setAttribute('aria-label', text);
       },
@@ -1586,8 +1596,20 @@ export function buildConsoleCraftPanel(
   panel.append(header, tabs, body, foot);
   panel.addEventListener('pointerdown', (event) => event.stopPropagation());
   // 三态键帽随输入模式重绘（keyboard 键名 ↔ gamepad 徽 ↔ touch 空）。
-  onHintModeChange(() => refreshKeycaps(panel));
+  const syncHints = () => syncCraftInputHints(panel);
+  syncHints();
+  onHintModeChange(syncHints);
   return { panel, list, count, tabs, detail, foot, search, stationless };
+}
+
+/** The craft panel is mounted outside the HUD. Mirror its live mode locally,
+ * including an initial touch session before body[data-input-mode] is set. */
+export function syncCraftInputHints(panel: HTMLElement): void {
+  const mode = inputMode();
+  panel.dataset.inputMode = mode;
+  const footer = panel.querySelector<HTMLElement>('.dq-foot-hints');
+  if (footer) footer.hidden = mode === 'touch';
+  refreshKeycaps(panel);
 }
 
 /** 单行分类页签（定稿：Q/E 键帽分列两侧，计数小字；touch 自动隐键帽/计数）。 */

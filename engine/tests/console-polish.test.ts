@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { afterEach, expect, test, vi } from 'vitest';
 import { activateFocused, focusStep, setModalFocus } from '../src/ui/focus-nav';
 import { menuDrawerIcon, renderedCraftColumns } from '../src/ui/hud';
@@ -62,7 +63,7 @@ test('craft navigation follows layout rows at both widths',()=>{
   list.children.forEach((e,i)=>e.top=Math.floor(i/2)*74);
   expect(renderedCraftColumns(el(list))).toBe(2);
 });
-test.each(['bag','equip','craft','quests','journey','save'])('%s drawer icon is a local decorative vector', id=>{
+test.each(['bag','equip','craft','quests','journey','save','menu','customize','quality','fullscreen'])('%s drawer icon is a local decorative vector', id=>{
   setup();
   const svg=menuDrawerIcon(id) as unknown as ElementStub;
   expect(svg.attributes.get('aria-hidden')).toBe('true');
@@ -103,3 +104,14 @@ test('last-opened modal owns focus even when authored first, and closes to the e
   expect(documentStub.addEventListener).toHaveBeenCalledTimes(1);
   expect(documentStub.removeEventListener).toHaveBeenCalledTimes(1);
 });
+
+test.runIf(Boolean(process.env.DQB_CHROMIUM && process.env.DQB_PLAYWRIGHT))(
+  'Chromium: workbench input-mode hints and compact console drawer',
+  () => {
+    const output = execFileSync(process.execPath, ['tests/console-polish.browser.mjs'], {encoding:'utf8'});
+    expect(output).toContain('844x390 touch/keyboard/gamepad checks passed');
+    expect(output).toContain('852x393 touch/keyboard/gamepad checks passed');
+    expect(output).toContain('1280x720 touch/keyboard/gamepad checks passed');
+  },
+  60_000,
+);

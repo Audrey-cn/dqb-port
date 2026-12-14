@@ -582,7 +582,9 @@
    三态输入隔离：touch 零键盘字母（键帽/底栏提示/桌面徽章全隐）
    -------------------------------------------------------------------------- */
 [data-input-mode="touch"] .dq-keycap { display: none; }
-[data-input-mode="touch"] .dq-foot-hints { display: none; }
+[data-input-mode="touch"] .dq-foot-hints,
+.craft-panel .dq-foot-hints[hidden],
+.input-touch .craft-panel:not([data-input-mode]) :is(.dq-keycap,.dq-foot-hints) { display: none; }
 [data-input-mode="touch"] .dq-tabs .dq-tab .cnt { display: none; }
 
 /* --------------------------------------------------------------------------
