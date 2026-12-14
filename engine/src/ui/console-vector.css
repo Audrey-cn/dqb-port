@@ -648,9 +648,34 @@
   color: var(--craft-ink);
 }
 .craft-panel .dq-parchment { border-inline-start: 1px solid #93623450; overflow: auto; }
-.craft-panel .dq-pane-meta, .craft-panel .dq-hero-desc, .craft-panel .dq-foot {
-  color: var(--craft-ink);
+.craft-panel .dq-hero-desc, .craft-panel .dq-foot { color: var(--craft-ink); }
+/* The parchment plaque needs ink, not the gold-on-navy contrast tokens. */
+.craft-panel .dq-crest h2,
+.craft-panel .dq-pane-meta,
+.craft-panel .craft-count,
+.craft-panel .dq-slot .dq-badge-qty {
+  color: #3a2616;
+  text-shadow: none;
 }
+.craft-panel .dq-crest-icon path { stroke: #3a2616; }
+.craft-panel .dq-keycap {
+  color: #4a3420;
+  background: linear-gradient(#f5e2b9, #d6ac73);
+  border-color: #a47746;
+  box-shadow: inset 0 1px 0 #fff1d2;
+  text-shadow: none;
+}
+.craft-panel .craft-btn:disabled,
+.craft-panel .craft-btn[aria-disabled="true"] {
+  color: #6e563e;
+  background: linear-gradient(#f3dfbd, #ecd3aa);
+  border-color: #bc9d72;
+  box-shadow: inset 0 1px 0 #f9ecd7;
+  filter: none;
+  opacity: 1;
+}
+.craft-panel .craft-btn[aria-disabled="true"]:hover,
+.craft-panel .craft-btn[aria-disabled="true"]:focus-visible { filter: none; }
 .craft-panel .dq-tabs { background: transparent; border: 0; box-shadow: none; }
 .craft-panel .dq-tabs .dq-tab:not(.is-active):not([aria-selected="true"]) {
   color: var(--craft-ink); background: transparent; border-color: transparent; box-shadow: none;
