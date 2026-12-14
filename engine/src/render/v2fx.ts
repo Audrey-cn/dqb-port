@@ -71,12 +71,13 @@ function readStorage(key: string): string | null {
 }
 
 /** 当前进程的 v2fx 配置（URL + storage + 档位）。世界构建/材质编译期调用。 */
-export function v2fxConfig(): { enabled: boolean; dof: boolean } {
+export function v2fxConfig(tier = getGraphicsQuality()): { enabled: boolean; dof: boolean; dofPreference: boolean } {
   const params = new URLSearchParams(globalThis.location?.search ?? '');
   const param = parseV2FxParam(params.get('v2fx'));
   const dofParam = parseV2FxParam(params.get('v2fxdof'));
-  const enabled = v2fxActive(getGraphicsQuality(), param, readStorage(V2FX_STORAGE_KEY));
-  return { enabled, dof: enabled && v2fxDofActive(dofParam, readStorage(V2FX_DOF_STORAGE_KEY)) };
+  const enabled = v2fxActive(tier, param, readStorage(V2FX_STORAGE_KEY));
+  const dofPreference = v2fxDofActive(dofParam, readStorage(V2FX_DOF_STORAGE_KEY));
+  return { enabled, dof: enabled && dofPreference, dofPreference };
 }
 
 /** 材质 graph 变体门控：true 时方块材质编译微法线/倒角/深 AO 分支。 */
@@ -100,6 +101,13 @@ interface Chain {
   scene: Scene;
   camera: PerspectiveCamera;
   pipeline: RenderPipeline;
+  /** Every node owning its own render targets, in creation order. */
+  passes: { dispose(): void }[];
+}
+
+function disposeChain(chain: Chain): void {
+  chain.pipeline.dispose();
+  for (let i = chain.passes.length - 1; i >= 0; i--) chain.passes[i]!.dispose();
 }
 
 /**
@@ -112,23 +120,33 @@ function buildChain(
   camera: PerspectiveCamera,
   dof: boolean,
 ): Chain {
-  const scenePass = pass(scene, camera);
-  scenePass.setMRT(mrt({ output, emissive }));
-  const color = scenePass.getTextureNode('output');
-  // 选择性 Bloom：只吃 MRT emissive 通道（火焰/熔炉自发光写入处），
-  // threshold=0 通道本身已选择性；半径/强度按「柔和暖光晕、禁过曝」调。
-  const glow = bloom(scenePass.getTextureNode('emissive'), 0.9, 0.6, 0);
-  let base = color;
-  if (dof) {
-    // 移轴：焦带外按距水平中带的垂直距离渐进模糊（微缩沙盘感）。
-    const blurX = gaussianBlur(color, vec2(1, 0), 2.0);
-    const blurred = gaussianBlur(blurX, vec2(0, 1), 2.0);
-    const band = smoothstep(0.1, 0.5, abs(uv().y.sub(0.42)));
-    base = mix(color, blurred, band.mul(0.55));
+  const passes: Chain['passes'] = [];
+  let pipeline: RenderPipeline | null = null;
+  try {
+    const scenePass = pass(scene, camera);
+    passes.push(scenePass);
+    scenePass.setMRT(mrt({ output, emissive }));
+    const color = scenePass.getTextureNode('output');
+    // Brighten only pixels marked emissive by the base scene.
+    const glow = bloom(scenePass.getTextureNode('emissive'), 0.9, 0.6, 0);
+    passes.push(glow);
+    let base = color;
+    if (dof) {
+      const blurX = gaussianBlur(color, vec2(1, 0), 2.0);
+      passes.push(blurX);
+      const blurred = gaussianBlur(blurX, vec2(0, 1), 2.0);
+      passes.push(blurred);
+      const band = smoothstep(0.1, 0.5, abs(uv().y.sub(0.42)));
+      base = mix(color, blurred, band.mul(0.55));
+    }
+    pipeline = new RenderPipeline(renderer);
+    pipeline.outputNode = base.add(glow);
+    return { scene, camera, pipeline, passes };
+  } catch (error) {
+    pipeline?.dispose();
+    for (let i = passes.length - 1; i >= 0; i--) passes[i]!.dispose();
+    throw error;
   }
-  const pipeline = new RenderPipeline(renderer);
-  pipeline.outputNode = base.add(glow);
-  return { scene, camera, pipeline };
 }
 
 export function createV2Fx(
@@ -138,8 +156,13 @@ export function createV2Fx(
   let chain: Chain | null = null;
   let dof = opts.dof;
   let live = true;
+  const release = (): void => {
+    const previous = chain;
+    chain = null;
+    if (previous) disposeChain(previous);
+  };
   const handle: V2FxHandle = {
-    active: true,
+    get active() { return live; },
     get dof() {
       return dof;
     },
@@ -149,29 +172,63 @@ export function createV2Fx(
         return;
       }
       if (chain === null || chain.scene !== scene || chain.camera !== camera) {
-        chain?.pipeline.dispose();
+        release();
         chain = buildChain(renderer, scene, camera, dof);
       }
       chain.pipeline.render();
     },
     setLive(on) {
       live = on;
+      if (!on) release();
     },
     setDof(on) {
       if (dof === on) return;
       dof = on;
-      // 重建链以切换 blur 分支。
-      if (chain !== null) {
-        chain.pipeline.dispose();
-        chain = buildChain(renderer, chain.scene, chain.camera, dof);
-      }
+      // Build the changed graph on the next frame, not inside a settings event.
+      release();
     },
-    dispose() {
-      chain?.pipeline.dispose();
-      chain = null;
-    },
+    dispose: release,
   };
   return handle;
+}
+
+/**
+ * The live post graph follows the selected quality, independently from the
+ * material variant selected at boot. An explicit runtime switch updates
+ * the live graph; URL flags still outrank stored preferences on reload.
+ */
+export function createQualityV2Fx(
+  create: (opts: { dof: boolean }) => V2FxHandle,
+  setup: { enabled: boolean; dof: boolean; dofPreference?: boolean },
+) {
+  let enabled = setup.enabled;
+  let dof = setup.dofPreference ?? setup.dof;
+  let handle: V2FxHandle | null = null;
+  const dispose = (): void => {
+    handle?.dispose();
+    handle = null;
+  };
+  return {
+    sync(tier: GraphicsQuality): V2FxHandle | null {
+      if (tier !== 'high' || !enabled) {
+        dispose();
+        return null;
+      }
+      if (handle === null) handle = create({ dof });
+      return handle;
+    },
+    get active() { return handle !== null; },
+    get dof() { return handle?.dof ?? false; },
+    setEnabled(on: boolean) {
+      enabled = on;
+      if (!on) dispose();
+    },
+    setDof(on: boolean) {
+      dof = on;
+      handle?.setDof(on);
+    },
+    dispose,
+  };
 }
 
 /** 运行时持久化开关（设置面板 / dqbGraphics 桥）。 */

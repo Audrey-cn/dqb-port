@@ -14,8 +14,45 @@
 export interface LoopCallbacks {
   /** Called one or more times per frame with a constant dt (seconds). */
   update(dt: number): void;
-  /** Called once per animation frame. alpha in [0,1] = interpolation factor. */
-  render(alpha: number, frameDt: number): void;
+  /**
+   * alpha is the interpolation factor; frameDt is the bounded display delta
+   * in seconds. rawRafDtMs is the unclamped interval between actual visible
+   * rAF callbacks, or null on the first callback after start/resume.
+   */
+  render(alpha: number, frameDt: number, rawRafDtMs: number | null): void;
+}
+
+/** Bounded rolling window; one allocation at construction, none per RAF. */
+export class RafIntervals {
+  private readonly samples: Float64Array;
+  private index = 0;
+  private count = 0;
+
+  constructor(size = 240) {
+    if (!Number.isInteger(size) || size <= 0) throw new Error('RAF window must be a positive integer');
+    this.samples = new Float64Array(size);
+  }
+
+  record(milliseconds: number | null): void {
+    if (milliseconds === null || !Number.isFinite(milliseconds) || milliseconds <= 0) return;
+    this.samples[this.index] = milliseconds;
+    this.index = (this.index + 1) % this.samples.length;
+    if (this.count < this.samples.length) this.count++;
+  }
+
+  /** Nearest-rank percentiles in milliseconds; sort only when sampled. */
+  snapshot() {
+    if (this.count === 0) return { rafSamples: 0, rafMeanMs: null, rafP95Ms: null, rafP99Ms: null };
+    const values = this.samples.slice(0, this.count).sort();
+    let sum = 0;
+    for (const value of values) sum += value;
+    return {
+      rafSamples: this.count,
+      rafMeanMs: sum / this.count,
+      rafP95Ms: values[Math.ceil(this.count * 0.95) - 1]!,
+      rafP99Ms: values[Math.ceil(this.count * 0.99) - 1]!,
+    };
+  }
 }
 
 export interface FixedStepLoopOptions {
@@ -33,6 +70,7 @@ export class FixedStepLoop {
   private hidden = false;
   private rafId = 0;
   private lastTime = 0;
+  private lastRafTime: number | null = null;
   private accumulator = 0;
   private frameDt = 0;
 
@@ -46,6 +84,7 @@ export class FixedStepLoop {
     } else if (this.running) {
       // Do not simulate the time spent hidden; start from "now".
       this.lastTime = performance.now();
+      this.lastRafTime = null;
       this.accumulator = 0;
       this.schedule();
     }
@@ -64,6 +103,7 @@ export class FixedStepLoop {
     this.running = true;
     this.hidden = document.hidden;
     this.lastTime = performance.now();
+    this.lastRafTime = null;
     this.accumulator = 0;
     if (!this.hidden) this.schedule();
   }
@@ -95,6 +135,8 @@ export class FixedStepLoop {
 
     // Clamp: a long stall (tab switch, GC, breakpoint) must not produce a
     // hundred catch-up ticks.
+    const rawRafDtMs = this.lastRafTime === null ? null : now - this.lastRafTime;
+    this.lastRafTime = now;
     const rawDt = (now - this.lastTime) / 1000;
     this.lastTime = now;
     this.frameDt = rawDt > 0 ? Math.min(rawDt, this.maxFrameDt) : 0;
@@ -112,7 +154,7 @@ export class FixedStepLoop {
       }
     }
 
-    this.callbacks.render(this.accumulator / this.step, this.frameDt);
+    this.callbacks.render(this.accumulator / this.step, this.frameDt, rawRafDtMs);
     this.schedule();
   };
 }
