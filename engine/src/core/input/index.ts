@@ -1,6 +1,6 @@
 import { GamepadInput, type RumbleStrength } from './gamepad';
 import { KeyboardInput } from './keyboard';
-import { modeForPointer, prefersTouch, setInputMode } from './mode';
+import { inputMode, modeForPointer, prefersTouch, setInputMode } from './mode';
 import { PointerLook } from './pointer';
 import { TouchControls } from './touch-controls';
 import type { TouchActionCounters } from './touch-actions';
@@ -34,6 +34,11 @@ export class InputManager {
 
   private jumpQueue = 0;
   private toggleQueue = 0;
+  private mouseAttackArmed = true;
+  private touchAttackArmed = true;
+  private padAttackArmed = true;
+  private previousMouseHeld = false;
+  private previousTouchHeld = false;
 
   private readonly onModePointer = (event: PointerEvent): void => {
     const mode = modeForPointer(event.pointerType);
@@ -60,12 +65,26 @@ export class InputManager {
   /** Poll edge-triggered devices; safe to call once per simulation tick. */
   update(dt: number, menuOpen = false): void {
     this.gamepad.update(dt);
-    // Last real device wins. Gamepad beats touch/mouse in the same tick because
-    // its stick motion is unambiguous.
-    if (this.gamepad.takeActivity()) setInputMode('gamepad');
-    else if (this.keyboard.takeActivity()) setInputMode('keyboard');
-    else if (this.pointer.takeTouchActivity() || this.touch.takeActivity()) setInputMode('touch');
-    else if (!prefersTouch() && this.pointer.takeMouseActivity()) setInputMode('keyboard');
+    // Consume every activity pulse in this tick; a losing pulse must not
+    // reassert ownership later. Touch beats simultaneous pad stick noise.
+    const pad = this.gamepad.takeActivity();
+    const key = this.keyboard.takeActivity();
+    const touchPointer = this.pointer.takeTouchActivity();
+    const touchControl = this.touch.takeActivity();
+    const mouse = this.pointer.takeMouseActivity();
+    if (touchPointer || touchControl) setInputMode('touch');
+    else if (key) setInputMode('keyboard');
+    else if (pad) setInputMode('gamepad');
+    else if (!prefersTouch() && mouse) setInputMode('keyboard');
+
+    if (inputMode() !== 'keyboard') this.mouseAttackArmed = false;
+    else if (!this.pointer.attacking || !this.previousMouseHeld) this.mouseAttackArmed = true;
+    if (inputMode() !== 'touch') this.touchAttackArmed = false;
+    else if (!this.touch.attackHeld || !this.previousTouchHeld) this.touchAttackArmed = true;
+    if (inputMode() !== 'gamepad') this.padAttackArmed = false;
+    else if (!this.gamepad.attackHeld || this.gamepad.attackPressEdge) this.padAttackArmed = true;
+    this.previousMouseHeld = this.pointer.attacking;
+    this.previousTouchHeld = this.touch.attackHeld;
 
     if (menuOpen) {
       this.jumpQueue = this.toggleQueue = 0;
@@ -84,14 +103,20 @@ export class InputManager {
   }
 
   get moveX(): number {
-    let x = this.touch.moveX + this.gamepad.axisX;
+    const owner = inputMode();
+    if (owner === 'touch') return clampAxis(this.touch.moveX);
+    if (owner === 'gamepad') return clampAxis(this.gamepad.axisX);
+    let x = 0;
     if (this.keyboard.isDown('KeyD') || this.keyboard.isDown('ArrowRight')) x += 1;
     if (this.keyboard.isDown('KeyA') || this.keyboard.isDown('ArrowLeft')) x -= 1;
     return clampAxis(x);
   }
 
   get moveY(): number {
-    let y = this.touch.moveY + this.gamepad.axisY;
+    const owner = inputMode();
+    if (owner === 'touch') return clampAxis(this.touch.moveY);
+    if (owner === 'gamepad') return clampAxis(this.gamepad.axisY);
+    let y = 0;
     if (this.keyboard.isDown('KeyW') || this.keyboard.isDown('ArrowUp')) y += 1;
     if (this.keyboard.isDown('KeyS') || this.keyboard.isDown('ArrowDown')) y -= 1;
     return clampAxis(y);
@@ -100,6 +125,7 @@ export class InputManager {
   get vertical(): number {
     // Fly mode only: Space ascends, Q descends. E is reserved for interaction
     // (NPC dialogue) in wave 4; walking still uses Space for jump.
+    if (inputMode() !== 'keyboard') return 0;
     let y = 0;
     if (this.keyboard.isDown('Space')) y += 1;
     if (this.keyboard.isDown('KeyQ')) y -= 1;
@@ -108,15 +134,15 @@ export class InputManager {
 
   get slowWalk(): boolean {
     // Ctrl is the original modifier. Z avoids browser shortcuts such as Ctrl+W.
+    if (inputMode() !== 'keyboard') return false;
     return this.keyboard.isDown('KeyZ') || this.keyboard.isDown('ControlLeft') || this.keyboard.isDown('ControlRight');
   }
 
   get sprint(): boolean {
-    return (
-      this.keyboard.isDown('ShiftLeft') ||
-      this.keyboard.isDown('ShiftRight') ||
-      this.gamepad.sprint
-    );
+    const owner = inputMode();
+    if (owner === 'gamepad') return this.gamepad.sprint;
+    return owner === 'keyboard' &&
+      (this.keyboard.isDown('ShiftLeft') || this.keyboard.isDown('ShiftRight'));
   }
 
   get pointerLocked(): boolean {
@@ -125,25 +151,33 @@ export class InputManager {
 
   /** RT held feeds the same continuous attack/charge path as the mouse button. */
   get attackHeld(): boolean {
-    return this.pointer.attacking || this.gamepad.attackHeld || this.touch.attackHeld;
+    const owner = inputMode();
+    if (owner === 'gamepad') return this.padAttackArmed && this.gamepad.attackHeld;
+    if (owner === 'touch') return this.touchAttackArmed && this.touch.attackHeld;
+    return this.mouseAttackArmed && this.pointer.attacking;
   }
 
   /** True on the tick RT is pressed (parallel to a fresh left click). */
   get attackPressed(): boolean {
-    return this.gamepad.attackPressEdge;
+    return inputMode() === 'gamepad' && this.gamepad.attackPressEdge;
   }
 
   /** Consumes a left-button or RT release (charge shot dispatch). */
   takeAttackRelease(): boolean {
     const mouse = this.pointer.takeRelease();
     const pad = this.gamepad.attackReleaseEdge;
-    return mouse || pad || this.touch.takeAttackRelease();
+    const touch = this.touch.takeAttackRelease();
+    const owner = inputMode();
+    return owner === 'keyboard' ? mouse : owner === 'gamepad' ? pad : touch;
   }
 
   /** Moves accumulated look into `out` and resets the accumulators. */
   takeLook(out: LookDelta): void {
-    out.x = this.pointer.dx + this.gamepad.lookX;
-    out.y = this.pointer.dy + this.gamepad.lookY;
+    const owner = inputMode();
+    out.x = owner === 'gamepad' ? this.gamepad.lookX
+      : owner === 'touch' ? this.pointer.touchDx : this.pointer.dx - this.pointer.touchDx;
+    out.y = owner === 'gamepad' ? this.gamepad.lookY
+      : owner === 'touch' ? this.pointer.touchDy : this.pointer.dy - this.pointer.touchDy;
     this.pointer.reset();
     this.gamepad.resetLook();
   }
@@ -167,6 +201,7 @@ export class InputManager {
 
   /** Consumes one semantic gamepad edge (never leaks across ticks). */
   takePad(action: PadAction): boolean {
+    if (inputMode() !== 'gamepad') return false;
     const pad = this.gamepad;
     switch (action) {
       case 'jump': case 'confirm': return pop(pad, 'jumpEdge');
@@ -223,7 +258,6 @@ function pop(pad: GamepadInput, edge: BooleanEdge): boolean {
 }
 
 function clampAxis(value: number): number {
-  // Clamp each axis; the player normalizes the 2D vector so combined
-  // devices (stick + key) cannot exceed unit speed diagonally.
+  // Clamp each axis; the player normalizes diagonal motion.
   return value < -1 ? -1 : value > 1 ? 1 : value;
 }

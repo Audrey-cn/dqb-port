@@ -5,7 +5,7 @@
  * used to shoot straight through and highlight the far wall behind it, so the
  * block landed in the wrong cell. The fix keeps the free camera untouched but
  * (a) tightens the effective build ray to {@link BUILD_REACH} around the player
- * body while a placeable is held, and (b) prefers the nearest valid empty hole
+ * body while a placeable is held, and (b) prefers the most enclosed valid empty hole
  * the ray passes through inside {@link SNAP_NEAR} over whatever solid lies
  * beyond it.
  *
@@ -19,6 +19,7 @@ export const BUILD_REACH = 3.5;
 
 /** Hole-snap window (blocks) in front of the player — 2026-12-14 spec 1..2.5. */
 export const SNAP_NEAR = 2.5;
+const SNAP_MIN = 1;
 
 export interface SnapHit {
   x: number;
@@ -139,6 +140,8 @@ export function snapPlacement(
   if (reach <= 0) return null;
 
   let firstSolid: SnapHit | null = null;
+  let hole: SnapHit | null = null;
+  let bestSupport = 1;
   for (const cell of walkVoxel(origin, direction, reach)) {
     const solid = world.isSolid(cell.x, cell.y, cell.z);
     if (solid) {
@@ -153,10 +156,19 @@ export function snapPlacement(
       // The ray is blocked: nothing further can be reached.
       break;
     }
-    // Empty cell: a hole in the near window wins immediately.
-    if (cell.distance > 0 && cell.distance <= SNAP_NEAR && isPlaceableHole(cell.x, cell.y, cell.z, world)) {
+    // A bare floor neighbour is not a cavity. Prefer the most enclosed
+    // legal cell; ties keep the nearer one. Never consume a foreground
+    // floor-adjacent cell before giving a deeper recess a chance.
+    if (cell.distance >= SNAP_MIN && cell.distance <= SNAP_NEAR
+        && !world.isOccupied(cell.x, cell.y, cell.z) && !world.isPlayerCell(cell.x, cell.y, cell.z)) {
+      let supports = 0;
+      for (const [dx, dy, dz] of NEIGHBOURS) {
+        if (world.isSolid(cell.x + dx, cell.y + dy, cell.z + dz)) supports++;
+      }
+      if (supports <= bestSupport) continue;
+      bestSupport = supports;
       // Report the entry face so `hit + normal` lands on the hole itself.
-      return {
+      hole = {
         x: cell.x - cell.nx,
         y: cell.y - cell.ny,
         z: cell.z - cell.nz,
@@ -166,7 +178,7 @@ export function snapPlacement(
       };
     }
   }
-  return firstSolid;
+  return hole ?? firstSolid;
 }
 
 /**

@@ -10,6 +10,8 @@ export type PointerMode = 'world' | 'dialogue' | 'menu';
 export class PointerLook {
   dx = 0;
   dy = 0;
+  touchDx = 0;
+  touchDy = 0;
   locked = false;
 
   private leftClicks = 0;
@@ -167,6 +169,8 @@ export class PointerLook {
   reset(): void {
     this.dx = 0;
     this.dy = 0;
+    this.touchDx = 0;
+    this.touchDy = 0;
   }
 
   /** Queued left/right clicks for the interaction layer (edge-triggered). */
@@ -275,8 +279,12 @@ export class PointerLook {
     if(this.mode!=='world') return;
     if (event.pointerType === 'touch') {
       if (event.pointerId !== this.touchId) return;
-      this.dx += event.clientX - this.lastTouchX;
-      this.dy += event.clientY - this.lastTouchY;
+      const x = event.clientX - this.lastTouchX;
+      const y = event.clientY - this.lastTouchY;
+      this.dx += x;
+      this.dy += y;
+      this.touchDx += x;
+      this.touchDy += y;
       this.lastTouchX = event.clientX;
       this.lastTouchY = event.clientY;
       return;

@@ -131,7 +131,7 @@ import { raycastScene } from './part-raycast';
 // W15 Stage 5: near-hole smart snap + 3D ghost block preview (2026-12-14 #2).
 import { GhostPreview } from './ghost-preview';
 import {
-  BUILD_REACH, ghostStateFor, isPlaceableHole, snapPlacement,
+  BUILD_REACH, ghostStateFor, snapPlacement,
 } from './placement-snap';
 // W15 Stage 3F: world direct-tap ray + trigger capsules.
 import { tapRayDirection } from '../core/input/world-tap';
@@ -284,6 +284,8 @@ export class PlaySession {
   private readonly options: PlaySessionOptions;
   /** Stage 5: 3D glowing ghost block preview (replaces the old 2D face patch). */
   private readonly ghost: GhostPreview;
+  private buildHover: VoxelHit | null = null;
+  private readonly buildEye = new Vector3();
   private readonly voxels: VoxelSource;
   private readonly direction = new Vector3();
   private readonly damage = new Map<string, number>();
@@ -1481,6 +1483,7 @@ export class PlaySession {
       player.yaw=p.yaw;
       player.pitch=p.pitch;
       this.hover=null;
+      this.buildHover=null;
       this.syncRegion(true);
       this.saveNow('auto');
     }catch(err){
@@ -1897,23 +1900,14 @@ export class PlaySession {
     const cosPitch = Math.cos(player.pitch);
     this.direction.set(-Math.sin(player.yaw) * cosPitch, Math.sin(player.pitch), -Math.cos(player.yaw) * cosPitch);
 
-    const eye = player.cameraPosition(new Vector3(), 1);
-    // Stage 5: while a placeable is held the effective build ray shrinks to
-    // BUILD_REACH and a near hole (1..2.5 blocks) is preferred over the far
-    // wall the free camera would otherwise shoot through.
-    const placeable = this.placeableGhostState() === 'placeable';
-    if (placeable) {
-      const snapped = snapPlacement(eye, this.direction, config.reach, this.snapWorld());
-      this.hover = snapped === null ? null : {
-        x: snapped.x, y: snapped.y, z: snapped.z,
-        nx: snapped.nx, ny: snapped.ny, nz: snapped.nz,
-        distance: snapped.distance,
-      };
-    } else {
-      this.hover = raycastScene(this.partAtCell,eye,this.direction,config.reach,
-        (x,y,z) => isTargetable(this.options.blockTable,this.voxels.getBlock(x,y,z)),
-        p=>this.doors.get(p.key)?.open===true);
-    }
+    const eye = player.cameraPosition(this.buildEye, 1);
+    // Mining and interactions always use actual terrain/part faces; building
+    // may choose an empty near cavity, but must never rewrite this hit.
+    this.hover = raycastScene(this.partAtCell,eye,this.direction,config.reach,
+      (x,y,z) => isTargetable(this.options.blockTable,this.voxels.getBlock(x,y,z)),
+      p=>this.doors.get(p.key)?.open===true);
+    this.buildHover = this.placeableGhostState() === 'placeable'
+      ? this.resolveBuildHover(eye) : null;
     const enemy=this.menuOpen?undefined:this.previewEnemy();
     this.paintHighlight(!!enemy);
 
@@ -2621,27 +2615,20 @@ export class PlaySession {
     if (!this.tutorial && selected===9) return this.holyWaterSpread();
     // ItemUse 703 triggers the pedestal. Part 205 is a handheld model.
     if (this.inventory.selectedSlot?.item===BANNER_ITEM) return this.raiseBanner();
-    const hit = this.hover;
+    const hit = this.buildHover ?? this.resolveBuildHover(this.options.player.cameraPosition(this.buildEye, 1));
     if (!hit) return this.placementError('请先对准附近的地面或墙壁');
     const slot = this.inventory.selectedSlot;
     if (!slot) return this.placementError('请先选择要放置的物品');
-    const {items, bgParts, store, player} = this.options;
+    const {items, bgParts, player} = this.options;
     const item = slot.item;
     const blockId = items.blockOf(item);
     const part = !blockId ? bgParts.get(items.get(item)?.bgPart ?? 0) : undefined;
     if (!part && !blockId) return this.placementError(items.name(item)+'无法放置',itemUseErrorCue);
 
-    // A ray into replaceable foliage or powder snow addresses that cell.
-    // The opposite half of a branch is occupied even though it is walkable.
-    const soft = part !== undefined && partShape(part.key)?.key === 0;
-    const touched = this.partAtCell.at(hit.x,hit.y,hit.z);
-    const replaceHere = !soft && (touched ? canOverwrite(touched) : store.getBlock(hit.x,hit.y,hit.z) === 18);
-    const face = replaceHere ? {...hit,nx:0,ny:0,nz:0} : hit;
-    const anchor = {x:face.x+face.nx,y:face.y+face.ny,z:face.z+face.nz};
-    if (!freeCraftAllows(this.options.chapter, this.activeSite?.bounds, [anchor])) {
-      return this.placementError('建筑区域外');
-    }
     const dir = bgPartDirForYaw(player.yaw);
+    const plan = this.planPlacement(hit,blockId,part,dir);
+    if (!plan.ok) return this.placementError(plan.reason);
+    const {anchor} = plan;
     if (part) {
       const renderer = this.bgRenderer;
       if (!renderer) return this.placementError('物件模型未就绪');
@@ -2653,56 +2640,83 @@ export class PlaySession {
       void renderer.prepare(part.key).then(ready => {
         if (this.menuOpen || renderer !== this.bgRenderer || this.inventory.selectedSlot?.item !== item) return;
         if (!ready) return this.placementError('模型加载失败，已保留物品');
-        const current = this.hover;
+        const current = this.buildHover;
+        if (bgPartDirForYaw(player.yaw) !== dir) return this.placementError('放置方向已改变，请重新瞄准');
         if (!current || current.x!==hit.x || current.y!==hit.y || current.z!==hit.z ||
             current.nx!==hit.nx || current.ny!==hit.ny || current.nz!==hit.nz) {
           return this.placementError('放置位置已改变，请重新瞄准');
         }
-        this.commitPlacement(item,0,part,anchor,dir,face);
+        const next = this.planPlacement(current,0,part,dir);
+        if (!next.ok) return this.placementError(next.reason);
+        if (next.anchor.x!==anchor.x || next.anchor.y!==anchor.y || next.anchor.z!==anchor.z) {
+          return this.placementError('放置位置已改变，请重新瞄准');
+        }
+        this.commitPlacement(item,0,part,dir,next);
       }).finally(() => this.pendingParts.delete(key));
-    } else this.commitPlacement(item,blockId,undefined,anchor,0,face);
+    } else this.commitPlacement(item,blockId,undefined,0,plan);
   }
 
-  private commitPlacement(item:number, blockId:number, part:BgPartDefinition | undefined,
-    anchor:BgPartCellCoord, dir:number, face:VoxelHit): void {
-    const {store, blockTable, config, player, items, manager, journal, protectedRegion} = this.options;
+  /** One read-only preflight feeds both the ghost and the committing action. */
+  private planPlacement(hit: VoxelHit, blockId:number, part:BgPartDefinition | undefined, dir:number):
+    {ok:true;anchor:BgPartCellCoord;clear:Set<Occupant>;snow:BgPartCellCoord[]} |
+    {ok:false;anchor:BgPartCellCoord;reason:string} {
+    const {store, blockTable, config, player, protectedRegion} = this.options;
+    const soft = part && partShape(part.key)?.key === 0;
+    const touched = this.partAtCell.at(hit.x,hit.y,hit.z);
+    // A synthetic cavity's preceding cell is not an actual hit surface.
+    const replaceHere = hit===this.hover && !soft &&
+      (touched ? canOverwrite(touched) : store.getBlock(hit.x,hit.y,hit.z) === 18);
+    const face = replaceHere ? {...hit,nx:0,ny:0,nz:0} : hit;
+    const anchor = {x:face.x+face.nx,y:face.y+face.ny,z:face.z+face.nz};
+    const fail = (reason:string) => ({ok:false as const,anchor,reason});
+    if (hit.distance > BUILD_REACH) return fail('请先对准附近的地面或墙壁');
+    if (part && !this.bgRenderer) return fail('物件模型未就绪');
+    if (!freeCraftAllows(this.options.chapter, this.activeSite?.bounds, [anchor])) return fail('建筑区域外');
     const {x,y,z} = anchor;
     const cells = part ? bgPartFootprint(anchor,part.cell,dir).cells : [anchor];
-    const soft = part && partShape(part.key)?.key === 0;
     const clear = new Set<Occupant>();
     const snow: BgPartCellCoord[] = [];
     // World.CanMountBlockParts (0x7AEE10) applies to the entire rotated
     // range. No collisions on a new part also means no overwrite privilege.
     for (const c of cells) {
-      if (!this.voxels.isLoaded(c.x,c.y,c.z)) return this.placementError('放置范围超出已加载区域');
-      if (isProtectedCell(protectedRegion,c)) return this.placementError('保护区域，无法放置');
+      if (!this.voxels.isLoaded(c.x,c.y,c.z)) return fail('放置范围超出已加载区域');
+      if (isProtectedCell(protectedRegion,c)) return fail('保护区域，无法放置');
       const id = store.getBlock(c.x,c.y,c.z);
       const occupants = this.partAtCell.allAt(c.x,c.y,c.z);
       for (const p of occupants) {
         if (soft || !canOverwrite(p) || isProtectedCell(protectedRegion,p) || !this.voxels.isLoaded(p.x,p.y,p.z)) {
-          return this.placementError('这里已有其他物件');
+          return fail('这里已有其他物件');
         }
         clear.add(p);
       }
       if (id===18 && !soft && blockId!==18) snow.push(c);
-      else if (id && !(id===255 && occupants.length)) return this.placementError('这里没有足够的空间');
+      else if (id && !(id===255 && occupants.length)) return fail('这里没有足够的空间');
     }
+    if (!freeCraftAllows(this.options.chapter, this.activeSite?.bounds, cells)) return fail('建筑区域外');
     const read:SupportLookup = (a,b,c) => {
       const owner = this.partAtCell.at(a,b,c);
       return owner && clear.has(owner) ? null : this.readSupport(a,b,c);
     };
     if (part) {
       const reason = supportError(part,anchor,dir,read);
-      if (reason) return this.placementError(reason);
+      if (reason) return fail(reason);
       const body = createPartCollider(part.key,x,y,z,dir,true);
       if (body && intersectsPartBody(body,player.position,config.playerWidth/2,config.playerHeight)) {
-        return this.placementError('请先离开放置位置');
+        return fail('请先离开放置位置');
       }
     } else {
       const check = planPlace(blockTable,face,blockId,read);
-      if (!check.ok) return this.placementError(check.reason);
-      if (intersectsPlayer(player,config,x,y,z)) return this.placementError('请先离开放置位置');
+      if (!check.ok) return fail(check.reason);
+      if (intersectsPlayer(player,config,x,y,z)) return fail('请先离开放置位置');
     }
+    return {ok:true,anchor,clear,snow};
+  }
+
+  private commitPlacement(item:number, blockId:number, part:BgPartDefinition | undefined,
+    dir:number, plan:{anchor:BgPartCellCoord;clear:Set<Occupant>;snow:BgPartCellCoord[]}): void {
+    const {store, blockTable, items, manager, journal} = this.options;
+    const {anchor,clear,snow} = plan;
+    const {x,y,z} = anchor;
     if (!this.inventory.remove(item,1)) return this.placementError('物品数量不足');
     // All affected chunks are present and every condition has passed.
     for (const p of clear) this.removeObject(p);
@@ -2792,51 +2806,45 @@ export class PlaySession {
     this.toast(failed?'战斗失败　已恢复生命，'+this.press('journey')+'从头重试本场':'已回到安全地点，生命值已恢复','warn');
   }
 
-  /**
-   * Stage 5 ghost preview. The 2026-12-14 spec:
-   *  - hand holds a block/furniture + target legal  -> cyan-white/bright-gold 3D
-   *    ghost on the target EMPTY cell (x+nx, y+ny, z+nz);
-   *  - target illegal (occupied / player cell / out of the build ray) -> red;
-   *  - hand holds a consumable                      -> no preview;
-   *  - aiming a block to break                      -> full 3D outline of it.
-   * `this.hover` itself is left untouched so the W25–W28 QA hooks keep working.
-   */
+  private resolveBuildHover(eye: Vector3): VoxelHit | null {
+    const real = this.hover;
+    const {config,items,bgParts,store} = this.options;
+    const item = this.inventory.selectedSlot?.item;
+    const part = item === undefined || items.blockOf(item) ? undefined : bgParts.get(items.get(item)?.bgPart ?? 0);
+    if (real && real.distance <= BUILD_REACH && (!part || partShape(part.key)?.key !== 0)) {
+      const owner = this.partAtCell.at(real.x,real.y,real.z);
+      // A directly aimed replacement surface is more intentional than a
+      // preceding recess candidate, including if the voxel is powder snow.
+      if (owner ? canOverwrite(owner) : store.getBlock(real.x,real.y,real.z) === 18) return real;
+    }
+    const reach = Math.min(config.reach, BUILD_REACH, real?.distance ?? Infinity);
+    const snapped = snapPlacement(eye, this.direction, reach, this.snapWorld());
+    // A physical target (including thin BGPart colliders) occludes a cavity
+    // behind it. Fallback uses that physical face, not the coarse scan face.
+    if (snapped?.kind === 'hole' && (!real || snapped.distance < real.distance)) return snapped;
+    return real && real.distance <= BUILD_REACH ? real : null;
+  }
+
   private paintHighlight(enemy:boolean): void {
-    if (this.menuOpen || this.hover === null) {
+    if (!this.menuOpen && enemy && this.hover) {
+      const {x,y,z} = this.hover;
+      const block = this.options.store.getBlock(x,y,z);
+      if (block !== 0 && block !== 255) this.ghost.show(x,y,z,'break');
+      else this.ghost.hide();
+      return;
+    }
+    const hit = this.buildHover;
+    const item = this.inventory.selectedSlot?.item;
+    if (this.menuOpen || !hit || item === undefined) {
       this.ghost.hide();
       return;
     }
-    const hit = this.hover;
-    const state = this.placeableGhostState();
-
-    // Aiming something to mine / a monster: outline the block being broken.
-    if (enemy) {
-      const solid = this.options.store.getBlock(hit.x, hit.y, hit.z) !== 0 && this.options.store.getBlock(hit.x, hit.y, hit.z) !== 255;
-      if (solid) {
-        this.ghost.show(hit.x, hit.y, hit.z, 'break');
-        return;
-      }
-      this.ghost.hide();
-      return;
-    }
-
-    if (state === 'consumable' || state === 'empty' || state === 'tool') {
-      // Nothing to place: no ghost (consumables act on the world directly).
-      this.ghost.hide();
-      return;
-    }
-
-    const { x, y, z, nx, ny, nz } = hit;
-    const anchor = { x: x + nx, y: y + ny, z: z + nz };
-    const inReach = hit.distance <= BUILD_REACH + 0.01;
-    const free = !this.partAtCell.at(anchor.x, anchor.y, anchor.z)
-      && this.options.store.getBlock(anchor.x, anchor.y, anchor.z) === 0;
-    const notPlayer = !this.playerCell(anchor.x, anchor.y, anchor.z);
-    const supported = isPlaceableHole(anchor.x, anchor.y, anchor.z, this.snapWorld());
-    const legal = inReach && free && notPlayer && supported
-      && freeCraftAllows(this.options.chapter, this.activeSite?.bounds, [anchor]);
-
-    this.ghost.show(anchor.x, anchor.y, anchor.z, legal ? 'valid' : 'invalid');
+    const {items,bgParts,player} = this.options;
+    const blockId = items.blockOf(item);
+    const part = !blockId ? bgParts.get(items.get(item)?.bgPart ?? 0) : undefined;
+    const plan = this.planPlacement(hit,blockId,part,bgPartDirForYaw(player.yaw));
+    const {x,y,z} = plan.anchor;
+    this.ghost.show(x,y,z,plan.ok ? 'valid' : 'invalid');
   }
 
   /** Ghost classification of whatever sits in the selected hotbar slot. */
@@ -4305,6 +4313,7 @@ export class PlaySession {
     player.yaw=point.yaw;
     player.pitch=-.28;
     this.hover=null;
+    this.buildHover=null;
   }
 
   private clearTutorialGuide(): void {
@@ -6149,7 +6158,7 @@ export class PlaySession {
       this.options.items,
       this.options.icons,
       undefined,
-      { canPlace: this.hover !== null },
+      { canPlace: (this.buildHover ?? this.hover) !== null },
     );
   }
 
