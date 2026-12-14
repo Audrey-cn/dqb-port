@@ -1,5 +1,6 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { SkeletonLike } from '../skinned-bind';
 import { repairBindPose, needsBindRepair, restoreUnityInverses } from '../skinned-bind';
 import { installModelLayout, type ModelLayoutOptions } from '../model-layout';
@@ -19,6 +20,10 @@ export async function decodeModel(bytes: Uint8Array, basePath: string, options?:
     bytes = new Uint8Array(await new Response(stream).arrayBuffer());
   }
   const loader = new GLTFLoader();
+  // v2.2 Stage 2-3：BGP 静态 GLB 走 EXT_meshopt_compression（agg，≥32KB 白名单，
+  // 产物经 sync 的 webOptOverride 采择，见 pipeline/tools/v22-meshopt-bgp.mjs）。
+  // 解码器全局注册：仅当 GLB 带该扩展时生效；蒙皮角色/装备未压缩、行为不变。
+  loader.setMeshoptDecoder(MeshoptDecoder);
   installModelLayout(loader, options);
   const data = bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
     ? bytes.buffer as ArrayBuffer : Uint8Array.from(bytes).buffer;

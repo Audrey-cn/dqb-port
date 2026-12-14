@@ -1,9 +1,10 @@
 # 05 · 路线图
 
-## 当前（2026-12-14，v2.1 主机 UI 重制 checkpoint）
+## 当前（2026-12-14，v2.2 收官精修 checkpoint）
 
-- **v1.5/v2.0 已验收**（三态输入/触控 3 键/主机 UI/压缩定稿；视觉微瑕清零 + TSL 画质四件套 + 压缩调研）→ **v2.1（本 checkpoint）**：全 8 屏矢量主机 UI 重制（废除 9-slice 壳，`console-vector.css/ts` 设计系统 + theme-AB 制作工坊 1:1），12 张双端实拍自检全零，v15 三项回归 0 退化。
-- **待拍板**：GLB Meshopt 接入、opus-only/WebP 发布档切换、废弃 9-slice 贴图排除（72 文件 460.7 KiB，模拟 dist 307.66→307.21 MiB）。
+- **v2.1 已 checkpoint**（全 8 屏矢量主机 UI 1:1 重制）→ **v2.2（本 checkpoint）**：TSL edge-bevel 高光修偏（恒加项→luma×AO×日向，草地白网格/洞顶灰线框清零）+ 压缩管线正式落地（72 件废旧 9-slice 排除、27 张 PNG→WebP、BGP Meshopt 镜像安全口径 101 件、real/real 嵌套子树清理）。
+- **dist 实测（v2.2 收口）**：dual 304.28 MiB / 3666 文件（−3.38 vs 307.66 基线）；opus-only 239.14 MiB / 2964 文件（双口径 `artifacts/qa/v2.2-dist-*.json`）。
+- **待拍板**：opus-only 是否定为桌面发布默认档（iOS 静音风险已录）；KTX2/S3TC、icons 164 张 WebP（B 外推）、懒加载/章节切分仍未验证；Meshopt agg（POSITION 量化）需引擎 `mirrorLegacyGeometry` 语义改造后才可再评估（暂缓）。
 - 下一步重点不变：四章连续自然通关 L1、#10 残余草料、真机 Adreno/Vulkan 终验。
 
 ## v1.0 准毕业候选（2026-12-14，历史）

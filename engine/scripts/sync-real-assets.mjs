@@ -319,6 +319,15 @@ async function writeFileRecorded(targetRel, body) {
   return bytes;
 }
 
+// v2.2 fail-fast guard（§7.4）：以 .webp 落盘的纹理必须真的是 RIFF/WEBP 字节。
+// 若 web-opt 产物缺失导致 PNG 源被写进 .webp 名下，此处立即报错而非出包后目检翻车。
+async function assertWebp(targetRel) {
+  const buf = await readFile(join(outRoot, diskRel(targetRel)));
+  if (buf.length < 12 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error(`webp target ${targetRel} does not carry RIFF/WEBP bytes (web-opt product missing?)`);
+  }
+}
+
 function manifestEntry({ id, kind, path, bytes, source, meta }) {
   entries.push({ id, kind, path, bytes, source, ...(meta !== undefined ? { meta } : {}) });
 }
@@ -918,14 +927,20 @@ for (const model of [...bosses, 'monster/m503/e001', 'human/c003/e004', 'human/c
   }
 }
 {
+  // v2.2（Stage2-2，2026-12-14）：title/title-bg 正式改走 web-opt WebP 产物
+  // （standalone-png-report alpha_exact 全真，−2.76 MiB 合计 27 张之一）。
+  // copySource 的 webOptOverride 以目标路径命中 web-opt 产物；若缺产物则
+  // assertWebp 快速失败（禁止把 PNG 字节写进 .webp 名下）。
   const source = 'art/textures/UI/Textures/BS_Title_Data_CH.png';
-  const path = 'real/ui/title.png';
+  const path = 'real/ui/title.webp';
   const bytes = await copySource(join(pipelineOut, source), path);
+  assertWebp(path, bytes);
   manifestEntry({ id: 'ui:title', kind: 'texture', path, bytes, source });
   const textures = await readJson(join(pipelineOut, 'art/textures/_index.json'));
   const background = Object.values(textures.textures).find((t) => t.name === 'Title_BG_01');
-  const bgPath = 'real/ui/title-bg.png';
+  const bgPath = 'real/ui/title-bg.webp';
   const bgBytes = await copySource(join(pipelineOut, background.path), bgPath);
+  assertWebp(bgPath, bgBytes);
   manifestEntry({ id: 'ui:title-bg', kind: 'texture', path: bgPath, bytes: bgBytes, source: background.path });
 }
 
@@ -997,13 +1012,15 @@ await syncWaves({pipelineOut,copySource,writeFileRecorded,manifestEntry,entries}
 
 // ActionObject 444 -> 445. Source path IDs exceed Number precision.
 // Keep the original RGBA sheets used by bullet_fire and hit_anm_fire.
+// v2.2（Stage2-2）：fire_orb/fire_hit 走 web-opt WebP 产物（27 张之一）。
 for (const [name,source,vfx] of [
   ['fire_orb','6969096586912276864',512],
   ['fire_hit','3531374550806971481',513],
 ]) {
   const texture = 'art/textures/_orphan/bd3e6c28/'+source+'.png';
-  const path = 'real/vfx/'+name+'.png';
+  const path = 'real/vfx/'+name+'.webp';
   const bytes = await copySource(join(pipelineOut,texture),path);
+  assertWebp(path, bytes);
   manifestEntry({id:'vfx:'+name, kind:'texture', path, bytes, source:texture, meta:{vfx,tilesX:4,tilesY:4}});
 }
 
@@ -1013,8 +1030,10 @@ for (const [name,source,vfx] of [
 await mkdir(join(outRoot, 'bgp'), { recursive: true });
 for (const [name,source] of [['fire','-813422848019067341'],['candle','-7578480476657302883']]) {
   const texture = 'art/textures/_orphan/bd3e6c28/'+source+'.png';
-  const path = 'real/bgp/'+name+'.png';
+  // v2.2（Stage2-2）：fire 走 web-opt WebP（27 张之一）；candle <16KB 不在转换面，保持 png。
+  const path = 'real/bgp/'+name+(name === 'fire' ? '.webp' : '.png');
   const bytes = await copySource(join(pipelineOut,texture),path);
+  if (name === 'fire') assertWebp(path, bytes);
   manifestEntry({id:'bgp:'+name, kind:'texture', path, bytes, source:texture});
 }
 

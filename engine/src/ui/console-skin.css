@@ -45,8 +45,6 @@
   --dq-img-panel-parchment: url("/assets/real/ui/console/Craft_Frame_item.webp");
   --dq-img-parchment-frame: url("/assets/real/ui/console/BC_BGFrame.webp");
   --dq-img-parchment-inner: url("/assets/real/ui/console/BC_PrayerFrame.webp");
-  --dq-img-parchment-fill: url("/assets/real/ui/console/Background.webp");
-  --dq-img-gold-frame: url("/assets/real/ui/console/BC_GoldFrame.webp");
   --dq-img-gold-line: url("/assets/real/ui/console/HUD_window_Line.webp");
   --dq-img-title-plate: url("/assets/real/ui/console/BS_Craft_TitleWindow.webp");
   --dq-img-name-plate: url("/assets/real/ui/console/BS_RoomName_Plate.webp");
@@ -59,7 +57,6 @@
   --dq-img-badge-check: url("/assets/real/ui/console/BS_HUD_check.webp");
   --dq-img-btn: url("/assets/real/ui/console/SP_Button70.webp");
   --dq-img-btn-glow: url("/assets/real/ui/console/SP_Btn70_Hamon.webp");
-  --dq-img-btn-glow-lg: url("/assets/real/ui/console/SP_Btn70_Hamon2.webp");
   --dq-img-btn-round: url("/assets/real/ui/console/BS_HUD_Btn.webp");
   --dq-img-btn-round-push: url("/assets/real/ui/console/BS_HUD_Btn_Push.webp");
   --dq-img-btn-menu: url("/assets/real/ui/console/BS_Btn_Menu.webp");
@@ -73,8 +70,6 @@
   --dq-img-select-push: url("/assets/real/ui/console/Select_Win_Push.webp");
   --dq-img-select-gray: url("/assets/real/ui/console/Select_Win_Gray.webp");
   --dq-img-item-selected: url("/assets/real/ui/console/BS_Item_Selected.webp");
-  --dq-img-cursor-craft: url("/assets/real/ui/console/BS__Craft_Cursor.webp");
-  --dq-img-cursor-make: url("/assets/real/ui/console/HUD_Craft_Make_Cursor.webp");
   --dq-img-arrow: url("/assets/real/ui/console/Select_Arrow.webp");
   --dq-img-arrow-next: url("/assets/real/ui/console/HUD_NextArrow.webp");
   --dq-img-arrow-lr: url("/assets/real/ui/console/HUD_LRArrow.webp");
@@ -84,13 +79,9 @@
   --dq-img-scroll-mid: url("/assets/real/ui/console/Scroll_Center_C.webp");
   --dq-img-scroll-down: url("/assets/real/ui/console/Scroll_Center_Down.webp");
   --dq-img-scroll-track: url("/assets/real/ui/console/ScrollBar_Under.webp");
-  --dq-img-scroll-btn-up: url("/assets/real/ui/console/Scroll_UpBtn.webp");
-  --dq-img-scroll-btn-down: url("/assets/real/ui/console/Scroll_DownBtn.webp");
   --dq-img-tab-now: url("/assets/real/ui/console/BS_TypeColumn_Now.webp");
   --dq-img-tab-around: url("/assets/real/ui/console/BS_TypeColumn_around.webp");
-  --dq-img-tab-title: url("/assets/real/ui/console/BS_Font_Menu.webp");
   --dq-img-craft-window: url("/assets/real/ui/console/BS_Craft_Window.webp");
-  --dq-img-craft-window-up: url("/assets/real/ui/console/BS_Craft_WindowUp.webp");
   --dq-img-blueprint-pop: url("/assets/real/ui/console/Blueprint_PopUp_window.webp");
   --dq-img-action-win: url("/assets/real/ui/console/Hud_ActionWin.webp");
   --dq-img-action-win-frame: url("/assets/real/ui/console/Hud_ActionWin_Frame.webp");

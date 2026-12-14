@@ -139,3 +139,8 @@
 | `.dq-shell` 的 `display:flex` 不影响 `[hidden]` | flex 覆盖 UA `[hidden]`，制作/委托面板从加载即可见；须显式 `.dq-shell[hidden]{display:none}` | v2.1 run1 回执 |
 | `.dq-sel-brk` 默认 box-sizing 尺寸正确 | content-box 把 10px 角标撑成 12.5px 与 ×N 角标重叠；须 `border-box` | v2.1 run2 回执 |
 | `body.layout-ui` 旧样式不会干扰新面板 | (1,1,1) 特异度压过 (0,1,0)：白搜索框 / 25px 关闭钮穿透；须逐条中和 | v2.1 run1 回执 |
+| gltf-transform 压缩 GLB 可直接替换 shipped BGP | `asset.generator` 被改写为 `glTF-Transform vX` → 引擎 `selectLegacyParts` 门控失败，槽位/材质/Z 镜像全旁路（199 噴水消失）；须原样回填源 asset 元数据 | `pipeline/tools/v22-meshopt-bgp.mjs`、`logs/active/20261214-161904.md` |
+| BGP POSITION 可随意量化（agg 14-bit） | `mirrorLegacyGeometry` 只对 Float32Array 做 Z 取反；量化成 Int16Array 后镜像丢失 → 189 旗帜平台内翻与地形 z-fight。v2.2 一律保 float POSITION（safe 变体） | 同上 §Stage2-3 |
+| gltf-transform doc 层可判断 POSITION 存储类型 | readJSON 会把 normalized int 反量化成 Float32Array（doc 恒显 float）；须手工解析 GLB JSON chunk 的 componentType | `pipeline/tools/v22-meshopt-bgp.mjs` positionQuantizable |
+| quantize 即使 pattern 不含 POSITION 也保顶点布局 | quantize 对 render<upload/2 的共享 accessor primitive 无条件 compactPrimitive（顶点压紧重排）；裸 float 字节对照测试须读 pipeline 原件 | `engine/tests/{tree-props,model-layout}.test.ts` |
+| 废旧 9-slice 光栅排除只是「留档参考」 | D18 已拍板执行：72 件 460.7 KiB 排除 + 7 名单永久回归；dist 实收 −0.45 MiB | `engine/tests/console-ui-sprites.test.ts`、`artifacts/qa/v2.2-ui-cleanup/` |

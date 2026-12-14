@@ -258,7 +258,8 @@ describe('console UI sprite export (console-sprites.json)', () => {
       const n = doc.sprites.filter((s) => s.category === cat).length;
       expect(n, `category ${cat} has exported sprites`).toBeGreaterThan(0);
     }
-    expect(doc.sprites.length).toBeGreaterThanOrEqual(60);
+    // v2.2（D18 拍板）后在架 54 件（72 件废旧 9-slice 已排除，见下方排除回归）。
+    expect(doc.sprites.length).toBeGreaterThanOrEqual(54);
   });
 
   it('has a manifest snippet with path + bytes + sha256 ready for real/manifest.json', () => {
@@ -436,5 +437,117 @@ describe('console-theme.ts API', () => {
     expect(handle.link).toBeNull();
     expect(handle.style).toBeNull();
     expect(() => handle.dispose()).not.toThrow();
+  });
+});
+
+/**
+ * v2.2（D18 拍板，2026-12-14）：v2.1 矢量重制后失引用的 72 件废旧 9-slice
+ * 光栅（9 断链 var + 63 未挂 var，460.7 KiB）已从导出目录排除。本组为永久
+ * 防回潮回归：这些文件不得回架、不得回流 manifest；留档见
+ * artifacts/qa/v2.2-ui-cleanup/console-sprites-126-backup.json。
+ */
+describe('v2.2 D18 废旧 9-slice 光栅保持排除', () => {
+  const REMOVED = [
+    'Action_WinBase1.webp',
+    'BC_GoldFrame.webp',
+    'BS_Action_WinArrow.webp',
+    'BS_Bread_Percent.webp',
+    'BS_Build_NameWinMark.webp',
+    'BS_CM_NameFrame.webp',
+    'BS_CM_Word_Frame.webp',
+    'BS_ConfigSelect.webp',
+    'BS_ConfigWin.webp',
+    'BS_Config_ArrowDown.webp',
+    'BS_Config_ArrowUp.webp',
+    'BS_Count_Win.webp',
+    'BS_Craft_ButtonMinus.webp',
+    'BS_Craft_ButtonMinus_Push.webp',
+    'BS_Craft_ButtonPlus.webp',
+    'BS_Craft_ButtonPlus_Push.webp',
+    'BS_Craft_IconFrame.webp',
+    'BS_Craft_Make_Window.webp',
+    'BS_Craft_Title_icom_00.webp',
+    'BS_Craft_WindowUp.webp',
+    'BS_Favorite_Mark.webp',
+    'BS_Font_Menu.webp',
+    'BS_Guide_Window.webp',
+    'BS_HUD_Bread.webp',
+    'BS_HUD_Btn_Ham.webp',
+    'BS_HUD_Btn_Ham_Push.webp',
+    'BS_HUD_Btn_Item.webp',
+    'BS_HUD_Btn_Item_Push.webp',
+    'BS_HUD_E.webp',
+    'BS_HUD_HP.webp',
+    'BS_HUD_MAX.webp',
+    'BS_HUD_NEXT.webp',
+    'BS_Item_Arrow.webp',
+    'BS_PB_itemBtn.webp',
+    'BS_PB_itemBtnPush.webp',
+    'BS_Quantity_Win_Expo.webp',
+    'BS_Save_Win.webp',
+    'BS_Title_Place.webp',
+    'BS_Tutorial_Win.webp',
+    'BS_TypeChoice.webp',
+    'BS_TypeChoice_Fream.webp',
+    'BS_TypeChoice_Push.webp',
+    'BS_Type_column_Now.webp',
+    'BS_Type_column_around.webp',
+    'BS_Unknown_Win.webp',
+    'BS__Craft_Cursor.webp',
+    'BS_window_BK2.webp',
+    'Background.webp',
+    'Blueprint_Window.webp',
+    'Build_NameWin.webp',
+    'Buildmode_CentarMark.webp',
+    'Craft_Frame_material.webp',
+    'Craft_Number_Frame.webp',
+    'HUD_Btn_Jump.webp',
+    'HUD_Craft_Button.webp',
+    'HUD_Craft_Make_Cursor.webp',
+    'HUD_Craft_Make_Cursor_Push.webp',
+    'HUD_Craft__IconFrame.webp',
+    'HUD_HP_Flame.webp',
+    'HUD_HP_Flame_Under.webp',
+    'HUD_HP_Gauge.webp',
+    'Hud_ActionWin_Chooing2.webp',
+    'Hud_ActionWin_Hamon.webp',
+    'Icon_Bread.webp',
+    'Icon_HP.webp',
+    'Item_Have_Frame.webp',
+    'Item_Number_Frame.webp',
+    'Item_Selected.webp',
+    'SP_Btn70_Hamon2.webp',
+    'Save_Win_Select.webp',
+    'Scroll_DownBtn.webp',
+    'Scroll_UpBtn.webp',
+  ];
+
+  it('keeps exactly 72 known-dead sprites out of the export manifest', () => {
+    expect(REMOVED).toHaveLength(72);
+    const doc = loadDoc();
+    const byFile = new Set(doc.sprites.map((s) => s.file));
+    for (const file of REMOVED) {
+      expect(byFile, `${file} must stay out of console-sprites.json`).not.toContain(file);
+    }
+    expect(doc.count).toBe(54);
+    expect(doc.sprites.length).toBe(54);
+  });
+
+  it('keeps the removed raster files off disk', () => {
+    for (const file of REMOVED) {
+      expect(existsSync(join(CONSOLE_DIR, file)), `${file} must stay deleted`).toBe(false);
+    }
+  });
+
+  it('keeps no --dq-img-* var pointing at a removed sprite', () => {
+    const ts = readFileSync(join(ENGINE, 'src', 'ui', 'console-theme.ts'), 'utf8');
+    const css = readFileSync(SKIN_CSS, 'utf8');
+    const removed = new Set(REMOVED);
+    for (const m of ts.matchAll(/'([A-Za-z0-9._-]+\.webp)'/g)) {
+      expect(removed, `TS map keeps ${m[1]} out`).not.toContain(m[1]);
+    }
+    for (const m of css.matchAll(/\/ui\/console\/([A-Za-z0-9._-]+\.webp)/g)) {
+      expect(removed, `CSS url keeps ${m[1]} out`).not.toContain(m[1]);
+    }
   });
 });

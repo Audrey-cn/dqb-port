@@ -19,4 +19,8 @@
 | D15 | 非原数据对齐的做法统一登记 `docs/12-assumption-register.md`（G/A/U/Q） | 防止「脚本能跑」被当成原版事实 | 已执行 |
 | D16 | 原数据优先、争议先问用户 | 用户要求；避免盲猜与返工 | 长期 |
 | D17 | v2.1 主机 UI 壳废除 border-image 9-slice，全量改 SVG + `--dq-shell-*` 矢量令牌 | 定稿 1:1；拉伸光栅产生压扁椭圆/灰边；2K/4K/Retina 恒锐利 | 已执行 |
-| D18 | 废弃 9-slice 贴图排除仅评估不合入（460.7 KiB） | 测试契约钉 var 双向 + 留档参考；收益小（模拟 dist −0.45 MiB） | 待拍板 |
+| D18 | 废弃 9-slice 贴图排除（72 件 460.7 KiB）正式合入 + real/real 嵌套子树清理 | v2.2 用户拍板执行；9 断链 var + 63 未挂 var 复核精确复现；72 名单进契约永久回归；dist 实收 −0.45 MiB | 已执行（v2.2） |
+
+| D19 | BGP 静态 GLB 接入 EXT_meshopt_compression 采用「镜像安全」口径：float POSITION 不量化（safe 变体）+ asset.generator 原样回填 | mirrorLegacyGeometry 只对 Float32Array 做 Z 取反，量化 Int16 内翻（189 平台实测）；generator 丢失旁路 selectLegacyParts（199 噴水实测）；101 件 ≥32KB，gzip 净 −431 KB，像素平价 0.43% | 已执行（v2.2） |
+| D20 | TSL edge-bevel 高光乘真实光照（luma×AO×太阳朝向）且强度 −71~75% | v2.0 恒加项致草地亮白网格/洞顶灰线框；暗处必须隐入黑暗；参数仍为 B 观感近似 | 已执行（v2.2） |
+| D21 | 27 张独立 PNG→WebP 正式落盘（styles.css/ui.json/sync 注册面改 .webp，webOptOverride 采择 + assertWebp 快速失败守卫） | alpha_exact 全真（v2.0 实测）；dist −2.64 MiB；GLB 内嵌 WebP 余量复核为 0（208 已转 + 378 外链 webp） | 已执行（v2.2） |

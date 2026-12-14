@@ -1,0 +1,273 @@
+{
+  "at": "2026-12-14T08:21:49.101Z",
+  "base": "http://127.0.0.1:4188/",
+  "rows": [
+    {
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 87,
+      "tris": 84275,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 81,
+      "tris": 91539,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 104,
+      "tris": 84292,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 98,
+      "tris": 91556,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    },
+    {
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 96,
+      "tris": 88271,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.7,
+      "fps": 60,
+      "draws": 83,
+      "tris": 91709,
+      "quality": "high",
+      "v2fx": false,
+      "v2fxLive": false
+    },
+    {
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 113,
+      "tris": 88288,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    },
+    {
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "flames": 9,
+      "frames": 180,
+      "meanMs": 16.67,
+      "p95Ms": 16.8,
+      "fps": 60,
+      "draws": 100,
+      "tris": 91726,
+      "quality": "high",
+      "v2fx": true,
+      "v2fxLive": true
+    }
+  ],
+  "errors": [],
+  "qaAssist": [
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": "_FieldDaytimeBGM",
+        "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "off",
+      "flame": {
+        "count": 9,
+        "dist": 13.1,
+        "near": {
+          "x": 1236.6,
+          "y": 15.5,
+          "z": 854.5
+        }
+      },
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": "event",
+        "bgmCue": "BGM_DQ3_15_dangeon",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": "_FieldDaytimeBGM",
+        "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "desktop-1280x720",
+      "fx": "on",
+      "flame": {
+        "count": 9,
+        "dist": 13.1,
+        "near": {
+          "x": 1236.6,
+          "y": 15.5,
+          "z": 854.5
+        }
+      },
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": "event",
+        "bgmCue": "BGM_DQ3_15_dangeon",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": "_FieldDaytimeBGM",
+        "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "off",
+      "flame": {
+        "count": 9,
+        "dist": 13.1,
+        "near": {
+          "x": 1236.6,
+          "y": 15.5,
+          "z": 854.5
+        }
+      },
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": "event",
+        "bgmCue": "BGM_DQ3_15_dangeon",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "scene": "village-day",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": "_FieldDaytimeBGM",
+        "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "scene": "torch-night",
+      "viewport": "phone-852x393",
+      "fx": "on",
+      "flame": {
+        "count": 9,
+        "dist": 13.1,
+        "near": {
+          "x": 1236.6,
+          "y": 15.5,
+          "z": 854.5
+        }
+      },
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": "event",
+        "bgmCue": "BGM_DQ3_15_dangeon",
+        "bgmSilent": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-14T09:13:35.806Z",
+  "consoleErrors": [],
+  "shots": [
+    "noise-floor-a.png",
+    "noise-floor-b.png"
+  ],
+  "gapMs": 3500
+}

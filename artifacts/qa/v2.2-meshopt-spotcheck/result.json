@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-14T09:52:08.360Z",
+  "base": "http://127.0.0.1:4188/",
+  "rows": [
+    {
+      "what": "village-day-post-meshopt",
+      "shot": "spot-meshopt-village-1280x720.png"
+    },
+    {
+      "what": "building-closeup",
+      "shot": "spot-meshopt-building-1280x720.png",
+      "player": {
+        "x": 1137.5,
+        "y": 6,
+        "z": 838.5
+      }
+    },
+    {
+      "what": "cave-night-post-meshopt",
+      "shot": "spot-meshopt-cave-1280x720.png",
+      "flames": 9
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "consoleErrors": [],
+  "qaAssist": [
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": "_FieldDaytimeBGM",
+        "bgmCue": "BGM_DQ1_05_kouyawoyuku",
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": "event",
+        "bgmCue": "BGM_DQ3_15_dangeon",
+        "bgmSilent": false
+      },
+      "flame": {
+        "count": 9,
+        "dist": 13.1
+      }
+    }
+  ]
+}

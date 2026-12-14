@@ -51,7 +51,8 @@ export class Lamps {
     const old=candle?this.candle:this.fire;
     if (old) return old;
     // One atlas per scene. Headless geometry tests have no image loader.
-    const file=candle?'candle.png':'fire.png';
+    // v2.2（Stage2-2）：fire 图集走 web-opt WebP（27 张之一）；candle 保持 png。
+    const file=candle?'candle.png':'fire.webp';
     const map=typeof document==='undefined'?null:
       new TextureLoader().load(this.baseUrl+'real/bgp/'+file) as Atlas;
     if (map) {

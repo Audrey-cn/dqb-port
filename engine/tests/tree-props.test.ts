@@ -26,8 +26,22 @@ function meshes(root:Object3D) {
 
 // GLB v1 stores raw Unity vertex positions. Retain a private copy of them
 // before loading. Exclude image requests in Node, as in grip.test.ts.
+// v2.2（Meshopt 落地）：shipped BGP 带 EXT_meshopt_compression 时 bufferView
+// 为压缩流且 quantize 会压紧共享 accessor（顶点重排），裸 Unity float 布局只
+// 存在于 pipeline 原件——顶点保序参照与引擎载入副本一律改用原件（POSITION
+// 未量化，解码字节与原件恒等；产物侧等价性由 pipeline/tools/v22-meshopt-bgp.mjs
+// 回读校验 + artifacts/screenshots/v2.2-polish 像素平价留证）。
 function source(url:string) {
-  const data=gunzipSync(readFileSync(url));
+  let file=url;
+  {
+    const probe=gunzipSync(readFileSync(url));
+    const l=probe.readUInt32LE(12);
+    const d=JSON.parse(probe.toString('utf8',20,l+20));
+    if ((d.extensionsUsed??[]).includes('EXT_meshopt_compression')) {
+      file=url.replace('public/assets/real/bgp/','../pipeline/out/art/bgp/').replace(/\.glb\.gz$/,'.glb');
+    }
+  }
+  const data=file.endsWith('.gz')?gunzipSync(readFileSync(file)):readFileSync(file);
   const length=data.readUInt32LE(12);
   const doc=JSON.parse(data.toString('utf8',20,length+20));
   const positions:Float32Array[]=[];

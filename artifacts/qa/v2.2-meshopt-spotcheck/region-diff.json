@@ -1,0 +1,51 @@
+{
+ "regions": [
+  "ui-top",
+  "ui-msg",
+  "ui-bottom",
+  "character",
+  "landmark-well",
+  "world-rest"
+ ],
+ "pairs": [
+  {
+   "pair": "pre-vs-post-meshopt",
+   "before": "spot-hud-1280x720.png",
+   "after": "spot-meshopt-village-1280x720.png",
+   "ratios": {
+    "ui-top": 0.19834,
+    "ui-msg": 0.30478,
+    "ui-bottom": 0.00888,
+    "character": 0.47424,
+    "landmark-well": 0.2467,
+    "world-rest": 0.04637
+   }
+  },
+  {
+   "pair": "noise-floor-3.5s",
+   "before": "noise-floor-a.png",
+   "after": "noise-floor-b.png",
+   "ratios": {
+    "ui-top": 0.0,
+    "ui-msg": 0.05331,
+    "ui-bottom": 0.00478,
+    "character": 0.27019,
+    "landmark-well": 0.0,
+    "world-rest": 0.01475
+   }
+  },
+  {
+   "pair": "post-vs-post-gap",
+   "before": "spot-meshopt-village-1280x720.png",
+   "after": "noise-floor-a.png",
+   "ratios": {
+    "ui-top": 0.00029,
+    "ui-msg": 0.08669,
+    "ui-bottom": 0.00869,
+    "character": 0.41868,
+    "landmark-well": 0.0,
+    "world-rest": 0.02286
+   }
+  }
+ ]
+}

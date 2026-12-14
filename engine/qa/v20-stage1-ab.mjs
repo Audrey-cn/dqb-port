@@ -12,8 +12,9 @@ import { join } from 'node:path';
 const { chromium } = createRequire(process.env.DQB_PLAYWRIGHT ?? '/tmp/dqb-cold/package.json')('playwright');
 const base = process.env.DQB_BASE ?? 'http://127.0.0.1:4188/';
 const root = '/Users/audrey/项目/dqb-port/artifacts';
-const outDir = join(root, 'qa/v2.0-stage1-ab');
-const shots = join(root, 'screenshots/v2.0-explore/stage1');
+// v2.2：输出目录可由环境变量改写（默认仍落 v2.0 历史路径，不覆盖旧证据）。
+const outDir = process.env.DQB_QA_OUT ?? join(root, 'qa/v2.0-stage1-ab');
+const shots = process.env.DQB_SHOTS ?? join(root, 'screenshots/v2.0-explore/stage1');
 for (const dir of [outDir, shots]) mkdirSync(dir, { recursive: true });
 
 const result = { at: new Date().toISOString(), base, rows: [], errors: [], qaAssist: [] };

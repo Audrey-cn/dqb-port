@@ -1,0 +1,1 @@
+{"before": "artifacts/screenshots/v2.2-polish/spot-hud-1280x720.png", "after": "artifacts/screenshots/v2.2-polish/spot-meshopt-village-1280x720.png", "size": [1280, 720], "changed_pixels": 68517, "total_pixels": 921600, "changed_ratio": 0.074346, "luma_max_delta": 241, "channel_max_delta": [255, 241, 233], "diff_bbox": [0, 0, 1280, 548]}

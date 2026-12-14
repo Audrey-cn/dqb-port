@@ -1140,16 +1140,16 @@ body:not(.diagnostics) :is(.stats,.hint) { display:none }
 .title-page {
   position:fixed; inset:0; z-index:7; color:#fff; display:flex; align-items:center;
   flex-direction:column; justify-content:center; gap:2dvh;
-  background:#65c7ec url(/assets/real/ui/title-bg.png) center center/cover;
+  background:#65c7ec url(/assets/real/ui/title-bg.webp) center center/cover;
 }
 .title-art {
   width:min(70vw,88dvh,960px); aspect-ratio:1110/502;
-  background:url(/assets/real/ui/title.png) 18% 100%/123.6% auto no-repeat;
+  background:url(/assets/real/ui/title.webp) 18% 100%/123.6% auto no-repeat;
   filter:drop-shadow(0 4px 6px #153b6866);
 }
 .title-copyright {
   width:min(44vw,35dvh,390px); aspect-ratio:635/98;
-  background:url(/assets/real/ui/title.png) 0 0/216% auto no-repeat;
+  background:url(/assets/real/ui/title.webp) 0 0/216% auto no-repeat;
   filter:drop-shadow(1px 1px 2px #0009);
 }
 /* v2.1：标题/旅途壳统一消费 --dq-shell-* 皇家深蓝双金线令牌 */

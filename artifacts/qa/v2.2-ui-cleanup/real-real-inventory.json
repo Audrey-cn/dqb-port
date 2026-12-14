@@ -1,0 +1,2579 @@
+{
+ "note": "v2.2 Stage2-1 清理嵌套重复源子树（dist 0 引用、125 个过期副本已被 real/ 现行版取代）",
+ "count": 643,
+ "totalBytes": 46835449,
+ "files": [
+  {
+   "path": "blocks/atlas.png",
+   "bytes": 1845860
+  },
+  {
+   "path": "ui/ui.json",
+   "bytes": 246026
+  },
+  {
+   "path": "ui/manifest.json",
+   "bytes": 17325
+  },
+  {
+   "path": "ui/sprites/Craft_Number_8__9a6d2b40_1849136593724413415.png",
+   "bytes": 4419
+  },
+  {
+   "path": "ui/sprites/Aim__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 382
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Window__bd3057e0_BS_Craft_parts.png",
+   "bytes": 4799
+  },
+  {
+   "path": "ui/sprites/Undo_Off__9480880b_HUD_FontButton.png",
+   "bytes": 253
+  },
+  {
+   "path": "ui/sprites/PB_MonWindow_Q__e702d63a_-4022043070393242979.png",
+   "bytes": 847
+  },
+  {
+   "path": "ui/sprites/HUD_Btn_Jump__dd183556_3036833173035245675.png",
+   "bytes": 39233
+  },
+  {
+   "path": "ui/sprites/Choosing_Win__bbf1634d_-4058976002146413152.png",
+   "bytes": 4192
+  },
+  {
+   "path": "ui/sprites/Select_Arrow__bbf1634d_-4058976002146413152.png",
+   "bytes": 814
+  },
+  {
+   "path": "ui/sprites/BS_MakeBtn_Tutorial_Hamon__6d03d502_-4119521681136237884.png",
+   "bytes": 5852
+  },
+  {
+   "path": "ui/sprites/BS_Config_ArrowR__7862fa0a_3495806026340962606.png",
+   "bytes": 490
+  },
+  {
+   "path": "ui/sprites/SP_Btn70_Hamon2__6d03d502_-4119521681136237884.png",
+   "bytes": 5919
+  },
+  {
+   "path": "ui/sprites/Undo_Now__9480880b_HUD_FontButton.png",
+   "bytes": 436
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Make_Window__bd3057e0_BS_Craft_parts.png",
+   "bytes": 945
+  },
+  {
+   "path": "ui/sprites/Hud_ActionWin__e388f76d_-5023897956490086746.png",
+   "bytes": 10216
+  },
+  {
+   "path": "ui/sprites/Craft_Frame_item__0a6e49e5_3589550373944890844.png",
+   "bytes": 49771
+  },
+  {
+   "path": "ui/sprites/HUD_Direction_Carpet__f2185b2f_HUD_MoveCarpet.png",
+   "bytes": 7644
+  },
+  {
+   "path": "ui/sprites/Menu_Label_Hamon_2__feb84881_790766516963936998.png",
+   "bytes": 2275
+  },
+  {
+   "path": "ui/sprites/BS_Craft_ButtonMinus__bd3057e0_BS_Craft_parts.png",
+   "bytes": 9847
+  },
+  {
+   "path": "ui/sprites/HUD_Craft_-IconNG2__499ec5ee_HUD_Craft_parts.png",
+   "bytes": 1065
+  },
+  {
+   "path": "ui/sprites/Quantity_Win_Expo__499ec5ee_HUD_Craft_parts.png",
+   "bytes": 340
+  },
+  {
+   "path": "ui/sprites/SP_Button70__bbf1634d_-4058976002146413152.png",
+   "bytes": 9619
+  },
+  {
+   "path": "ui/sprites/Hud_ActionWin_Chooing2__e388f76d_-5023897956490086746.png",
+   "bytes": 6361
+  },
+  {
+   "path": "ui/sprites/PB_MonWindow__e702d63a_-4022043070393242979.png",
+   "bytes": 867
+  },
+  {
+   "path": "ui/sprites/HUD_Craft_Make_Cursor__499ec5ee_HUD_Craft_parts.png",
+   "bytes": 12992
+  },
+  {
+   "path": "ui/sprites/BS_Quantity_Win_Expo__bd3057e0_BS_Craft_parts.png",
+   "bytes": 315
+  },
+  {
+   "path": "ui/sprites/Hud_ActionWin_Hamon__e388f76d_-5023897956490086746.png",
+   "bytes": 2930
+  },
+  {
+   "path": "ui/sprites/Craft_Number_9__9a6d2b40_1849136593724413415.png",
+   "bytes": 3324
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCircle_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 61705
+  },
+  {
+   "path": "ui/sprites/HUD_Direction_1_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 2800
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Title_icom_00__bd3057e0_BS_Craft_parts.png",
+   "bytes": 3518
+  },
+  {
+   "path": "ui/sprites/BS_Craft_WindowUp__bd3057e0_BS_Craft_parts.png",
+   "bytes": 845
+  },
+  {
+   "path": "ui/sprites/MoveCircle_Eff__c3d4af57_-3202223482298924764.png",
+   "bytes": 32662
+  },
+  {
+   "path": "ui/sprites/Undo_On__9480880b_HUD_FontButton.png",
+   "bytes": 367
+  },
+  {
+   "path": "ui/sprites/ite_001__469bc610_icon_item.png",
+   "bytes": 5583
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Make_Icon1__bd3057e0_BS_Craft_parts.png",
+   "bytes": 2757
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCarpet_2__f2185b2f_HUD_MoveCarpet.png",
+   "bytes": 35868
+  },
+  {
+   "path": "ui/sprites/SP_Btn70_Hamon__6d03d502_-4119521681136237884.png",
+   "bytes": 3347
+  },
+  {
+   "path": "ui/sprites/BS_PB_itemBtnPush__4795c218_7182182320062805386.png",
+   "bytes": 1325
+  },
+  {
+   "path": "ui/sprites/BS_Btn_Undo__ce90007e_BS_HUD_FontButton.png",
+   "bytes": 14315
+  },
+  {
+   "path": "ui/sprites/BS_Craft_TitleWindow__bd3057e0_BS_Craft_parts.png",
+   "bytes": 14790
+  },
+  {
+   "path": "ui/sprites/HUD_Craft_Button__a8fbe1ce_HUD_Craft_Button.png",
+   "bytes": 16698
+  },
+  {
+   "path": "ui/sprites/BS_Config_ArrowL__7862fa0a_3495806026340962606.png",
+   "bytes": 463
+  },
+  {
+   "path": "ui/sprites/BS_HUD_Btn__dd183556_3036833173035245675.png",
+   "bytes": 24226
+  },
+  {
+   "path": "ui/sprites/BS_HUD_PointerOff__dd183556_3036833173035245675.png",
+   "bytes": 6353
+  },
+  {
+   "path": "ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png",
+   "bytes": 246246
+  },
+  {
+   "path": "ui/sprites/PB_moicon_999__c610315f_PB_MonsterIcon.png",
+   "bytes": 5074
+  },
+  {
+   "path": "ui/sprites/BS_HUD_Btn_Item__dd183556_3036833173035245675.png",
+   "bytes": 24190
+  },
+  {
+   "path": "ui/sprites/BS_Btn_Menu__ce90007e_BS_HUD_FontButton.png",
+   "bytes": 13084
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Make_Button__bd3057e0_BS_Craft_parts.png",
+   "bytes": 17365
+  },
+  {
+   "path": "ui/sprites/BS_Aim__dd183556_3036833173035245675.png",
+   "bytes": 1806
+  },
+  {
+   "path": "ui/sprites/BS_Build_NameWin__18ecca8b_BS_HUD_Menu_IT.png",
+   "bytes": 3219
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCarpet_1__f2185b2f_HUD_MoveCarpet.png",
+   "bytes": 34256
+  },
+  {
+   "path": "ui/sprites/BS_Return_Btn__6bf23531_-1332287828489807482.png",
+   "bytes": 16140
+  },
+  {
+   "path": "ui/sprites/HUD_Craft_Arrow0__499ec5ee_HUD_Craft_parts.png",
+   "bytes": 9057
+  },
+  {
+   "path": "ui/sprites/HUD_Btn_Undo_Push_Hamon__feb84881_790766516963936998.png",
+   "bytes": 3287
+  },
+  {
+   "path": "ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png",
+   "bytes": 113050
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCircle_t1__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 68949
+  },
+  {
+   "path": "ui/sprites/Craft_Number_0__9a6d2b40_1849136593724413415.png",
+   "bytes": 2890
+  },
+  {
+   "path": "ui/sprites/HUD_Setup_Push__a236f4b3_-1523098172211366285.png",
+   "bytes": 27518
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCarpet_0__f2185b2f_HUD_MoveCarpet.png",
+   "bytes": 35820
+  },
+  {
+   "path": "ui/sprites/Scroll_Center_C__bbf1634d_-4058976002146413152.png",
+   "bytes": 145
+  },
+  {
+   "path": "ui/sprites/BS_Action_WinArrow__e388f76d_-5023897956490086746.png",
+   "bytes": 523
+  },
+  {
+   "path": "ui/sprites/PopUp_hu_que01__e388f76d_-5023897956490086746.png",
+   "bytes": 4753
+  },
+  {
+   "path": "ui/sprites/Scroll_DownBtn__bbf1634d_-4058976002146413152.png",
+   "bytes": 3754
+  },
+  {
+   "path": "ui/sprites/BS_Craft_Make_Icon0__bd3057e0_BS_Craft_parts.png",
+   "bytes": 1276
+  },
+  {
+   "path": "ui/sprites/HUD_Gk_Hamon__feb84881_790766516963936998.png",
+   "bytes": 7829
+  },
+  {
+   "path": "ui/sprites/HUD_Setup__a236f4b3_-1523098172211366285.png",
+   "bytes": 29445
+  },
+  {
+   "path": "ui/sprites/BS_HUD_NEW_l__a0da0e3d_BS_HUD_icon.png",
+   "bytes": 19023
+  },
+  {
+   "path": "ui/sprites/Scroll_Center_Up__bbf1634d_-4058976002146413152.png",
+   "bytes": 2058
+  },
+  {
+   "path": "ui/sprites/Action_WinBase1__c04320f8_2980577348184526946.png",
+   "bytes": 1475
+  },
+  {
+   "path": "ui/sprites/Craft_Number_2__9a6d2b40_1849136593724413415.png",
+   "bytes": 3353
+  },
+  {
+   "path": "ui/sprites/ScrollBar_Under__bbf1634d_-4058976002146413152.png",
+   "bytes": 300
+  },
+  {
+   "path": "ui/sprites/Scroll_Center_Down__bbf1634d_-4058976002146413152.png",
+   "bytes": 2155
+  },
+  {
+   "path": "ui/sprites/Hud_ActionWin_Frame__e388f76d_-5023897956490086746.png",
+   "bytes": 6601
+  },
+  {
+   "path": "ui/sprites/BS_Craft_ButtonHamon0__bd3057e0_BS_Craft_parts.png",
+   "bytes": 4057
+  },
+  {
+   "path": "ui/sprites/Scroll_UpBtn__bbf1634d_-4058976002146413152.png",
+   "bytes": 3979
+  },
+  {
+   "path": "ui/sprites/BS_Craft_ButtonPlus__bd3057e0_BS_Craft_parts.png",
+   "bytes": 9835
+  },
+  {
+   "path": "ui/sprites/HUD_window_Line__e541f1e3_-569423962967141203.png",
+   "bytes": 211
+  },
+  {
+   "path": "ui/sprites/HUD_Direction_0_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 7964
+  },
+  {
+   "path": "ui/sprites/HUD_LongTap_Marker_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 8568
+  },
+  {
+   "path": "ui/sprites/Craft_Number_1__9a6d2b40_1849136593724413415.png",
+   "bytes": 1503
+  },
+  {
+   "path": "ui/sprites/BS_HUD_Btn_Ham__dd183556_3036833173035245675.png",
+   "bytes": 24397
+  },
+  {
+   "path": "ui/sprites/BS_PB_itemBtn__4795c218_7182182320062805386.png",
+   "bytes": 949
+  },
+  {
+   "path": "ui/sprites/HUD_MoveArrow_2_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 5865
+  },
+  {
+   "path": "ui/sprites/BS__Craft_Cursor__bd3057e0_BS_Craft_parts.png",
+   "bytes": 1431
+  },
+  {
+   "path": "ui/sprites/HUD_MoveCircle_t2__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 66366
+  },
+  {
+   "path": "ui/sprites/Background__5460b2d1_6476450905087086412.png",
+   "bytes": 733
+  },
+  {
+   "path": "ui/sprites/HUD_NextArrow__c04320f8_2980577348184526946.png",
+   "bytes": 1034
+  },
+  {
+   "path": "ui/sprites/BS_Return_Btn_Eff__f9b5b028_4253018760109625851.png",
+   "bytes": 4758
+  },
+  {
+   "path": "ui/sprites/Craft_Number_Frame__9a6d2b40_1849136593724413415.png",
+   "bytes": 3360
+  },
+  {
+   "path": "ui/sprites/glb_empty__2b2db6b0_icon_Key_0.png",
+   "bytes": 225
+  },
+  {
+   "path": "ui/sprites/HUD_Hamon_x__feb84881_790766516963936998.png",
+   "bytes": 5509
+  },
+  {
+   "path": "ui/sprites/HUD_MoveArrow_1_t__cecb2cd7_HUD_MoveCircle_test.png",
+   "bytes": 3096
+  },
+  {
+   "path": "tables/monsters.json",
+   "bytes": 1500
+  },
+  {
+   "path": "tables/recipes.json",
+   "bytes": 118430
+  },
+  {
+   "path": "tables/content_index.json",
+   "bytes": 175045
+  },
+  {
+   "path": "tables/dioramas.json",
+   "bytes": 5374
+  },
+  {
+   "path": "tables/room_parts.json",
+   "bytes": 76232
+  },
+  {
+   "path": "tables/stages_all.json",
+   "bytes": 199489
+  },
+  {
+   "path": "tables/quests.json",
+   "bytes": 51135
+  },
+  {
+   "path": "tables/biomemap_stage1.json",
+   "bytes": 59374
+  },
+  {
+   "path": "tables/items.json",
+   "bytes": 242632
+  },
+  {
+   "path": "tables/config.json",
+   "bytes": 3342
+  },
+  {
+   "path": "tables/biomes.json",
+   "bytes": 161371
+  },
+  {
+   "path": "tables/blocks.json",
+   "bytes": 307679
+  },
+  {
+   "path": "tables/biomemaps.json",
+   "bytes": 298211
+  },
+  {
+   "path": "tables/rooms.json",
+   "bytes": 42413
+  },
+  {
+   "path": "tables/stations.json",
+   "bytes": 12564
+  },
+  {
+   "path": "tables/quests_all.json",
+   "bytes": 361278
+  },
+  {
+   "path": "tables/stages.json",
+   "bytes": 1804
+  },
+  {
+   "path": "tables/chapters.json",
+   "bytes": 27881
+  },
+  {
+   "path": "tables/actors.json",
+   "bytes": 15052
+  },
+  {
+   "path": "world/stage01_cutscene_02.blocks.bin",
+   "bytes": 17168
+  },
+  {
+   "path": "world/freecraft_01_parts_02.blocks.bin",
+   "bytes": 360
+  },
+  {
+   "path": "world/stage01_boss_floor0.header.json",
+   "bytes": 275
+  },
+  {
+   "path": "world/freecraft_monster_03.header.json",
+   "bytes": 1494
+  },
+  {
+   "path": "world/stage1_guidestone_02.blocks.bin",
+   "bytes": 1280
+  },
+  {
+   "path": "world/stage04_floatingball2.blocks.bin",
+   "bytes": 5288
+  },
+  {
+   "path": "world/stage01_01_kimera.header.json",
+   "bytes": 6073
+  },
+  {
+   "path": "world/stage01_01_event01.blocks.bin",
+   "bytes": 9548
+  },
+  {
+   "path": "world/stage1_oh2.blocks.bin",
+   "bytes": 2326
+  },
+  {
+   "path": "world/stage01_03_oasis01.header.json",
+   "bytes": 3833
+  },
+  {
+   "path": "world/stage01_02_travelgate.blocks.bin",
+   "bytes": 1314
+  },
+  {
+   "path": "world/stage01_dungeon3.blocks.bin",
+   "bytes": 254
+  },
+  {
+   "path": "world/stage01_grave02.header.json",
+   "bytes": 3260
+  },
+  {
+   "path": "world/stage01_01_rest01.blocks.bin",
+   "bytes": 373
+  },
+  {
+   "path": "world/freecraft_02_house.blocks.bin",
+   "bytes": 16779
+  },
+  {
+   "path": "world/stage1_guidestone_02.header.json",
+   "bytes": 2765
+  },
+  {
+   "path": "world/stage01_02_rest01.header.json",
+   "bytes": 1263
+  },
+  {
+   "path": "world/stage01_01_kimera.blocks.bin",
+   "bytes": 4024
+  },
+  {
+   "path": "world/stage01_accent_04.header.json",
+   "bytes": 3335
+  },
+  {
+   "path": "world/stage03_01_startpoint.header.json",
+   "bytes": 2794
+  },
+  {
+   "path": "world/stage04_01_startpoint.header.json",
+   "bytes": 4140
+  },
+  {
+   "path": "world/stage01_02_quest01.blocks.bin",
+   "bytes": 3848
+  },
+  {
+   "path": "world/stage01_01_tutorial01.blocks.bin",
+   "bytes": 27288
+  },
+  {
+   "path": "world/stage01_04_travelgate.header.json",
+   "bytes": 3130
+  },
+  {
+   "path": "world/stage01_01_rest01.header.json",
+   "bytes": 1260
+  },
+  {
+   "path": "world/stage01_sandrock.blocks.bin",
+   "bytes": 652
+  },
+  {
+   "path": "world/freecraft_rare_02.blocks.bin",
+   "bytes": 352
+  },
+  {
+   "path": "world/stage01_accent_05.blocks.bin",
+   "bytes": 2233
+  },
+  {
+   "path": "world/stage04_02_battle02.header.json",
+   "bytes": 1690
+  },
+  {
+   "path": "world/stage01_dungeon3.header.json",
+   "bytes": 995
+  },
+  {
+   "path": "world/freecraft_01_parts_02.header.json",
+   "bytes": 940
+  },
+  {
+   "path": "world/stage01_01_schop.header.json",
+   "bytes": 9758
+  },
+  {
+   "path": "world/stage01_boss_floor2.blocks.bin",
+   "bytes": 16456
+  },
+  {
+   "path": "world/stage01_03_travelgate.header.json",
+   "bytes": 2710
+  },
+  {
+   "path": "world/stage03_04_atari2.blocks.bin",
+   "bytes": 407
+  },
+  {
+   "path": "world/stage03_01_startpoint.blocks.bin",
+   "bytes": 2072
+  },
+  {
+   "path": "world/stage01_01_town.blocks.bin",
+   "bytes": 11216
+  },
+  {
+   "path": "world/stage1_oh5.header.json",
+   "bytes": 8009
+  },
+  {
+   "path": "world/stage01_01_debugstart.header.json",
+   "bytes": 350
+  },
+  {
+   "path": "world/stage01_bridge.header.json",
+   "bytes": 1671
+  },
+  {
+   "path": "world/stage01_02_quest01.header.json",
+   "bytes": 4025
+  },
+  {
+   "path": "world/freecraft_treasure_hill.blocks.bin",
+   "bytes": 172
+  },
+  {
+   "path": "world/stage04_02_battle03.blocks.bin",
+   "bytes": 604
+  },
+  {
+   "path": "world/stage01_02_travelgate.header.json",
+   "bytes": 2710
+  },
+  {
+   "path": "world/stage1_guidestone_00.blocks.bin",
+   "bytes": 1640
+  },
+  {
+   "path": "world/stage01_03_quest01.header.json",
+   "bytes": 22984
+  },
+  {
+   "path": "world/stage01_01_refugees01.blocks.bin",
+   "bytes": 115
+  },
+  {
+   "path": "world/freecraft_01_kizuchi1.blocks.bin",
+   "bytes": 2296
+  },
+  {
+   "path": "world/stage03_04_hazure.header.json",
+   "bytes": 268
+  },
+  {
+   "path": "world/stage02_01_startpoint.blocks.bin",
+   "bytes": 1856
+  },
+  {
+   "path": "world/stage01_01_wood.header.json",
+   "bytes": 1176
+  },
+  {
+   "path": "world/stage01_accent_02.header.json",
+   "bytes": 2420
+  },
+  {
+   "path": "world/freecraft_04_treasure.header.json",
+   "bytes": 748
+  },
+  {
+   "path": "world/stage01_accent_02.blocks.bin",
+   "bytes": 1612
+  },
+  {
+   "path": "world/stage01_dungeon1.blocks.bin",
+   "bytes": 120
+  },
+  {
+   "path": "world/stage01_01_contents01.header.json",
+   "bytes": 760
+  },
+  {
+   "path": "world/stage02_01_imitation01.header.json",
+   "bytes": 1010
+  },
+  {
+   "path": "world/stage01_02_castle.blocks.bin",
+   "bytes": 65648
+  },
+  {
+   "path": "world/stage01_01_relay01.blocks.bin",
+   "bytes": 128
+  },
+  {
+   "path": "world/stage01_01_town.header.json",
+   "bytes": 10129
+  },
+  {
+   "path": "world/stage01_cutscene_03.header.json",
+   "bytes": 11453
+  },
+  {
+   "path": "world/freecraft_treasure_hill.header.json",
+   "bytes": 690
+  },
+  {
+   "path": "world/stage1_guidestone_01.header.json",
+   "bytes": 2352
+  },
+  {
+   "path": "world/stage01_04_refugees02.blocks.bin",
+   "bytes": 976
+  },
+  {
+   "path": "world/stage01_04_travelgate.blocks.bin",
+   "bytes": 1354
+  },
+  {
+   "path": "world/stage04_01_fountain.header.json",
+   "bytes": 1441
+  },
+  {
+   "path": "world/stage04_01_fountain.blocks.bin",
+   "bytes": 504
+  },
+  {
+   "path": "world/stage01_02_rest01.blocks.bin",
+   "bytes": 296
+  },
+  {
+   "path": "world/stage1_oh5.blocks.bin",
+   "bytes": 4616
+  },
+  {
+   "path": "world/stage1_oh3.header.json",
+   "bytes": 3911
+  },
+  {
+   "path": "world/freecraft_04_floatingball.header.json",
+   "bytes": 1378
+  },
+  {
+   "path": "world/stage01_03_accentsand_01.blocks.bin",
+   "bytes": 1744
+  },
+  {
+   "path": "world/stage01_boss_floor0.blocks.bin",
+   "bytes": 5152
+  },
+  {
+   "path": "world/freecraft_02_house.header.json",
+   "bytes": 37233
+  },
+  {
+   "path": "world/stage01_bridge.blocks.bin",
+   "bytes": 483
+  },
+  {
+   "path": "world/stage01_boss_floor3.header.json",
+   "bytes": 714
+  },
+  {
+   "path": "world/stage01_01_travelgate.header.json",
+   "bytes": 1846
+  },
+  {
+   "path": "world/stage04_01_startpoint.blocks.bin",
+   "bytes": 1168
+  },
+  {
+   "path": "world/freecraft_03_kamakura.blocks.bin",
+   "bytes": 686
+  },
+  {
+   "path": "world/stage03_04_atari.blocks.bin",
+   "bytes": 391
+  },
+  {
+   "path": "world/stage01_03_travelgate.blocks.bin",
+   "bytes": 1314
+  },
+  {
+   "path": "world/stage1_oh4.header.json",
+   "bytes": 5224
+  },
+  {
+   "path": "world/stage01_03_refugees02.blocks.bin",
+   "bytes": 11932
+  },
+  {
+   "path": "world/stage01_accentsand_03.blocks.bin",
+   "bytes": 3112
+  },
+  {
+   "path": "world/stage01_boss_floor4.header.json",
+   "bytes": 709
+  },
+  {
+   "path": "world/stage01_accent_04.blocks.bin",
+   "bytes": 2056
+  },
+  {
+   "path": "world/stage03_04_atari2.header.json",
+   "bytes": 594
+  },
+  {
+   "path": "world/stage04_02_battle03.header.json",
+   "bytes": 1845
+  },
+  {
+   "path": "world/stage01_02_wall.header.json",
+   "bytes": 1415
+  },
+  {
+   "path": "world/freecraft_monster_03.blocks.bin",
+   "bytes": 728
+  },
+  {
+   "path": "world/stage01_03_accentsand_02.blocks.bin",
+   "bytes": 1238
+  },
+  {
+   "path": "world/stage01_boss_floor3.blocks.bin",
+   "bytes": 16456
+  },
+  {
+   "path": "world/freecraft_01_parts_03.header.json",
+   "bytes": 273
+  },
+  {
+   "path": "world/stage01_dungeon2.header.json",
+   "bytes": 597
+  },
+  {
+   "path": "world/freecraft_01_kizuchi1.header.json",
+   "bytes": 2520
+  },
+  {
+   "path": "world/freecraft_03_kamakura.header.json",
+   "bytes": 523
+  },
+  {
+   "path": "world/stage01_01_wood.blocks.bin",
+   "bytes": 561
+  },
+  {
+   "path": "world/freecraft_04_treasure.blocks.bin",
+   "bytes": 242
+  },
+  {
+   "path": "world/stage02_01_imitation01.blocks.bin",
+   "bytes": 552
+  },
+  {
+   "path": "world/stage01_01_tutorial01.header.json",
+   "bytes": 13075
+  },
+  {
+   "path": "world/stage01_01_refugees02.header.json",
+   "bytes": 2298
+  },
+  {
+   "path": "world/stage01_01_refugees02.blocks.bin",
+   "bytes": 575
+  },
+  {
+   "path": "world/stage01_03_accentsand_02.header.json",
+   "bytes": 3373
+  },
+  {
+   "path": "world/stage01_cutscene_01.header.json",
+   "bytes": 3812
+  },
+  {
+   "path": "world/freecraft_01_kizuchi2.blocks.bin",
+   "bytes": 2520
+  },
+  {
+   "path": "world/freecraft_01_parts_03.blocks.bin",
+   "bytes": 536
+  },
+  {
+   "path": "world/stage01_cutscene_03.blocks.bin",
+   "bytes": 17480
+  },
+  {
+   "path": "world/stage01_accent_05.header.json",
+   "bytes": 2099
+  },
+  {
+   "path": "world/freecraft_hiddenbox_tree.blocks.bin",
+   "bytes": 477
+  },
+  {
+   "path": "world/stage1_oh3.blocks.bin",
+   "bytes": 2139
+  },
+  {
+   "path": "world/stage01_01_travelgate.blocks.bin",
+   "bytes": 544
+  },
+  {
+   "path": "world/stage1_oh1.header.json",
+   "bytes": 3830
+  },
+  {
+   "path": "world/stage01_01_debugstart.blocks.bin",
+   "bytes": 41
+  },
+  {
+   "path": "world/stage01_dungeon2.blocks.bin",
+   "bytes": 109
+  },
+  {
+   "path": "world/stage01_01_wave01.header.json",
+   "bytes": 1005
+  },
+  {
+   "path": "world/stage01_boss_floor1.header.json",
+   "bytes": 704
+  },
+  {
+   "path": "world/freecraft_rare_02.header.json",
+   "bytes": 594
+  },
+  {
+   "path": "world/stage04_floatingball.header.json",
+   "bytes": 1208
+  },
+  {
+   "path": "world/stage01_grave.header.json",
+   "bytes": 6857
+  },
+  {
+   "path": "world/stage01_boss_floor2.header.json",
+   "bytes": 709
+  },
+  {
+   "path": "world/stage01_03_quest01.blocks.bin",
+   "bytes": 125064
+  },
+  {
+   "path": "world/stage1_oh2.header.json",
+   "bytes": 3840
+  },
+  {
+   "path": "world/stage01_accentsand_03.header.json",
+   "bytes": 3041
+  },
+  {
+   "path": "world/stage01_grave.blocks.bin",
+   "bytes": 1442
+  },
+  {
+   "path": "world/stage01_sandrock.header.json",
+   "bytes": 1100
+  },
+  {
+   "path": "world/stage01_01_event01.header.json",
+   "bytes": 2555
+  },
+  {
+   "path": "world/stage01_grave02.blocks.bin",
+   "bytes": 980
+  },
+  {
+   "path": "world/stage1_oh4.blocks.bin",
+   "bytes": 2267
+  },
+  {
+   "path": "world/stage01_03_accent_06.header.json",
+   "bytes": 5109
+  },
+  {
+   "path": "world/stage01_02_guard.header.json",
+   "bytes": 3878
+  },
+  {
+   "path": "world/stage01_01_relay01.header.json",
+   "bytes": 846
+  },
+  {
+   "path": "world/stage01_03_accentsand_01.header.json",
+   "bytes": 1795
+  },
+  {
+   "path": "world/stage01_01_contents01.blocks.bin",
+   "bytes": 423
+  },
+  {
+   "path": "world/freecraft_treasure_normal.blocks.bin",
+   "bytes": 100
+  },
+  {
+   "path": "world/stage01_01_refugees01.header.json",
+   "bytes": 352
+  },
+  {
+   "path": "world/stage01_02_wall.blocks.bin",
+   "bytes": 3728
+  },
+  {
+   "path": "world/stage01_boss_floor1.blocks.bin",
+   "bytes": 16456
+  },
+  {
+   "path": "world/freecraft_hiddenbox_tree.header.json",
+   "bytes": 688
+  },
+  {
+   "path": "world/stage03_04_hazure.blocks.bin",
+   "bytes": 375
+  },
+  {
+   "path": "world/stage1_guidestone_00.header.json",
+   "bytes": 3709
+  },
+  {
+   "path": "world/index.json",
+   "bytes": 31390
+  },
+  {
+   "path": "world/stage01_cutscene_02.header.json",
+   "bytes": 8170
+  },
+  {
+   "path": "world/stage04_floatingball2.header.json",
+   "bytes": 1209
+  },
+  {
+   "path": "world/stage1_oh1.blocks.bin",
+   "bytes": 2131
+  },
+  {
+   "path": "world/freecraft_04_floatingball.blocks.bin",
+   "bytes": 5304
+  },
+  {
+   "path": "world/stage01_02_guard.blocks.bin",
+   "bytes": 1056
+  },
+  {
+   "path": "world/stage01_03_accent_06.blocks.bin",
+   "bytes": 2288
+  },
+  {
+   "path": "world/stage04_02_battle02.blocks.bin",
+   "bytes": 680
+  },
+  {
+   "path": "world/stage02_01_startpoint.header.json",
+   "bytes": 3291
+  },
+  {
+   "path": "world/stage01_boss_floor4.blocks.bin",
+   "bytes": 16456
+  },
+  {
+   "path": "world/freecraft_01_kizuchi2.header.json",
+   "bytes": 2194
+  },
+  {
+   "path": "world/stage01_dungeon1.header.json",
+   "bytes": 684
+  },
+  {
+   "path": "world/stage01_03_refugees02.header.json",
+   "bytes": 12993
+  },
+  {
+   "path": "world/freecraft_treasure_normal.header.json",
+   "bytes": 595
+  },
+  {
+   "path": "world/stage01_02_refugees01.header.json",
+   "bytes": 3092
+  },
+  {
+   "path": "world/stage01_cutscene_01.blocks.bin",
+   "bytes": 5498
+  },
+  {
+   "path": "world/stage01_accent_03.header.json",
+   "bytes": 1434
+  },
+  {
+   "path": "world/stage1_guidestone_01.blocks.bin",
+   "bytes": 808
+  },
+  {
+   "path": "world/stage01_02_refugees01.blocks.bin",
+   "bytes": 2608
+  },
+  {
+   "path": "world/stage01_sandarch.header.json",
+   "bytes": 3287
+  },
+  {
+   "path": "world/stage01_01_schop.blocks.bin",
+   "bytes": 1832
+  },
+  {
+   "path": "world/stage01_accent_03.blocks.bin",
+   "bytes": 1494
+  },
+  {
+   "path": "world/stage01_sandarch.blocks.bin",
+   "bytes": 2816
+  },
+  {
+   "path": "world/stage04_floatingball.blocks.bin",
+   "bytes": 5288
+  },
+  {
+   "path": "world/stage03_04_atari.header.json",
+   "bytes": 431
+  },
+  {
+   "path": "world/stage01_04_refugees02.header.json",
+   "bytes": 4055
+  },
+  {
+   "path": "world/stage01_02_castle.header.json",
+   "bytes": 110244
+  },
+  {
+   "path": "world/stage01_01_wave01.blocks.bin",
+   "bytes": 2152
+  },
+  {
+   "path": "world/stage01_03_oasis01.blocks.bin",
+   "bytes": 1762
+  },
+  {
+   "path": "audio/se_64.opus",
+   "bytes": 10393
+  },
+  {
+   "path": "audio/se_65.m4a",
+   "bytes": 7479
+  },
+  {
+   "path": "audio/se_64.m4a",
+   "bytes": 11067
+  },
+  {
+   "path": "audio/se_115.opus",
+   "bytes": 2428
+  },
+  {
+   "path": "audio/se_396.opus",
+   "bytes": 3400
+  },
+  {
+   "path": "audio/se_66.m4a",
+   "bytes": 14304
+  },
+  {
+   "path": "audio/se_318.opus",
+   "bytes": 3076
+  },
+  {
+   "path": "audio/se_226.opus",
+   "bytes": 4696
+  },
+  {
+   "path": "audio/se_67.m4a",
+   "bytes": 7782
+  },
+  {
+   "path": "audio/se_230.opus",
+   "bytes": 3725
+  },
+  {
+   "path": "audio/se_148.m4a",
+   "bytes": 1193
+  },
+  {
+   "path": "audio/se_381.opus",
+   "bytes": 5183
+  },
+  {
+   "path": "audio/bgm_5.opus",
+   "bytes": 2425104
+  },
+  {
+   "path": "audio/se_412.m4a",
+   "bytes": 8101
+  },
+  {
+   "path": "audio/se_406.m4a",
+   "bytes": 17336
+  },
+  {
+   "path": "audio/se_65.opus",
+   "bytes": 6964
+  },
+  {
+   "path": "audio/cue_map.json",
+   "bytes": 663510
+  },
+  {
+   "path": "audio/se_312.m4a",
+   "bytes": 6617
+  },
+  {
+   "path": "audio/se_148.opus",
+   "bytes": 354
+  },
+  {
+   "path": "audio/bgm_22.opus",
+   "bytes": 902456
+  },
+  {
+   "path": "audio/se_345.opus",
+   "bytes": 3729
+  },
+  {
+   "path": "audio/se_312.opus",
+   "bytes": 5992
+  },
+  {
+   "path": "audio/se_406.opus",
+   "bytes": 16549
+  },
+  {
+   "path": "audio/se_256.opus",
+   "bytes": 3563
+  },
+  {
+   "path": "audio/bgm_3.opus",
+   "bytes": 1635955
+  },
+  {
+   "path": "audio/se_316.m4a",
+   "bytes": 5594
+  },
+  {
+   "path": "audio/se_115.m4a",
+   "bytes": 2092
+  },
+  {
+   "path": "audio/se_252.m4a",
+   "bytes": 3522
+  },
+  {
+   "path": "audio/se_412.opus",
+   "bytes": 7937
+  },
+  {
+   "path": "audio/se_318.m4a",
+   "bytes": 3786
+  },
+  {
+   "path": "audio/bgm_21.opus",
+   "bytes": 1184575
+  },
+  {
+   "path": "audio/se_136.m4a",
+   "bytes": 4436
+  },
+  {
+   "path": "audio/se_256.m4a",
+   "bytes": 4028
+  },
+  {
+   "path": "audio/se_394.opus",
+   "bytes": 4212
+  },
+  {
+   "path": "audio/bgm_21.m4a",
+   "bytes": 1210102
+  },
+  {
+   "path": "audio/se_345.m4a",
+   "bytes": 3256
+  },
+  {
+   "path": "audio/se_316.opus",
+   "bytes": 5021
+  },
+  {
+   "path": "audio/se_230.m4a",
+   "bytes": 4257
+  },
+  {
+   "path": "audio/se_66.opus",
+   "bytes": 13471
+  },
+  {
+   "path": "audio/bgm_22.m4a",
+   "bytes": 920458
+  },
+  {
+   "path": "audio/se_226.m4a",
+   "bytes": 5425
+  },
+  {
+   "path": "audio/bgm_3.m4a",
+   "bytes": 1683880
+  },
+  {
+   "path": "audio/index.json",
+   "bytes": 6586
+  },
+  {
+   "path": "audio/se_136.opus",
+   "bytes": 3714
+  },
+  {
+   "path": "audio/se_394.m4a",
+   "bytes": 4886
+  },
+  {
+   "path": "audio/se_381.m4a",
+   "bytes": 5872
+  },
+  {
+   "path": "audio/se_67.opus",
+   "bytes": 7109
+  },
+  {
+   "path": "audio/bgm_31.opus",
+   "bytes": 33970
+  },
+  {
+   "path": "audio/se_383.m4a",
+   "bytes": 4615
+  },
+  {
+   "path": "audio/se_252.opus",
+   "bytes": 3077
+  },
+  {
+   "path": "audio/se_383.opus",
+   "bytes": 3886
+  },
+  {
+   "path": "audio/bgm_5.m4a",
+   "bytes": 2476468
+  },
+  {
+   "path": "audio/se_396.m4a",
+   "bytes": 4126
+  },
+  {
+   "path": "audio/bgm_31.m4a",
+   "bytes": 34576
+  },
+  {
+   "path": "icons/176.png",
+   "bytes": 10988
+  },
+  {
+   "path": "icons/201.png",
+   "bytes": 11100
+  },
+  {
+   "path": "icons/229.png",
+   "bytes": 11596
+  },
+  {
+   "path": "icons/89.png",
+   "bytes": 8249
+  },
+  {
+   "path": "icons/639.png",
+   "bytes": 5116
+  },
+  {
+   "path": "icons/377.png",
+   "bytes": 11232
+  },
+  {
+   "path": "icons/773.png",
+   "bytes": 4675
+  },
+  {
+   "path": "icons/954.png",
+   "bytes": 11720
+  },
+  {
+   "path": "icons/940.png",
+   "bytes": 9437
+  },
+  {
+   "path": "icons/160.png",
+   "bytes": 9970
+  },
+  {
+   "path": "icons/148.png",
+   "bytes": 10817
+  },
+  {
+   "path": "icons/438.png",
+   "bytes": 3749
+  },
+  {
+   "path": "icons/164.png",
+   "bytes": 9062
+  },
+  {
+   "path": "icons/158.png",
+   "bytes": 7509
+  },
+  {
+   "path": "icons/819.png",
+   "bytes": 4938
+  },
+  {
+   "path": "icons/831.png",
+   "bytes": 4199
+  },
+  {
+   "path": "icons/206.png",
+   "bytes": 7623
+  },
+  {
+   "path": "icons/70.png",
+   "bytes": 10897
+  },
+  {
+   "path": "icons/159.png",
+   "bytes": 9581
+  },
+  {
+   "path": "icons/171.png",
+   "bytes": 8743
+  },
+  {
+   "path": "icons/371.png",
+   "bytes": 10896
+  },
+  {
+   "path": "icons/167.png",
+   "bytes": 8687
+  },
+  {
+   "path": "icons/952.png",
+   "bytes": 11487
+  },
+  {
+   "path": "icons/205.png",
+   "bytes": 9060
+  },
+  {
+   "path": "icons/577.png",
+   "bytes": 3300
+  },
+  {
+   "path": "icons/576.png",
+   "bytes": 4243
+  },
+  {
+   "path": "icons/204.png",
+   "bytes": 8246
+  },
+  {
+   "path": "icons/562.png",
+   "bytes": 4398
+  },
+  {
+   "path": "icons/774.png",
+   "bytes": 3500
+  },
+  {
+   "path": "icons/833.png",
+   "bytes": 3749
+  },
+  {
+   "path": "icons/303.png",
+   "bytes": 9802
+  },
+  {
+   "path": "icons/28.png",
+   "bytes": 11460
+  },
+  {
+   "path": "icons/934.png",
+   "bytes": 7424
+  },
+  {
+   "path": "icons/263.png",
+   "bytes": 10176
+  },
+  {
+   "path": "icons/277.png",
+   "bytes": 9700
+  },
+  {
+   "path": "icons/935.png",
+   "bytes": 7300
+  },
+  {
+   "path": "icons/472.png",
+   "bytes": 3635
+  },
+  {
+   "path": "icons/843.png",
+   "bytes": 5115
+  },
+  {
+   "path": "icons/738.png",
+   "bytes": 4576
+  },
+  {
+   "path": "icons/936.png",
+   "bytes": 9664
+  },
+  {
+   "path": "icons/739.png",
+   "bytes": 5428
+  },
+  {
+   "path": "icons/473.png",
+   "bytes": 4680
+  },
+  {
+   "path": "icons/315.png",
+   "bytes": 5759
+  },
+  {
+   "path": "icons/467.png",
+   "bytes": 3690
+  },
+  {
+   "path": "icons/305.png",
+   "bytes": 10566
+  },
+  {
+   "path": "icons/701.png",
+   "bytes": 4713
+  },
+  {
+   "path": "icons/264.png",
+   "bytes": 11266
+  },
+  {
+   "path": "icons/516.png",
+   "bytes": 4206
+  },
+  {
+   "path": "icons/304.png",
+   "bytes": 9980
+  },
+  {
+   "path": "icons/474.png",
+   "bytes": 6005
+  },
+  {
+   "path": "icons/138.png",
+   "bytes": 8529
+  },
+  {
+   "path": "icons/528.png",
+   "bytes": 3526
+  },
+  {
+   "path": "icons/501.png",
+   "bytes": 4170
+  },
+  {
+   "path": "icons/10.png",
+   "bytes": 9092
+  },
+  {
+   "path": "icons/139.png",
+   "bytes": 8135
+  },
+  {
+   "path": "icons/449.png",
+   "bytes": 4620
+  },
+  {
+   "path": "icons/475.png",
+   "bytes": 3310
+  },
+  {
+   "path": "icons/444.png",
+   "bytes": 5501
+  },
+  {
+   "path": "icons/493.png",
+   "bytes": 4749
+  },
+  {
+   "path": "icons/281.png",
+   "bytes": 8507
+  },
+  {
+   "path": "icons/295.png",
+   "bytes": 7538
+  },
+  {
+   "path": "icons/294.png",
+   "bytes": 7796
+  },
+  {
+   "path": "icons/243.png",
+   "bytes": 12673
+  },
+  {
+   "path": "icons/451.png",
+   "bytes": 4420
+  },
+  {
+   "path": "icons/447.png",
+   "bytes": 3891
+  },
+  {
+   "path": "icons/453.png",
+   "bytes": 4245
+  },
+  {
+   "path": "icons/645.png",
+   "bytes": 5125
+  },
+  {
+   "path": "icons/36.png",
+   "bytes": 10643
+  },
+  {
+   "path": "icons/686.png",
+   "bytes": 5168
+  },
+  {
+   "path": "icons/719.png",
+   "bytes": 5112
+  },
+  {
+   "path": "icons/731.png",
+   "bytes": 4045
+  },
+  {
+   "path": "icons/282.png",
+   "bytes": 5955
+  },
+  {
+   "path": "icons/446.png",
+   "bytes": 5504
+  },
+  {
+   "path": "icons/442.png",
+   "bytes": 3548
+  },
+  {
+   "path": "icons/330.png",
+   "bytes": 6812
+  },
+  {
+   "path": "icons/456.png",
+   "bytes": 5909
+  },
+  {
+   "path": "icons/250.png",
+   "bytes": 11863
+  },
+  {
+   "path": "icons/293.png",
+   "bytes": 7647
+  },
+  {
+   "path": "icons/287.png",
+   "bytes": 6974
+  },
+  {
+   "path": "icons/286.png",
+   "bytes": 6450
+  },
+  {
+   "path": "icons/245.png",
+   "bytes": 9825
+  },
+  {
+   "path": "icons/682.png",
+   "bytes": 4856
+  },
+  {
+   "path": "icons/133.png",
+   "bytes": 9457
+  },
+  {
+   "path": "icons/443.png",
+   "bytes": 4495
+  },
+  {
+   "path": "icons/441.png",
+   "bytes": 4108
+  },
+  {
+   "path": "icons/496.png",
+   "bytes": 3743
+  },
+  {
+   "path": "icons/125.png",
+   "bytes": 7458
+  },
+  {
+   "path": "icons/284.png",
+   "bytes": 7094
+  },
+  {
+   "path": "icons/285.png",
+   "bytes": 6578
+  },
+  {
+   "path": "icons/722.png",
+   "bytes": 4863
+  },
+  {
+   "path": "icons/681.png",
+   "bytes": 5422
+  },
+  {
+   "path": "icons/695.png",
+   "bytes": 5479
+  },
+  {
+   "path": "icons/440.png",
+   "bytes": 3904
+  },
+  {
+   "path": "icons/454.png",
+   "bytes": 4379
+  },
+  {
+   "path": "icons/433.png",
+   "bytes": 4047
+  },
+  {
+   "path": "icons/427.png",
+   "bytes": 5118
+  },
+  {
+   "path": "icons/157.png",
+   "bytes": 5960
+  },
+  {
+   "path": "icons/143.png",
+   "bytes": 12336
+  },
+  {
+   "path": "icons/235.png",
+   "bytes": 11517
+  },
+  {
+   "path": "icons/585.png",
+   "bytes": 4234
+  },
+  {
+   "path": "icons/546.png",
+   "bytes": 4685
+  },
+  {
+   "path": "icons/220.png",
+   "bytes": 7471
+  },
+  {
+   "path": "icons/43.png",
+   "bytes": 9697
+  },
+  {
+   "path": "icons/5.png",
+   "bytes": 10555
+  },
+  {
+   "path": "icons/142.png",
+   "bytes": 8676
+  },
+  {
+   "path": "icons/432.png",
+   "bytes": 4146
+  },
+  {
+   "path": "icons/430.png",
+   "bytes": 4258
+  },
+  {
+   "path": "icons/168.png",
+   "bytes": 7135
+  },
+  {
+   "path": "icons/140.png",
+   "bytes": 8515
+  },
+  {
+   "path": "icons/753.png",
+   "bytes": 3258
+  },
+  {
+   "path": "icons/index.json",
+   "bytes": 157137
+  },
+  {
+   "path": "icons/151.png",
+   "bytes": 12665
+  },
+  {
+   "path": "icons/44.png",
+   "bytes": 9744
+  },
+  {
+   "path": "icons/743.png",
+   "bytes": 4355
+  },
+  {
+   "path": "icons/958.png",
+   "bytes": 9731
+  },
+  {
+   "path": "icons/233.png",
+   "bytes": 12329
+  },
+  {
+   "path": "icons/45.png",
+   "bytes": 12492
+  },
+  {
+   "path": "icons/86.png",
+   "bytes": 8108
+  },
+  {
+   "path": "icons/434.png",
+   "bytes": 4011
+  },
+  {
+   "path": "icons/436.png",
+   "bytes": 3803
+  },
+  {
+   "path": "icons/378.png",
+   "bytes": 12205
+  },
+  {
+   "path": "icons/152.png",
+   "bytes": 8695
+  },
+  {
+   "path": "icons/185.png",
+   "bytes": 9944
+  },
+  {
+   "path": "icons/1.png",
+   "bytes": 10472
+  },
+  {
+   "path": "icons/184.png",
+   "bytes": 6343
+  },
+  {
+   "path": "icons/386.png",
+   "bytes": 10027
+  },
+  {
+   "path": "icons/379.png",
+   "bytes": 12769
+  },
+  {
+   "path": "icons/437.png",
+   "bytes": 3799
+  },
+  {
+   "path": "characters/monster_m012_e001.glb",
+   "bytes": 1077864
+  },
+  {
+   "path": "characters/npc_c003_e008.glb",
+   "bytes": 1563836
+  },
+  {
+   "path": "characters/monster_m001_e001_e001.glb",
+   "bytes": 237384
+  },
+  {
+   "path": "characters/npc_c004_e008.glb",
+   "bytes": 1564384
+  },
+  {
+   "path": "characters/human_c001_e001_e001.glb",
+   "bytes": 1368552
+  },
+  {
+   "path": "characters/npc_c003_e302.glb",
+   "bytes": 1278916
+  },
+  {
+   "path": "characters/npc_c003_e010.glb",
+   "bytes": 1471808
+  },
+  {
+   "path": "characters/npc_c003_e204.glb",
+   "bytes": 1474140
+  },
+  {
+   "path": "bgp/20.glb",
+   "bytes": 6784
+  },
+  {
+   "path": "bgp/108.glb",
+   "bytes": 34736
+  },
+  {
+   "path": "bgp/23.glb",
+   "bytes": 35172
+  },
+  {
+   "path": "bgp/122.glb",
+   "bytes": 12716
+  },
+  {
+   "path": "bgp/240.glb",
+   "bytes": 41408
+  },
+  {
+   "path": "bgp/123.glb",
+   "bytes": 24536
+  },
+  {
+   "path": "bgp/22.glb",
+   "bytes": 12224
+  },
+  {
+   "path": "bgp/26.glb",
+   "bytes": 5604
+  },
+  {
+   "path": "bgp/126.glb",
+   "bytes": 59464
+  },
+  {
+   "path": "bgp/31.glb",
+   "bytes": 28404
+  },
+  {
+   "path": "bgp/19.glb",
+   "bytes": 6144
+  },
+  {
+   "path": "bgp/124.glb",
+   "bytes": 19400
+  },
+  {
+   "path": "bgp/253.glb",
+   "bytes": 17756
+  },
+  {
+   "path": "bgp/125.glb",
+   "bytes": 76980
+  },
+  {
+   "path": "bgp/30.glb",
+   "bytes": 9652
+  },
+  {
+   "path": "bgp/80.glb",
+   "bytes": 24864
+  },
+  {
+   "path": "bgp/220.glb",
+   "bytes": 13052
+  },
+  {
+   "path": "bgp/235.glb",
+   "bytes": 73908
+  },
+  {
+   "path": "bgp/221.glb",
+   "bytes": 17752
+  },
+  {
+   "path": "bgp/42.glb",
+   "bytes": 35920
+  },
+  {
+   "path": "bgp/6.glb",
+   "bytes": 7992
+  },
+  {
+   "path": "bgp/236.glb",
+   "bytes": 17392
+  },
+  {
+   "path": "bgp/168.glb",
+   "bytes": 5680
+  },
+  {
+   "path": "bgp/41.glb",
+   "bytes": 11872
+  },
+  {
+   "path": "bgp/69.glb",
+   "bytes": 36192
+  },
+  {
+   "path": "bgp/79.glb",
+   "bytes": 23068
+  },
+  {
+   "path": "bgp/232.glb",
+   "bytes": 168448
+  },
+  {
+   "path": "bgp/227.glb",
+   "bytes": 60876
+  },
+  {
+   "path": "bgp/145.glb",
+   "bytes": 30388
+  },
+  {
+   "path": "bgp/78.glb",
+   "bytes": 7948
+  },
+  {
+   "path": "bgp/2.glb",
+   "bytes": 6752
+  },
+  {
+   "path": "bgp/44.glb",
+   "bytes": 11620
+  },
+  {
+   "path": "bgp/46.glb",
+   "bytes": 11648
+  },
+  {
+   "path": "bgp/153.glb",
+   "bytes": 108720
+  },
+  {
+   "path": "bgp/225.glb",
+   "bytes": 13024
+  },
+  {
+   "path": "bgp/224.glb",
+   "bytes": 12104
+  },
+  {
+   "path": "bgp/47.glb",
+   "bytes": 25408
+  },
+  {
+   "path": "bgp/1.glb",
+   "bytes": 6140
+  },
+  {
+   "path": "bgp/177.glb",
+   "bytes": 10652
+  },
+  {
+   "path": "bgp/89.glb",
+   "bytes": 33820
+  },
+  {
+   "path": "bgp/215.glb",
+   "bytes": 21452
+  },
+  {
+   "path": "bgp/176.glb",
+   "bytes": 6272
+  },
+  {
+   "path": "bgp/77.glb",
+   "bytes": 12780
+  },
+  {
+   "path": "bgp/61.glb",
+   "bytes": 8060
+  },
+  {
+   "path": "bgp/175.glb",
+   "bytes": 3080
+  },
+  {
+   "path": "bgp/71.glb",
+   "bytes": 21048
+  },
+  {
+   "path": "bgp/67.glb",
+   "bytes": 31616
+  },
+  {
+   "path": "bgp/66.glb",
+   "bytes": 23628
+  },
+  {
+   "path": "bgp/15.glb",
+   "bytes": 7384
+  },
+  {
+   "path": "bgp/103.glb",
+   "bytes": 19100
+  },
+  {
+   "path": "bgp/117.glb",
+   "bytes": 12336
+  },
+  {
+   "path": "bgp/102.glb",
+   "bytes": 21544
+  },
+  {
+   "path": "bgp/index.json",
+   "bytes": 13360
+  },
+  {
+   "path": "bgp/10.glb",
+   "bytes": 9224
+  },
+  {
+   "path": "bgp/111.glb",
+   "bytes": 27968
+  },
+  {
+   "path": "bgp/textures/38a1e0d13921ae3f.png",
+   "bytes": 55243
+  },
+  {
+   "path": "bgp/textures/cace04d2d0b8b442.png",
+   "bytes": 232475
+  },
+  {
+   "path": "bgp/textures/77dab143c86b953d.png",
+   "bytes": 55781
+  },
+  {
+   "path": "bgp/textures/edf2b4d38444b645.png",
+   "bytes": 35539
+  },
+  {
+   "path": "bgp/textures/03bb75e0a398a9f9.png",
+   "bytes": 55229
+  },
+  {
+   "path": "bgp/textures/3d52bde0d7fa81d7.png",
+   "bytes": 135872
+  },
+  {
+   "path": "bgp/textures/e8d4b30b7f66cf8c.png",
+   "bytes": 67317
+  },
+  {
+   "path": "bgp/textures/4efa24aa12b33d13.png",
+   "bytes": 84690
+  },
+  {
+   "path": "bgp/textures/befb382d12f8872b.png",
+   "bytes": 51268
+  },
+  {
+   "path": "bgp/textures/928763b0225e792d.png",
+   "bytes": 186086
+  },
+  {
+   "path": "bgp/textures/2f1ee952ff48b3b3.png",
+   "bytes": 122701
+  },
+  {
+   "path": "bgp/textures/b805d8ec6141501c.png",
+   "bytes": 482096
+  },
+  {
+   "path": "bgp/textures/75147187a79369f3.png",
+   "bytes": 52790
+  },
+  {
+   "path": "bgp/textures/3d1581a8c080763a.png",
+   "bytes": 120183
+  },
+  {
+   "path": "bgp/textures/cb639861fc78bbc1.png",
+   "bytes": 139542
+  },
+  {
+   "path": "bgp/textures/c7cb996c367f3cc7.png",
+   "bytes": 45985
+  },
+  {
+   "path": "bgp/textures/140509dc9db0cfe6.png",
+   "bytes": 97606
+  },
+  {
+   "path": "bgp/textures/1b923ff262742669.png",
+   "bytes": 10493
+  },
+  {
+   "path": "bgp/textures/b5d52e90fb51e726.png",
+   "bytes": 15112
+  },
+  {
+   "path": "bgp/textures/4b1f93fba01aba94.png",
+   "bytes": 18364
+  },
+  {
+   "path": "bgp/textures/82df68a5290fbfde.png",
+   "bytes": 40085
+  },
+  {
+   "path": "bgp/textures/15aaeedc4c738c07.png",
+   "bytes": 29364
+  },
+  {
+   "path": "bgp/textures/fc2b4ed956add22b.png",
+   "bytes": 80054
+  },
+  {
+   "path": "bgp/textures/7c313a5d602b3204.png",
+   "bytes": 7660
+  },
+  {
+   "path": "bgp/textures/b6c114316627ddc4.png",
+   "bytes": 144934
+  },
+  {
+   "path": "bgp/textures/604a3ecaaf67621a.png",
+   "bytes": 959690
+  },
+  {
+   "path": "bgp/textures/97463df82515be37.png",
+   "bytes": 62428
+  },
+  {
+   "path": "bgp/textures/090f9fe0ad58b21e.png",
+   "bytes": 104434
+  },
+  {
+   "path": "bgp/textures/95d74b2fdb84fb2b.png",
+   "bytes": 64161
+  },
+  {
+   "path": "bgp/textures/7b76ac15d45a85c8.png",
+   "bytes": 30926
+  },
+  {
+   "path": "bgp/textures/e7a543ba97615806.png",
+   "bytes": 57395
+  },
+  {
+   "path": "bgp/textures/12a8e1b26feb1109.png",
+   "bytes": 29589
+  },
+  {
+   "path": "bgp/textures/7168f5557de48f55.png",
+   "bytes": 114979
+  },
+  {
+   "path": "bgp/textures/9fdd1d08487456a2.png",
+   "bytes": 413611
+  },
+  {
+   "path": "bgp/textures/5a9483e911bf2a48.png",
+   "bytes": 31338
+  },
+  {
+   "path": "bgp/textures/d116d2b206f0c963.png",
+   "bytes": 80988
+  },
+  {
+   "path": "bgp/textures/5e56a426d084fbdd.png",
+   "bytes": 40312
+  },
+  {
+   "path": "bgp/textures/ee5b93f5ec9b974b.png",
+   "bytes": 19055
+  },
+  {
+   "path": "bgp/textures/83deb97e5eb658c8.png",
+   "bytes": 932566
+  },
+  {
+   "path": "bgp/textures/3baf58e16aaa70a7.png",
+   "bytes": 77561
+  },
+  {
+   "path": "bgp/textures/3f2f08fd7852b0db.png",
+   "bytes": 15193
+  },
+  {
+   "path": "bgp/textures/93d5711fb9f1bca1.png",
+   "bytes": 19440
+  },
+  {
+   "path": "bgp/textures/a787921add0b8ce1.png",
+   "bytes": 10420
+  },
+  {
+   "path": "bgp/textures/e1ef08764471cb92.png",
+   "bytes": 75012
+  },
+  {
+   "path": "bgp/textures/3006129a2d53253b.png",
+   "bytes": 64256
+  },
+  {
+   "path": "bgp/textures/a3a5468aee764316.png",
+   "bytes": 25619
+  },
+  {
+   "path": "bgp/textures/315f673e7939752b.png",
+   "bytes": 13749
+  },
+  {
+   "path": "bgp/textures/abef86715b07c68d.png",
+   "bytes": 122297
+  },
+  {
+   "path": "bgp/textures/8747a0e6747a6798.png",
+   "bytes": 44560
+  },
+  {
+   "path": "bgp/textures/ebc5b5d2b3a2bb71.png",
+   "bytes": 351370
+  },
+  {
+   "path": "bgp/textures/39ca26191aa4a20e.png",
+   "bytes": 65682
+  },
+  {
+   "path": "bgp/textures/b13a7a6977fbbf4a.png",
+   "bytes": 128224
+  },
+  {
+   "path": "bgp/textures/09f02abd615d964b.png",
+   "bytes": 8344
+  },
+  {
+   "path": "bgp/textures/6df77149b337cfa3.png",
+   "bytes": 23033
+  },
+  {
+   "path": "bgp/textures/ca09f056e0228bac.png",
+   "bytes": 133340
+  },
+  {
+   "path": "bgp/textures/1de9b44893203d70.png",
+   "bytes": 14664
+  },
+  {
+   "path": "bgp/textures/e55e2df614eec8ac.png",
+   "bytes": 15042
+  },
+  {
+   "path": "bgp/textures/cc532a5d39525865.png",
+   "bytes": 8270
+  },
+  {
+   "path": "bgp/textures/adb06a6b2b61ca4c.png",
+   "bytes": 232377
+  },
+  {
+   "path": "bgp/textures/e53e61c4df5abc5f.png",
+   "bytes": 117097
+  },
+  {
+   "path": "bgp/textures/217a6b86c19d94c5.png",
+   "bytes": 127429
+  },
+  {
+   "path": "bgp/textures/1c6be39deecf51f8.png",
+   "bytes": 128037
+  },
+  {
+   "path": "bgp/textures/3d23c1caedd834ca.png",
+   "bytes": 108594
+  },
+  {
+   "path": "bgp/textures/24eee3e23409d9af.png",
+   "bytes": 40031
+  },
+  {
+   "path": "bgp/textures/936b598097e692e8.png",
+   "bytes": 76609
+  },
+  {
+   "path": "bgp/textures/64aea52d5e79e5f6.png",
+   "bytes": 35870
+  },
+  {
+   "path": "bgp/textures/f7c29df3a273bc3a.png",
+   "bytes": 58076
+  },
+  {
+   "path": "bgp/textures/34548d28020bc809.png",
+   "bytes": 36509
+  },
+  {
+   "path": "bgp/textures/a7c661f313082973.png",
+   "bytes": 10634
+  },
+  {
+   "path": "bgp/textures/dc2069ff452625bb.png",
+   "bytes": 11785
+  },
+  {
+   "path": "bgp/textures/3d808dfc17aea77d.png",
+   "bytes": 149630
+  },
+  {
+   "path": "bgp/textures/69e0ed63ead0ebbd.png",
+   "bytes": 26293
+  },
+  {
+   "path": "bgp/textures/7ec04311f3f7c8d8.png",
+   "bytes": 37310
+  },
+  {
+   "path": "bgp/textures/8a159b6f9d67ce10.png",
+   "bytes": 61510
+  },
+  {
+   "path": "bgp/textures/9b2d495e07a61f20.png",
+   "bytes": 33076
+  },
+  {
+   "path": "bgp/textures/4288d7d1976994ef.png",
+   "bytes": 29701
+  },
+  {
+   "path": "bgp/textures/1ef32ae11fe6d4da.png",
+   "bytes": 40225
+  },
+  {
+   "path": "bgp/textures/afac3d336d5d0ec4.png",
+   "bytes": 253922
+  },
+  {
+   "path": "bgp/textures/adb6d4797ca6e606.png",
+   "bytes": 480133
+  },
+  {
+   "path": "bgp/textures/8d01164d12f0503f.png",
+   "bytes": 14358
+  },
+  {
+   "path": "bgp/textures/b75f77e41441fdbc.png",
+   "bytes": 58800
+  },
+  {
+   "path": "bgp/textures/b0c2936c1572fabb.png",
+   "bytes": 344
+  },
+  {
+   "path": "bgp/textures/fcba5abe2da0d6b3.png",
+   "bytes": 142743
+  },
+  {
+   "path": "bgp/textures/5f459a5b0fd8da58.png",
+   "bytes": 21335
+  },
+  {
+   "path": "bgp/textures/33ebd3d36061ae1f.png",
+   "bytes": 46829
+  },
+  {
+   "path": "bgp/textures/61334ae63ab3919f.png",
+   "bytes": 30783
+  },
+  {
+   "path": "bgp/textures/92264b31932cfe7a.png",
+   "bytes": 43746
+  },
+  {
+   "path": "bgp/textures/3ae9d0d58ec89172.png",
+   "bytes": 242231
+  },
+  {
+   "path": "bgp/textures/d8b661048c5e4e08.png",
+   "bytes": 340820
+  },
+  {
+   "path": "bgp/textures/7e1a818f60d32483.png",
+   "bytes": 43845
+  },
+  {
+   "path": "bgp/textures/2264a311723d54ec.png",
+   "bytes": 34905
+  },
+  {
+   "path": "bgp/textures/8a831348e0fd1b28.png",
+   "bytes": 8178
+  },
+  {
+   "path": "bgp/textures/0e2d9ebec02a3b20.png",
+   "bytes": 56365
+  },
+  {
+   "path": "bgp/textures/401fcde0e921e72e.png",
+   "bytes": 88998
+  },
+  {
+   "path": "bgp/textures/index.json",
+   "bytes": 13518
+  },
+  {
+   "path": "bgp/textures/cf3ee3ecca4abd1a.png",
+   "bytes": 8868
+  },
+  {
+   "path": "bgp/textures/2c823da5b3e2f295.png",
+   "bytes": 164859
+  },
+  {
+   "path": "bgp/textures/c5d851a1426dca5e.png",
+   "bytes": 274912
+  },
+  {
+   "path": "bgp/textures/afa4d359d223b6b2.png",
+   "bytes": 1085287
+  },
+  {
+   "path": "bgp/textures/a70657958c5b94a6.png",
+   "bytes": 306496
+  },
+  {
+   "path": "bgp/textures/e2bf65a14587f0f0.png",
+   "bytes": 57240
+  },
+  {
+   "path": "bgp/textures/f4f3227ea701d6d9.png",
+   "bytes": 497431
+  },
+  {
+   "path": "bgp/textures/ab0057a838e80dea.png",
+   "bytes": 444259
+  },
+  {
+   "path": "bgp/textures/315c4db5bbabb297.png",
+   "bytes": 118518
+  },
+  {
+   "path": "bgp/textures/10bc25062fea3354.png",
+   "bytes": 41568
+  },
+  {
+   "path": "bgp/textures/ab909419bd11611c.png",
+   "bytes": 36402
+  },
+  {
+   "path": "bgp/textures/c38510cbb65faea8.png",
+   "bytes": 49799
+  },
+  {
+   "path": "bgp/textures/291f70ac289a16df.png",
+   "bytes": 28182
+  },
+  {
+   "path": "bgp/textures/fb0c3e4e70edb1c4.png",
+   "bytes": 54870
+  },
+  {
+   "path": "bgp/textures/60140a0e27f260ef.png",
+   "bytes": 83119
+  },
+  {
+   "path": "bgp/textures/1e9687bfe31efd8a.png",
+   "bytes": 247057
+  },
+  {
+   "path": "bgp/textures/3bfe7052f3f14244.png",
+   "bytes": 227875
+  },
+  {
+   "path": "bgp/textures/2115962bf581c5b5.png",
+   "bytes": 816470
+  },
+  {
+   "path": "bgp/textures/2eeeda1bba71e1ab.png",
+   "bytes": 87533
+  }
+ ]
+}

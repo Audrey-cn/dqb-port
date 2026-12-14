@@ -1,0 +1,4758 @@
+{
+ "reason": "v2.2 Stage2-1 D18 拍板：v2.1 后失引用的废旧 9-slice 光栅",
+ "deadVars": [
+  "--dq-img-btn-glow-lg",
+  "--dq-img-craft-window-up",
+  "--dq-img-cursor-craft",
+  "--dq-img-cursor-make",
+  "--dq-img-gold-frame",
+  "--dq-img-parchment-fill",
+  "--dq-img-scroll-btn-down",
+  "--dq-img-scroll-btn-up",
+  "--dq-img-tab-title"
+ ],
+ "entries": [
+  {
+   "name": "Action_WinBase1",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "动作气泡窗底（对白/交互气泡）",
+   "file": "Action_WinBase1.webp",
+   "exportPath": "assets/real/ui/console/Action_WinBase1.webp",
+   "urlPath": "/assets/real/ui/console/Action_WinBase1.webp",
+   "bytes": 684,
+   "sha256": "b928bd3c73fffb5e584a3c3f0368a3076820a70145211b598fe82041aa02c8bd",
+   "width": 46,
+   "height": 86,
+   "border": [
+    22.0,
+    42.0,
+    22.0,
+    42.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    42.0,
+    22.0,
+    42.0,
+    22.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 307,
+    "y": 223,
+    "w": 46,
+    "h": 86
+   },
+   "rect": {
+    "x": 307.0,
+    "y": 203.0,
+    "w": 46.0,
+    "h": 86.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7047705937694838882,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_window",
+    "png": "art/textures/_orphan/cc0fabb3/2980577348184526946.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    81,
+    81,
+    81,
+    113
+   ],
+   "usedByScreens": [
+    "dialog"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7047705937694838882] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Hud_ActionWin_Chooing2",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "动作窗选中态",
+   "file": "Hud_ActionWin_Chooing2.webp",
+   "exportPath": "assets/real/ui/console/Hud_ActionWin_Chooing2.webp",
+   "urlPath": "/assets/real/ui/console/Hud_ActionWin_Chooing2.webp",
+   "bytes": 4390,
+   "sha256": "e933e2690973e04241236e4ff72c27472893e6fad1167632cd900110e0469efa",
+   "width": 114,
+   "height": 74,
+   "border": [
+    56.0,
+    0.0,
+    56.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    56.0,
+    0.0,
+    56.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 116,
+    "y": 387,
+    "w": 114,
+    "h": 74
+   },
+   "rect": {
+    "x": 116.0,
+    "y": 51.0,
+    "w": 114.0,
+    "h": 74.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -6434136245192034650,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    180,
+    242,
+    242,
+    62
+   ],
+   "usedByScreens": [
+    "dialog"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-6434136245192034650] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Hud_ActionWin_Hamon",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "动作窗辉光",
+   "file": "Hud_ActionWin_Hamon.webp",
+   "exportPath": "assets/real/ui/console/Hud_ActionWin_Hamon.webp",
+   "urlPath": "/assets/real/ui/console/Hud_ActionWin_Hamon.webp",
+   "bytes": 2614,
+   "sha256": "141f1654fce3386e1c725723f480d159a37fe78e4cbad5f54f61470736321e2b",
+   "width": 98,
+   "height": 58,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 265,
+    "y": 312,
+    "w": 98,
+    "h": 58
+   },
+   "rect": {
+    "x": 265.0,
+    "y": 142.0,
+    "w": 98.0,
+    "h": 58.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -6170545682734188890,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    255,
+    255,
+    255,
+    64
+   ],
+   "usedByScreens": [
+    "dialog"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-6170545682734188890] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_WindowUp",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "制作窗上缘 9-slice",
+   "file": "BS_Craft_WindowUp.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_WindowUp.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_WindowUp.webp",
+   "bytes": 602,
+   "sha256": "80777b9a1a269e056c281fd07f3b4acc9c8d083c47eceecb32dcfd29bad2f3c9",
+   "width": 20,
+   "height": 82,
+   "border": [
+    9.0,
+    40.0,
+    9.0,
+    40.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    40.0,
+    9.0,
+    40.0,
+    9.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 876,
+    "y": 0,
+    "w": 20,
+    "h": 82
+   },
+   "rect": {
+    "x": 876.0,
+    "y": 430.0,
+    "w": 20.0,
+    "h": 82.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7188542028045049784,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    0,
+    0,
+    0,
+    94
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7188542028045049784] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_Make_Window",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "制作确认弹窗 9-slice 底框",
+   "file": "BS_Craft_Make_Window.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_Make_Window.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_Make_Window.webp",
+   "bytes": 482,
+   "sha256": "bf169fba4a4bf8c9f35c275eb8c671594a0fced2f2c41c2bcd00b303dec6b619",
+   "width": 46,
+   "height": 50,
+   "border": [
+    22.0,
+    24.0,
+    22.0,
+    24.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    24.0,
+    22.0,
+    24.0,
+    22.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 304,
+    "w": 46,
+    "h": 50
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 158.0,
+    "w": 46.0,
+    "h": 50.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 515546782265860024,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    23,
+    23,
+    23,
+    133
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=515546782265860024] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Craft_Frame_material",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "制作窗整幅外框（材料侧）",
+   "file": "Craft_Frame_material.webp",
+   "exportPath": "assets/real/ui/console/Craft_Frame_material.webp",
+   "urlPath": "/assets/real/ui/console/Craft_Frame_material.webp",
+   "bytes": 210198,
+   "sha256": "e34b827940a9fabd2fbb2acfe7241a1ccb88327651f3514587341d6f9f9ea58a",
+   "width": 754,
+   "height": 822,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 0,
+    "y": 0,
+    "w": 754,
+    "h": 822
+   },
+   "rect": {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 754.0,
+    "h": 822.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 670034306514430490,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Craft_Frame_material",
+    "png": "art/textures/_orphan/cc0fabb3/-2828521058789545446.png",
+    "width": 760,
+    "height": 824,
+    "container": null
+   },
+   "avgColor": [
+    154,
+    148,
+    124,
+    213
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=670034306514430490] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Tutorial_Win",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "教学提示窗 9-slice",
+   "file": "BS_Tutorial_Win.webp",
+   "exportPath": "assets/real/ui/console/BS_Tutorial_Win.webp",
+   "urlPath": "/assets/real/ui/console/BS_Tutorial_Win.webp",
+   "bytes": 2120,
+   "sha256": "78c0e713288751ec4d3a6210e15c4af5b10c58e71f5836ff43152b60977dd108",
+   "width": 41,
+   "height": 100,
+   "border": [
+    19.0,
+    24.0,
+    20.0,
+    74.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    74.0,
+    20.0,
+    24.0,
+    19.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 1,
+    "w": 41,
+    "h": 100
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 411.0,
+    "w": 41.0,
+    "h": 100.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 6459010969013999008,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    140,
+    122,
+    75,
+    189
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=6459010969013999008] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Unknown_Win",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "未知/锁定窗 9-slice",
+   "file": "BS_Unknown_Win.webp",
+   "exportPath": "assets/real/ui/console/BS_Unknown_Win.webp",
+   "urlPath": "/assets/real/ui/console/BS_Unknown_Win.webp",
+   "bytes": 1700,
+   "sha256": "372ea5356a8ac2f9a6e6ae45f06b031fae6af8f84f673a6f9d8864c0308abb94",
+   "width": 38,
+   "height": 99,
+   "border": [
+    18.0,
+    28.0,
+    18.0,
+    69.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    69.0,
+    18.0,
+    28.0,
+    18.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 81,
+    "y": 1,
+    "w": 38,
+    "h": 99
+   },
+   "rect": {
+    "x": 81.0,
+    "y": 412.0,
+    "w": 38.0,
+    "h": 99.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 1237698024494093728,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    158,
+    158,
+    158,
+    214
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1237698024494093728] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_ConfigWin",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "设置窗 9-slice",
+   "file": "BS_ConfigWin.webp",
+   "exportPath": "assets/real/ui/console/BS_ConfigWin.webp",
+   "urlPath": "/assets/real/ui/console/BS_ConfigWin.webp",
+   "bytes": 352,
+   "sha256": "6e66b284a01bd76a9c4794a044d1585a004e1ec35417334f45867558edfa08a1",
+   "width": 32,
+   "height": 32,
+   "border": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 269,
+    "y": 475,
+    "w": 32,
+    "h": 32
+   },
+   "rect": {
+    "x": 269.0,
+    "y": 5.0,
+    "w": 32.0,
+    "h": 32.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -3733943353870297696,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    82,
+    82,
+    82,
+    191
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-3733943353870297696] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Save_Win",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "存档窗 9-slice",
+   "file": "BS_Save_Win.webp",
+   "exportPath": "assets/real/ui/console/BS_Save_Win.webp",
+   "urlPath": "/assets/real/ui/console/BS_Save_Win.webp",
+   "bytes": 1376,
+   "sha256": "918c57c9903820fb5d88263084b779dbb787a620d59f37ea99bb00eca5160a1a",
+   "width": 56,
+   "height": 56,
+   "border": [
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    27.0,
+    27.0,
+    27.0,
+    27.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 53,
+    "y": 14,
+    "w": 56,
+    "h": 56
+   },
+   "rect": {
+    "x": 53.0,
+    "y": 314.0,
+    "w": 56.0,
+    "h": 56.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7358287631137807748,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Save",
+    "png": "art/textures/UI/Textures/BS_Save.png",
+    "width": 384,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Save.png"
+   },
+   "avgColor": [
+    144,
+    144,
+    144,
+    44
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7358287631137807748] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Guide_Window",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "引导条 9-slice",
+   "file": "BS_Guide_Window.webp",
+   "exportPath": "assets/real/ui/console/BS_Guide_Window.webp",
+   "urlPath": "/assets/real/ui/console/BS_Guide_Window.webp",
+   "bytes": 114,
+   "sha256": "6922a02c7e78755f6590daec914545ca8c025f7782aa410ba837d4b6a1a1d695",
+   "width": 14,
+   "height": 58,
+   "border": [
+    6.0,
+    0.0,
+    6.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    6.0,
+    0.0,
+    6.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 116,
+    "y": 438,
+    "w": 14,
+    "h": 58
+   },
+   "rect": {
+    "x": 116.0,
+    "y": 16.0,
+    "w": 14.0,
+    "h": 58.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -6590453832033479264,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    74,
+    74,
+    74,
+    117
+   ],
+   "usedByScreens": [
+    "main_menu"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-6590453832033479264] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Count_Win",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "数量窗 9-slice",
+   "file": "BS_Count_Win.webp",
+   "exportPath": "assets/real/ui/console/BS_Count_Win.webp",
+   "urlPath": "/assets/real/ui/console/BS_Count_Win.webp",
+   "bytes": 162,
+   "sha256": "1bd3e7d2addec23e570ffc8a3cad7f90706400a4aa2319d354e141798e94c0f0",
+   "width": 16,
+   "height": 16,
+   "border": [
+    7.0,
+    7.0,
+    7.0,
+    7.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    7.0,
+    7.0,
+    7.0,
+    7.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 54,
+    "y": 224,
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 54.0,
+    "y": 272.0,
+    "w": 16.0,
+    "h": 16.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 5626893084452020152,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    0,
+    0,
+    0,
+    73
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=5626893084452020152] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Quantity_Win_Expo",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "数量窗气泡尖角 9-slice",
+   "file": "BS_Quantity_Win_Expo.webp",
+   "exportPath": "assets/real/ui/console/BS_Quantity_Win_Expo.webp",
+   "urlPath": "/assets/real/ui/console/BS_Quantity_Win_Expo.webp",
+   "bytes": 184,
+   "sha256": "71e4ebecd10e03bbda73c517515d8889125dd25a240277030191071e1cd10d06",
+   "width": 12,
+   "height": 12,
+   "border": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 140,
+    "y": 224,
+    "w": 12,
+    "h": 12
+   },
+   "rect": {
+    "x": 140.0,
+    "y": 276.0,
+    "w": 12.0,
+    "h": 12.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 8539111699736387512,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    117,
+    86,
+    50,
+    106
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=8539111699736387512] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Blueprint_Window",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "蓝图窗 9-slice",
+   "file": "Blueprint_Window.webp",
+   "exportPath": "assets/real/ui/console/Blueprint_Window.webp",
+   "urlPath": "/assets/real/ui/console/Blueprint_Window.webp",
+   "bytes": 8898,
+   "sha256": "56cb5f893fd1b309d07b8f3a1a7090ca96924be07a941ed83e799561a958f054",
+   "width": 267,
+   "height": 104,
+   "border": [
+    104.0,
+    0.0,
+    161.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    161.0,
+    0.0,
+    104.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 0,
+    "y": 250,
+    "w": 267,
+    "h": 104
+   },
+   "rect": {
+    "x": 0.0,
+    "y": 32.0,
+    "w": 267.0,
+    "h": 104.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4181323950679787016,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Blueprint_Parts",
+    "png": "art/textures/UI/Textures/Blueprint_Parts.png",
+    "width": 512,
+    "height": 386,
+    "container": "Assets/Game/Bundles/UI/Textures/Blueprint_Parts.png"
+   },
+   "avgColor": [
+    54,
+    47,
+    36,
+    198
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4181323950679787016] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_window_BK2",
+   "category": "window-base",
+   "categoryLabel": "窗口底框",
+   "role": "系统窗内衬 9-slice",
+   "file": "BS_window_BK2.webp",
+   "exportPath": "assets/real/ui/console/BS_window_BK2.webp",
+   "urlPath": "/assets/real/ui/console/BS_window_BK2.webp",
+   "bytes": 446,
+   "sha256": "4151001776414990846e8ef2a44e544642673422e60dfdaec418e8aca56a031e",
+   "width": 32,
+   "height": 32,
+   "border": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 438,
+    "w": 32,
+    "h": 32
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 42.0,
+    "w": 32.0,
+    "h": 32.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 6558364530622813600,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    84,
+    84,
+    84,
+    221
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=6558364530622813600] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BC_GoldFrame",
+   "category": "gold-edge",
+   "categoryLabel": "金边",
+   "role": "竖长金边框（建筑卡/长面板）",
+   "file": "BC_GoldFrame.webp",
+   "exportPath": "assets/real/ui/console/BC_GoldFrame.webp",
+   "urlPath": "/assets/real/ui/console/BC_GoldFrame.webp",
+   "bytes": 45696,
+   "sha256": "89dc5a2bb7089f7d30e3b67daa3724d82cf2bc2f62e40faaff160d24664abf17",
+   "width": 260,
+   "height": 1108,
+   "border": [
+    129.0,
+    0.0,
+    129.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    129.0,
+    0.0,
+    129.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 11,
+    "y": 1,
+    "w": 260,
+    "h": 1108
+   },
+   "rect": {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 260.0,
+    "h": 1108.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7128568823001329889,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BuildCard_Parts0",
+    "png": "art/textures/_orphan/cc0fabb3/3050351851944554721.png",
+    "width": 271,
+    "height": 1109,
+    "container": null
+   },
+   "avgColor": [
+    168,
+    149,
+    68,
+    97
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7128568823001329889] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Item_Have_Frame",
+   "category": "gold-edge",
+   "categoryLabel": "金边",
+   "role": "持有数金边框",
+   "file": "Item_Have_Frame.webp",
+   "exportPath": "assets/real/ui/console/Item_Have_Frame.webp",
+   "urlPath": "/assets/real/ui/console/Item_Have_Frame.webp",
+   "bytes": 138,
+   "sha256": "eb2658d087b19b70efee0536f5f17363a24d80c03a0d56f88ec7598971882065",
+   "width": 37,
+   "height": 40,
+   "border": [
+    18.0,
+    0.0,
+    18.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    18.0,
+    0.0,
+    18.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 470,
+    "y": 308,
+    "w": 37,
+    "h": 40
+   },
+   "rect": {
+    "x": 470.0,
+    "y": 4.0,
+    "w": 37.0,
+    "h": 40.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -8154852107664306240,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "ItemCommand",
+    "png": "art/textures/_orphan/cc0fabb3/-8265622165512794176.png",
+    "width": 512,
+    "height": 352,
+    "container": null
+   },
+   "avgColor": [
+    0,
+    0,
+    0,
+    62
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-8154852107664306240] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Craft_Number_Frame",
+   "category": "gold-edge",
+   "categoryLabel": "金边",
+   "role": "制作数量金边框",
+   "file": "Craft_Number_Frame.webp",
+   "exportPath": "assets/real/ui/console/Craft_Number_Frame.webp",
+   "urlPath": "/assets/real/ui/console/Craft_Number_Frame.webp",
+   "bytes": 2544,
+   "sha256": "045321417e35dbd1ce2b16009263540009c924b51ddc3fde600385cf6580fc12",
+   "width": 82,
+   "height": 112,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 430,
+    "y": 99,
+    "w": 82,
+    "h": 112
+   },
+   "rect": {
+    "x": 430.0,
+    "y": 45.0,
+    "w": 82.0,
+    "h": 112.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -2399919513288337945,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Craft_Number",
+    "png": "art/textures/_orphan/cc0fabb3/1849136593724413415.png",
+    "width": 512,
+    "height": 256,
+    "container": null
+   },
+   "avgColor": [
+    97,
+    90,
+    76,
+    133
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-2399919513288337945] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Item_Number_Frame",
+   "category": "gold-edge",
+   "categoryLabel": "金边",
+   "role": "物品数量框",
+   "file": "Item_Number_Frame.webp",
+   "exportPath": "assets/real/ui/console/Item_Number_Frame.webp",
+   "urlPath": "/assets/real/ui/console/Item_Number_Frame.webp",
+   "bytes": 954,
+   "sha256": "21bdff2c6329b0ebdcb038ffccde350ac61e1504c8b3bf0c6e3b3af68f493762",
+   "width": 37,
+   "height": 51,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 470,
+    "y": 256,
+    "w": 37,
+    "h": 51
+   },
+   "rect": {
+    "x": 470.0,
+    "y": 45.0,
+    "w": 37.0,
+    "h": 51.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -8077762304649343040,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "ItemCommand",
+    "png": "art/textures/_orphan/cc0fabb3/-8265622165512794176.png",
+    "width": 512,
+    "height": 352,
+    "container": null
+   },
+   "avgColor": [
+    106,
+    106,
+    106,
+    141
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-8077762304649343040] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Favorite_Mark",
+   "category": "gold-edge",
+   "categoryLabel": "金边",
+   "role": "收藏金星标记",
+   "file": "BS_Favorite_Mark.webp",
+   "exportPath": "assets/real/ui/console/BS_Favorite_Mark.webp",
+   "urlPath": "/assets/real/ui/console/BS_Favorite_Mark.webp",
+   "bytes": 1428,
+   "sha256": "75c74675230d2e9785757f729d461a02039219ac78ddb26cf99da4681906e9a5",
+   "width": 38,
+   "height": 38,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 76,
+    "y": 438,
+    "w": 38,
+    "h": 38
+   },
+   "rect": {
+    "x": 76.0,
+    "y": 36.0,
+    "w": 38.0,
+    "h": 38.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -504027340060732000,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    153,
+    153,
+    153,
+    169
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-504027340060732000] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Background",
+   "category": "parchment",
+   "categoryLabel": "羊皮纸",
+   "role": "通用浅色面板底 32x32（羊皮纸/纯色体）",
+   "file": "Background.webp",
+   "exportPath": "assets/real/ui/console/Background.webp",
+   "urlPath": "/assets/real/ui/console/Background.webp",
+   "bytes": 270,
+   "sha256": "5e3b42dc06dac9bc1d90324595f699acf070504625a3c184514b6ae0a113b1af",
+   "width": 32,
+   "height": 32,
+   "border": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "rect": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 32.0,
+    "h": 32.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 200.0,
+   "pathId": 1660267235368898380,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Background",
+    "png": "art/textures/_orphan/cc0fabb3/6476450905087086412.png",
+    "width": 32,
+    "height": 32,
+    "container": null
+   },
+   "avgColor": [
+    193,
+    193,
+    193,
+    181
+   ],
+   "usedByScreens": [
+    "hud"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1660267235368898380] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Icon_HP",
+   "category": "hp-heart",
+   "categoryLabel": "心形 HP",
+   "role": "心形 HP 图标（HUD_Menu00 变体）",
+   "file": "Icon_HP.webp",
+   "exportPath": "assets/real/ui/console/Icon_HP.webp",
+   "urlPath": "/assets/real/ui/console/Icon_HP.webp",
+   "bytes": 1304,
+   "sha256": "b70bd1b3b07e3a7fb2b9ef40c9c8618569f1675f4923bcc53d570ef37a7c72d5",
+   "width": 47,
+   "height": 28,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 241,
+    "y": 0,
+    "w": 47,
+    "h": 28
+   },
+   "rect": {
+    "x": 241.0,
+    "y": 356.0,
+    "w": 47.0,
+    "h": 28.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7267185310332080265,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Menu00",
+    "png": "art/textures/UI/Textures/HUD_Menu00.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Menu00.png"
+   },
+   "avgColor": [
+    87,
+    144,
+    72,
+    166
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7267185310332080265] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_HP",
+   "category": "hp-heart",
+   "categoryLabel": "心形 HP",
+   "role": "HUD HP 组合件（心形+槽）",
+   "file": "BS_HUD_HP.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_HP.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_HP.webp",
+   "bytes": 3830,
+   "sha256": "da98220b04998627aa44238d4aab1e6ef042e5bffe97ccaa99bd4b3716545894",
+   "width": 91,
+   "height": 56,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 248,
+    "w": 91,
+    "h": 56
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 96.0,
+    "w": 91.0,
+    "h": 56.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 2086134502078837021,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_icon",
+    "png": "art/textures/UI/Textures/BS_HUD_icon.png",
+    "width": 400,
+    "height": 400,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_icon.png"
+   },
+   "avgColor": [
+    88,
+    144,
+    73,
+    170
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=2086134502078837021] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_HP_Gauge",
+   "category": "hp-heart",
+   "categoryLabel": "心形 HP",
+   "role": "动作窗 HP 条",
+   "file": "HUD_HP_Gauge.webp",
+   "exportPath": "assets/real/ui/console/HUD_HP_Gauge.webp",
+   "urlPath": "/assets/real/ui/console/HUD_HP_Gauge.webp",
+   "bytes": 132,
+   "sha256": "c23ccdb953a41d5cbeaf4b4db0ce86113bba964bbed837a4176b86ee1af0b270",
+   "width": 192,
+   "height": 18,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 233,
+    "y": 35,
+    "w": 192,
+    "h": 18
+   },
+   "rect": {
+    "x": 233.0,
+    "y": 459.0,
+    "w": 192.0,
+    "h": 18.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 6456904393487611558,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    255,
+    240,
+    0,
+    254
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=6456904393487611558] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_HP_Flame",
+   "category": "hp-heart",
+   "categoryLabel": "心形 HP",
+   "role": "HP 火焰端头 9-slice",
+   "file": "HUD_HP_Flame.webp",
+   "exportPath": "assets/real/ui/console/HUD_HP_Flame.webp",
+   "urlPath": "/assets/real/ui/console/HUD_HP_Flame.webp",
+   "bytes": 762,
+   "sha256": "057f92f5d79c27ca0a35dfb2f366f0868f24883fac63a477f4ea6bd274293e8f",
+   "width": 32,
+   "height": 26,
+   "border": [
+    15.0,
+    0.0,
+    15.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    15.0,
+    0.0,
+    15.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 233,
+    "y": 8,
+    "w": 32,
+    "h": 26
+   },
+   "rect": {
+    "x": 233.0,
+    "y": 478.0,
+    "w": 32.0,
+    "h": 26.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 3297949693178672806,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    176,
+    176,
+    176,
+    98
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=3297949693178672806] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_HP_Flame_Under",
+   "category": "hp-heart",
+   "categoryLabel": "心形 HP",
+   "role": "HP 火焰底层 9-slice",
+   "file": "HUD_HP_Flame_Under.webp",
+   "exportPath": "assets/real/ui/console/HUD_HP_Flame_Under.webp",
+   "urlPath": "/assets/real/ui/console/HUD_HP_Flame_Under.webp",
+   "bytes": 248,
+   "sha256": "3b709a2cf9008616bcc305ae1c5076f1d8174c0f7e61f797271094f5ab92d73d",
+   "width": 22,
+   "height": 18,
+   "border": [
+    10.0,
+    0.0,
+    10.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    10.0,
+    0.0,
+    10.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 302,
+    "y": 11,
+    "w": 22,
+    "h": 18
+   },
+   "rect": {
+    "x": 302.0,
+    "y": 483.0,
+    "w": 22.0,
+    "h": 18.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -8972838612463978842,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    45,
+    45,
+    45,
+    241
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-8972838612463978842] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Icon_Bread",
+   "category": "hunger",
+   "categoryLabel": "饱腹度",
+   "role": "饱腹度图标（HUD_Menu00 变体）",
+   "file": "Icon_Bread.webp",
+   "exportPath": "assets/real/ui/console/Icon_Bread.webp",
+   "urlPath": "/assets/real/ui/console/Icon_Bread.webp",
+   "bytes": 1126,
+   "sha256": "a8cb2fd08b4a2d3555164206602bbc85431abf8ab4e01046a3d3db787b790419",
+   "width": 42,
+   "height": 27,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 421,
+    "y": 1,
+    "w": 42,
+    "h": 27
+   },
+   "rect": {
+    "x": 421.0,
+    "y": 356.0,
+    "w": 42.0,
+    "h": 27.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -873100623043243895,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Menu00",
+    "png": "art/textures/UI/Textures/HUD_Menu00.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Menu00.png"
+   },
+   "avgColor": [
+    148,
+    106,
+    47,
+    189
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-873100623043243895] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_Bread",
+   "category": "hunger",
+   "categoryLabel": "饱腹度",
+   "role": "HUD 饱腹度组合件",
+   "file": "BS_HUD_Bread.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_Bread.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_Bread.webp",
+   "bytes": 4802,
+   "sha256": "9572ad40cd5619bdf325dbd3e3a5dec0d6116ad8f02dd4af1d8e29f0f22a89da",
+   "width": 85,
+   "height": 57,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 169,
+    "y": 342,
+    "w": 85,
+    "h": 57
+   },
+   "rect": {
+    "x": 169.0,
+    "y": 1.0,
+    "w": 85.0,
+    "h": 57.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -2784569575273631459,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_icon",
+    "png": "art/textures/UI/Textures/BS_HUD_icon.png",
+    "width": 400,
+    "height": 400,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_icon.png"
+   },
+   "avgColor": [
+    140,
+    97,
+    37,
+    178
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-2784569575273631459] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Bread_Percent",
+   "category": "hunger",
+   "categoryLabel": "饱腹度",
+   "role": "饱腹度百分比点",
+   "file": "BS_Bread_Percent.webp",
+   "exportPath": "assets/real/ui/console/BS_Bread_Percent.webp",
+   "urlPath": "/assets/real/ui/console/BS_Bread_Percent.webp",
+   "bytes": 544,
+   "sha256": "95790cef80fabad7f3857b3e44e0d8d276c30dc97c5e75ced76ba68d9892b584",
+   "width": 24,
+   "height": 24,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 396,
+    "y": 2,
+    "w": 24,
+    "h": 24
+   },
+   "rect": {
+    "x": 396.0,
+    "y": 358.0,
+    "w": 24.0,
+    "h": 24.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -8450701189746913454,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    119,
+    119,
+    119,
+    167
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-8450701189746913454] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Build_NameWinMark",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "据点名牌标记",
+   "file": "BS_Build_NameWinMark.webp",
+   "exportPath": "assets/real/ui/console/BS_Build_NameWinMark.webp",
+   "urlPath": "/assets/real/ui/console/BS_Build_NameWinMark.webp",
+   "bytes": 678,
+   "sha256": "9b6e0747def5d689a3f28055ebab1b50b262baf8297885882d42910670cf203c",
+   "width": 24,
+   "height": 24,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 898,
+    "y": 152,
+    "w": 24,
+    "h": 24
+   },
+   "rect": {
+    "x": 898.0,
+    "y": 208.0,
+    "w": 24.0,
+    "h": 24.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -7582754183934832814,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    123,
+    112,
+    90,
+    138
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-7582754183934832814] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Build_NameWin",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "据点名牌底板 9-slice",
+   "file": "Build_NameWin.webp",
+   "exportPath": "assets/real/ui/console/Build_NameWin.webp",
+   "urlPath": "/assets/real/ui/console/Build_NameWin.webp",
+   "bytes": 1448,
+   "sha256": "62533cbb5aa774adb4cfd6f131ea36ea922a892be3b37982853c6876bb2f7425",
+   "width": 100,
+   "height": 46,
+   "border": [
+    49.0,
+    23.0,
+    49.0,
+    22.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    22.0,
+    49.0,
+    23.0,
+    49.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 923,
+    "y": 141,
+    "w": 100,
+    "h": 46
+   },
+   "rect": {
+    "x": 923.0,
+    "y": 197.0,
+    "w": 100.0,
+    "h": 46.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -1795206629657620343,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Menu00",
+    "png": "art/textures/UI/Textures/HUD_Menu00.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Menu00.png"
+   },
+   "avgColor": [
+    150,
+    138,
+    110,
+    203
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-1795206629657620343] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_E",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "E 交互提示徽章",
+   "file": "BS_HUD_E.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_E.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_E.webp",
+   "bytes": 842,
+   "sha256": "2487dd634defe2f28ef43632181afdb73df2a950d74e6322ef00edf94dac7384",
+   "width": 45,
+   "height": 59,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 93,
+    "y": 248,
+    "w": 45,
+    "h": 59
+   },
+   "rect": {
+    "x": 93.0,
+    "y": 93.0,
+    "w": 45.0,
+    "h": 59.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 2046847769531150621,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_icon",
+    "png": "art/textures/UI/Textures/BS_HUD_icon.png",
+    "width": 400,
+    "height": 400,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_icon.png"
+   },
+   "avgColor": [
+    100,
+    100,
+    0,
+    157
+   ],
+   "usedByScreens": [
+    "inventory"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=2046847769531150621] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_NEXT",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "NEXT 徽章",
+   "file": "BS_HUD_NEXT.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_NEXT.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_NEXT.webp",
+   "bytes": 6144,
+   "sha256": "e6d2ced4a7949f0397f507b26c162ea7674aee688040ccafdb3a75e837d9d33f",
+   "width": 219,
+   "height": 63,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 138,
+    "w": 219,
+    "h": 63
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 199.0,
+    "w": 219.0,
+    "h": 63.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4156162224062631651,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_icon",
+    "png": "art/textures/UI/Textures/BS_HUD_icon.png",
+    "width": 400,
+    "height": 400,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_icon.png"
+   },
+   "avgColor": [
+    166,
+    118,
+    10,
+    101
+   ],
+   "usedByScreens": [
+    "main_menu"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4156162224062631651] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_MAX",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "MAX 徽章",
+   "file": "BS_HUD_MAX.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_MAX.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_MAX.webp",
+   "bytes": 4074,
+   "sha256": "9221595fac3d7444246cbbbee4ddf74e962c7c6032e2e59b61719c46a347cb49",
+   "width": 111,
+   "height": 45,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 119,
+    "y": 201,
+    "w": 111,
+    "h": 45
+   },
+   "rect": {
+    "x": 119.0,
+    "y": 154.0,
+    "w": 111.0,
+    "h": 45.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 202120133067960605,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_icon",
+    "png": "art/textures/UI/Textures/BS_HUD_icon.png",
+    "width": 400,
+    "height": 400,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_icon.png"
+   },
+   "avgColor": [
+    117,
+    125,
+    9,
+    130
+   ],
+   "usedByScreens": [
+    "main_menu"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=202120133067960605] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Title_Place",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "地名铭牌 9-slice",
+   "file": "BS_Title_Place.webp",
+   "exportPath": "assets/real/ui/console/BS_Title_Place.webp",
+   "urlPath": "/assets/real/ui/console/BS_Title_Place.webp",
+   "bytes": 1082,
+   "sha256": "6c5f304a8c2c3672eb728f41c99ee9cbbfe242f48fe84db6312f8c3aeb837c5d",
+   "width": 105,
+   "height": 28,
+   "border": [
+    52.0,
+    0.0,
+    52.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    52.0,
+    0.0,
+    52.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 719,
+    "y": 159,
+    "w": 105,
+    "h": 28
+   },
+   "rect": {
+    "x": 719.0,
+    "y": 197.0,
+    "w": 105.0,
+    "h": 28.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4909732089120944302,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    116,
+    93,
+    62,
+    57
+   ],
+   "usedByScreens": [
+    "main_menu"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4909732089120944302] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Buildmode_CentarMark",
+   "category": "base-badge",
+   "categoryLabel": "据点徽章",
+   "role": "建造模式据点中心标记",
+   "file": "Buildmode_CentarMark.webp",
+   "exportPath": "assets/real/ui/console/Buildmode_CentarMark.webp",
+   "urlPath": "/assets/real/ui/console/Buildmode_CentarMark.webp",
+   "bytes": 562,
+   "sha256": "fa37507a72bf10054a20f5ea97bb50a8df4b2cf15f9c4902915d9229817effb8",
+   "width": 106,
+   "height": 106,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 136,
+    "w": 106,
+    "h": 106
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 110.0,
+    "w": 106.0,
+    "h": 106.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -5677005581485420904,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Buildmode_Parts2",
+    "png": "art/textures/_orphan/cc0fabb3/5472466895811825304.png",
+    "width": 352,
+    "height": 352,
+    "container": null
+   },
+   "avgColor": [
+    127,
+    127,
+    127,
+    26
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-5677005581485420904] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_Btn_Ham",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "HUD 锤钮常态",
+   "file": "BS_HUD_Btn_Ham.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_Btn_Ham.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_Btn_Ham.webp",
+   "bytes": 13328,
+   "sha256": "259daf18c84145ee220c552173af21bd900b7f66a15f91d645d28a028712e168",
+   "width": 158,
+   "height": 173,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 478,
+    "y": 1,
+    "w": 158,
+    "h": 173
+   },
+   "rect": {
+    "x": 478.0,
+    "y": 626.0,
+    "w": 158.0,
+    "h": 173.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -3764147388492849045,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Button",
+    "png": "art/textures/_orphan/cc0fabb3/3036833173035245675.png",
+    "width": 904,
+    "height": 800,
+    "container": null
+   },
+   "avgColor": [
+    145,
+    145,
+    145,
+    119
+   ],
+   "usedByScreens": [
+    "hud"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-3764147388492849045] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_Btn_Ham_Push",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "HUD 锤钮按下",
+   "file": "BS_HUD_Btn_Ham_Push.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_Btn_Ham_Push.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_Btn_Ham_Push.webp",
+   "bytes": 13460,
+   "sha256": "3c32fd0dea6a6288fcc237ff6aecb8d17b8ccfda38df3612c54a8b5de2d25429",
+   "width": 158,
+   "height": 173,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 478,
+    "y": 175,
+    "w": 158,
+    "h": 173
+   },
+   "rect": {
+    "x": 478.0,
+    "y": 452.0,
+    "w": 158.0,
+    "h": 173.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -7423316600207024021,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Button",
+    "png": "art/textures/_orphan/cc0fabb3/3036833173035245675.png",
+    "width": 904,
+    "height": 800,
+    "container": null
+   },
+   "avgColor": [
+    124,
+    124,
+    124,
+    119
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-7423316600207024021] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_Btn_Item",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "HUD 物品钮常态",
+   "file": "BS_HUD_Btn_Item.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_Btn_Item.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_Btn_Item.webp",
+   "bytes": 13256,
+   "sha256": "c0596eebd8a8c7cc9e4f0f2b9f7a728623b325bb54ef38a8845c46c399ec927f",
+   "width": 158,
+   "height": 173,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 319,
+    "y": 1,
+    "w": 158,
+    "h": 173
+   },
+   "rect": {
+    "x": 319.0,
+    "y": 626.0,
+    "w": 158.0,
+    "h": 173.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4122682547857104789,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Button",
+    "png": "art/textures/_orphan/cc0fabb3/3036833173035245675.png",
+    "width": 904,
+    "height": 800,
+    "container": null
+   },
+   "avgColor": [
+    147,
+    147,
+    147,
+    119
+   ],
+   "usedByScreens": [
+    "hud"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4122682547857104789] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_HUD_Btn_Item_Push",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "HUD 物品钮按下",
+   "file": "BS_HUD_Btn_Item_Push.webp",
+   "exportPath": "assets/real/ui/console/BS_HUD_Btn_Item_Push.webp",
+   "urlPath": "/assets/real/ui/console/BS_HUD_Btn_Item_Push.webp",
+   "bytes": 12996,
+   "sha256": "e26c2d0d93c60493f356f94e6f1db9713884e937a844e06ae2a38a7da03e08ed",
+   "width": 158,
+   "height": 173,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 319,
+    "y": 175,
+    "w": 158,
+    "h": 173
+   },
+   "rect": {
+    "x": 319.0,
+    "y": 452.0,
+    "w": 158.0,
+    "h": 173.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 1117248396784001131,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Button",
+    "png": "art/textures/_orphan/cc0fabb3/3036833173035245675.png",
+    "width": 904,
+    "height": 800,
+    "container": null
+   },
+   "avgColor": [
+    123,
+    123,
+    123,
+    120
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1117248396784001131] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_Btn_Jump",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "HUD 跳跃钮",
+   "file": "HUD_Btn_Jump.webp",
+   "exportPath": "assets/real/ui/console/HUD_Btn_Jump.webp",
+   "urlPath": "/assets/real/ui/console/HUD_Btn_Jump.webp",
+   "bytes": 21892,
+   "sha256": "f854e4c6b5f9aa5686d0a56635cc14063d7c9ad817ba8a46090dca4f071c9a73",
+   "width": 200,
+   "height": 200,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 637,
+    "y": 1,
+    "w": 200,
+    "h": 200
+   },
+   "rect": {
+    "x": 637.0,
+    "y": 599.0,
+    "w": 200.0,
+    "h": 200.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 4352998616834334827,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Button",
+    "png": "art/textures/_orphan/cc0fabb3/3036833173035245675.png",
+    "width": 904,
+    "height": 800,
+    "container": null
+   },
+   "avgColor": [
+    152,
+    152,
+    152,
+    137
+   ],
+   "usedByScreens": [
+    "hud"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=4352998616834334827] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "SP_Btn70_Hamon2",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "系统按钮辉光（大）9-slice",
+   "file": "SP_Btn70_Hamon2.webp",
+   "exportPath": "assets/real/ui/console/SP_Btn70_Hamon2.webp",
+   "urlPath": "/assets/real/ui/console/SP_Btn70_Hamon2.webp",
+   "bytes": 3502,
+   "sha256": "f58ff281a678b21535802c21497d6105954d8f73ca9151aee157315c4adc91ad",
+   "width": 139,
+   "height": 110,
+   "border": [
+    69.0,
+    0.0,
+    69.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    69.0,
+    0.0,
+    69.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 103,
+    "w": 139,
+    "h": 110
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 299.0,
+    "w": 139.0,
+    "h": 110.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 531187112123810500,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win_Hamon",
+    "png": "art/textures/_orphan/cc0fabb3/-4119521681136237884.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    255,
+    255,
+    255,
+    60
+   ],
+   "usedByScreens": [
+    "dialog"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=531187112123810500] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_Craft_Button",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "制作按钮特效面板",
+   "file": "HUD_Craft_Button.webp",
+   "exportPath": "assets/real/ui/console/HUD_Craft_Button.webp",
+   "urlPath": "/assets/real/ui/console/HUD_Craft_Button.webp",
+   "bytes": 10040,
+   "sha256": "c0e47844e8dc42429f8f2fa76f00ba92b2d56d17cf13e46ce1c2f3a4a88887df",
+   "width": 512,
+   "height": 256,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 256
+   },
+   "rect": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 512.0,
+    "h": 256.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -2934941703352929517,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Craft_Button",
+    "png": "art/textures/UI/HUD/Effect/Textures/HUD_Craft_Button.png",
+    "width": 512,
+    "height": 256,
+    "container": "Assets/Game/Bundles/UI/HUD/Effect/Textures/HUD_Craft_Button.png"
+   },
+   "avgColor": [
+    255,
+    255,
+    164,
+    31
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-2934941703352929517] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_ButtonPlus",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "加号按钮常态",
+   "file": "BS_Craft_ButtonPlus.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_ButtonPlus.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_ButtonPlus.webp",
+   "bytes": 5808,
+   "sha256": "7379efec720f5aec18f7c59ed042c0e16517e7bfe434e83aa4835788da1ff56e",
+   "width": 80,
+   "height": 80,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 62,
+    "w": 80,
+    "h": 80
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 370.0,
+    "w": 80.0,
+    "h": 80.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 8911933576651169720,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    179,
+    179,
+    178,
+    176
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=8911933576651169720] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_ButtonPlus_Push",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "加号按钮按下",
+   "file": "BS_Craft_ButtonPlus_Push.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_ButtonPlus_Push.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_ButtonPlus_Push.webp",
+   "bytes": 6154,
+   "sha256": "d11922079b294e870d339bacfd1c93a3f6cee80732c2bca8ebca63cd38db6f5c",
+   "width": 80,
+   "height": 80,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 143,
+    "w": 80,
+    "h": 80
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 289.0,
+    "w": 80.0,
+    "h": 80.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4284993482436747336,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    178,
+    178,
+    176,
+    176
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4284993482436747336] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_ButtonMinus",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "减号按钮常态",
+   "file": "BS_Craft_ButtonMinus.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_ButtonMinus.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_ButtonMinus.webp",
+   "bytes": 6516,
+   "sha256": "1fd83f1aab8dd842990f89a8da699dfd81449f48a5cfe9aeff7a89461aea4f88",
+   "width": 81,
+   "height": 80,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 81,
+    "y": 62,
+    "w": 81,
+    "h": 80
+   },
+   "rect": {
+    "x": 81.0,
+    "y": 370.0,
+    "w": 81.0,
+    "h": 80.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 8787986075980685240,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    182,
+    182,
+    180,
+    175
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=8787986075980685240] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_ButtonMinus_Push",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "减号按钮按下",
+   "file": "BS_Craft_ButtonMinus_Push.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_ButtonMinus_Push.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_ButtonMinus_Push.webp",
+   "bytes": 5888,
+   "sha256": "e70da0dd75cd14f5d45b743c97cf429782cf8c987b30829cc15acd9fd983fa0f",
+   "width": 80,
+   "height": 80,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 82,
+    "y": 143,
+    "w": 80,
+    "h": 80
+   },
+   "rect": {
+    "x": 82.0,
+    "y": 289.0,
+    "w": 80.0,
+    "h": 80.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 4214719951011274680,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    178,
+    177,
+    177,
+    177
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=4214719951011274680] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_PB_itemBtn",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "图鉴物品按钮常态 9-slice",
+   "file": "BS_PB_itemBtn.webp",
+   "exportPath": "assets/real/ui/console/BS_PB_itemBtn.webp",
+   "urlPath": "/assets/real/ui/console/BS_PB_itemBtn.webp",
+   "bytes": 634,
+   "sha256": "a132f57552c20b443a0f9e8ac28f58014ce1326fda7e2631fef07bb82fbc0f98",
+   "width": 67,
+   "height": 67,
+   "border": [
+    33.0,
+    33.0,
+    33.0,
+    33.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    33.0,
+    33.0,
+    33.0,
+    33.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 228,
+    "y": 83,
+    "w": 67,
+    "h": 67
+   },
+   "rect": {
+    "x": 228.0,
+    "y": 346.0,
+    "w": 67.0,
+    "h": 67.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -910061311409244790,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_PictureBookParts",
+    "png": "art/textures/_orphan/cc0fabb3/7182182320062805386.png",
+    "width": 1024,
+    "height": 496,
+    "container": null
+   },
+   "avgColor": [
+    72,
+    66,
+    50,
+    126
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-910061311409244790] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_PB_itemBtnPush",
+   "category": "button-hl",
+   "categoryLabel": "按钮高亮",
+   "role": "图鉴物品按钮按下 9-slice",
+   "file": "BS_PB_itemBtnPush.webp",
+   "exportPath": "assets/real/ui/console/BS_PB_itemBtnPush.webp",
+   "urlPath": "/assets/real/ui/console/BS_PB_itemBtnPush.webp",
+   "bytes": 1032,
+   "sha256": "bd2b5f0eaae366c0896cd05b52f0af48612d5000b4ba4aaa5d5fadfd494edd12",
+   "width": 67,
+   "height": 67,
+   "border": [
+    33.0,
+    33.0,
+    33.0,
+    33.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    33.0,
+    33.0,
+    33.0,
+    33.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 296,
+    "y": 83,
+    "w": 67,
+    "h": 67
+   },
+   "rect": {
+    "x": 296.0,
+    "y": 346.0,
+    "w": 67.0,
+    "h": 67.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 4013556357625689482,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_PictureBookParts",
+    "png": "art/textures/_orphan/cc0fabb3/7182182320062805386.png",
+    "width": 1024,
+    "height": 496,
+    "container": null
+   },
+   "avgColor": [
+    64,
+    58,
+    44,
+    126
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=4013556357625689482] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS__Craft_Cursor",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "制作列表光标框 9-slice",
+   "file": "BS__Craft_Cursor.webp",
+   "exportPath": "assets/real/ui/console/BS__Craft_Cursor.webp",
+   "urlPath": "/assets/real/ui/console/BS__Craft_Cursor.webp",
+   "bytes": 754,
+   "sha256": "51f5c56b44c8121d0452425917d225322efa157088d007262ff7459fb8e94d19",
+   "width": 111,
+   "height": 112,
+   "border": [
+    55.0,
+    55.0,
+    55.0,
+    55.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    55.0,
+    55.0,
+    55.0,
+    55.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 164,
+    "y": 102,
+    "w": 111,
+    "h": 112
+   },
+   "rect": {
+    "x": 164.0,
+    "y": 298.0,
+    "w": 111.0,
+    "h": 112.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 2376059214442880952,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    148,
+    148,
+    148,
+    108
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=2376059214442880952] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_Craft_Make_Cursor",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "制作按钮光标框 9-slice",
+   "file": "HUD_Craft_Make_Cursor.webp",
+   "exportPath": "assets/real/ui/console/HUD_Craft_Make_Cursor.webp",
+   "urlPath": "/assets/real/ui/console/HUD_Craft_Make_Cursor.webp",
+   "bytes": 9924,
+   "sha256": "4e61e90b88d90ed036f4b425216d4e4aa639b91a3137d63362862da6128d333f",
+   "width": 182,
+   "height": 162,
+   "border": [
+    78.0,
+    0.0,
+    78.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    78.0,
+    0.0,
+    78.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 153,
+    "y": 162,
+    "w": 182,
+    "h": 162
+   },
+   "rect": {
+    "x": 153.0,
+    "y": 188.0,
+    "w": 182.0,
+    "h": 162.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -6870620049596377117,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Craft_parts",
+    "png": "art/textures/UI/Textures/HUD_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Craft_parts.png"
+   },
+   "avgColor": [
+    255,
+    202,
+    57,
+    53
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-6870620049596377117] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_Craft_Make_Cursor_Push",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "制作按钮光标框按下 9-slice",
+   "file": "HUD_Craft_Make_Cursor_Push.webp",
+   "exportPath": "assets/real/ui/console/HUD_Craft_Make_Cursor_Push.webp",
+   "urlPath": "/assets/real/ui/console/HUD_Craft_Make_Cursor_Push.webp",
+   "bytes": 9054,
+   "sha256": "912e12e129716cb8edba14a383588556828bd21654a3182c274503b78346d576",
+   "width": 182,
+   "height": 161,
+   "border": [
+    78.0,
+    0.0,
+    79.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    79.0,
+    0.0,
+    78.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 0,
+    "y": 162,
+    "w": 182,
+    "h": 161
+   },
+   "rect": {
+    "x": 0.0,
+    "y": 189.0,
+    "w": 182.0,
+    "h": 161.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 3910783656698803050,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Craft_parts2",
+    "png": "art/textures/UI/Textures/HUD_Craft_parts2.png",
+    "width": 512,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Craft_parts2.png"
+   },
+   "avgColor": [
+    249,
+    184,
+    43,
+    47
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=3910783656698803050] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_ConfigSelect",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "设置项选中框 9-slice",
+   "file": "BS_ConfigSelect.webp",
+   "exportPath": "assets/real/ui/console/BS_ConfigSelect.webp",
+   "urlPath": "/assets/real/ui/console/BS_ConfigSelect.webp",
+   "bytes": 644,
+   "sha256": "eb0bdfd2d095a27d0c0b15fe2fcb63c62c1c912d591099192afdb79040909093",
+   "width": 59,
+   "height": 61,
+   "border": [
+    29.0,
+    30.0,
+    29.0,
+    30.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    30.0,
+    29.0,
+    30.0,
+    29.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 209,
+    "y": 446,
+    "w": 59,
+    "h": 61
+   },
+   "rect": {
+    "x": 209.0,
+    "y": 5.0,
+    "w": 59.0,
+    "h": 61.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -3490828465014483552,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    111,
+    111,
+    111,
+    103
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-3490828465014483552] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_TypeChoice",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "分类选择块 9-slice",
+   "file": "BS_TypeChoice.webp",
+   "exportPath": "assets/real/ui/console/BS_TypeChoice.webp",
+   "urlPath": "/assets/real/ui/console/BS_TypeChoice.webp",
+   "bytes": 384,
+   "sha256": "8ee150092dd9d706df44701259e71d26449172fb4397e985473f89647cb5ce9c",
+   "width": 40,
+   "height": 40,
+   "border": [
+    19.0,
+    19.0,
+    19.0,
+    19.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    19.0,
+    19.0,
+    19.0,
+    19.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 356,
+    "y": 471,
+    "w": 40,
+    "h": 40
+   },
+   "rect": {
+    "x": 356.0,
+    "y": 1.0,
+    "w": 40.0,
+    "h": 40.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 5832731285016216624,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Charamake_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-7142168797573675984.png",
+    "width": 544,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    7,
+    7,
+    7,
+    160
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=5832731285016216624] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_TypeChoice_Fream",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "分类选择外框 9-slice",
+   "file": "BS_TypeChoice_Fream.webp",
+   "exportPath": "assets/real/ui/console/BS_TypeChoice_Fream.webp",
+   "urlPath": "/assets/real/ui/console/BS_TypeChoice_Fream.webp",
+   "bytes": 1494,
+   "sha256": "111824542c844b3442aaff1a88e8e81b8e34706a624201965714657ae19ddad2",
+   "width": 52,
+   "height": 54,
+   "border": [
+    25.0,
+    27.0,
+    25.0,
+    25.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    25.0,
+    25.0,
+    27.0,
+    25.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 438,
+    "y": 457,
+    "w": 52,
+    "h": 54
+   },
+   "rect": {
+    "x": 438.0,
+    "y": 1.0,
+    "w": 52.0,
+    "h": 54.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 4127160254923932720,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Charamake_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-7142168797573675984.png",
+    "width": 544,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    168,
+    168,
+    168,
+    91
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=4127160254923932720] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_TypeChoice_Push",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "分类选择按下 9-slice",
+   "file": "BS_TypeChoice_Push.webp",
+   "exportPath": "assets/real/ui/console/BS_TypeChoice_Push.webp",
+   "urlPath": "/assets/real/ui/console/BS_TypeChoice_Push.webp",
+   "bytes": 510,
+   "sha256": "656b6458bd9201ed0783e0359e322087d502f54205dcd64d730e2574ebbe523e",
+   "width": 40,
+   "height": 40,
+   "border": [
+    19.0,
+    19.0,
+    19.0,
+    19.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    19.0,
+    19.0,
+    19.0,
+    19.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 397,
+    "y": 471,
+    "w": 40,
+    "h": 40
+   },
+   "rect": {
+    "x": 397.0,
+    "y": 1.0,
+    "w": 40.0,
+    "h": 40.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 1870847088223388720,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Charamake_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-7142168797573675984.png",
+    "width": 544,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    14,
+    14,
+    14,
+    160
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1870847088223388720] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_CM_NameFrame",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "名字输入框 9-slice",
+   "file": "BS_CM_NameFrame.webp",
+   "exportPath": "assets/real/ui/console/BS_CM_NameFrame.webp",
+   "urlPath": "/assets/real/ui/console/BS_CM_NameFrame.webp",
+   "bytes": 592,
+   "sha256": "ae34ea69a54b0cb17e0e8757eff53cd15b9e3deb916288fa297a9a74a004c5ad",
+   "width": 50,
+   "height": 50,
+   "border": [
+    24.0,
+    24.0,
+    24.0,
+    24.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    24.0,
+    24.0,
+    24.0,
+    24.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 417,
+    "y": 146,
+    "w": 50,
+    "h": 50
+   },
+   "rect": {
+    "x": 417.0,
+    "y": 316.0,
+    "w": 50.0,
+    "h": 50.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 38391257769641008,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Charamake_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-7142168797573675984.png",
+    "width": 544,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    89,
+    89,
+    89,
+    220
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=38391257769641008] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_CM_Word_Frame",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "字块框 9-slice",
+   "file": "BS_CM_Word_Frame.webp",
+   "exportPath": "assets/real/ui/console/BS_CM_Word_Frame.webp",
+   "urlPath": "/assets/real/ui/console/BS_CM_Word_Frame.webp",
+   "bytes": 1694,
+   "sha256": "2a8f5a9f59fe44b102ff17983eaf2b0ee9acfeaa097b253fd4e48e7662a67d66",
+   "width": 84,
+   "height": 84,
+   "border": [
+    41.0,
+    41.0,
+    41.0,
+    41.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    41.0,
+    41.0,
+    41.0,
+    41.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 374,
+    "y": 270,
+    "w": 84,
+    "h": 84
+   },
+   "rect": {
+    "x": 374.0,
+    "y": 158.0,
+    "w": 84.0,
+    "h": 84.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 8326995105940833328,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Charamake_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-7142168797573675984.png",
+    "width": 544,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    153,
+    153,
+    153,
+    73
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=8326995105940833328] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Item_Selected",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "物品选中特效",
+   "file": "Item_Selected.webp",
+   "exportPath": "assets/real/ui/console/Item_Selected.webp",
+   "urlPath": "/assets/real/ui/console/Item_Selected.webp",
+   "bytes": 850,
+   "sha256": "31bff8eb88891579f3a987b1a561d74ccb1d16cf1994c3803aa6f1ee93f46291",
+   "width": 158,
+   "height": 158,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 699,
+    "y": 143,
+    "w": 158,
+    "h": 158
+   },
+   "rect": {
+    "x": 699.0,
+    "y": 83.0,
+    "w": 158.0,
+    "h": 158.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 5340901119369007241,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Menu00",
+    "png": "art/textures/UI/Textures/HUD_Menu00.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Menu00.png"
+   },
+   "avgColor": [
+    248,
+    186,
+    68,
+    41
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=5340901119369007241] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Save_Win_Select",
+   "category": "select-frame",
+   "categoryLabel": "选中框",
+   "role": "存档槽选中 9-slice",
+   "file": "Save_Win_Select.webp",
+   "exportPath": "assets/real/ui/console/Save_Win_Select.webp",
+   "urlPath": "/assets/real/ui/console/Save_Win_Select.webp",
+   "bytes": 2522,
+   "sha256": "003cb84637d39e87b8d36d52c9dd7f551381785625c353691752c3edd373c6ce",
+   "width": 100,
+   "height": 98,
+   "border": [
+    49.0,
+    0.0,
+    49.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    49.0,
+    0.0,
+    49.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 1,
+    "y": 41,
+    "w": 100,
+    "h": 98
+   },
+   "rect": {
+    "x": 1.0,
+    "y": 373.0,
+    "w": 100.0,
+    "h": 98.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 8469528061364752482,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_window",
+    "png": "art/textures/_orphan/cc0fabb3/2980577348184526946.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    0,
+    255,
+    255,
+    67
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=8469528061364752482] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Action_WinArrow",
+   "category": "arrow-cursor",
+   "categoryLabel": "箭头光标",
+   "role": "动作窗指向箭头",
+   "file": "BS_Action_WinArrow.webp",
+   "exportPath": "assets/real/ui/console/BS_Action_WinArrow.webp",
+   "urlPath": "/assets/real/ui/console/BS_Action_WinArrow.webp",
+   "bytes": 336,
+   "sha256": "cc7939d3076d16ebe2d67f3d5843b3facad0195ff7545203d72e1160578bea00",
+   "width": 33,
+   "height": 18,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 231,
+    "y": 312,
+    "w": 33,
+    "h": 18
+   },
+   "rect": {
+    "x": 231.0,
+    "y": 182.0,
+    "w": 33.0,
+    "h": 18.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -7247216613050222938,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "Hud_Win_Parts",
+    "png": "art/textures/_orphan/cc0fabb3/-5023897956490086746.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    211,
+    211,
+    211,
+    116
+   ],
+   "usedByScreens": [
+    "dialog"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-7247216613050222938] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Config_ArrowUp",
+   "category": "arrow-cursor",
+   "categoryLabel": "箭头光标",
+   "role": "设置上箭头",
+   "file": "BS_Config_ArrowUp.webp",
+   "exportPath": "assets/real/ui/console/BS_Config_ArrowUp.webp",
+   "urlPath": "/assets/real/ui/console/BS_Config_ArrowUp.webp",
+   "bytes": 208,
+   "sha256": "c5d3529055fe764d4d1ab17a8151b3ce6b46634511bb36b5140c610fbc9b08d4",
+   "width": 23,
+   "height": 17,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 281,
+    "y": 36,
+    "w": 23,
+    "h": 17
+   },
+   "rect": {
+    "x": 281.0,
+    "y": 203.0,
+    "w": 23.0,
+    "h": 17.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 250170872264724782,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Config_icon",
+    "png": "art/textures/_orphan/cc0fabb3/3495806026340962606.png",
+    "width": 336,
+    "height": 256,
+    "container": null
+   },
+   "avgColor": [
+    161,
+    161,
+    161,
+    156
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=250170872264724782] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Config_ArrowDown",
+   "category": "arrow-cursor",
+   "categoryLabel": "箭头光标",
+   "role": "设置下箭头",
+   "file": "BS_Config_ArrowDown.webp",
+   "exportPath": "assets/real/ui/console/BS_Config_ArrowDown.webp",
+   "urlPath": "/assets/real/ui/console/BS_Config_ArrowDown.webp",
+   "bytes": 206,
+   "sha256": "0bb825bb2e6a55f0641af7a2152cc14fabac4bf0b9dc11ac4cf445fbb0f5db2b",
+   "width": 23,
+   "height": 17,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 281,
+    "y": 54,
+    "w": 23,
+    "h": 17
+   },
+   "rect": {
+    "x": 281.0,
+    "y": 185.0,
+    "w": 23.0,
+    "h": 17.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 3562447171475214638,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Config_icon",
+    "png": "art/textures/_orphan/cc0fabb3/3495806026340962606.png",
+    "width": 336,
+    "height": 256,
+    "container": null
+   },
+   "avgColor": [
+    163,
+    163,
+    163,
+    159
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=3562447171475214638] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Item_Arrow",
+   "category": "arrow-cursor",
+   "categoryLabel": "箭头光标",
+   "role": "物品翻页箭头",
+   "file": "BS_Item_Arrow.webp",
+   "exportPath": "assets/real/ui/console/BS_Item_Arrow.webp",
+   "urlPath": "/assets/real/ui/console/BS_Item_Arrow.webp",
+   "bytes": 1086,
+   "sha256": "8b251d0c1d267ed4664ef5f5ed22c3660a7a48b80e1705af24f9860ea7076bce",
+   "width": 29,
+   "height": 40,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 472,
+    "y": 54,
+    "w": 29,
+    "h": 40
+   },
+   "rect": {
+    "x": 472.0,
+    "y": 290.0,
+    "w": 29.0,
+    "h": 40.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 1929379490469777234,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    14,
+    155,
+    169,
+    161
+   ],
+   "usedByScreens": [
+    "inventory"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1929379490469777234] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Scroll_UpBtn",
+   "category": "scroll",
+   "categoryLabel": "卷轴边框",
+   "role": "上滚按钮",
+   "file": "Scroll_UpBtn.webp",
+   "exportPath": "assets/real/ui/console/Scroll_UpBtn.webp",
+   "urlPath": "/assets/real/ui/console/Scroll_UpBtn.webp",
+   "bytes": 2234,
+   "sha256": "3b7341a33bc8829c6b9a83d8e8af0d8c60ea46758b95f60e9d4f9698990782a0",
+   "width": 44,
+   "height": 62,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 210,
+    "y": 1,
+    "w": 44,
+    "h": 62
+   },
+   "rect": {
+    "x": 210.0,
+    "y": 449.0,
+    "w": 44.0,
+    "h": 62.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 1636669764698133920,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    163,
+    163,
+    163,
+    206
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=1636669764698133920] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "Scroll_DownBtn",
+   "category": "scroll",
+   "categoryLabel": "卷轴边框",
+   "role": "下滚按钮",
+   "file": "Scroll_DownBtn.webp",
+   "exportPath": "assets/real/ui/console/Scroll_DownBtn.webp",
+   "urlPath": "/assets/real/ui/console/Scroll_DownBtn.webp",
+   "bytes": 2132,
+   "sha256": "d53ac19a06a546f3f165adafb9de7e953d99622024d9fff178acfeffc10cef22",
+   "width": 44,
+   "height": 62,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 165,
+    "y": 1,
+    "w": 44,
+    "h": 62
+   },
+   "rect": {
+    "x": 165.0,
+    "y": 449.0,
+    "w": 44.0,
+    "h": 62.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -6407455120140184160,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_SYS_Win",
+    "png": "art/textures/_orphan/cc0fabb3/-4058976002146413152.png",
+    "width": 512,
+    "height": 512,
+    "container": null
+   },
+   "avgColor": [
+    162,
+    162,
+    162,
+    206
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-6407455120140184160] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Type column_Now",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "大分类当前标签 9-slice",
+   "file": "BS_Type_column_Now.webp",
+   "exportPath": "assets/real/ui/console/BS_Type_column_Now.webp",
+   "urlPath": "/assets/real/ui/console/BS_Type_column_Now.webp",
+   "bytes": 980,
+   "sha256": "a4aef60cb27578190cb567a9abdd02eb60a3665585e143db225f436c212424be",
+   "width": 304,
+   "height": 82,
+   "border": [
+    50.0,
+    0.0,
+    252.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    252.0,
+    0.0,
+    50.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 719,
+    "y": 188,
+    "w": 304,
+    "h": 82
+   },
+   "rect": {
+    "x": 719.0,
+    "y": 114.0,
+    "w": 304.0,
+    "h": 82.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -2147969242987229358,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    30,
+    30,
+    30,
+    209
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-2147969242987229358] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Type column_around",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "大分类相邻标签 9-slice",
+   "file": "BS_Type_column_around.webp",
+   "exportPath": "assets/real/ui/console/BS_Type_column_around.webp",
+   "urlPath": "/assets/real/ui/console/BS_Type_column_around.webp",
+   "bytes": 692,
+   "sha256": "9a3adff3762c3292fbfbfef2cb9c0509cf9a64f82c1624ddfeeb7c202f1fcf29",
+   "width": 304,
+   "height": 82,
+   "border": [
+    50.0,
+    0.0,
+    252.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    252.0,
+    0.0,
+    50.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 719,
+    "y": 271,
+    "w": 304,
+    "h": 82
+   },
+   "rect": {
+    "x": 719.0,
+    "y": 31.0,
+    "w": 304.0,
+    "h": 82.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -4734040494266839214,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    27,
+    27,
+    27,
+    119
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-4734040494266839214] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Font_Menu",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "菜单标题字牌",
+   "file": "BS_Font_Menu.webp",
+   "exportPath": "assets/real/ui/console/BS_Font_Menu.webp",
+   "urlPath": "/assets/real/ui/console/BS_Font_Menu.webp",
+   "bytes": 4232,
+   "sha256": "cf56954ea84630101197f538d9b91b4ba6ef5954ec0fe56c6e31396f959a3b00",
+   "width": 184,
+   "height": 64,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 533,
+    "y": 319,
+    "w": 184,
+    "h": 64
+   },
+   "rect": {
+    "x": 533.0,
+    "y": 1.0,
+    "w": 184.0,
+    "h": 64.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -9174047321208778926,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_HUD_Menu",
+    "png": "art/textures/UI/Textures/BS_HUD_Menu.png",
+    "width": 1024,
+    "height": 384,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_HUD_Menu.png"
+   },
+   "avgColor": [
+    193,
+    193,
+    193,
+    142
+   ],
+   "usedByScreens": [
+    "main_menu"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-9174047321208778926] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_IconFrame",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "制作分类图标框",
+   "file": "BS_Craft_IconFrame.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_IconFrame.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_IconFrame.webp",
+   "bytes": 548,
+   "sha256": "72e4a1a68db6f30a0233479945fd2946afcaecba3db9d747bab506b7f698076f",
+   "width": 130,
+   "height": 131,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 423,
+    "y": 211,
+    "w": 130,
+    "h": 131
+   },
+   "rect": {
+    "x": 423.0,
+    "y": 170.0,
+    "w": 130.0,
+    "h": 131.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": -2133376738952061000,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    184,
+    184,
+    184,
+    18
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=-2133376738952061000] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "HUD_Craft_ IconFrame",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "制作分类图标框（HUD 变体）",
+   "file": "HUD_Craft__IconFrame.webp",
+   "exportPath": "assets/real/ui/console/HUD_Craft__IconFrame.webp",
+   "urlPath": "/assets/real/ui/console/HUD_Craft__IconFrame.webp",
+   "bytes": 594,
+   "sha256": "78a053b39482575b8b20bcefd8530335f55c9d4d97597558c30d9d11d26e3860",
+   "width": 130,
+   "height": 131,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 423,
+    "y": 211,
+    "w": 130,
+    "h": 131
+   },
+   "rect": {
+    "x": 423.0,
+    "y": 170.0,
+    "w": 130.0,
+    "h": 131.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 5399435722915420131,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "HUD_Craft_parts",
+    "png": "art/textures/UI/Textures/HUD_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/HUD_Craft_parts.png"
+   },
+   "avgColor": [
+    184,
+    184,
+    184,
+    18
+   ],
+   "usedByScreens": [],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=5399435722915420131] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  },
+  {
+   "name": "BS_Craft_Title_icom_00",
+   "category": "tab",
+   "categoryLabel": "分页标签",
+   "role": "制作标题图标 00",
+   "file": "BS_Craft_Title_icom_00.webp",
+   "exportPath": "assets/real/ui/console/BS_Craft_Title_icom_00.webp",
+   "urlPath": "/assets/real/ui/console/BS_Craft_Title_icom_00.webp",
+   "bytes": 2616,
+   "sha256": "3c5106acbcb79a72ee3c3c0246d2646968c11eba328e1c3dc080476e7c6fb82d",
+   "width": 46,
+   "height": 46,
+   "border": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "borderOrder": "unity-left-bottom-right-top",
+   "cssSlice": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cssSliceOrder": "top-right-bottom-left",
+   "pngRect": {
+    "x": 619,
+    "y": 373,
+    "w": 46,
+    "h": 46
+   },
+   "rect": {
+    "x": 619.0,
+    "y": 93.0,
+    "w": 46.0,
+    "h": 46.0
+   },
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "pixelsToUnits": 100.0,
+   "pathId": 7403557804603301816,
+   "bundleId": "cc0fabb3",
+   "texture": {
+    "name": "BS_Craft_parts",
+    "png": "art/textures/UI/Textures/BS_Craft_parts.png",
+    "width": 1024,
+    "height": 512,
+    "container": "Assets/Game/Bundles/UI/Textures/BS_Craft_parts.png"
+   },
+   "avgColor": [
+    107,
+    80,
+    55,
+    142
+   ],
+   "usedByScreens": [
+    "craft"
+   ],
+   "sourceEvidence": "pipeline/out/art/sprites/index.json#sprites[path_id=7403557804603301816] .png_rect + .border (coordinate_note: png_rect is top-row-first; border = Unity [left,bottom,right,top] px)"
+  }
+ ]
+}

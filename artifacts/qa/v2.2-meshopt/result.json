@@ -1,0 +1,5436 @@
+{
+  "at": "2026-12-14T09:50:12.603Z",
+  "tool": "pipeline/tools/v22-meshopt-bgp.mjs",
+  "variant": "agg (safe + quantizePosition 14-bit + EXT_meshopt_compression QUANTIZE)",
+  "thresholdBytes": 32768,
+  "rows": [
+    {
+      "key": "1",
+      "path": "real/bgp/1.glb.gz",
+      "rawBefore": 6104,
+      "gzBefore": 2713,
+      "status": "skipped-small"
+    },
+    {
+      "key": "10",
+      "path": "real/bgp/10.glb.gz",
+      "rawBefore": 9220,
+      "gzBefore": 3973,
+      "status": "skipped-small"
+    },
+    {
+      "key": "100",
+      "path": "real/bgp/100.glb.gz",
+      "rawBefore": 10704,
+      "gzBefore": 3123,
+      "status": "skipped-small"
+    },
+    {
+      "key": "101",
+      "path": "real/bgp/101.glb.gz",
+      "rawBefore": 16296,
+      "gzBefore": 3409,
+      "status": "skipped-small"
+    },
+    {
+      "key": "102",
+      "path": "real/bgp/102.glb.gz",
+      "rawBefore": 21500,
+      "gzBefore": 4185,
+      "status": "skipped-small"
+    },
+    {
+      "key": "103",
+      "path": "real/bgp/103.glb.gz",
+      "rawBefore": 19060,
+      "gzBefore": 4488,
+      "status": "skipped-small"
+    },
+    {
+      "key": "104",
+      "path": "real/bgp/104.glb.gz",
+      "rawBefore": 38492,
+      "gzBefore": 9119,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 2.6266,
+        "position_max_err_bound": 0.00008,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 923,
+        "backVerts": 923
+      },
+      "rawAfter": 21164,
+      "gzAfter": 10868,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 923,
+        "tris": 603,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "105",
+      "path": "real/bgp/105.glb.gz",
+      "rawBefore": 19296,
+      "gzBefore": 4838,
+      "status": "skipped-small"
+    },
+    {
+      "key": "106",
+      "path": "real/bgp/106.glb.gz",
+      "rawBefore": 26824,
+      "gzBefore": 10708,
+      "status": "skipped-small"
+    },
+    {
+      "key": "107",
+      "path": "real/bgp/107.glb.gz",
+      "rawBefore": 24464,
+      "gzBefore": 8394,
+      "status": "skipped-small"
+    },
+    {
+      "key": "108",
+      "path": "real/bgp/108.glb.gz",
+      "rawBefore": 34644,
+      "gzBefore": 8171,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.0405,
+        "position_max_err_bound": 0.000032,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 802,
+        "backVerts": 802
+      },
+      "rawAfter": 20000,
+      "gzAfter": 9902,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 802,
+        "tris": 655,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "109",
+      "path": "real/bgp/109.glb.gz",
+      "rawBefore": 30480,
+      "gzBefore": 9498,
+      "status": "skipped-small"
+    },
+    {
+      "key": "11",
+      "path": "real/bgp/11.glb.gz",
+      "rawBefore": 13584,
+      "gzBefore": 5231,
+      "status": "skipped-small"
+    },
+    {
+      "key": "110",
+      "path": "real/bgp/110.glb.gz",
+      "rawBefore": 58244,
+      "gzBefore": 26284,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.768,
+        "position_max_err_bound": 0.000054,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1410,
+        "backVerts": 1410
+      },
+      "rawAfter": 35512,
+      "gzAfter": 23664,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1410,
+        "tris": 1580,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "111",
+      "path": "real/bgp/111.glb.gz",
+      "rawBefore": 27924,
+      "gzBefore": 7567,
+      "status": "skipped-small"
+    },
+    {
+      "key": "112",
+      "path": "real/bgp/112.glb.gz",
+      "rawBefore": 15672,
+      "gzBefore": 3434,
+      "status": "skipped-small"
+    },
+    {
+      "key": "113",
+      "path": "real/bgp/113.glb.gz",
+      "rawBefore": 23888,
+      "gzBefore": 4302,
+      "status": "skipped-small"
+    },
+    {
+      "key": "114",
+      "path": "real/bgp/114.glb.gz",
+      "rawBefore": 8376,
+      "gzBefore": 3715,
+      "status": "skipped-small"
+    },
+    {
+      "key": "115",
+      "path": "real/bgp/115.glb.gz",
+      "rawBefore": 15232,
+      "gzBefore": 3459,
+      "status": "skipped-small"
+    },
+    {
+      "key": "116",
+      "path": "real/bgp/116.glb.gz",
+      "rawBefore": 15484,
+      "gzBefore": 3494,
+      "status": "skipped-small"
+    },
+    {
+      "key": "117",
+      "path": "real/bgp/117.glb.gz",
+      "rawBefore": 12292,
+      "gzBefore": 3271,
+      "status": "skipped-small"
+    },
+    {
+      "key": "118",
+      "path": "real/bgp/118.glb.gz",
+      "rawBefore": 25192,
+      "gzBefore": 7437,
+      "status": "skipped-small"
+    },
+    {
+      "key": "119",
+      "path": "real/bgp/119.glb.gz",
+      "rawBefore": 11700,
+      "gzBefore": 2886,
+      "status": "skipped-small"
+    },
+    {
+      "key": "12",
+      "path": "real/bgp/12.glb.gz",
+      "rawBefore": 6820,
+      "gzBefore": 2849,
+      "status": "skipped-small"
+    },
+    {
+      "key": "120",
+      "path": "real/bgp/120.glb.gz",
+      "rawBefore": 12108,
+      "gzBefore": 3510,
+      "status": "skipped-small"
+    },
+    {
+      "key": "121",
+      "path": "real/bgp/121.glb.gz",
+      "rawBefore": 7628,
+      "gzBefore": 2428,
+      "status": "skipped-small"
+    },
+    {
+      "key": "122",
+      "path": "real/bgp/122.glb.gz",
+      "rawBefore": 12704,
+      "gzBefore": 6280,
+      "status": "skipped-small"
+    },
+    {
+      "key": "123",
+      "path": "real/bgp/123.glb.gz",
+      "rawBefore": 24528,
+      "gzBefore": 13313,
+      "status": "skipped-small"
+    },
+    {
+      "key": "124",
+      "path": "real/bgp/124.glb.gz",
+      "rawBefore": 19400,
+      "gzBefore": 8099,
+      "status": "skipped-small"
+    },
+    {
+      "key": "125",
+      "path": "real/bgp/125.glb.gz",
+      "rawBefore": 76976,
+      "gzBefore": 41121,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.0736,
+        "position_max_err_bound": 0.000094,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1967,
+        "backVerts": 1967
+      },
+      "rawAfter": 48564,
+      "gzAfter": 38665,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1967,
+        "tris": 1794,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "126",
+      "path": "real/bgp/126.glb.gz",
+      "rawBefore": 59436,
+      "gzBefore": 13129,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.9422,
+        "position_max_err_bound": 0.000029,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1568,
+        "backVerts": 1568
+      },
+      "rawAfter": 34708,
+      "gzAfter": 16538,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1568,
+        "tris": 1016,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "127",
+      "path": "real/bgp/127.glb.gz",
+      "rawBefore": 20560,
+      "gzBefore": 7318,
+      "status": "skipped-small"
+    },
+    {
+      "key": "128",
+      "path": "real/bgp/128.glb.gz",
+      "rawBefore": 7272,
+      "gzBefore": 1990,
+      "status": "skipped-small"
+    },
+    {
+      "key": "129",
+      "path": "real/bgp/129.glb.gz",
+      "rawBefore": 10668,
+      "gzBefore": 3090,
+      "status": "skipped-small"
+    },
+    {
+      "key": "13",
+      "path": "real/bgp/13.glb.gz",
+      "rawBefore": 7776,
+      "gzBefore": 3330,
+      "status": "skipped-small"
+    },
+    {
+      "key": "130",
+      "path": "real/bgp/130.glb.gz",
+      "rawBefore": 51192,
+      "gzBefore": 19808,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.015,
+        "position_max_err_bound": 0.000092,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1296,
+        "backVerts": 1296
+      },
+      "rawAfter": 32300,
+      "gzAfter": 22193,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1296,
+        "tris": 1062,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "131",
+      "path": "real/bgp/131.glb.gz",
+      "rawBefore": 29820,
+      "gzBefore": 14000,
+      "status": "skipped-small"
+    },
+    {
+      "key": "132",
+      "path": "real/bgp/132.glb.gz",
+      "rawBefore": 102912,
+      "gzBefore": 48112,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.8546,
+        "position_max_err_bound": 0.000087,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2644,
+        "backVerts": 2644
+      },
+      "rawAfter": 60932,
+      "gzAfter": 41905,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2644,
+        "tris": 2460,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "133",
+      "path": "real/bgp/133.glb.gz",
+      "rawBefore": 14300,
+      "gzBefore": 6471,
+      "status": "skipped-small"
+    },
+    {
+      "key": "134",
+      "path": "real/bgp/134.glb.gz",
+      "rawBefore": 27452,
+      "gzBefore": 7725,
+      "status": "skipped-small"
+    },
+    {
+      "key": "135",
+      "path": "real/bgp/135.glb.gz",
+      "rawBefore": 19812,
+      "gzBefore": 5076,
+      "status": "skipped-small"
+    },
+    {
+      "key": "136",
+      "path": "real/bgp/136.glb.gz",
+      "rawBefore": 114988,
+      "gzBefore": 42636,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.9324,
+        "position_max_err_bound": 0.000089,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3017,
+        "backVerts": 3017
+      },
+      "rawAfter": 61720,
+      "gzAfter": 40832,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3017,
+        "tris": 2487,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "137",
+      "path": "real/bgp/137.glb.gz",
+      "rawBefore": 10508,
+      "gzBefore": 4534,
+      "status": "skipped-small"
+    },
+    {
+      "key": "138",
+      "path": "real/bgp/138.glb.gz",
+      "rawBefore": 17440,
+      "gzBefore": 7588,
+      "status": "skipped-small"
+    },
+    {
+      "key": "139",
+      "path": "real/bgp/139.glb.gz",
+      "rawBefore": 19868,
+      "gzBefore": 5973,
+      "status": "skipped-small"
+    },
+    {
+      "key": "14",
+      "path": "real/bgp/14.glb.gz",
+      "rawBefore": 23132,
+      "gzBefore": 10869,
+      "status": "skipped-small"
+    },
+    {
+      "key": "140",
+      "path": "real/bgp/140.glb.gz",
+      "rawBefore": 35424,
+      "gzBefore": 16108,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 13,
+        "position_max_span": 1.8453,
+        "position_max_err_bound": 0.000056,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1235,
+        "backVerts": 1235
+      },
+      "rawAfter": 31480,
+      "gzAfter": 15810,
+      "stats": {
+        "meshes": 1,
+        "prims": 13,
+        "verts": 1235,
+        "tris": 560,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 5,
+      "status": "written"
+    },
+    {
+      "key": "141",
+      "path": "real/bgp/141.glb.gz",
+      "rawBefore": 52024,
+      "gzBefore": 28176,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 9,
+        "position_max_span": 2.0555,
+        "position_max_err_bound": 0.000063,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1105,
+        "backVerts": 1105
+      },
+      "rawAfter": 40688,
+      "gzAfter": 25173,
+      "stats": {
+        "meshes": 1,
+        "prims": 9,
+        "verts": 1105,
+        "tris": 1239,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 5,
+      "status": "written"
+    },
+    {
+      "key": "142",
+      "path": "real/bgp/142.glb.gz",
+      "rawBefore": 154732,
+      "gzBefore": 72294,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.8841,
+        "position_max_err_bound": 0.000119,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4106,
+        "backVerts": 4106
+      },
+      "rawAfter": 76696,
+      "gzAfter": 58050,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 4106,
+        "tris": 3275,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "143",
+      "path": "real/bgp/143.glb.gz",
+      "rawBefore": 33556,
+      "gzBefore": 13499,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2,
+        "position_max_err_bound": 0.000061,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 794,
+        "backVerts": 794
+      },
+      "rawAfter": 21312,
+      "gzAfter": 12289,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 794,
+        "tris": 836,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "144",
+      "path": "real/bgp/144.glb.gz",
+      "rawBefore": 159136,
+      "gzBefore": 48587,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.7304,
+        "position_max_err_bound": 0.000083,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4263,
+        "backVerts": 4263
+      },
+      "rawAfter": 80208,
+      "gzAfter": 44965,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 4263,
+        "tris": 3202,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "145",
+      "path": "real/bgp/145.glb.gz",
+      "rawBefore": 30368,
+      "gzBefore": 16588,
+      "status": "skipped-small"
+    },
+    {
+      "key": "146",
+      "path": "real/bgp/146.glb.gz",
+      "rawBefore": 89688,
+      "gzBefore": 48200,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 2.2691,
+        "position_max_err_bound": 0.000069,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4366,
+        "backVerts": 2369
+      },
+      "rawAfter": 56500,
+      "gzAfter": 38548,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 4366,
+        "tris": 2482,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "147",
+      "path": "real/bgp/147.glb.gz",
+      "rawBefore": 49476,
+      "gzBefore": 27519,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.3208,
+        "position_max_err_bound": 0.000071,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1196,
+        "backVerts": 1196
+      },
+      "rawAfter": 28676,
+      "gzAfter": 22687,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1196,
+        "tris": 1290,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "148",
+      "path": "real/bgp/148.glb.gz",
+      "rawBefore": 40396,
+      "gzBefore": 9373,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.0237,
+        "position_max_err_bound": 0.000062,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1058,
+        "backVerts": 1058
+      },
+      "rawAfter": 22244,
+      "gzAfter": 12082,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1058,
+        "tris": 574,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "149",
+      "path": "real/bgp/149.glb.gz",
+      "rawBefore": 133544,
+      "gzBefore": 39176,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.5354,
+        "position_max_err_bound": 0.000108,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3593,
+        "backVerts": 3593
+      },
+      "rawAfter": 61152,
+      "gzAfter": 36679,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3593,
+        "tris": 2518,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "15",
+      "path": "real/bgp/15.glb.gz",
+      "rawBefore": 7352,
+      "gzBefore": 3151,
+      "status": "skipped-small"
+    },
+    {
+      "key": "150",
+      "path": "real/bgp/150.glb.gz",
+      "rawBefore": 43260,
+      "gzBefore": 11276,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.9026,
+        "position_max_err_bound": 0.000058,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1102,
+        "backVerts": 1102
+      },
+      "rawAfter": 23488,
+      "gzAfter": 12405,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1102,
+        "tris": 806,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "151",
+      "path": "real/bgp/151.glb.gz",
+      "rawBefore": 79996,
+      "gzBefore": 41048,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 5,
+        "position_max_span": 3.0931,
+        "position_max_err_bound": 0.000094,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3693,
+        "backVerts": 1969
+      },
+      "rawAfter": 48940,
+      "gzAfter": 34768,
+      "stats": {
+        "meshes": 1,
+        "prims": 5,
+        "verts": 3693,
+        "tris": 2119,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "152",
+      "path": "real/bgp/152.glb.gz",
+      "rawBefore": 22736,
+      "gzBefore": 6406,
+      "status": "skipped-small"
+    },
+    {
+      "key": "153",
+      "path": "real/bgp/153.glb.gz",
+      "rawBefore": 108676,
+      "gzBefore": 39033,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.3064,
+        "position_max_err_bound": 0.00007,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2896,
+        "backVerts": 2896
+      },
+      "rawAfter": 55364,
+      "gzAfter": 37246,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2896,
+        "tris": 2091,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "154",
+      "path": "real/bgp/154.glb.gz",
+      "rawBefore": 81324,
+      "gzBefore": 22948,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.8297,
+        "position_max_err_bound": 0.000056,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4144,
+        "backVerts": 2280
+      },
+      "rawAfter": 46252,
+      "gzAfter": 20795,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 4144,
+        "tris": 1676,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "155",
+      "path": "real/bgp/155.glb.gz",
+      "rawBefore": 118832,
+      "gzBefore": 42166,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 5,
+        "position_max_span": 2.077,
+        "position_max_err_bound": 0.000063,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 5687,
+        "backVerts": 3105
+      },
+      "rawAfter": 62300,
+      "gzAfter": 41855,
+      "stats": {
+        "meshes": 1,
+        "prims": 5,
+        "verts": 5687,
+        "tris": 2527,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "156",
+      "path": "real/bgp/156.glb.gz",
+      "rawBefore": 78176,
+      "gzBefore": 27617,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.8032,
+        "position_max_err_bound": 0.000055,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2040,
+        "backVerts": 2040
+      },
+      "rawAfter": 42016,
+      "gzAfter": 26230,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2040,
+        "tris": 1576,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "157",
+      "path": "real/bgp/157.glb.gz",
+      "rawBefore": 141332,
+      "gzBefore": 40242,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.1961,
+        "position_max_err_bound": 0.000098,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3835,
+        "backVerts": 3835
+      },
+      "rawAfter": 65896,
+      "gzAfter": 41941,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3835,
+        "tris": 2517,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "158",
+      "path": "real/bgp/158.glb.gz",
+      "rawBefore": 70632,
+      "gzBefore": 30935,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.1129,
+        "position_max_err_bound": 0.000064,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1837,
+        "backVerts": 1837
+      },
+      "rawAfter": 37604,
+      "gzAfter": 25659,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1837,
+        "tris": 1484,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "159",
+      "path": "real/bgp/159.glb.gz",
+      "rawBefore": 72680,
+      "gzBefore": 22987,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.9398,
+        "position_max_err_bound": 0.000059,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1878,
+        "backVerts": 1878
+      },
+      "rawAfter": 41364,
+      "gzAfter": 22048,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1878,
+        "tris": 1508,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "16",
+      "path": "real/bgp/16.glb.gz",
+      "rawBefore": 18620,
+      "gzBefore": 5467,
+      "status": "skipped-small"
+    },
+    {
+      "key": "160",
+      "path": "real/bgp/160.glb.gz",
+      "rawBefore": 145508,
+      "gzBefore": 52523,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.1506,
+        "position_max_err_bound": 0.000066,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3902,
+        "backVerts": 3902
+      },
+      "rawAfter": 81548,
+      "gzAfter": 48872,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3902,
+        "tris": 2825,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "161",
+      "path": "real/bgp/161.glb.gz",
+      "rawBefore": 236244,
+      "gzBefore": 89012,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.5759,
+        "position_max_err_bound": 0.000109,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 6355,
+        "backVerts": 6355
+      },
+      "rawAfter": 120872,
+      "gzAfter": 83501,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 6355,
+        "tris": 4897,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "162",
+      "path": "real/bgp/162.glb.gz",
+      "rawBefore": 13996,
+      "gzBefore": 3800,
+      "status": "skipped-small"
+    },
+    {
+      "key": "163",
+      "path": "real/bgp/163.glb.gz",
+      "rawBefore": 6952,
+      "gzBefore": 1812,
+      "status": "skipped-small"
+    },
+    {
+      "key": "164",
+      "path": "real/bgp/164.glb.gz",
+      "rawBefore": 171092,
+      "gzBefore": 71241,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.316,
+        "position_max_err_bound": 0.000101,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4461,
+        "backVerts": 4461
+      },
+      "rawAfter": 94092,
+      "gzAfter": 60337,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 4461,
+        "tris": 4138,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "165",
+      "path": "real/bgp/165.glb.gz",
+      "rawBefore": 70792,
+      "gzBefore": 18128,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.9168,
+        "position_max_err_bound": 0.00012,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1886,
+        "backVerts": 1886
+      },
+      "rawAfter": 35356,
+      "gzAfter": 18741,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1886,
+        "tris": 1174,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "166",
+      "path": "real/bgp/166.glb.gz",
+      "rawBefore": 51600,
+      "gzBefore": 26700,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 9,
+        "position_max_span": 3.3125,
+        "position_max_err_bound": 0.000101,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1150,
+        "backVerts": 1150
+      },
+      "rawAfter": 40264,
+      "gzAfter": 24694,
+      "stats": {
+        "meshes": 1,
+        "prims": 9,
+        "verts": 1150,
+        "tris": 1207,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 5,
+      "status": "written"
+    },
+    {
+      "key": "167",
+      "path": "real/bgp/167.glb.gz",
+      "rawBefore": 10668,
+      "gzBefore": 3090,
+      "status": "skipped-small"
+    },
+    {
+      "key": "168",
+      "path": "real/bgp/168.glb.gz",
+      "rawBefore": 5644,
+      "gzBefore": 2301,
+      "status": "skipped-small"
+    },
+    {
+      "key": "169",
+      "path": "real/bgp/169.glb.gz",
+      "rawBefore": 74760,
+      "gzBefore": 31516,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.7979,
+        "position_max_err_bound": 0.000085,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1905,
+        "backVerts": 1905
+      },
+      "rawAfter": 40764,
+      "gzAfter": 28012,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1905,
+        "tris": 1728,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "17",
+      "path": "real/bgp/17.glb.gz",
+      "rawBefore": 18644,
+      "gzBefore": 5501,
+      "status": "skipped-small"
+    },
+    {
+      "key": "170",
+      "path": "real/bgp/170.glb.gz",
+      "rawBefore": 26392,
+      "gzBefore": 4460,
+      "status": "skipped-small"
+    },
+    {
+      "key": "171",
+      "path": "real/bgp/171.glb.gz",
+      "rawBefore": 15384,
+      "gzBefore": 2390,
+      "status": "skipped-small"
+    },
+    {
+      "key": "172",
+      "path": "real/bgp/172.glb.gz",
+      "rawBefore": 21724,
+      "gzBefore": 4234,
+      "status": "skipped-small"
+    },
+    {
+      "key": "173",
+      "path": "real/bgp/173.glb.gz",
+      "rawBefore": 87932,
+      "gzBefore": 24339,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.0828,
+        "position_max_err_bound": 0.000064,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2354,
+        "backVerts": 2354
+      },
+      "rawAfter": 45252,
+      "gzAfter": 26496,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2354,
+        "tris": 1522,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "174",
+      "path": "real/bgp/174.glb.gz",
+      "rawBefore": 75272,
+      "gzBefore": 31662,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.7979,
+        "position_max_err_bound": 0.000085,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1921,
+        "backVerts": 1921
+      },
+      "rawAfter": 41020,
+      "gzAfter": 27416,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1921,
+        "tris": 1728,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "175",
+      "path": "real/bgp/175.glb.gz",
+      "rawBefore": 3052,
+      "gzBefore": 1108,
+      "status": "skipped-small"
+    },
+    {
+      "key": "176",
+      "path": "real/bgp/176.glb.gz",
+      "rawBefore": 6204,
+      "gzBefore": 1466,
+      "status": "skipped-small"
+    },
+    {
+      "key": "177",
+      "path": "real/bgp/177.glb.gz",
+      "rawBefore": 10616,
+      "gzBefore": 3102,
+      "status": "skipped-small"
+    },
+    {
+      "key": "178",
+      "path": "real/bgp/178.glb.gz",
+      "rawBefore": 5328,
+      "gzBefore": 1451,
+      "status": "skipped-small"
+    },
+    {
+      "key": "179",
+      "path": "real/bgp/179.glb.gz",
+      "rawBefore": 207308,
+      "gzBefore": 73690,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 12,
+        "position_max_span": 2.9016,
+        "position_max_err_bound": 0.000089,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 9556,
+        "backVerts": 5438
+      },
+      "rawAfter": 114216,
+      "gzAfter": 56799,
+      "stats": {
+        "meshes": 1,
+        "prims": 12,
+        "verts": 9556,
+        "tris": 4344,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "18",
+      "path": "real/bgp/18.glb.gz",
+      "rawBefore": 26940,
+      "gzBefore": 9117,
+      "status": "skipped-small"
+    },
+    {
+      "key": "180",
+      "path": "real/bgp/180.glb.gz",
+      "rawBefore": 97464,
+      "gzBefore": 24792,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.0155,
+        "position_max_err_bound": 0.000062,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2638,
+        "backVerts": 2638
+      },
+      "rawAfter": 46356,
+      "gzAfter": 24755,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2638,
+        "tris": 1651,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "181",
+      "path": "real/bgp/181.glb.gz",
+      "rawBefore": 222340,
+      "gzBefore": 49110,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 8,
+        "position_max_span": 3.0381,
+        "position_max_err_bound": 0.000093,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 6051,
+        "backVerts": 6051
+      },
+      "rawAfter": 103896,
+      "gzAfter": 34371,
+      "stats": {
+        "meshes": 1,
+        "prims": 8,
+        "verts": 6051,
+        "tris": 3595,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "182",
+      "path": "real/bgp/182.glb.gz",
+      "rawBefore": 33060,
+      "gzBefore": 6159,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.0074,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 849,
+        "backVerts": 849
+      },
+      "rawAfter": 17472,
+      "gzAfter": 7920,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 849,
+        "tris": 442,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "183",
+      "path": "real/bgp/183.glb.gz",
+      "rawBefore": 12988,
+      "gzBefore": 2491,
+      "status": "skipped-small"
+    },
+    {
+      "key": "184",
+      "path": "real/bgp/184.glb.gz",
+      "rawBefore": 27872,
+      "gzBefore": 6958,
+      "status": "skipped-small"
+    },
+    {
+      "key": "185",
+      "path": "real/bgp/185.glb.gz",
+      "rawBefore": 43028,
+      "gzBefore": 8901,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.1238,
+        "position_max_err_bound": 0.000034,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1140,
+        "backVerts": 1140
+      },
+      "rawAfter": 23512,
+      "gzAfter": 12096,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1140,
+        "tris": 572,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "186",
+      "path": "real/bgp/186.glb.gz",
+      "rawBefore": 18520,
+      "gzBefore": 4820,
+      "status": "skipped-small"
+    },
+    {
+      "key": "187",
+      "path": "real/bgp/187.glb.gz",
+      "rawBefore": 93208,
+      "gzBefore": 23599,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2496,
+        "backVerts": 2496
+      },
+      "rawAfter": 44972,
+      "gzAfter": 20872,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2496,
+        "tris": 1722,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "188",
+      "path": "real/bgp/188.glb.gz",
+      "rawBefore": 90068,
+      "gzBefore": 23763,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.3366,
+        "position_max_err_bound": 0.000041,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2407,
+        "backVerts": 2407
+      },
+      "rawAfter": 44348,
+      "gzAfter": 23306,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2407,
+        "tris": 1667,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "189",
+      "path": "real/bgp/189.glb.gz",
+      "rawBefore": 541144,
+      "gzBefore": 174635,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 31,
+        "position_max_span": 4.6686,
+        "position_max_err_bound": 0.000142,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 31165,
+        "backVerts": 23063
+      },
+      "rawAfter": 303624,
+      "gzAfter": 149062,
+      "stats": {
+        "meshes": 1,
+        "prims": 31,
+        "verts": 31165,
+        "tris": 13876,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 4,
+      "status": "written"
+    },
+    {
+      "key": "19",
+      "path": "real/bgp/19.glb.gz",
+      "rawBefore": 6108,
+      "gzBefore": 2620,
+      "status": "skipped-small"
+    },
+    {
+      "key": "190",
+      "path": "real/bgp/190.glb.gz",
+      "rawBefore": 535388,
+      "gzBefore": 174478,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 23,
+        "position_max_span": 4.6686,
+        "position_max_err_bound": 0.000142,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 25141,
+        "backVerts": 17053
+      },
+      "rawAfter": 302212,
+      "gzAfter": 149370,
+      "stats": {
+        "meshes": 1,
+        "prims": 23,
+        "verts": 25141,
+        "tris": 10811,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "written"
+    },
+    {
+      "key": "191",
+      "path": "real/bgp/191.glb.gz",
+      "rawBefore": 538784,
+      "gzBefore": 175416,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 23,
+        "position_max_span": 4.6686,
+        "position_max_err_bound": 0.000142,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 25287,
+        "backVerts": 17199
+      },
+      "rawAfter": 303328,
+      "gzAfter": 151108,
+      "stats": {
+        "meshes": 1,
+        "prims": 23,
+        "verts": 25287,
+        "tris": 10881,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "192",
+      "path": "real/bgp/192.glb.gz",
+      "rawBefore": 313088,
+      "gzBefore": 97446,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 13,
+        "position_max_span": 4.6686,
+        "position_max_err_bound": 0.000142,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 14053,
+        "backVerts": 8862
+      },
+      "rawAfter": 178236,
+      "gzAfter": 85908,
+      "stats": {
+        "meshes": 1,
+        "prims": 13,
+        "verts": 14053,
+        "tris": 6311,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "193",
+      "path": "real/bgp/193.glb.gz",
+      "rawBefore": 13820,
+      "gzBefore": 3685,
+      "status": "skipped-small"
+    },
+    {
+      "key": "194",
+      "path": "real/bgp/194.glb.gz",
+      "rawBefore": 51856,
+      "gzBefore": 14742,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.981,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1322,
+        "backVerts": 1322
+      },
+      "rawAfter": 30172,
+      "gzAfter": 14258,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1322,
+        "tris": 1100,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "195",
+      "path": "real/bgp/195.glb.gz",
+      "rawBefore": 51856,
+      "gzBefore": 14740,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.981,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1322,
+        "backVerts": 1322
+      },
+      "rawAfter": 30176,
+      "gzAfter": 14262,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1322,
+        "tris": 1100,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "196",
+      "path": "real/bgp/196.glb.gz",
+      "rawBefore": 51856,
+      "gzBefore": 14741,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.981,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1322,
+        "backVerts": 1322
+      },
+      "rawAfter": 30172,
+      "gzAfter": 14257,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1322,
+        "tris": 1100,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "197",
+      "path": "real/bgp/197.glb.gz",
+      "rawBefore": 42396,
+      "gzBefore": 8242,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 9,
+        "position_max_span": 0.9393,
+        "position_max_err_bound": 0.000029,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1170,
+        "backVerts": 1170
+      },
+      "rawAfter": 30168,
+      "gzAfter": 10385,
+      "stats": {
+        "meshes": 1,
+        "prims": 9,
+        "verts": 1170,
+        "tris": 827,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "198",
+      "path": "real/bgp/198.glb.gz",
+      "rawBefore": 8744,
+      "gzBefore": 2117,
+      "status": "skipped-small"
+    },
+    {
+      "key": "199",
+      "path": "real/bgp/199.glb.gz",
+      "rawBefore": 45588,
+      "gzBefore": 11460,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.7038,
+        "position_max_err_bound": 0.000052,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1156,
+        "backVerts": 1156
+      },
+      "rawAfter": 24688,
+      "gzAfter": 11196,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1156,
+        "tris": 936,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "2",
+      "path": "real/bgp/2.glb.gz",
+      "rawBefore": 6728,
+      "gzBefore": 2653,
+      "status": "skipped-small"
+    },
+    {
+      "key": "20",
+      "path": "real/bgp/20.glb.gz",
+      "rawBefore": 6736,
+      "gzBefore": 2583,
+      "status": "skipped-small"
+    },
+    {
+      "key": "200",
+      "path": "real/bgp/200.glb.gz",
+      "rawBefore": 7492,
+      "gzBefore": 2089,
+      "status": "skipped-small"
+    },
+    {
+      "key": "201",
+      "path": "real/bgp/201.glb.gz",
+      "rawBefore": 7492,
+      "gzBefore": 2092,
+      "status": "skipped-small"
+    },
+    {
+      "key": "202",
+      "path": "real/bgp/202.glb.gz",
+      "rawBefore": 13820,
+      "gzBefore": 3677,
+      "status": "skipped-small"
+    },
+    {
+      "key": "203",
+      "path": "real/bgp/203.glb.gz",
+      "rawBefore": 13820,
+      "gzBefore": 3685,
+      "status": "skipped-small"
+    },
+    {
+      "key": "204",
+      "path": "real/bgp/204.glb.gz",
+      "rawBefore": 13820,
+      "gzBefore": 3686,
+      "status": "skipped-small"
+    },
+    {
+      "key": "205",
+      "path": "real/bgp/205.glb.gz",
+      "rawBefore": 78120,
+      "gzBefore": 34972,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 12,
+        "position_max_span": 3.0742,
+        "position_max_err_bound": 0.000094,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2556,
+        "backVerts": 2556
+      },
+      "rawAfter": 51216,
+      "gzAfter": 27511,
+      "stats": {
+        "meshes": 1,
+        "prims": 12,
+        "verts": 2556,
+        "tris": 2537,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "206",
+      "path": "real/bgp/206.glb.gz",
+      "rawBefore": 68964,
+      "gzBefore": 38262,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.0714,
+        "position_max_err_bound": 0.000063,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1739,
+        "backVerts": 1739
+      },
+      "rawAfter": 41772,
+      "gzAfter": 29806,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1739,
+        "tris": 1678,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "207",
+      "path": "real/bgp/207.glb.gz",
+      "rawBefore": 9088,
+      "gzBefore": 2263,
+      "status": "skipped-small"
+    },
+    {
+      "key": "208",
+      "path": "real/bgp/208.glb.gz",
+      "rawBefore": 15824,
+      "gzBefore": 2802,
+      "status": "skipped-small"
+    },
+    {
+      "key": "209",
+      "path": "real/bgp/209.glb.gz",
+      "rawBefore": 7952,
+      "gzBefore": 2614,
+      "status": "skipped-small"
+    },
+    {
+      "key": "21",
+      "path": "real/bgp/21.glb.gz",
+      "rawBefore": 14888,
+      "gzBefore": 7179,
+      "status": "skipped-small"
+    },
+    {
+      "key": "210",
+      "path": "real/bgp/210.glb.gz",
+      "rawBefore": 81296,
+      "gzBefore": 13408,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 8,
+        "position_max_span": 0.99,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2117,
+        "backVerts": 2117
+      },
+      "rawAfter": 44520,
+      "gzAfter": 18395,
+      "stats": {
+        "meshes": 1,
+        "prims": 8,
+        "verts": 2117,
+        "tris": 1177,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "211",
+      "path": "real/bgp/211.glb.gz",
+      "rawBefore": 15124,
+      "gzBefore": 3025,
+      "status": "skipped-small"
+    },
+    {
+      "key": "212",
+      "path": "real/bgp/212.glb.gz",
+      "rawBefore": 35988,
+      "gzBefore": 14433,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 15,
+        "position_max_span": 2.0303,
+        "position_max_err_bound": 0.000062,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1249,
+        "backVerts": 1152
+      },
+      "rawAfter": 33352,
+      "gzAfter": 16188,
+      "stats": {
+        "meshes": 1,
+        "prims": 15,
+        "verts": 1249,
+        "tris": 581,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 5,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "213",
+      "path": "real/bgp/213.glb.gz",
+      "rawBefore": 93008,
+      "gzBefore": 45841,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 12,
+        "position_max_span": 3.145,
+        "position_max_err_bound": 0.000096,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3174,
+        "backVerts": 2276
+      },
+      "rawAfter": 64124,
+      "gzAfter": 40206,
+      "stats": {
+        "meshes": 1,
+        "prims": 12,
+        "verts": 3174,
+        "tris": 2074,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "214",
+      "path": "real/bgp/214.glb.gz",
+      "rawBefore": 38804,
+      "gzBefore": 10975,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.0704,
+        "position_max_err_bound": 0.000094,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 966,
+        "backVerts": 966
+      },
+      "rawAfter": 23384,
+      "gzAfter": 10965,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 966,
+        "tris": 802,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "215",
+      "path": "real/bgp/215.glb.gz",
+      "rawBefore": 21408,
+      "gzBefore": 7947,
+      "status": "skipped-small"
+    },
+    {
+      "key": "216",
+      "path": "real/bgp/216.glb.gz",
+      "rawBefore": 104272,
+      "gzBefore": 42256,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 5,
+        "position_max_span": 4,
+        "position_max_err_bound": 0.000122,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 5283,
+        "backVerts": 3033
+      },
+      "rawAfter": 61920,
+      "gzAfter": 32986,
+      "stats": {
+        "meshes": 1,
+        "prims": 5,
+        "verts": 5283,
+        "tris": 2249,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "217",
+      "path": "real/bgp/217.glb.gz",
+      "rawBefore": 6976,
+      "gzBefore": 1883,
+      "status": "skipped-small"
+    },
+    {
+      "key": "218",
+      "path": "real/bgp/218.glb.gz",
+      "rawBefore": 6976,
+      "gzBefore": 1879,
+      "status": "skipped-small"
+    },
+    {
+      "key": "219",
+      "path": "real/bgp/219.glb.gz",
+      "rawBefore": 25832,
+      "gzBefore": 8681,
+      "status": "skipped-small"
+    },
+    {
+      "key": "22",
+      "path": "real/bgp/22.glb.gz",
+      "rawBefore": 12216,
+      "gzBefore": 6648,
+      "status": "skipped-small"
+    },
+    {
+      "key": "220",
+      "path": "real/bgp/220.glb.gz",
+      "rawBefore": 13008,
+      "gzBefore": 2842,
+      "status": "skipped-small"
+    },
+    {
+      "key": "221",
+      "path": "real/bgp/221.glb.gz",
+      "rawBefore": 17744,
+      "gzBefore": 8832,
+      "status": "skipped-small"
+    },
+    {
+      "key": "222",
+      "path": "real/bgp/222.glb.gz",
+      "rawBefore": 3356,
+      "gzBefore": 1206,
+      "status": "skipped-small"
+    },
+    {
+      "key": "223",
+      "path": "real/bgp/223.glb.gz",
+      "rawBefore": 123888,
+      "gzBefore": 75274,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.72,
+        "position_max_err_bound": 0.000052,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3138,
+        "backVerts": 3138
+      },
+      "rawAfter": 72224,
+      "gzAfter": 55303,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3138,
+        "tris": 3277,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "224",
+      "path": "real/bgp/224.glb.gz",
+      "rawBefore": 12056,
+      "gzBefore": 3084,
+      "status": "skipped-small"
+    },
+    {
+      "key": "225",
+      "path": "real/bgp/225.glb.gz",
+      "rawBefore": 12984,
+      "gzBefore": 3315,
+      "status": "skipped-small"
+    },
+    {
+      "key": "226",
+      "path": "real/bgp/226.glb.gz",
+      "rawBefore": 25744,
+      "gzBefore": 5523,
+      "status": "skipped-small"
+    },
+    {
+      "key": "227",
+      "path": "real/bgp/227.glb.gz",
+      "rawBefore": 60824,
+      "gzBefore": 13191,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 4,
+        "position_max_err_bound": 0.000122,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1610,
+        "backVerts": 1610
+      },
+      "rawAfter": 30964,
+      "gzAfter": 13130,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1610,
+        "tris": 984,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "228",
+      "path": "real/bgp/228.glb.gz",
+      "rawBefore": 29832,
+      "gzBefore": 6351,
+      "status": "skipped-small"
+    },
+    {
+      "key": "229",
+      "path": "real/bgp/229.glb.gz",
+      "rawBefore": 47396,
+      "gzBefore": 11534,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.1975,
+        "position_max_err_bound": 0.000037,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1198,
+        "backVerts": 1198
+      },
+      "rawAfter": 26688,
+      "gzAfter": 14637,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1198,
+        "tris": 937,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "23",
+      "path": "real/bgp/23.glb.gz",
+      "rawBefore": 35164,
+      "gzBefore": 18978,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 6.1672,
+        "position_max_err_bound": 0.000188,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 818,
+        "backVerts": 818
+      },
+      "rawAfter": 23364,
+      "gzAfter": 18371,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 818,
+        "tris": 954,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "230",
+      "path": "real/bgp/230.glb.gz",
+      "rawBefore": 29360,
+      "gzBefore": 8333,
+      "status": "skipped-small"
+    },
+    {
+      "key": "231",
+      "path": "real/bgp/231.glb.gz",
+      "rawBefore": 42176,
+      "gzBefore": 15581,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.7168,
+        "position_max_err_bound": 0.000083,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1034,
+        "backVerts": 1034
+      },
+      "rawAfter": 25856,
+      "gzAfter": 16166,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1034,
+        "tris": 994,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "232",
+      "path": "real/bgp/232.glb.gz",
+      "rawBefore": 168404,
+      "gzBefore": 60217,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.9742,
+        "position_max_err_bound": 0.000091,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 4354,
+        "backVerts": 4354
+      },
+      "rawAfter": 87880,
+      "gzAfter": 51700,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 4354,
+        "tris": 4262,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "233",
+      "path": "real/bgp/233.glb.gz",
+      "rawBefore": 49388,
+      "gzBefore": 9543,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.9735,
+        "position_max_err_bound": 0.000091,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1296,
+        "backVerts": 1296
+      },
+      "rawAfter": 27024,
+      "gzAfter": 12927,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1296,
+        "tris": 736,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "234",
+      "path": "real/bgp/234.glb.gz",
+      "rawBefore": 31408,
+      "gzBefore": 9714,
+      "status": "skipped-small"
+    },
+    {
+      "key": "235",
+      "path": "real/bgp/235.glb.gz",
+      "rawBefore": 73864,
+      "gzBefore": 24806,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.5013,
+        "position_max_err_bound": 0.000076,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1932,
+        "backVerts": 1932
+      },
+      "rawAfter": 38120,
+      "gzAfter": 24343,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1932,
+        "tris": 1424,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "236",
+      "path": "real/bgp/236.glb.gz",
+      "rawBefore": 17372,
+      "gzBefore": 5765,
+      "status": "skipped-small"
+    },
+    {
+      "key": "237",
+      "path": "real/bgp/237.glb.gz",
+      "rawBefore": 75996,
+      "gzBefore": 20228,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.654,
+        "position_max_err_bound": 0.000081,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1975,
+        "backVerts": 1975
+      },
+      "rawAfter": 35292,
+      "gzAfter": 17794,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1975,
+        "tris": 1560,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "238",
+      "path": "real/bgp/238.glb.gz",
+      "rawBefore": 21388,
+      "gzBefore": 6683,
+      "status": "skipped-small"
+    },
+    {
+      "key": "239",
+      "path": "real/bgp/239.glb.gz",
+      "rawBefore": 46732,
+      "gzBefore": 10656,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.0771,
+        "position_max_err_bound": 0.000033,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1196,
+        "backVerts": 1196
+      },
+      "rawAfter": 30872,
+      "gzAfter": 12202,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1196,
+        "tris": 1000,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "24",
+      "path": "real/bgp/24.glb.gz",
+      "rawBefore": 13928,
+      "gzBefore": 4156,
+      "status": "skipped-small"
+    },
+    {
+      "key": "240",
+      "path": "real/bgp/240.glb.gz",
+      "rawBefore": 41348,
+      "gzBefore": 9922,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 0.9909,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1234,
+        "backVerts": 1234
+      },
+      "rawAfter": 25556,
+      "gzAfter": 11439,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1234,
+        "tris": 998,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "241",
+      "path": "real/bgp/241.glb.gz",
+      "rawBefore": 74888,
+      "gzBefore": 31406,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 0.9685,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2818,
+        "backVerts": 2818
+      },
+      "rawAfter": 48972,
+      "gzAfter": 26567,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 2818,
+        "tris": 2512,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "242",
+      "path": "real/bgp/242.glb.gz",
+      "rawBefore": 31260,
+      "gzBefore": 10524,
+      "status": "skipped-small"
+    },
+    {
+      "key": "243",
+      "path": "real/bgp/243.glb.gz",
+      "rawBefore": 24088,
+      "gzBefore": 8548,
+      "status": "skipped-small"
+    },
+    {
+      "key": "244",
+      "path": "real/bgp/244.glb.gz",
+      "rawBefore": 43180,
+      "gzBefore": 19299,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.1252,
+        "position_max_err_bound": 0.000034,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1466,
+        "backVerts": 1466
+      },
+      "rawAfter": 31172,
+      "gzAfter": 16839,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1466,
+        "tris": 1704,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "245",
+      "path": "real/bgp/245.glb.gz",
+      "rawBefore": 39824,
+      "gzBefore": 13860,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.1173,
+        "position_max_err_bound": 0.000034,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1274,
+        "backVerts": 1274
+      },
+      "rawAfter": 25916,
+      "gzAfter": 13025,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1274,
+        "tris": 1042,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "246",
+      "path": "real/bgp/246.glb.gz",
+      "rawBefore": 40308,
+      "gzBefore": 8084,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1460,
+        "backVerts": 1460
+      },
+      "rawAfter": 23904,
+      "gzAfter": 7652,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1460,
+        "tris": 980,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "247",
+      "path": "real/bgp/247.glb.gz",
+      "rawBefore": 41672,
+      "gzBefore": 13480,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 1.1727,
+        "position_max_err_bound": 0.000036,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1376,
+        "backVerts": 1376
+      },
+      "rawAfter": 29852,
+      "gzAfter": 13700,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1376,
+        "tris": 1604,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "248",
+      "path": "real/bgp/248.glb.gz",
+      "rawBefore": 43424,
+      "gzBefore": 14420,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.9909,
+        "position_max_err_bound": 0.000091,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1068,
+        "backVerts": 1068
+      },
+      "rawAfter": 23192,
+      "gzAfter": 12789,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1068,
+        "tris": 1032,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "249",
+      "path": "real/bgp/249.glb.gz",
+      "rawBefore": 32504,
+      "gzBefore": 15933,
+      "status": "skipped-small"
+    },
+    {
+      "key": "25",
+      "path": "real/bgp/25.glb.gz",
+      "rawBefore": 14708,
+      "gzBefore": 5718,
+      "status": "skipped-small"
+    },
+    {
+      "key": "250",
+      "path": "real/bgp/250.glb.gz",
+      "rawBefore": 70508,
+      "gzBefore": 38857,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.4532,
+        "position_max_err_bound": 0.000044,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1704,
+        "backVerts": 1704
+      },
+      "rawAfter": 42376,
+      "gzAfter": 32639,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1704,
+        "tris": 2055,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "251",
+      "path": "real/bgp/251.glb.gz",
+      "rawBefore": 40952,
+      "gzBefore": 16069,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.9842,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1004,
+        "backVerts": 1004
+      },
+      "rawAfter": 24364,
+      "gzAfter": 16500,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1004,
+        "tris": 950,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "252",
+      "path": "real/bgp/252.glb.gz",
+      "rawBefore": 19552,
+      "gzBefore": 9729,
+      "status": "skipped-small"
+    },
+    {
+      "key": "253",
+      "path": "real/bgp/253.glb.gz",
+      "rawBefore": 17748,
+      "gzBefore": 8833,
+      "status": "skipped-small"
+    },
+    {
+      "key": "254",
+      "path": "real/bgp/254.glb.gz",
+      "rawBefore": 114988,
+      "gzBefore": 42636,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.9324,
+        "position_max_err_bound": 0.000089,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3017,
+        "backVerts": 3017
+      },
+      "rawAfter": 61720,
+      "gzAfter": 40833,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 3017,
+        "tris": 2487,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "255",
+      "path": "real/bgp/255.glb.gz",
+      "rawBefore": 20976,
+      "gzBefore": 5100,
+      "status": "skipped-small"
+    },
+    {
+      "key": "256",
+      "path": "real/bgp/256.glb.gz",
+      "rawBefore": 22332,
+      "gzBefore": 5510,
+      "status": "skipped-small"
+    },
+    {
+      "key": "257",
+      "path": "real/bgp/257.glb.gz",
+      "rawBefore": 28960,
+      "gzBefore": 6664,
+      "status": "skipped-small"
+    },
+    {
+      "key": "258",
+      "path": "real/bgp/258.glb.gz",
+      "rawBefore": 38852,
+      "gzBefore": 8500,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1004,
+        "backVerts": 1004
+      },
+      "rawAfter": 13648,
+      "gzAfter": 6486,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1004,
+        "tris": 722,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "259",
+      "path": "real/bgp/259.glb.gz",
+      "rawBefore": 12184,
+      "gzBefore": 3025,
+      "status": "skipped-small"
+    },
+    {
+      "key": "26",
+      "path": "real/bgp/26.glb.gz",
+      "rawBefore": 5576,
+      "gzBefore": 2226,
+      "status": "skipped-small"
+    },
+    {
+      "key": "260",
+      "path": "real/bgp/260.glb.gz",
+      "rawBefore": 10212,
+      "gzBefore": 2560,
+      "status": "skipped-small"
+    },
+    {
+      "key": "261",
+      "path": "real/bgp/261.glb.gz",
+      "rawBefore": 30396,
+      "gzBefore": 7077,
+      "status": "skipped-small"
+    },
+    {
+      "key": "262",
+      "path": "real/bgp/262.glb.gz",
+      "rawBefore": 57116,
+      "gzBefore": 12211,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1493,
+        "backVerts": 1493
+      },
+      "rawAfter": 17660,
+      "gzAfter": 8162,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1493,
+        "tris": 1112,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "263",
+      "path": "real/bgp/263.glb.gz",
+      "rawBefore": 28700,
+      "gzBefore": 6499,
+      "status": "skipped-small"
+    },
+    {
+      "key": "264",
+      "path": "real/bgp/264.glb.gz",
+      "rawBefore": 35084,
+      "gzBefore": 7489,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 906,
+        "backVerts": 906
+      },
+      "rawAfter": 13236,
+      "gzAfter": 6143,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 906,
+        "tris": 632,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "265",
+      "path": "real/bgp/265.glb.gz",
+      "rawBefore": 13984,
+      "gzBefore": 3145,
+      "status": "skipped-small"
+    },
+    {
+      "key": "266",
+      "path": "real/bgp/266.glb.gz",
+      "rawBefore": 39600,
+      "gzBefore": 8393,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1024,
+        "backVerts": 1024
+      },
+      "rawAfter": 13252,
+      "gzAfter": 5840,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1024,
+        "tris": 750,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "267",
+      "path": "real/bgp/267.glb.gz",
+      "rawBefore": 40884,
+      "gzBefore": 8923,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1060,
+        "backVerts": 1060
+      },
+      "rawAfter": 13968,
+      "gzAfter": 6431,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1060,
+        "tris": 772,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "268",
+      "path": "real/bgp/268.glb.gz",
+      "rawBefore": 21240,
+      "gzBefore": 4641,
+      "status": "skipped-small"
+    },
+    {
+      "key": "269",
+      "path": "real/bgp/269.glb.gz",
+      "rawBefore": 46184,
+      "gzBefore": 10137,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1209,
+        "backVerts": 1209
+      },
+      "rawAfter": 15716,
+      "gzAfter": 7420,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1209,
+        "tris": 798,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "27",
+      "path": "real/bgp/27.glb.gz",
+      "rawBefore": 12904,
+      "gzBefore": 5111,
+      "status": "skipped-small"
+    },
+    {
+      "key": "270",
+      "path": "real/bgp/270.glb.gz",
+      "rawBefore": 35800,
+      "gzBefore": 7761,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 914,
+        "backVerts": 914
+      },
+      "rawAfter": 13520,
+      "gzAfter": 6115,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 914,
+        "tris": 634,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "271",
+      "path": "real/bgp/271.glb.gz",
+      "rawBefore": 39068,
+      "gzBefore": 8559,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1002,
+        "backVerts": 1002
+      },
+      "rawAfter": 13980,
+      "gzAfter": 6377,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1002,
+        "tris": 716,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "272",
+      "path": "real/bgp/272.glb.gz",
+      "rawBefore": 33944,
+      "gzBefore": 6507,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 861,
+        "backVerts": 861
+      },
+      "rawAfter": 12944,
+      "gzAfter": 5640,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 861,
+        "tris": 610,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "273",
+      "path": "real/bgp/273.glb.gz",
+      "rawBefore": 32368,
+      "gzBefore": 6751,
+      "status": "skipped-small"
+    },
+    {
+      "key": "274",
+      "path": "real/bgp/274.glb.gz",
+      "rawBefore": 45716,
+      "gzBefore": 8395,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1194,
+        "backVerts": 1194
+      },
+      "rawAfter": 15384,
+      "gzAfter": 6749,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1194,
+        "tris": 802,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "275",
+      "path": "real/bgp/275.glb.gz",
+      "rawBefore": 47964,
+      "gzBefore": 9442,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1256,
+        "backVerts": 1256
+      },
+      "rawAfter": 16292,
+      "gzAfter": 6462,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1256,
+        "tris": 860,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "276",
+      "path": "real/bgp/276.glb.gz",
+      "rawBefore": 32428,
+      "gzBefore": 6918,
+      "status": "skipped-small"
+    },
+    {
+      "key": "277",
+      "path": "real/bgp/277.glb.gz",
+      "rawBefore": 37284,
+      "gzBefore": 7208,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 951,
+        "backVerts": 951
+      },
+      "rawAfter": 13972,
+      "gzAfter": 6119,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 951,
+        "tris": 694,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "278",
+      "path": "real/bgp/278.glb.gz",
+      "rawBefore": 47848,
+      "gzBefore": 9557,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1247,
+        "backVerts": 1247
+      },
+      "rawAfter": 15992,
+      "gzAfter": 7500,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1247,
+        "tris": 888,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "279",
+      "path": "real/bgp/279.glb.gz",
+      "rawBefore": 39640,
+      "gzBefore": 7325,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1020,
+        "backVerts": 1020
+      },
+      "rawAfter": 14044,
+      "gzAfter": 5760,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1020,
+        "tris": 714,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "28",
+      "path": "real/bgp/28.glb.gz",
+      "rawBefore": 21496,
+      "gzBefore": 9884,
+      "status": "skipped-small"
+    },
+    {
+      "key": "280",
+      "path": "real/bgp/280.glb.gz",
+      "rawBefore": 20956,
+      "gzBefore": 5116,
+      "status": "skipped-small"
+    },
+    {
+      "key": "281",
+      "path": "real/bgp/281.glb.gz",
+      "rawBefore": 22324,
+      "gzBefore": 5504,
+      "status": "skipped-small"
+    },
+    {
+      "key": "282",
+      "path": "real/bgp/282.glb.gz",
+      "rawBefore": 28900,
+      "gzBefore": 6666,
+      "status": "skipped-small"
+    },
+    {
+      "key": "283",
+      "path": "real/bgp/283.glb.gz",
+      "rawBefore": 38816,
+      "gzBefore": 8473,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1004,
+        "backVerts": 1004
+      },
+      "rawAfter": 13568,
+      "gzAfter": 6278,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1004,
+        "tris": 722,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "284",
+      "path": "real/bgp/284.glb.gz",
+      "rawBefore": 12164,
+      "gzBefore": 3017,
+      "status": "skipped-small"
+    },
+    {
+      "key": "285",
+      "path": "real/bgp/285.glb.gz",
+      "rawBefore": 10168,
+      "gzBefore": 2562,
+      "status": "skipped-small"
+    },
+    {
+      "key": "286",
+      "path": "real/bgp/286.glb.gz",
+      "rawBefore": 30376,
+      "gzBefore": 7110,
+      "status": "skipped-small"
+    },
+    {
+      "key": "287",
+      "path": "real/bgp/287.glb.gz",
+      "rawBefore": 57148,
+      "gzBefore": 12447,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1495,
+        "backVerts": 1495
+      },
+      "rawAfter": 17908,
+      "gzAfter": 8138,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1495,
+        "tris": 1112,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "288",
+      "path": "real/bgp/288.glb.gz",
+      "rawBefore": 28676,
+      "gzBefore": 6501,
+      "status": "skipped-small"
+    },
+    {
+      "key": "289",
+      "path": "real/bgp/289.glb.gz",
+      "rawBefore": 35048,
+      "gzBefore": 7500,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 906,
+        "backVerts": 906
+      },
+      "rawAfter": 13388,
+      "gzAfter": 6164,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 906,
+        "tris": 632,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "29",
+      "path": "real/bgp/29.glb.gz",
+      "rawBefore": 26964,
+      "gzBefore": 12906,
+      "status": "skipped-small"
+    },
+    {
+      "key": "290",
+      "path": "real/bgp/290.glb.gz",
+      "rawBefore": 13944,
+      "gzBefore": 3153,
+      "status": "skipped-small"
+    },
+    {
+      "key": "291",
+      "path": "real/bgp/291.glb.gz",
+      "rawBefore": 39568,
+      "gzBefore": 8398,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1024,
+        "backVerts": 1024
+      },
+      "rawAfter": 13604,
+      "gzAfter": 5989,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1024,
+        "tris": 750,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "292",
+      "path": "real/bgp/292.glb.gz",
+      "rawBefore": 40848,
+      "gzBefore": 8911,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1060,
+        "backVerts": 1060
+      },
+      "rawAfter": 13972,
+      "gzAfter": 6357,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1060,
+        "tris": 772,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "293",
+      "path": "real/bgp/293.glb.gz",
+      "rawBefore": 21188,
+      "gzBefore": 4628,
+      "status": "skipped-small"
+    },
+    {
+      "key": "294",
+      "path": "real/bgp/294.glb.gz",
+      "rawBefore": 46156,
+      "gzBefore": 10155,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1209,
+        "backVerts": 1209
+      },
+      "rawAfter": 16312,
+      "gzAfter": 7680,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1209,
+        "tris": 798,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "295",
+      "path": "real/bgp/295.glb.gz",
+      "rawBefore": 35720,
+      "gzBefore": 7749,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 914,
+        "backVerts": 914
+      },
+      "rawAfter": 13636,
+      "gzAfter": 6107,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 914,
+        "tris": 634,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "296",
+      "path": "real/bgp/296.glb.gz",
+      "rawBefore": 38988,
+      "gzBefore": 8547,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1002,
+        "backVerts": 1002
+      },
+      "rawAfter": 14040,
+      "gzAfter": 6290,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1002,
+        "tris": 716,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "297",
+      "path": "real/bgp/297.glb.gz",
+      "rawBefore": 33920,
+      "gzBefore": 6590,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 861,
+        "backVerts": 861
+      },
+      "rawAfter": 12868,
+      "gzAfter": 5516,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 861,
+        "tris": 610,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "298",
+      "path": "real/bgp/298.glb.gz",
+      "rawBefore": 32288,
+      "gzBefore": 6714,
+      "status": "skipped-small"
+    },
+    {
+      "key": "299",
+      "path": "real/bgp/299.glb.gz",
+      "rawBefore": 45636,
+      "gzBefore": 8392,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1194,
+        "backVerts": 1194
+      },
+      "rawAfter": 15616,
+      "gzAfter": 6759,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1194,
+        "tris": 802,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "3",
+      "path": "real/bgp/3.glb.gz",
+      "rawBefore": 10152,
+      "gzBefore": 4337,
+      "status": "skipped-small"
+    },
+    {
+      "key": "30",
+      "path": "real/bgp/30.glb.gz",
+      "rawBefore": 9632,
+      "gzBefore": 4714,
+      "status": "skipped-small"
+    },
+    {
+      "key": "300",
+      "path": "real/bgp/300.glb.gz",
+      "rawBefore": 47888,
+      "gzBefore": 9399,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1256,
+        "backVerts": 1256
+      },
+      "rawAfter": 16368,
+      "gzAfter": 6414,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1256,
+        "tris": 860,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "301",
+      "path": "real/bgp/301.glb.gz",
+      "rawBefore": 32352,
+      "gzBefore": 6900,
+      "status": "skipped-small"
+    },
+    {
+      "key": "302",
+      "path": "real/bgp/302.glb.gz",
+      "rawBefore": 37236,
+      "gzBefore": 7196,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 951,
+        "backVerts": 951
+      },
+      "rawAfter": 13796,
+      "gzAfter": 5963,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 951,
+        "tris": 694,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "303",
+      "path": "real/bgp/303.glb.gz",
+      "rawBefore": 47844,
+      "gzBefore": 9581,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1247,
+        "backVerts": 1247
+      },
+      "rawAfter": 16268,
+      "gzAfter": 7548,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1247,
+        "tris": 888,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "304",
+      "path": "real/bgp/304.glb.gz",
+      "rawBefore": 39596,
+      "gzBefore": 7385,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1,
+        "position_max_err_bound": 0.000031,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1020,
+        "backVerts": 1020
+      },
+      "rawAfter": 14356,
+      "gzAfter": 5873,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1020,
+        "tris": 714,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "305",
+      "path": "real/bgp/305.glb.gz",
+      "rawBefore": 15884,
+      "gzBefore": 4571,
+      "status": "skipped-small"
+    },
+    {
+      "key": "306",
+      "path": "real/bgp/306.glb.gz",
+      "rawBefore": 50324,
+      "gzBefore": 20067,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.1956,
+        "position_max_err_bound": 0.000036,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1224,
+        "backVerts": 1224
+      },
+      "rawAfter": 30852,
+      "gzAfter": 22650,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1224,
+        "tris": 1280,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "307",
+      "path": "real/bgp/307.glb.gz",
+      "rawBefore": 108468,
+      "gzBefore": 45326,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.7751,
+        "position_max_err_bound": 0.000085,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2771,
+        "backVerts": 2771
+      },
+      "rawAfter": 64012,
+      "gzAfter": 50026,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2771,
+        "tris": 2716,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "308",
+      "path": "real/bgp/308.glb.gz",
+      "rawBefore": 5916,
+      "gzBefore": 2015,
+      "status": "skipped-small"
+    },
+    {
+      "key": "309",
+      "path": "real/bgp/309.glb.gz",
+      "rawBefore": 8504,
+      "gzBefore": 2315,
+      "status": "skipped-small"
+    },
+    {
+      "key": "31",
+      "path": "real/bgp/31.glb.gz",
+      "rawBefore": 28352,
+      "gzBefore": 13746,
+      "status": "skipped-small"
+    },
+    {
+      "key": "310",
+      "path": "real/bgp/310.glb.gz",
+      "rawBefore": 47356,
+      "gzBefore": 16902,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 1,
+        "position_max_span": 4.4293,
+        "position_max_err_bound": 0.000135,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1230,
+        "backVerts": 1230
+      },
+      "rawAfter": 23704,
+      "gzAfter": 16449,
+      "stats": {
+        "meshes": 1,
+        "prims": 1,
+        "verts": 1230,
+        "tris": 1054,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "311",
+      "path": "real/bgp/311.glb.gz",
+      "rawBefore": 90068,
+      "gzBefore": 23766,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.3366,
+        "position_max_err_bound": 0.000041,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2407,
+        "backVerts": 2407
+      },
+      "rawAfter": 44348,
+      "gzAfter": 23309,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2407,
+        "tris": 1667,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "312",
+      "path": "real/bgp/312.glb.gz",
+      "rawBefore": 60812,
+      "gzBefore": 28343,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 6.1006,
+        "position_max_err_bound": 0.000186,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1379,
+        "backVerts": 1379
+      },
+      "rawAfter": 38156,
+      "gzAfter": 22464,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1379,
+        "tris": 2376,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 1,
+      "status": "written"
+    },
+    {
+      "key": "313",
+      "path": "real/bgp/313.glb.gz",
+      "rawBefore": 50472,
+      "gzBefore": 26604,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.8368,
+        "position_max_err_bound": 0.000056,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1155,
+        "backVerts": 1155
+      },
+      "rawAfter": 32876,
+      "gzAfter": 21946,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1155,
+        "tris": 1944,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "314",
+      "path": "real/bgp/314.glb.gz",
+      "rawBefore": 71084,
+      "gzBefore": 36467,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 2.9348,
+        "position_max_err_bound": 0.00009,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2237,
+        "backVerts": 2237
+      },
+      "rawAfter": 50132,
+      "gzAfter": 34352,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 2237,
+        "tris": 3816,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "written"
+    },
+    {
+      "key": "315",
+      "path": "real/bgp/315.glb.gz",
+      "rawBefore": 86112,
+      "gzBefore": 47961,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 3.856,
+        "position_max_err_bound": 0.000118,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2008,
+        "backVerts": 2008
+      },
+      "rawAfter": 53844,
+      "gzAfter": 36424,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 2008,
+        "tris": 2804,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "written"
+    },
+    {
+      "key": "316",
+      "path": "real/bgp/316.glb.gz",
+      "rawBefore": 49284,
+      "gzBefore": 27100,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.8368,
+        "position_max_err_bound": 0.000056,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1119,
+        "backVerts": 1119
+      },
+      "rawAfter": 32196,
+      "gzAfter": 22981,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1119,
+        "tris": 1908,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "317",
+      "path": "real/bgp/317.glb.gz",
+      "rawBefore": 49360,
+      "gzBefore": 26474,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 4.592,
+        "position_max_err_bound": 0.00014,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1119,
+        "backVerts": 1119
+      },
+      "rawAfter": 32228,
+      "gzAfter": 22888,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1119,
+        "tris": 1908,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "318",
+      "path": "real/bgp/318.glb.gz",
+      "rawBefore": 64244,
+      "gzBefore": 33898,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 6,
+        "position_max_span": 11.2225,
+        "position_max_err_bound": 0.000342,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1461,
+        "backVerts": 1461
+      },
+      "rawAfter": 40812,
+      "gzAfter": 26661,
+      "stats": {
+        "meshes": 1,
+        "prims": 6,
+        "verts": 1461,
+        "tris": 2244,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "written"
+    },
+    {
+      "key": "319",
+      "path": "real/bgp/319.glb.gz",
+      "rawBefore": 92844,
+      "gzBefore": 46964,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 9,
+        "position_max_span": 7.2681,
+        "position_max_err_bound": 0.000222,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2616,
+        "backVerts": 2616
+      },
+      "rawAfter": 62856,
+      "gzAfter": 41785,
+      "stats": {
+        "meshes": 1,
+        "prims": 9,
+        "verts": 2616,
+        "tris": 4188,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 4,
+      "status": "written"
+    },
+    {
+      "key": "32",
+      "path": "real/bgp/32.glb.gz",
+      "rawBefore": 13684,
+      "gzBefore": 6036,
+      "status": "skipped-small"
+    },
+    {
+      "key": "320",
+      "path": "real/bgp/320.glb.gz",
+      "rawBefore": 50620,
+      "gzBefore": 27973,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 3.6736,
+        "position_max_err_bound": 0.000112,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1155,
+        "backVerts": 1155
+      },
+      "rawAfter": 32920,
+      "gzAfter": 23689,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1155,
+        "tris": 1944,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "321",
+      "path": "real/bgp/321.glb.gz",
+      "rawBefore": 49268,
+      "gzBefore": 26731,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.9184,
+        "position_max_err_bound": 0.000028,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1119,
+        "backVerts": 1119
+      },
+      "rawAfter": 32176,
+      "gzAfter": 22821,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1119,
+        "tris": 1908,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "322",
+      "path": "real/bgp/322.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "323",
+      "path": "real/bgp/323.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "324",
+      "path": "real/bgp/324.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "325",
+      "path": "real/bgp/325.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "326",
+      "path": "real/bgp/326.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "327",
+      "path": "real/bgp/327.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "328",
+      "path": "real/bgp/328.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "329",
+      "path": "real/bgp/329.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "33",
+      "path": "real/bgp/33.glb.gz",
+      "rawBefore": 15276,
+      "gzBefore": 6819,
+      "status": "skipped-small"
+    },
+    {
+      "key": "330",
+      "path": "real/bgp/330.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "331",
+      "path": "real/bgp/331.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "332",
+      "path": "real/bgp/332.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "333",
+      "path": "real/bgp/333.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "334",
+      "path": "real/bgp/334.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "335",
+      "path": "real/bgp/335.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "336",
+      "path": "real/bgp/336.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "337",
+      "path": "real/bgp/337.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "338",
+      "path": "real/bgp/338.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "339",
+      "path": "real/bgp/339.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "34",
+      "path": "real/bgp/34.glb.gz",
+      "rawBefore": 19160,
+      "gzBefore": 9819,
+      "status": "skipped-small"
+    },
+    {
+      "key": "340",
+      "path": "real/bgp/340.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "341",
+      "path": "real/bgp/341.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "342",
+      "path": "real/bgp/342.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "343",
+      "path": "real/bgp/343.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "344",
+      "path": "real/bgp/344.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "345",
+      "path": "real/bgp/345.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "346",
+      "path": "real/bgp/346.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "347",
+      "path": "real/bgp/347.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "348",
+      "path": "real/bgp/348.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "349",
+      "path": "real/bgp/349.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "35",
+      "path": "real/bgp/35.glb.gz",
+      "rawBefore": 6880,
+      "gzBefore": 2961,
+      "status": "skipped-small"
+    },
+    {
+      "key": "350",
+      "path": "real/bgp/350.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "351",
+      "path": "real/bgp/351.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "352",
+      "path": "real/bgp/352.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "353",
+      "path": "real/bgp/353.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "354",
+      "path": "real/bgp/354.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "355",
+      "path": "real/bgp/355.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "356",
+      "path": "real/bgp/356.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "357",
+      "path": "real/bgp/357.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "358",
+      "path": "real/bgp/358.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "359",
+      "path": "real/bgp/359.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "36",
+      "path": "real/bgp/36.glb.gz",
+      "rawBefore": 13028,
+      "gzBefore": 5910,
+      "status": "skipped-small"
+    },
+    {
+      "key": "360",
+      "path": "real/bgp/360.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "361",
+      "path": "real/bgp/361.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "362",
+      "path": "real/bgp/362.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "363",
+      "path": "real/bgp/363.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "364",
+      "path": "real/bgp/364.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "365",
+      "path": "real/bgp/365.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "366",
+      "path": "real/bgp/366.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "367",
+      "path": "real/bgp/367.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "368",
+      "path": "real/bgp/368.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "369",
+      "path": "real/bgp/369.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "37",
+      "path": "real/bgp/37.glb.gz",
+      "rawBefore": 24148,
+      "gzBefore": 10317,
+      "status": "skipped-small"
+    },
+    {
+      "key": "370",
+      "path": "real/bgp/370.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "371",
+      "path": "real/bgp/371.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "372",
+      "path": "real/bgp/372.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2299,
+      "status": "skipped-small"
+    },
+    {
+      "key": "373",
+      "path": "real/bgp/373.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "374",
+      "path": "real/bgp/374.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "375",
+      "path": "real/bgp/375.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "376",
+      "path": "real/bgp/376.glb.gz",
+      "rawBefore": 27872,
+      "gzBefore": 7016,
+      "status": "skipped-small"
+    },
+    {
+      "key": "377",
+      "path": "real/bgp/377.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "378",
+      "path": "real/bgp/378.glb.gz",
+      "rawBefore": 4584,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "38",
+      "path": "real/bgp/38.glb.gz",
+      "rawBefore": 38928,
+      "gzBefore": 17783,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 5,
+        "position_max_span": 7.2563,
+        "position_max_err_bound": 0.000221,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1776,
+        "backVerts": 1019
+      },
+      "rawAfter": 31012,
+      "gzAfter": 18140,
+      "stats": {
+        "meshes": 1,
+        "prims": 5,
+        "verts": 1776,
+        "tris": 808,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "39",
+      "path": "real/bgp/39.glb.gz",
+      "rawBefore": 7168,
+      "gzBefore": 2678,
+      "status": "skipped-small"
+    },
+    {
+      "key": "4",
+      "path": "real/bgp/4.glb.gz",
+      "rawBefore": 8060,
+      "gzBefore": 3391,
+      "status": "skipped-small"
+    },
+    {
+      "key": "40",
+      "path": "real/bgp/40.glb.gz",
+      "rawBefore": 39140,
+      "gzBefore": 18023,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 5,
+        "position_max_span": 7.2563,
+        "position_max_err_bound": 0.000221,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1776,
+        "backVerts": 1019
+      },
+      "rawAfter": 30972,
+      "gzAfter": 18360,
+      "stats": {
+        "meshes": 1,
+        "prims": 5,
+        "verts": 1776,
+        "tris": 808,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 3,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "41",
+      "path": "real/bgp/41.glb.gz",
+      "rawBefore": 11868,
+      "gzBefore": 6564,
+      "status": "skipped-small"
+    },
+    {
+      "key": "42",
+      "path": "real/bgp/42.glb.gz",
+      "rawBefore": 35908,
+      "gzBefore": 21060,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 4.6262,
+        "position_max_err_bound": 0.000141,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 818,
+        "backVerts": 818
+      },
+      "rawAfter": 23464,
+      "gzAfter": 18327,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 818,
+        "tris": 1082,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "43",
+      "path": "real/bgp/43.glb.gz",
+      "rawBefore": 22832,
+      "gzBefore": 4699,
+      "status": "skipped-small"
+    },
+    {
+      "key": "44",
+      "path": "real/bgp/44.glb.gz",
+      "rawBefore": 11608,
+      "gzBefore": 5585,
+      "status": "skipped-small"
+    },
+    {
+      "key": "45",
+      "path": "real/bgp/45.glb.gz",
+      "rawBefore": 35292,
+      "gzBefore": 18592,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.4487,
+        "position_max_err_bound": 0.000044,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 859,
+        "backVerts": 859
+      },
+      "rawAfter": 23776,
+      "gzAfter": 17650,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 859,
+        "tris": 723,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "46",
+      "path": "real/bgp/46.glb.gz",
+      "rawBefore": 11604,
+      "gzBefore": 2839,
+      "status": "skipped-small"
+    },
+    {
+      "key": "47",
+      "path": "real/bgp/47.glb.gz",
+      "rawBefore": 25348,
+      "gzBefore": 6919,
+      "status": "skipped-small"
+    },
+    {
+      "key": "48",
+      "path": "real/bgp/48.glb.gz",
+      "rawBefore": 15156,
+      "gzBefore": 4336,
+      "status": "skipped-small"
+    },
+    {
+      "key": "49",
+      "path": "real/bgp/49.glb.gz",
+      "rawBefore": 19548,
+      "gzBefore": 9728,
+      "status": "skipped-small"
+    },
+    {
+      "key": "5",
+      "path": "real/bgp/5.glb.gz",
+      "rawBefore": 7980,
+      "gzBefore": 3575,
+      "status": "skipped-small"
+    },
+    {
+      "key": "50",
+      "path": "real/bgp/50.glb.gz",
+      "rawBefore": 21896,
+      "gzBefore": 8792,
+      "status": "skipped-small"
+    },
+    {
+      "key": "51",
+      "path": "real/bgp/51.glb.gz",
+      "rawBefore": 42708,
+      "gzBefore": 23433,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 4,
+        "position_max_span": 3.9661,
+        "position_max_err_bound": 0.000121,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1533,
+        "backVerts": 1533
+      },
+      "rawAfter": 27828,
+      "gzAfter": 21510,
+      "stats": {
+        "meshes": 1,
+        "prims": 4,
+        "verts": 1533,
+        "tris": 997,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "52",
+      "path": "real/bgp/52.glb.gz",
+      "rawBefore": 20188,
+      "gzBefore": 4697,
+      "status": "skipped-small"
+    },
+    {
+      "key": "53",
+      "path": "real/bgp/53.glb.gz",
+      "rawBefore": 18876,
+      "gzBefore": 6519,
+      "status": "skipped-small"
+    },
+    {
+      "key": "54",
+      "path": "real/bgp/54.glb.gz",
+      "rawBefore": 12728,
+      "gzBefore": 5330,
+      "status": "skipped-small"
+    },
+    {
+      "key": "55",
+      "path": "real/bgp/55.glb.gz",
+      "rawBefore": 11800,
+      "gzBefore": 6629,
+      "status": "skipped-small"
+    },
+    {
+      "key": "56",
+      "path": "real/bgp/56.glb.gz",
+      "rawBefore": 13092,
+      "gzBefore": 3857,
+      "status": "skipped-small"
+    },
+    {
+      "key": "57",
+      "path": "real/bgp/57.glb.gz",
+      "rawBefore": 8896,
+      "gzBefore": 3054,
+      "status": "skipped-small"
+    },
+    {
+      "key": "58",
+      "path": "real/bgp/58.glb.gz",
+      "rawBefore": 12648,
+      "gzBefore": 6689,
+      "status": "skipped-small"
+    },
+    {
+      "key": "59",
+      "path": "real/bgp/59.glb.gz",
+      "rawBefore": 18304,
+      "gzBefore": 4932,
+      "status": "skipped-small"
+    },
+    {
+      "key": "6",
+      "path": "real/bgp/6.glb.gz",
+      "rawBefore": 7976,
+      "gzBefore": 3535,
+      "status": "skipped-small"
+    },
+    {
+      "key": "60",
+      "path": "real/bgp/60.glb.gz",
+      "rawBefore": 12496,
+      "gzBefore": 2686,
+      "status": "skipped-small"
+    },
+    {
+      "key": "61",
+      "path": "real/bgp/61.glb.gz",
+      "rawBefore": 8012,
+      "gzBefore": 1839,
+      "status": "skipped-small"
+    },
+    {
+      "key": "62",
+      "path": "real/bgp/62.glb.gz",
+      "rawBefore": 17692,
+      "gzBefore": 4841,
+      "status": "skipped-small"
+    },
+    {
+      "key": "63",
+      "path": "real/bgp/63.glb.gz",
+      "rawBefore": 10668,
+      "gzBefore": 3154,
+      "status": "skipped-small"
+    },
+    {
+      "key": "64",
+      "path": "real/bgp/64.glb.gz",
+      "rawBefore": 24192,
+      "gzBefore": 7130,
+      "status": "skipped-small"
+    },
+    {
+      "key": "65",
+      "path": "real/bgp/65.glb.gz",
+      "rawBefore": 23268,
+      "gzBefore": 8417,
+      "status": "skipped-small"
+    },
+    {
+      "key": "66",
+      "path": "real/bgp/66.glb.gz",
+      "rawBefore": 23524,
+      "gzBefore": 5354,
+      "status": "skipped-small"
+    },
+    {
+      "key": "67",
+      "path": "real/bgp/67.glb.gz",
+      "rawBefore": 31508,
+      "gzBefore": 6671,
+      "status": "skipped-small"
+    },
+    {
+      "key": "68",
+      "path": "real/bgp/68.glb.gz",
+      "rawBefore": 23780,
+      "gzBefore": 5438,
+      "status": "skipped-small"
+    },
+    {
+      "key": "69",
+      "path": "real/bgp/69.glb.gz",
+      "rawBefore": 36148,
+      "gzBefore": 10740,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.0155,
+        "position_max_err_bound": 0.000062,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 906,
+        "backVerts": 906
+      },
+      "rawAfter": 20888,
+      "gzAfter": 12456,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 906,
+        "tris": 664,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "7",
+      "path": "real/bgp/7.glb.gz",
+      "rawBefore": 5644,
+      "gzBefore": 2300,
+      "status": "skipped-small"
+    },
+    {
+      "key": "70",
+      "path": "real/bgp/70.glb.gz",
+      "rawBefore": 31828,
+      "gzBefore": 7724,
+      "status": "skipped-small"
+    },
+    {
+      "key": "71",
+      "path": "real/bgp/71.glb.gz",
+      "rawBefore": 20996,
+      "gzBefore": 2999,
+      "status": "skipped-small"
+    },
+    {
+      "key": "72",
+      "path": "real/bgp/72.glb.gz",
+      "rawBefore": 120048,
+      "gzBefore": 26287,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 8,
+        "position_max_span": 4.0493,
+        "position_max_err_bound": 0.000124,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 3412,
+        "backVerts": 3412
+      },
+      "rawAfter": 61208,
+      "gzAfter": 18983,
+      "stats": {
+        "meshes": 1,
+        "prims": 8,
+        "verts": 3412,
+        "tris": 2680,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "73",
+      "path": "real/bgp/73.glb.gz",
+      "rawBefore": 23208,
+      "gzBefore": 2863,
+      "status": "skipped-small"
+    },
+    {
+      "key": "74",
+      "path": "real/bgp/74.glb.gz",
+      "rawBefore": 40948,
+      "gzBefore": 16065,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 0.9842,
+        "position_max_err_bound": 0.00003,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1004,
+        "backVerts": 1004
+      },
+      "rawAfter": 24360,
+      "gzAfter": 16498,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1004,
+        "tris": 950,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "75",
+      "path": "real/bgp/75.glb.gz",
+      "rawBefore": 11716,
+      "gzBefore": 2913,
+      "status": "skipped-small"
+    },
+    {
+      "key": "76",
+      "path": "real/bgp/76.glb.gz",
+      "rawBefore": 15088,
+      "gzBefore": 4122,
+      "status": "skipped-small"
+    },
+    {
+      "key": "77",
+      "path": "real/bgp/77.glb.gz",
+      "rawBefore": 12736,
+      "gzBefore": 3366,
+      "status": "skipped-small"
+    },
+    {
+      "key": "78",
+      "path": "real/bgp/78.glb.gz",
+      "rawBefore": 7948,
+      "gzBefore": 3419,
+      "status": "skipped-small"
+    },
+    {
+      "key": "79",
+      "path": "real/bgp/79.glb.gz",
+      "rawBefore": 23048,
+      "gzBefore": 6896,
+      "status": "skipped-small"
+    },
+    {
+      "key": "8",
+      "path": "real/bgp/8.glb.gz",
+      "rawBefore": 5996,
+      "gzBefore": 2377,
+      "status": "skipped-small"
+    },
+    {
+      "key": "80",
+      "path": "real/bgp/80.glb.gz",
+      "rawBefore": 24860,
+      "gzBefore": 11011,
+      "status": "skipped-small"
+    },
+    {
+      "key": "81",
+      "path": "real/bgp/81.glb.gz",
+      "rawBefore": 63464,
+      "gzBefore": 32811,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.8672,
+        "position_max_err_bound": 0.000087,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1610,
+        "backVerts": 1610
+      },
+      "rawAfter": 40060,
+      "gzAfter": 31767,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1610,
+        "tris": 1435,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "written"
+    },
+    {
+      "key": "82",
+      "path": "real/bgp/82.glb.gz",
+      "rawBefore": 13128,
+      "gzBefore": 3020,
+      "status": "skipped-small"
+    },
+    {
+      "key": "83",
+      "path": "real/bgp/83.glb.gz",
+      "rawBefore": 31052,
+      "gzBefore": 9637,
+      "status": "skipped-small"
+    },
+    {
+      "key": "84",
+      "path": "real/bgp/84.glb.gz",
+      "rawBefore": 21580,
+      "gzBefore": 7915,
+      "status": "skipped-small"
+    },
+    {
+      "key": "85",
+      "path": "real/bgp/85.glb.gz",
+      "rawBefore": 15308,
+      "gzBefore": 5122,
+      "status": "skipped-small"
+    },
+    {
+      "key": "86",
+      "path": "real/bgp/86.glb.gz",
+      "rawBefore": 27028,
+      "gzBefore": 8889,
+      "status": "skipped-small"
+    },
+    {
+      "key": "87",
+      "path": "real/bgp/87.glb.gz",
+      "rawBefore": 26240,
+      "gzBefore": 10701,
+      "status": "skipped-small"
+    },
+    {
+      "key": "88",
+      "path": "real/bgp/88.glb.gz",
+      "rawBefore": 27472,
+      "gzBefore": 9536,
+      "status": "skipped-small"
+    },
+    {
+      "key": "89",
+      "path": "real/bgp/89.glb.gz",
+      "rawBefore": 33776,
+      "gzBefore": 9196,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.9334,
+        "position_max_err_bound": 0.000059,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 849,
+        "backVerts": 849
+      },
+      "rawAfter": 19688,
+      "gzAfter": 11544,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 849,
+        "tris": 576,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "9",
+      "path": "real/bgp/9.glb.gz",
+      "rawBefore": 7040,
+      "gzBefore": 3092,
+      "status": "skipped-small"
+    },
+    {
+      "key": "90",
+      "path": "real/bgp/90.glb.gz",
+      "rawBefore": 24652,
+      "gzBefore": 6485,
+      "status": "skipped-small"
+    },
+    {
+      "key": "91",
+      "path": "real/bgp/91.glb.gz",
+      "rawBefore": 26344,
+      "gzBefore": 6906,
+      "status": "skipped-small"
+    },
+    {
+      "key": "92",
+      "path": "real/bgp/92.glb.gz",
+      "rawBefore": 6916,
+      "gzBefore": 2027,
+      "status": "skipped-small"
+    },
+    {
+      "key": "93",
+      "path": "real/bgp/93.glb.gz",
+      "rawBefore": 18776,
+      "gzBefore": 7284,
+      "status": "skipped-small"
+    },
+    {
+      "key": "94",
+      "path": "real/bgp/94.glb.gz",
+      "rawBefore": 21276,
+      "gzBefore": 4988,
+      "status": "skipped-small"
+    },
+    {
+      "key": "95",
+      "path": "real/bgp/95.glb.gz",
+      "rawBefore": 26288,
+      "gzBefore": 6807,
+      "status": "skipped-small"
+    },
+    {
+      "key": "96",
+      "path": "real/bgp/96.glb.gz",
+      "rawBefore": 81052,
+      "gzBefore": 24831,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 2.8061,
+        "position_max_err_bound": 0.000086,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 2168,
+        "backVerts": 2168
+      },
+      "rawAfter": 42792,
+      "gzAfter": 27951,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 2168,
+        "tris": 1432,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "97",
+      "path": "real/bgp/97.glb.gz",
+      "rawBefore": 10372,
+      "gzBefore": 3905,
+      "status": "skipped-small"
+    },
+    {
+      "key": "98",
+      "path": "real/bgp/98.glb.gz",
+      "rawBefore": 39536,
+      "gzBefore": 9425,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.9957,
+        "position_max_err_bound": 0.000061,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1012,
+        "backVerts": 1012
+      },
+      "rawAfter": 22028,
+      "gzAfter": 11773,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1012,
+        "tris": 632,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    },
+    {
+      "key": "99",
+      "path": "real/bgp/99.glb.gz",
+      "rawBefore": 45384,
+      "gzBefore": 11912,
+      "positionQuantized": false,
+      "geom": {
+        "prims": 3,
+        "position_max_span": 1.9901,
+        "position_max_err_bound": 0.000061,
+        "normal_angle_err_bound_deg": 0.09,
+        "srcVerts": 1170,
+        "backVerts": 1170
+      },
+      "rawAfter": 24300,
+      "gzAfter": 13534,
+      "stats": {
+        "meshes": 1,
+        "prims": 3,
+        "verts": 1170,
+        "tris": 786,
+        "skins": 0,
+        "joints": 0,
+        "anims": 0
+      },
+      "uris": 2,
+      "status": "skipped-not-smaller"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "considered": 378,
+    "compressed": 101,
+    "skippedSmall": 246,
+    "skippedNotSmaller": 31,
+    "gzBefore": 3139770,
+    "gzAfter": 2708969,
+    "gzSavedBytes": 430801
+  }
+}

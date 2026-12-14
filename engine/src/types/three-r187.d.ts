@@ -530,7 +530,6 @@ declare module 'three/addons/loaders/GLTFLoader.js' {
     cameras: unknown[];
     asset: Record<string, unknown>;
   }
-
   export class GLTFLoader {
     constructor();
     load(
@@ -543,5 +542,23 @@ declare module 'three/addons/loaders/GLTFLoader.js' {
     setCrossOrigin(value: string): this;
     setPath(value: string): this;
     setResourcePath(value: string): this;
+    /** v2.2 Stage 2-3：EXT_meshopt_compression 解码器（MeshoptDecoder）。 */
+    setMeshoptDecoder(decoder: unknown): this;
   }
+}
+
+declare module 'three/addons/libs/meshopt_decoder.module.js' {
+  /** three r187 自带 wasm meshopt 解码器（含 ready + supported）。 */
+  export const MeshoptDecoder: {
+    ready: Promise<void>;
+    supported: boolean;
+    decodeGltfBuffer(
+      target: Uint8Array,
+      count: number,
+      size: number,
+      source: Uint8Array,
+      mode: string,
+      filter?: string,
+    ): void;
+  };
 }

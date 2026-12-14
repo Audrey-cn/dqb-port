@@ -30,6 +30,9 @@ engine/dist/
 # 内部视觉证据与反编译产物：本地留存，不随仓库分发
 artifacts/screenshots/
 artifacts/ghidra/
+# IP 红线：原版图集裁剪像素的留档副本（如 v2.2 排除的 72 件 9-slice）不得入库，
+# 只留 sha256 清单（removed-sprites.json）；像素件按清单可由 pipeline/out 重导。
+artifacts/qa/*/removed-sprites/
 engine/qa/*.png
 ui-lab/assets/icons/
 ui-lab/assets/sprites/

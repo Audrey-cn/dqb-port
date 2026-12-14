@@ -92,7 +92,22 @@ export async function syncUiAssets(manifest) {
 
   await mkdir(join(outUi, 'sprites'), { recursive: true });
 
-  const compactUi = JSON.stringify(ui);
+  // v2.2（Stage2-2，2026-12-14）：ui/sprites 大图 PNG→WebP 正式落盘（27 张清单
+  // 之 21 张；standalone-png-report alpha_exact 全真）。凡 pipeline/out/web-opt/
+  // real/ui/sprites/<stem>.webp 产物存在者，落盘改名为 <stem>.webp 并把 ui.json
+  // 内所有 <stem>.png 字符串（sprites 表 key 与 screens 树 sprite.file 引用）改写。
+  // 无产物的小图保持 png 原样。
+  const webpDir = join(repo, 'pipeline', 'out', 'web-opt', 'real', 'ui', 'sprites');
+  const rename = new Map(); // original file -> webp file
+  for (const file of needed.keys()) {
+    if (!file.endsWith('.png')) continue;
+    const product = join(webpDir, file.slice(0, -4) + '.webp');
+    const st = await stat(product).catch(() => null);
+    if (st !== null) rename.set(file, file.slice(0, -4) + '.webp');
+  }
+
+  let compactUi = JSON.stringify(ui);
+  for (const [from, to] of rename) compactUi = compactUi.replaceAll(from, to);
   await writeFile(join(outUi, 'ui.json'), compactUi + '\n', 'utf8');
 
   const compressed = gzipSync(compactUi + '\n', {level:9});
@@ -100,11 +115,24 @@ export async function syncUiAssets(manifest) {
 
   const written = [];
   for (const file of [...needed.keys()].sort()) {
-    const src = join(uiLab, 'sprites', file);
-    const srcStat = await stat(src).catch(() => null);
-    if (srcStat === null) throw new Error(`ui-lab sprite missing: ${file}`);
-    await copyFile(src, join(outUi, 'sprites', file));
-    written.push({ file, bytes: srcStat.size, name: needed.get(file).name, usedBy: [...needed.get(file).usedBy].sort() });
+    const outName = rename.get(file) ?? file;
+    let bytes;
+    if (rename.has(file)) {
+      // web-opt 产物按改名落盘；断言 RIFF/WEBP，禁止 PNG 字节冒充。
+      const product = await readFile(join(webpDir, outName));
+      if (product.length < 12 || product.toString('ascii', 0, 4) !== 'RIFF' || product.toString('ascii', 8, 12) !== 'WEBP') {
+        throw new Error(`web-opt product ${outName} is not RIFF/WEBP`);
+      }
+      await writeFile(join(outUi, 'sprites', outName), product);
+      bytes = product.byteLength;
+    } else {
+      const src = join(uiLab, 'sprites', file);
+      const srcStat = await stat(src).catch(() => null);
+      if (srcStat === null) throw new Error(`ui-lab sprite missing: ${file}`);
+      await copyFile(src, join(outUi, 'sprites', outName));
+      bytes = srcStat.size;
+    }
+    written.push({ file: outName, bytes, name: needed.get(file).name, usedBy: [...needed.get(file).usedBy].sort() });
   }
 
   const uiManifest = {

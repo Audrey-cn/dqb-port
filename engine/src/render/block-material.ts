@@ -210,6 +210,11 @@ function blockSample(atlas:Texture,grid?:Grid):{color:any;withinRaw:any} {
  *      边缘倒角：面内 UV 距边 <0.06 处出细亮边（随日向）+ 轻微描边压暗；
  *   B. 角隅 AO 对比度加深：mix(0.32,1.0,(ao/3)^1.25)（mesher 逐顶点 AO 复用）。
  * 低/中档编译原 graph（fx=false 分支与 v1.5 逐 op 相同）。
+ *
+ * v2.2 修偏（2026-12-14）：v2.0 倒角高光为恒加项（0.16·ndl⁺+0.05）不乘
+ * 光照衰减——草地出亮白网格线、暗处洞顶浮亮灰线框。现强度下调约 71%–75%
+ * 且乘真实光照量（环境+太阳+补光 luma）× 太阳朝向 × 逐顶点 AO：暗处/洞顶
+ * luma·AO→0 时倒角自然隐入黑暗，绝不泛白线。
  */
 function shadedAlbedo(atlas: Texture, grid: Grid | undefined, u: AtmosphereUniforms, fx: boolean, bevelOn = fx) {
   const { color: albedo, withinRaw } = blockSample(atlas,grid);
@@ -245,8 +250,14 @@ function shadedAlbedo(atlas: Texture, grid: Grid | undefined, u: AtmosphereUnifo
     const one = float(1);
     const edge = min(min(withinRaw.x, one.sub(withinRaw.x)), min(withinRaw.y, one.sub(withinRaw.y)));
     const bevel = one.sub(clamp(edge.div(0.06), 0, 1));
-    // 细亮边（随日向掠射）+ 整体描边压暗，让积木棱线立体但不过描。
-    const glint = u.sunColor.mul(bevel.mul(max(ndl, float(0)).mul(0.16).add(0.05)));
+    // v2.2 修偏：v2.0 恒加高光（0.16·ndl⁺+0.05）不乘光照衰减 → 亮白网格线。
+    // 现强度约 -71%~75%，并乘真实光照衰减项：
+    //   glint = sunColor × bevel × AO × (太阳朝向 max(N·L,0)×0.04 + 入射光量 luma×0.0125)
+    // 暗处/洞顶 luma·AO→0 → 倒角隐入黑暗（绝不泛白线）；亮处保留细棱线。
+    const lit = ambient.add(sun).add(rim);
+    const luma = lit.x.mul(0.2126).add(lit.y.mul(0.7152)).add(lit.z.mul(0.0722));
+    const glint = u.sunColor.mul(bevel.mul(ao).mul(max(ndl, float(0)).mul(0.04).add(luma.mul(0.0125))));
+    // 细亮边（随日向掠射×光照量）+ 整体描边压暗，让积木棱线立体但不过描。
     shaded = shaded.mul(one.sub(bevel.mul(0.12))).add(glint);
   }
   return shaded;

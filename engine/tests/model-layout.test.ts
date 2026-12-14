@@ -11,9 +11,21 @@ const base = join(process.cwd(), 'public', 'assets');
 const entries = JSON.parse(readFileSync(join(base, 'real/manifest.json'), 'utf8')) as
   { id: string; path: string }[];
 function readModel(id: string) {
-  const path = entries.find(row => row.id === id)!.path;
-  const body = readFileSync(join(base,path));
-  const bytes = path.endsWith('.gz') ? gunzipSync(body) : body;
+  let path = entries.find(row => row.id === id)!.path;
+  let body = readFileSync(join(base,path));
+  let bytes = path.endsWith('.gz') ? gunzipSync(body) : body;
+  // v2.2（Meshopt 落地）：shipped BGP 带 EXT_meshopt_compression 时 bufferView
+  // 为压缩流且 quantize 会压紧共享 accessor（顶点重排），裸 float 布局只存在于
+  // pipeline 原件——裸字节保序对照改用原件（POSITION 未量化、字节恒等）。
+  {
+    const jsonLength0 = bytes.readUInt32LE(12);
+    const doc0 = JSON.parse(bytes.toString('utf8', 20, 20 + jsonLength0));
+    if ((doc0.extensionsUsed ?? []).includes('EXT_meshopt_compression')) {
+      path = path.replace('real/bgp/', '../../../pipeline/out/art/bgp/').replace(/\.glb\.gz$/, '.glb');
+      body = readFileSync(join(base, path));
+      bytes = body;
+    }
+  }
   const jsonLength = bytes.readUInt32LE(12);
   const doc = JSON.parse(bytes.toString('utf8', 20, 20 + jsonLength));
   return { bytes, jsonLength, doc };

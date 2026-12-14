@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T08:51:17.099Z",
+  "base": "http://127.0.0.1:4188/",
+  "rows": [
+    {
+      "what": "title",
+      "shot": "spot-title-1280x720.png"
+    },
+    {
+      "what": "hud",
+      "shot": "spot-hud-1280x720.png"
+    },
+    {
+      "what": "craft",
+      "shot": "spot-craft-1280x720.png"
+    },
+    {
+      "what": "fire-atlas",
+      "shot": "spot-fire-1280x720.png",
+      "flames": 9
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "consoleErrors": [],
+  "qaAssist": [
+    {
+      "what": "qaSetTime(0.32) 昼间定格（L3 时间跳）",
+      "dayClock": {
+        "day": 0,
+        "dayFraction": 0.32,
+        "phase": "day",
+        "bgmRole": null,
+        "bgmCue": null,
+        "bgmSilent": false
+      }
+    },
+    {
+      "what": "qaSetTime(0.93) 夜间定格 + 原位瞄准最近火焰（L3 时间跳/视角摆位）",
+      "nightClock": {
+        "day": 0,
+        "dayFraction": 0.93,
+        "phase": "night",
+        "bgmRole": null,
+        "bgmCue": null,
+        "bgmSilent": false
+      },
+      "flame": {
+        "count": 9,
+        "dist": 13.1
+      }
+    }
+  ]
+}

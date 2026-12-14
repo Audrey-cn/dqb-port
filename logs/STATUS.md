@@ -1,8 +1,8 @@
-- updated: 2026-12-14 15:55:00
-- stage: v2.1 主机原生 UI 全 8 屏矢量重制 — 已完成并 checkpoint（02b1f18，未 push），收板汇报已出
+- updated: 2026-12-14 18:40:00
+- stage: v2.2 收官精修 — TSL 倒角修偏 + 压缩管线落地（72 件 9-slice 排除/27 张 WebP/BGP Meshopt 101 件/real/real 清理）
 - state: READY_FOR_REVIEW
-- active_job: none
+- active_job: none（checkpoint commit 即将执行，不 push）
 - retry_count: 0
-- last_truth: 终门禁全绿 — build index-Rxh39l1A.js / check PASS / 119 文件 1072 测试 / v15 三项 false 集合与 5aeb392 基线逐项同位（0 退化）/ v21 run4 12 张截图自检 0 拉伸椭圆·0 灰边·0 裁切·0 重叠（artifacts/qa/v2.1-console-ui/result.json errors:[]）
+- last_truth: 终门禁全绿 — check 0 / Vitest 119 文件 1075 项 / v15-stage1 15/15 + v15-touch 24/24 + v2.1-console-ui 14 屏 0 error 0 退化 / dist dual 304.28 MiB（基线 307.66）· opus-only 239.14 MiB / Meshopt landmark-well 像素平价 0.43%（修坑前 24.7%）/ 倒角白网格与洞顶线框清零（artifacts/screenshots/v2.2-polish/、artifacts/qa/v2.2-*/）
 - blocker: none
-- next: 待拍板：废弃 9-slice 排除（460.7 KiB）、Meshopt 接入、opus-only/WebP 发布档；然后继续 L1 主线（四章连续自然通关）
+- next: 待拍板 opus-only 默认档 / agg 立项（mirror 语义改造）/ KTX2 工具链；随后回主线 L1 四章连续自然通关
