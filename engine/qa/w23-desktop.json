@@ -1,0 +1,1825 @@
+{
+  "date": "2026-12-13",
+  "bundle": "index-B_3EcQ_n.js",
+  "browser": "159.0.4402.55",
+  "base": "http://127.0.0.1:4188/",
+  "tests": {
+    "files": 76,
+    "passed": 663
+  },
+  "cold": {
+    "base": "http://127.0.0.1:4188/",
+    "engine": "159.0.4402.55",
+    "errors": [],
+    "loadingHidden": {
+      "ms": 549,
+      "bytes": 4462340,
+      "mib": 4.26,
+      "requests": 61
+    },
+    "fcp": 36,
+    "bootPlus1200": {
+      "ms": 1753,
+      "bytes": 5503079,
+      "mib": 5.25,
+      "requests": 64
+    },
+    "heaviest": [
+      [
+        "assets/real/characters/monster_m503_e001_seated.glb.gz",
+        1435351
+      ],
+      [
+        "assets/real/blocks/atlas.webp",
+        1175762
+      ],
+      [
+        "assets/real/bgp/fire.png",
+        632452
+      ],
+      [
+        "assets/index-B_3EcQ_n.js",
+        415859
+      ],
+      [
+        "assets/real/tables/quests_all.json.gz",
+        394870
+      ],
+      [
+        "assets/real/bgp/textures/b33906cd9f435f35.webp",
+        313552
+      ],
+      [
+        "assets/real/bgp/textures/7a2eff493798531a.webp",
+        129966
+      ],
+      [
+        "assets/real/bgp/textures/6afbf9d007f39957.webp",
+        112870
+      ],
+      [
+        "assets/real/manifest.json.gz",
+        78350
+      ],
+      [
+        "assets/real/tables/cutscene_scenes.json",
+        52512
+      ],
+      [
+        "assets/real/audio/cue_map.json",
+        51649
+      ],
+      [
+        "assets/real/bgp/132.glb.gz",
+        48411
+      ]
+    ],
+    "firstLine": {
+      "ms": 8067,
+      "bytes": 7136470,
+      "mib": 6.81,
+      "requests": 114
+    },
+    "bundle": "index-B_3EcQ_n.js"
+  },
+  "ordinary": {
+    "checkpoint": 14051,
+    "backend": "WebGPU",
+    "spawn": {
+      "x": 16.5,
+      "y": 1,
+      "z": 15.5,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "walk": {
+      "x": 6.25,
+      "y": 5,
+      "z": 1.25,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "separateSave": true
+  },
+  "scenarioNotes": "Isolated Edge profiles. Opening through the first control prompt via input. NPC starts at the marker via teleport. Items, position or quest state seeded for interaction fixtures. Mouse results distinguish native lock from fallback. Pacing is separate from display refresh.",
+  "dialogue": {
+    "lines": [
+      {
+        "id": 9,
+        "busy": "false",
+        "opacity": 0,
+        "ms": 8529
+      },
+      {
+        "id": 10,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 8599
+      },
+      {
+        "id": 11,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 8677
+      },
+      {
+        "id": 14,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 10744
+      },
+      {
+        "id": 15,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 10827
+      },
+      {
+        "id": 16,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 10910
+      },
+      {
+        "id": 19,
+        "busy": "true",
+        "opacity": 1,
+        "ms": 18257
+      },
+      {
+        "id": 20,
+        "busy": "true",
+        "opacity": 1,
+        "ms": 18344
+      },
+      {
+        "id": 21,
+        "busy": "true",
+        "opacity": 1,
+        "ms": 18426
+      },
+      {
+        "id": 22,
+        "busy": "true",
+        "opacity": 1,
+        "ms": 18512
+      },
+      {
+        "id": 24,
+        "busy": "true",
+        "opacity": 1,
+        "ms": 19076
+      },
+      {
+        "id": 14022,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 30443
+      },
+      {
+        "id": 14024,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 31010
+      },
+      {
+        "id": 14026,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 32077
+      },
+      {
+        "id": 14027,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 32161
+      },
+      {
+        "id": 14028,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 32247
+      },
+      {
+        "id": 14030,
+        "busy": "true",
+        "opacity": 0,
+        "ms": 32809
+      }
+    ],
+    "firstLineChars": [
+      [
+        7157,
+        0
+      ],
+      [
+        7175,
+        1
+      ],
+      [
+        7225,
+        2
+      ],
+      [
+        7273,
+        3
+      ],
+      [
+        7341,
+        4
+      ],
+      [
+        7390,
+        5
+      ],
+      [
+        7457,
+        6
+      ],
+      [
+        7507,
+        7
+      ],
+      [
+        7574,
+        8
+      ],
+      [
+        7623,
+        9
+      ],
+      [
+        7673,
+        10
+      ],
+      [
+        7740,
+        11
+      ],
+      [
+        7790,
+        12
+      ],
+      [
+        7857,
+        13
+      ],
+      [
+        7906,
+        14
+      ],
+      [
+        7973,
+        15
+      ],
+      [
+        8024,
+        16
+      ],
+      [
+        8073,
+        17
+      ]
+    ],
+    "firstLineVoices": [
+      {
+        "ms": 7226,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7308,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7375,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7459,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7524,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7608,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7674,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7758,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7841,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7907,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 7991,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      },
+      {
+        "ms": 8058,
+        "cue": "se_moji_man",
+        "id": 9,
+        "peak": 0.10867676883935928,
+        "state": "running"
+      }
+    ],
+    "nonzeroStarts": 53,
+    "fade": [
+      [
+        614,
+        0
+      ],
+      [
+        632,
+        1
+      ],
+      [
+        3873,
+        0.5
+      ],
+      [
+        5623,
+        0
+      ],
+      [
+        12190,
+        0.5
+      ],
+      [
+        13440,
+        1
+      ],
+      [
+        22590,
+        0.5
+      ],
+      [
+        25090,
+        0
+      ]
+    ],
+    "mouse": [
+      {
+        "label": "opening",
+        "before": {
+          "yaw": 0.62,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "after": {
+          "yaw": 0.17610922857529054,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "free": {
+          "yaw": 0.17610010352567798,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        },
+        "moved": {
+          "yaw": 0.17610010352567798,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        }
+      },
+      {
+        "label": "npc",
+        "before": {
+          "yaw": 0,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "after": {
+          "yaw": 0.40898349582793286,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "free": {
+          "yaw": 0.4089917971726784,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        },
+        "moved": {
+          "yaw": 0.4089917971726784,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        }
+      }
+    ],
+    "forcedDeny": [
+      {
+        "label": "npc",
+        "before": {
+          "yaw": 0,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "after": {
+          "yaw": 0.4090080165588634,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": true,
+          "mode": "world",
+          "wanted": true
+        },
+        "free": {
+          "yaw": 0.40901631790360893,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        },
+        "moved": {
+          "yaw": 0.40901631790360893,
+          "clip": "cbbm_id0",
+          "locked": false,
+          "fallback": false,
+          "mode": "world",
+          "wanted": false
+        }
+      }
+    ],
+    "travel": {
+      "out": [
+        958,
+        0.37
+      ],
+      "enter": [
+        57,
+        1
+      ],
+      "end": [
+        1366,
+        0
+      ]
+    },
+    "quest": {
+      "actor": [
+        "匹玲",
+        28,
+        10005,
+        1.5,
+        1,
+        2.5
+      ],
+      "examinedPages": 18,
+      "start": {
+        "q1": "available",
+        "soil": 0
+      },
+      "after": {
+        "q1": "active",
+        "soil": 5
+      },
+      "reloaded": {
+        "q1": "active",
+        "soil": 5
+      }
+    },
+    "skip": {
+      "film": false,
+      "tutorial": 14051,
+      "props": {
+        "records": 143,
+        "instances": 143,
+        "keys": 16,
+        "missing": 0,
+        "placed": 0
+      },
+      "ready": true,
+      "mode": "walk",
+      "depth": 0,
+      "pending": false,
+      "text": ""
+    },
+    "foreground": {
+      "ok": true,
+      "headless": false,
+      "mouse": [
+        {
+          "label": "opening",
+          "before": {
+            "yaw": 0.62,
+            "clip": "cbbm_id0",
+            "locked": true,
+            "fallback": false,
+            "mode": "world",
+            "wanted": true
+          },
+          "after": {
+            "yaw": 0.39468943300537673,
+            "clip": "cbbm_id0",
+            "locked": true,
+            "fallback": false,
+            "mode": "world",
+            "wanted": true
+          },
+          "free": {
+            "yaw": 0.39468040276003796,
+            "clip": "cbbm_id0",
+            "locked": false,
+            "fallback": false,
+            "mode": "world",
+            "wanted": false
+          },
+          "moved": {
+            "yaw": 0.39468040276003796,
+            "clip": "cbbm_id0",
+            "locked": false,
+            "fallback": false,
+            "mode": "world",
+            "wanted": false
+          }
+        },
+        {
+          "label": "npc",
+          "before": {
+            "yaw": 0,
+            "clip": "cbbm_id0",
+            "locked": true,
+            "fallback": false,
+            "mode": "world",
+            "wanted": true
+          },
+          "after": {
+            "yaw": 0.45799435854400583,
+            "clip": "cbbm_id0",
+            "locked": true,
+            "fallback": false,
+            "mode": "world",
+            "wanted": true
+          },
+          "free": {
+            "yaw": 0.4580027174291705,
+            "clip": "cbbm_id0",
+            "locked": false,
+            "fallback": false,
+            "mode": "world",
+            "wanted": false
+          },
+          "moved": {
+            "yaw": 0.4580027174291705,
+            "clip": "cbbm_id0",
+            "locked": false,
+            "fallback": false,
+            "mode": "world",
+            "wanted": false
+          }
+        }
+      ],
+      "openingLocks": [
+        [
+          "pointerlockchange",
+          true
+        ],
+        [
+          "pointerlockchange",
+          false
+        ]
+      ],
+      "npcLocks": [
+        [
+          "pointerlockchange",
+          true
+        ],
+        [
+          "pointerlockchange",
+          false
+        ],
+        [
+          "pointerlockchange",
+          true
+        ],
+        [
+          "pointerlockchange",
+          false
+        ]
+      ],
+      "denied": [],
+      "errors": []
+    }
+  },
+  "impact": {
+    "checks": [
+      {
+        "label": "soil",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "soil-hit-1",
+        "cues": [
+          "se_hit_soil"
+        ]
+      },
+      {
+        "label": "soil-hit-2",
+        "cues": [
+          "se_hit_soil"
+        ]
+      },
+      {
+        "label": "soil-break",
+        "cues": [
+          "se_break_soil",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "rock",
+        "cues": [
+          "se_locate_door"
+        ]
+      },
+      {
+        "label": "rock-denied",
+        "cues": [
+          "se_hit_invincible"
+        ]
+      },
+      {
+        "label": "rock-weak-hit",
+        "cues": [
+          "se_hit_stone_L"
+        ]
+      },
+      {
+        "label": "rock-break",
+        "cues": [
+          "se_break_stone",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "barrel",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "barrel-weak-hit",
+        "cues": [
+          "se_hit_soil_L"
+        ]
+      },
+      {
+        "label": "barrel-break",
+        "cues": [
+          "se_break_barrel",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "pot",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "pot-hit",
+        "cues": [
+          "se_hit_stone"
+        ]
+      },
+      {
+        "label": "pot-break",
+        "cues": [
+          "se_break_pot",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "grass",
+        "cues": [
+          "se_locate_grass"
+        ]
+      },
+      {
+        "label": "grass-no-drop",
+        "cues": [
+          "se_break_grass"
+        ]
+      },
+      {
+        "label": "sand",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "sand-hit",
+        "cues": [
+          "se_hit_sand"
+        ]
+      },
+      {
+        "label": "sand-break",
+        "cues": [
+          "se_break_sand",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "copper",
+        "cues": [
+          "se_locate_door"
+        ]
+      },
+      {
+        "label": "copper-weak-hit",
+        "cues": [
+          "se_hit_stone_L"
+        ]
+      },
+      {
+        "label": "copper-break",
+        "cues": [
+          "se_break_metal",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "mithril",
+        "cues": [
+          "se_locate_door"
+        ]
+      },
+      {
+        "label": "mithril-hit",
+        "cues": [
+          "se_hit_metal"
+        ]
+      },
+      {
+        "label": "mithril-weak-hit-1",
+        "cues": [
+          "se_hit_metal_L"
+        ]
+      },
+      {
+        "label": "mithril-weak-hit-2",
+        "cues": [
+          "se_hit_metal_L"
+        ]
+      },
+      {
+        "label": "mithril-break",
+        "cues": [
+          "se_break_metal",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "retro",
+        "cues": [
+          "se_locate_psg"
+        ]
+      },
+      {
+        "label": "retro-break",
+        "cues": [
+          "se_break_soil",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "sign-no-wall",
+        "cues": [
+          "se_locate_error"
+        ]
+      },
+      {
+        "label": "ore-not-placeable",
+        "cues": [
+          "se_error"
+        ]
+      },
+      {
+        "label": "support",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "torch",
+        "cues": [
+          "se_locate_fire"
+        ]
+      },
+      {
+        "label": "support-children",
+        "cues": [
+          "se_break_soil",
+          "se_break_soil",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "tree",
+        "cues": [
+          "se_locate_grass"
+        ]
+      },
+      {
+        "label": "tree-weak-hit",
+        "cues": [
+          "se_hit_soil_L"
+        ]
+      },
+      {
+        "label": "tree-break",
+        "cues": [
+          "se_break_soil",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "stump-break",
+        "cues": [
+          "se_break_soil",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "shield",
+        "cues": [
+          "se_locate_shield"
+        ]
+      },
+      {
+        "label": "shield-hit",
+        "cues": [
+          "se_hit_metal_L"
+        ]
+      },
+      {
+        "label": "shield-break",
+        "cues": [
+          "se_break_stone",
+          "se_item_pickup",
+          "se_Item"
+        ]
+      },
+      {
+        "label": "creation-stone",
+        "cues": [
+          "se_locate_block"
+        ]
+      },
+      {
+        "label": "unbreakable",
+        "cues": [
+          "se_hit_invincible"
+        ]
+      },
+      {
+        "label": "protected",
+        "cues": [
+          "se_hit_invincible"
+        ]
+      }
+    ],
+    "starts": 69,
+    "cues": [
+      "se_locate_block",
+      "se_hit_soil",
+      "se_break_soil",
+      "se_item_pickup",
+      "se_Item",
+      "se_locate_door",
+      "se_hit_invincible",
+      "se_hit_stone_L",
+      "se_break_stone",
+      "se_hit_soil_L",
+      "se_break_barrel",
+      "se_hit_stone",
+      "se_break_pot",
+      "se_locate_grass",
+      "se_break_grass",
+      "se_hit_sand",
+      "se_break_sand",
+      "se_break_metal",
+      "se_hit_metal",
+      "se_hit_metal_L",
+      "se_locate_psg",
+      "se_locate_error",
+      "se_error",
+      "se_locate_fire",
+      "se_locate_shield"
+    ],
+    "missing": [],
+    "range": [
+      0.18220147490501404,
+      0.9713442921638489
+    ],
+    "pick": [
+      {
+        "label": "soil-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 576
+      },
+      {
+        "label": "rock-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 576
+      },
+      {
+        "label": "barrel-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 565
+      },
+      {
+        "label": "pot-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 576
+      },
+      {
+        "label": "sand-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      },
+      {
+        "label": "copper-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 576
+      },
+      {
+        "label": "mithril-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      },
+      {
+        "label": "retro-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 587
+      },
+      {
+        "label": "support-children",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      },
+      {
+        "label": "tree-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      },
+      {
+        "label": "stump-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      },
+      {
+        "label": "shield-break",
+        "firstBreakToPickupMs": 0,
+        "pickupToFinishMs": 581
+      }
+    ]
+  },
+  "interaction": {
+    "lock": [
+      {
+        "cue": "se_kettei",
+        "time": 1.392
+      },
+      {
+        "cue": "se_lock",
+        "time": 1.4186666666666667
+      }
+    ],
+    "bed": [
+      {
+        "cue": "se_kettei_craft",
+        "time": 0.704
+      },
+      {
+        "cue": "se_item_pickup",
+        "time": 0.704
+      },
+      {
+        "cue": "se_Item",
+        "time": 1.36
+      }
+    ],
+    "torch": [
+      {
+        "cue": "se_kettei_craft",
+        "time": 1.4133333333333333
+      },
+      {
+        "cue": "se_item_pickup",
+        "time": 1.4133333333333333
+      },
+      {
+        "cue": "se_item_pickup",
+        "time": 1.4613333333333334
+      },
+      {
+        "cue": "se_item_pickup",
+        "time": 1.5093333333333334
+      },
+      {
+        "cue": "se_item_pickup",
+        "time": 1.6266666666666667
+      },
+      {
+        "cue": "se_Item",
+        "time": 1.9626666666666666
+      },
+      {
+        "cue": "se_Item",
+        "time": 2.042666666666667
+      },
+      {
+        "cue": "se_Item",
+        "time": 2.112
+      }
+    ],
+    "access": [
+      "01-closed",
+      "02-open",
+      "03-return",
+      "04-through",
+      "ladder",
+      "no key",
+      "wrong key",
+      "blocked",
+      "key used once",
+      "unlock persists",
+      "through"
+    ],
+    "counts": [
+      "01-shortage",
+      "02-bag-craft",
+      "03-torch",
+      "04-trade",
+      "05-inventory",
+      "06-target",
+      "07-desktop"
+    ],
+    "objects": [
+      {
+        "backend": "WebGPU",
+        "checks": [
+          "01-branch",
+          "02-tree",
+          "03-stump-resumed",
+          "04-harvested",
+          "05-workbench",
+          "06-shadow-branch",
+          "07-support",
+          "08-switch-save",
+          "09-floor-switch"
+        ]
+      },
+      {
+        "backend": "WebGL2",
+        "checks": [
+          "01-branch",
+          "02-tree",
+          "03-stump-resumed",
+          "04-harvested",
+          "05-workbench",
+          "06-shadow-branch",
+          "07-support",
+          "08-switch-save",
+          "09-floor-switch"
+        ]
+      }
+    ]
+  },
+  "music": [
+    {
+      "passed": true,
+      "scenes": [
+        {
+          "label": "title",
+          "music": [
+            "bgm_2.opus"
+          ]
+        },
+        {
+          "label": "throne",
+          "current": "BGM_DQ1_08_ryuou",
+          "music": [
+            "bgm_6.opus"
+          ]
+        },
+        {
+          "label": "tomb",
+          "current": "BGM_DQ3_15_dangeon",
+          "music": [
+            "bgm_6.opus",
+            "bgm_18.opus"
+          ]
+        },
+        {
+          "label": "outside",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_6.opus",
+            "bgm_18.opus",
+            "bgm_3.opus"
+          ]
+        },
+        {
+          "label": "town",
+          "current": "BGM_DQ4_11_machi_yoru",
+          "music": [
+            "bgm_22.opus"
+          ]
+        }
+      ],
+      "jumpTiming": [
+        {
+          "keyToTakeoff": 4.3,
+          "keyToSource": 5.6,
+          "jumpSourceMinusPose": 0.9,
+          "landingSourceMinusPose": 0.8,
+          "takeoffToSource": 1.3,
+          "landingToSource": 1.1,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        },
+        {
+          "keyToTakeoff": 13.6,
+          "keyToSource": 14.8,
+          "jumpSourceMinusPose": 1,
+          "landingSourceMinusPose": 0.8,
+          "takeoffToSource": 1.2,
+          "landingToSource": 1.1,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        },
+        {
+          "keyToTakeoff": 12.3,
+          "keyToSource": 13.3,
+          "jumpSourceMinusPose": 0.7,
+          "landingSourceMinusPose": 0.9,
+          "takeoffToSource": 1,
+          "landingToSource": 1.2,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        }
+      ],
+      "stepTiming": [
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.9,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 1.1,
+          "pcmLead": 0.08333333333333333
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 1,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.9,
+          "pcmLead": 0.08333333333333333
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.9,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.08333333333333333
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "scenes": [
+        {
+          "label": "title",
+          "music": [
+            "bgm_2.m4a"
+          ]
+        },
+        {
+          "label": "throne",
+          "current": "BGM_DQ1_08_ryuou",
+          "music": [
+            "bgm_6.m4a"
+          ]
+        },
+        {
+          "label": "tomb",
+          "current": "BGM_DQ3_15_dangeon",
+          "music": [
+            "bgm_6.m4a",
+            "bgm_18.m4a"
+          ]
+        },
+        {
+          "label": "outside",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_6.m4a",
+            "bgm_18.m4a",
+            "bgm_3.m4a"
+          ]
+        },
+        {
+          "label": "town",
+          "current": "BGM_DQ4_11_machi_yoru",
+          "music": [
+            "bgm_22.m4a"
+          ]
+        }
+      ],
+      "jumpTiming": [
+        {
+          "keyToTakeoff": 7.9,
+          "keyToSource": 9.4,
+          "jumpSourceMinusPose": 0.9,
+          "landingSourceMinusPose": 0.9,
+          "takeoffToSource": 1.5,
+          "landingToSource": 1.2,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        },
+        {
+          "keyToTakeoff": 13.1,
+          "keyToSource": 14.2,
+          "jumpSourceMinusPose": 0.8,
+          "landingSourceMinusPose": 0.8,
+          "takeoffToSource": 1.1,
+          "landingToSource": 1.1,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        },
+        {
+          "keyToTakeoff": 12.8,
+          "keyToSource": 13.8,
+          "jumpSourceMinusPose": 0.7,
+          "landingSourceMinusPose": 0.6,
+          "takeoffToSource": 1,
+          "landingToSource": 0.9,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        }
+      ],
+      "stepTiming": [
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.9,
+          "pcmLead": 0
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.9,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0
+        }
+      ]
+    }
+  ],
+  "performance": {
+    "scope": "WebGPU. Normal rAF vs paced full loop with queue completion. No panel/compositor test.",
+    "nativeRAF": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scale": 1,
+        "errors": [],
+        "bundle": "index-B_3EcQ_n.js",
+        "movement": {
+          "backend": "webgpu",
+          "drawsPerFrame": 20.65,
+          "sizes": [
+            "1440x900"
+          ],
+          "frames": 454,
+          "elapsedMs": 7567,
+          "fps": 60,
+          "wallP99": 17.7,
+          "wallOver25": 0,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8,
+          "over25": 0,
+          "over50": 0,
+          "longTasks": []
+        }
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scale": 2,
+        "errors": [],
+        "bundle": "index-B_3EcQ_n.js",
+        "movement": {
+          "backend": "webgpu",
+          "drawsPerFrame": 20.66,
+          "sizes": [
+            "2880x1800"
+          ],
+          "frames": 455,
+          "elapsedMs": 7583,
+          "fps": 60,
+          "wallP99": 17.6,
+          "wallOver25": 0,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8,
+          "over25": 0,
+          "over50": 0,
+          "longTasks": []
+        }
+      }
+    ],
+    "physicalRefreshHz": null,
+    "paced": [
+      {
+        "level": "town",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          1440,
+          900
+        ],
+        "targetHz": 90,
+        "frames": 300,
+        "ticks": 200,
+        "workMs": {
+          "mean": 1.694,
+          "p50": 1.5,
+          "p95": 3.2,
+          "p99": 3.4,
+          "max": 3.5
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 89.998
+      },
+      {
+        "level": "town",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          1440,
+          900
+        ],
+        "targetHz": 120,
+        "frames": 300,
+        "ticks": 150,
+        "workMs": {
+          "mean": 1.238,
+          "p50": 1.2,
+          "p95": 1.4,
+          "p99": 1.6,
+          "max": 3.3
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 119.995
+      },
+      {
+        "level": "town",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          2880,
+          1800
+        ],
+        "targetHz": 90,
+        "frames": 300,
+        "ticks": 200,
+        "workMs": {
+          "mean": 1.905,
+          "p50": 1.9,
+          "p95": 2.2,
+          "p99": 2.3,
+          "max": 3
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 89.998
+      },
+      {
+        "level": "town",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          2880,
+          1800
+        ],
+        "targetHz": 120,
+        "frames": 300,
+        "ticks": 150,
+        "workMs": {
+          "mean": 2.216,
+          "p50": 2.2,
+          "p95": 2.8,
+          "p99": 3.1,
+          "max": 4.2
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 119.995
+      },
+      {
+        "level": "tutorial",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 59.992,
+        "size": [
+          1440,
+          900
+        ],
+        "targetHz": 90,
+        "frames": 300,
+        "ticks": 200,
+        "workMs": {
+          "mean": 1.926,
+          "p50": 1.6,
+          "p95": 3.5,
+          "p99": 3.7,
+          "max": 4
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 89.998
+      },
+      {
+        "level": "tutorial",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 59.992,
+        "size": [
+          1440,
+          900
+        ],
+        "targetHz": 120,
+        "frames": 300,
+        "ticks": 150,
+        "workMs": {
+          "mean": 1.338,
+          "p50": 1.3,
+          "p95": 1.5,
+          "p99": 1.7,
+          "max": 2
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 120
+      },
+      {
+        "level": "tutorial",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          2880,
+          1800
+        ],
+        "targetHz": 90,
+        "frames": 300,
+        "ticks": 200,
+        "workMs": {
+          "mean": 2.722,
+          "p50": 2.2,
+          "p95": 4.8,
+          "p99": 5.1,
+          "max": 5.3
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 89.998
+      },
+      {
+        "level": "tutorial",
+        "bundle": "index-B_3EcQ_n.js",
+        "headlessRafHz": 60,
+        "size": [
+          2880,
+          1800
+        ],
+        "targetHz": 120,
+        "frames": 300,
+        "ticks": 150,
+        "workMs": {
+          "mean": 3.283,
+          "p50": 2.3,
+          "p95": 5.6,
+          "p99": 5.8,
+          "max": 6.2
+        },
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "skippedSlots": 0,
+        "measuredLoopHz": 120
+      }
+    ]
+  },
+  "audit": {
+    "tables": {
+      "items": {
+        "source": 1073,
+        "packaged": 1073,
+        "missing": 0,
+        "extra": 0
+      },
+      "recipesWithOutput": {
+        "source": 736,
+        "packaged": 736,
+        "missing": 0,
+        "extra": 0
+      },
+      "stations": {
+        "source": 50,
+        "packaged": 50,
+        "missing": 0,
+        "extra": 0
+      },
+      "rooms": {
+        "source": 84,
+        "packaged": 84,
+        "missing": 0,
+        "extra": 0
+      },
+      "parts": {
+        "source": 378,
+        "packaged": 378,
+        "missing": 0,
+        "extra": 0
+      },
+      "unavailableParts": [],
+      "roomBonusRows": 71,
+      "sourceOnlyCounts": {
+        "Blueprint": 30,
+        "FishingArea": 79,
+        "TownNpcTimeSchedule": 5,
+        "TownNpcJob": 47,
+        "StagePopTable": 33,
+        "MonsterActTable": 137,
+        "MonsterGenerator": 14,
+        "MonsterPopTable": 1276,
+        "Action": 585,
+        "WeatherTable": 31,
+        "PlayerCombo": 15,
+        "StatusAliment": 98,
+        "Treasure": 176
+      }
+    },
+    "worlds": {
+      "source": 490,
+      "packaged": 342,
+      "different": []
+    },
+    "models": {
+      "byNamespace": {
+        "bgp": 378,
+        "character": 68,
+        "equipment": 66,
+        "head": 44
+      },
+      "noMesh": [],
+      "invalidGlbs": [],
+      "animationsInGlbs": 468,
+      "missingPartIds": [],
+      "npcBodyByPlacement": {
+        "marker-only": 896,
+        "fallback-c003-e008": 113,
+        "owner-body": 23,
+        "actors-table": 11
+      },
+      "npcBodyById": {
+        "marker-only": 37,
+        "fallback-c003-e008": 94,
+        "owner-body": 16,
+        "actors-table": 8
+      },
+      "npcDialogueById": {
+        "baloon": 139,
+        "townnpctalk": 16
+      },
+      "npcActors": 28,
+      "ownerBodies": 25,
+      "bodyPathsOverridden": 17
+    },
+    "combat": {
+      "monsterSource": 845,
+      "parsed": 108,
+      "missingMarkerIds": [],
+      "missingMonsterModelIds": [],
+      "waveSource": 70,
+      "phaseSource": 602,
+      "storyReferences": 30,
+      "missingWaves": [],
+      "waves": 30,
+      "phases": 233,
+      "objectives": 54,
+      "waveMonsters": 103,
+      "waveHpDifferent": 98,
+      "questBossIds": [
+        90,
+        120,
+        102,
+        80
+      ],
+      "bosses": [
+        {
+          "id": 80,
+          "sourceHp": 900,
+          "webHp": 225,
+          "battleModelBound": true,
+          "attackClip": "cbbm_atk0"
+        },
+        {
+          "id": 90,
+          "sourceHp": 1000,
+          "webHp": 250,
+          "battleModelBound": true,
+          "attackClip": null
+        },
+        {
+          "id": 102,
+          "sourceHp": 800,
+          "webHp": 200,
+          "battleModelBound": true,
+          "attackClip": null
+        },
+        {
+          "id": 115,
+          "sourceHp": 500,
+          "webHp": null,
+          "battleModelBound": false,
+          "attackClip": null
+        },
+        {
+          "id": 120,
+          "sourceHp": 1700,
+          "webHp": 425,
+          "battleModelBound": true,
+          "attackClip": "cbbm_atk1"
+        }
+      ],
+      "sourceBossSchedulerRows": {
+        "BossDragonlord2ActionScheduler": 108,
+        "BossDragonlord2NpcScheduler": 78,
+        "BossHellCondorScheduler": 161,
+        "BossLavaGlacierScheduler": 15
+      }
+    },
+    "quests": {
+      "1": 44,
+      "2": 38,
+      "3": 43,
+      "4": 21
+    },
+    "story": 146,
+    "clipsPerAvatar": {
+      "source": 151,
+      "exported": 24
+    },
+    "cutScripts": 18
+  }
+}

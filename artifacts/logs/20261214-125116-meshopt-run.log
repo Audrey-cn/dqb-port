@@ -1,0 +1,102 @@
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+[done] engine/public/assets/real/characters/c004_h302.glb 350636B safe=328052(0.9356) agg=326100(0.93)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+[done] engine/public/assets/real/characters/c003_h205.glb 340600B safe=318940(0.9364) agg=317240(0.9314)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+[done] engine/public/assets/real/equipment/body_72.glb 731952B safe=660580(0.9025) agg=652828(0.8919)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+[done] engine/public/assets/real/equipment/body_93.glb 728352B safe=656556(0.9014) agg=648800(0.8908)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (1)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Skin (1), Accessor (3)
+[done] engine/public/assets/real/equipment/hand_42.glb 191852B safe=186276(0.9709) agg=185280(0.9657)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (2)
+[done] engine/public/assets/real/characters/human_c001_e001_e001.glb 1409292B safe=959836(0.6811) agg=952936(0.6762)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (2)
+[done] engine/public/assets/real/characters/human_c002_e001_e001.glb 1417684B safe=968108(0.6829) agg=961348(0.6781)
+prune: Removed types... Accessor (2)
+prune: Removed types... Skin (1), Accessor (4)
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (2)
+[done] engine/public/assets/real/characters/monster_m504_e001.glb 2819472B safe=2518352(0.8932) agg=2500512(0.8869)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (44)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (75)
+[done] engine/public/assets/real/bgp/189.glb 541144B safe=325556(0.6016) agg=258499(0.4777)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (34)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (57)
+[done] engine/public/assets/real/bgp/191.glb 538784B safe=323765(0.6009) agg=256799(0.4766)
+prune: Removed types... Accessor (6)
+prune: Removed types... Accessor (9)
+[done] engine/public/assets/real/bgp/1.glb 6104B safe=11143(1.8255) agg=10842(1.7762)
+[out] artifacts/qa/v2.0-meshopt/result.json

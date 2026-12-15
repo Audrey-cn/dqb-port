@@ -1,0 +1,13 @@
+{
+  "jump-mode": true,
+  "jump-expand": true,
+  "mode-expand": true,
+  "hud-chapter": true,
+  "hud-quest": true,
+  "hp-jump": true,
+  "debugHidden": true,
+  "real-dig": false,
+  "real-place": true,
+  "real-attack": true
+}
+real touch actions failed: real-dig

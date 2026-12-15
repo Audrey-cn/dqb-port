@@ -1,0 +1,12 @@
+{
+  "screens": 8,
+  "errors": [
+    "[desktop-1280x720] dialogue did not open",
+    "[phone-852x393] craft did not open",
+    "[phone-852x393] inventory did not open",
+    "[phone-852x393] equipment did not open",
+    "[phone-852x393] journey did not open",
+    "[phone-852x393] dialogue did not open"
+  ],
+  "dir": "/Users/audrey/项目/dqb-port/artifacts/screenshots/v2.1-console-ui"
+}

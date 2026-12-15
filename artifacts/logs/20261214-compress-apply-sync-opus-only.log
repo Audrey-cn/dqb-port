@@ -1,0 +1,34 @@
+cast: skipped superseded pack body character:npc_c003_e204 (role now carried by c003/e301)
+console-skins: 126 9-slice sprites + index registered
+Equipment GLBs: 19.34 MiB, 18 static meshes recovered
+waves: 30 quests, 223 monsters, 68 bodies (+99.18 MiB)
+bgp: WebP variant index 571/571 validated (MAE <= 2)
+bgp textures: 571 files, 571 WebP, 78.55 MiB PNG -> 32.80 MiB (45.75 MiB saved; 378/378 GLBs rewritten)
+icon closure: 37 extra PNGs, 0.26 MiB (164 icons shipped in total)
+UI: hud/dialog/craft/inventory/map_time · 142 sprites · 1609935 B
+W8 pack-based real asset subset written under engine/public/assets/real/
+
+category        entries        bytes        MiB
+model              208    132766113     126.62
+audio              702     64290756      61.31
+bgp-textures       571     34391836      32.80
+texture            133      4731706       4.51
+bgp-models         378      4543602       4.33
+table               40      3764698       3.59
+world              342      2846361       2.71
+ui-sprites         142      1578490       1.51
+icons              164      1189770       1.13
+------------------------------------------------
+manifest:   2680 entries    250103332     238.52  (manifest.json 750881 B)
+written files incl. header sidecars: 2763 / 240.80 MiB
+levels: 342 (58 pack ch1 + 12 start/QA + 22 island stamps, deduped)
+cast: 16 trimmed GLBs, 100.68 MiB
+bgp: 378/378 parts, 4.33 MiB GLB + 32.80 MiB textures (571 files, 571 WebP)
+audio: 702 cues x opus-only = 702 files, 61.31 MiB (index bytes)
+icons: 127 PNG subset, full index 1065 item rows
+
+referenced on disk (this run): 252497482 B = 240.80 MiB
+real/ directory total: 603325218 B = 575.38 MiB (334.58 MiB left over from earlier syncs; not deleted, not loaded)
+
+wave-7 baseline (README-WAVE7 §6): 395 entries / 105.44 MiB sync payload / 117.74 MiB on disk (then)
+wave-8 manifest payload: 2680 entries / 238.52 MiB (250103332 B)

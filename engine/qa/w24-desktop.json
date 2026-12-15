@@ -1,0 +1,3176 @@
+{
+  "date": "2026-12-13",
+  "bundle": "index-DEQdD9Q6.js",
+  "browser": "159.0.4402.55",
+  "base": "http://127.0.0.1:4188/",
+  "checks": {
+    "typecheck": true,
+    "files": 82,
+    "passed": 714,
+    "build": true,
+    "assets": 3223,
+    "levels": 342,
+    "audioCues": 702,
+    "matrix": true
+  },
+  "scope": "Isolated Edge. See README-WAVE24-WEB.md for setup, input shortcuts and omissions. No Windows gameplay capture or physical display refresh measurement.",
+  "freshDesktop": {
+    "url": "http://127.0.0.1:4188/",
+    "errors": [],
+    "bundle": "index-DEQdD9Q6.js",
+    "opening": "来得好！\n　我正是王中之王，龙王。",
+    "wake": "你醒来了吗，创造",
+    "spawn": {
+      "x": 16.5,
+      "y": 1,
+      "z": 15.5,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "inventory": [
+      {
+        "item": 355,
+        "count": 1
+      }
+    ],
+    "walk": {
+      "x": 6.25,
+      "y": 5,
+      "z": 1.25,
+      "yaw": 0.62,
+      "pitch": -0.36,
+      "mode": "walk"
+    },
+    "checkpoint": 14051,
+    "separateSave": true,
+    "clips": [
+      "cbnm_walk",
+      "cbnm_run",
+      "cbbm_jump_1",
+      "cbbm_jump_2",
+      "cbbm_jump_a_3",
+      "cbbm_id0",
+      "cbnm_atk1",
+      "cbbm_id0"
+    ],
+    "backend": "WebGPU",
+    "qaFlight": true,
+    "ok": true
+  },
+  "originalSoil": {
+    "scope": "Same block and starting pose. Only the initial pose and facing are controlled. Motion, preference and reload are live.",
+    "webgpu": {
+      "map": {
+        "name": "stage01_01_tutorial01",
+        "block": 2,
+        "type": "土",
+        "backend": "WebGPU"
+      },
+      "preference": {
+        "on": "自动攀爬一格（网页）　开",
+        "off": "自动攀爬一格（网页）　关"
+      },
+      "restored": {
+        "pos": [
+          12.5,
+          19,
+          24.85666666666665
+        ],
+        "grounded": true,
+        "auto": false,
+        "step": 14051,
+        "restored": true,
+        "tick": 5
+      },
+      "checks": [
+        {
+          "label": "01-auto",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 23
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              25.663333333333327
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 54
+          },
+          "peak": 19,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 32
+        },
+        {
+          "label": "02-slow",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 69
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 146
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 147
+          },
+          "peak": 18,
+          "speed": 1.294651904672648,
+          "airFrames": 0,
+          "samples": 78
+        },
+        {
+          "label": "04-manual-wall",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 186
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 222
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 222
+          },
+          "peak": 18,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 37
+        },
+        {
+          "label": "05-manual-jump",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 236
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 273
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              24.85666666666665
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 299
+          },
+          "peak": 19.49820560364038,
+          "speed": 4.400000000000048,
+          "airFrames": 24,
+          "samples": 64
+        },
+        {
+          "label": "06-reload-wall",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 6
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 43
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 43
+          },
+          "peak": 18,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 38
+        },
+        {
+          "label": "07-restored-auto",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": true,
+            "tick": 61
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              25.73666666666666
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": true,
+            "tick": 90
+          },
+          "peak": 19,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 30
+        }
+      ]
+    },
+    "webgl2": {
+      "map": {
+        "name": "stage01_01_tutorial01",
+        "block": 2,
+        "type": "土",
+        "backend": "WebGL2"
+      },
+      "preference": {
+        "on": "自动攀爬一格（网页）　开",
+        "off": "自动攀爬一格（网页）　关"
+      },
+      "restored": {
+        "pos": [
+          12.5,
+          19,
+          24.85666666666665
+        ],
+        "grounded": true,
+        "auto": false,
+        "step": 14051,
+        "restored": true,
+        "tick": 12
+      },
+      "checks": [
+        {
+          "label": "01-auto",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 43
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              25.73666666666666
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 74
+          },
+          "peak": 19,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 25
+        },
+        {
+          "label": "02-slow",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 89
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 166
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": false,
+            "tick": 167
+          },
+          "peak": 18,
+          "speed": 1.294651904672648,
+          "airFrames": 0,
+          "samples": 79
+        },
+        {
+          "label": "04-manual-wall",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 207
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 244
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 244
+          },
+          "peak": 18,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 39
+        },
+        {
+          "label": "05-manual-jump",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 258
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 295
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              24.85666666666665
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": false,
+            "tick": 321
+          },
+          "peak": 19.498964751138658,
+          "speed": 4.400000000000048,
+          "airFrames": 24,
+          "samples": 64
+        },
+        {
+          "label": "06-reload-wall",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 13
+          },
+          "wall": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 49
+          },
+          "end": {
+            "pos": [
+              12.5,
+              18,
+              26.25
+            ],
+            "grounded": true,
+            "auto": false,
+            "step": 14051,
+            "restored": true,
+            "tick": 49
+          },
+          "peak": 18,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 31
+        },
+        {
+          "label": "07-restored-auto",
+          "start": {
+            "pos": [
+              12.5,
+              18,
+              27.5
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": true,
+            "tick": 67
+          },
+          "end": {
+            "pos": [
+              12.5,
+              19,
+              25.73666666666666
+            ],
+            "grounded": true,
+            "auto": true,
+            "step": 14051,
+            "restored": true,
+            "tick": 96
+          },
+          "peak": 19,
+          "speed": 4.400000000000048,
+          "airFrames": 0,
+          "samples": 30
+        }
+      ]
+    }
+  },
+  "tutorial": {
+    "scope": "New game. QA steers yaw and pitch, W/E and clicks perform actions. Escape fast-forwards dialogue. No K, position, world or inventory writes.",
+    "scenes": [
+      1,
+      14011,
+      14051,
+      14065,
+      14072,
+      14078,
+      14082,
+      14095,
+      14113,
+      14117,
+      14125,
+      14143,
+      14160,
+      14165,
+      14168,
+      14201
+    ],
+    "steps": [
+      {
+        "label": "ready 14051",
+        "step": 14051,
+        "open": false,
+        "pos": [
+          16.5,
+          1,
+          15.5
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 0,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          15,
+          1,
+          13,
+          0,
+          0,
+          1
+        ],
+        "prompt": "WASD 移动　0 / 20　楼梯直走即可　空格跳跃"
+      },
+      {
+        "label": "walk 16.5,3,5.5 arrived",
+        "step": 14051,
+        "open": false,
+        "pos": [
+          16.5,
+          3,
+          5.536666666666667
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 9.963333333333356,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          16,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "prompt": "WASD 移动　9 / 20　楼梯直走即可　空格跳跃"
+      },
+      {
+        "label": "walk 6,5,5.5 scene",
+        "step": 14051,
+        "scene": 14051,
+        "open": false,
+        "pos": [
+          6.436686369878176,
+          5,
+          5.5014037909621925
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          5,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "ready 14082",
+        "step": 14082,
+        "open": false,
+        "pos": [
+          6.436686369878176,
+          5,
+          5.5014037909621925
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 20.027691397950925,
+        "petals": 3,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          5,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "walk 4.5,5,5.5 arrived",
+        "step": 14082,
+        "open": false,
+        "pos": [
+          4.530020204088286,
+          5,
+          5.5000217598945484
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 20.027691397950925,
+        "petals": 3,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          2,
+          5,
+          5,
+          1,
+          0,
+          0
+        ],
+        "prompt": "到树墩旁按 E 制作疗伤药膏　↑ 2 格"
+      },
+      {
+        "label": "bench",
+        "step": 14082,
+        "open": false,
+        "pos": [
+          4.530020204088286,
+          5,
+          5.5000217598945484
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 20.027691397950925,
+        "petals": 3,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": "到树墩旁按 E 制作疗伤药膏　↑ 2 格"
+      },
+      {
+        "label": "ready 14095",
+        "step": 14095,
+        "open": false,
+        "pos": [
+          4.530020204088286,
+          5,
+          5.5000217598945484
+        ],
+        "mode": "walk",
+        "hp": 15,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 1,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "ready 14117",
+        "step": 14117,
+        "open": false,
+        "pos": [
+          4.530020204088286,
+          5,
+          5.5000217598945484
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "walk 6.5,5,5.5 scene",
+        "step": 14117,
+        "scene": 14117,
+        "open": false,
+        "pos": [
+          4.896686870732584,
+          5,
+          5.500017709788036
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 1,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          8,
+          4,
+          5,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "ready 14125",
+        "step": 14125,
+        "open": false,
+        "pos": [
+          4.896686870732584,
+          5,
+          5.500017709788036
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 1,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          8,
+          4,
+          5,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "walk 4.5,5,5.5 arrived",
+        "step": 14125,
+        "open": false,
+        "pos": [
+          4.5300202044313185,
+          5,
+          5.500001340229527
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 1,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          2,
+          5,
+          5,
+          1,
+          0,
+          0
+        ],
+        "prompt": "到树墩旁按 E 制作柏木棍　↑ 2 格"
+      },
+      {
+        "label": "bench",
+        "step": 14125,
+        "open": false,
+        "pos": [
+          4.5300202044313185,
+          5,
+          5.500001340229527
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 1,
+        "club": 0,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": "到树墩旁按 E 制作柏木棍　↑ 2 格"
+      },
+      {
+        "label": "ready 14143",
+        "step": 14143,
+        "open": false,
+        "pos": [
+          4.5300202044313185,
+          5,
+          5.500001340229527
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 0,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "ready 14160",
+        "step": 14160,
+        "open": false,
+        "pos": [
+          4.5300202044313185,
+          5,
+          5.500001340229527
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 0,
+        "flag": 0,
+        "hover": [
+          3,
+          5,
+          6,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "ready 14168",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          4.5300202044313185,
+          5,
+          5.500001340229527
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 5,
+        "flag": 0,
+        "hover": [
+          5,
+          5,
+          1,
+          0,
+          0,
+          1
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "walk 4.5,5,6.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          4.499213298606221,
+          5,
+          6.526205695608086
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 5,
+        "flag": 0,
+        "hover": [
+          4,
+          4,
+          10,
+          0,
+          1,
+          0
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　↖ 27 格 下方"
+      },
+      {
+        "label": "walk 26.5,5,6.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          26.489998056099843,
+          5,
+          6.500010197665613
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 5,
+        "flag": 0,
+        "hover": [
+          27,
+          6,
+          6,
+          -1,
+          0,
+          0
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　→ 16 格 下方"
+      },
+      {
+        "label": "walk 26.5,3,19.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          26.499984617272062,
+          3,
+          19.480006355931508
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 5,
+        "flag": 0,
+        "hover": [
+          26,
+          3,
+          22,
+          0,
+          0,
+          -1
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　↑ 3 格"
+      },
+      {
+        "label": "walk 26.5,10,27.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          26.499999990926582,
+          10,
+          27.48333333333323
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 4,
+        "flag": 0,
+        "hover": [
+          26,
+          10,
+          29,
+          0,
+          0,
+          -1
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　→ 24 格 上方"
+      },
+      {
+        "label": "walk 4.5,12,27.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          4.573339616344895,
+          12,
+          27.499944439684562
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 4,
+        "flag": 0,
+        "hover": [
+          2,
+          12,
+          27,
+          0,
+          1,
+          0
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　→ 6 格"
+      },
+      {
+        "label": "walk 4.5,12,24.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          4.501649860838276,
+          12,
+          24.567487274882417
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 4,
+        "flag": 0,
+        "hover": [
+          4,
+          12,
+          21,
+          0,
+          0,
+          1
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　↖ 3 格"
+      },
+      {
+        "label": "walk 3.5,12,24.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          3.550473035838684,
+          12,
+          24.503400676999988
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 4,
+        "flag": 0,
+        "hover": [
+          2,
+          13,
+          24,
+          1,
+          0,
+          0
+        ],
+        "prompt": "右键放土搭台阶，沿标记前往洞口　→ 3 格"
+      },
+      {
+        "label": "walk 3.5,18,10.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          3.5000566875430597,
+          18,
+          10.516733995034713
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 3,
+        "flag": 0,
+        "hover": [
+          3,
+          18,
+          8,
+          0,
+          0,
+          1
+        ],
+        "prompt": "沿标记前往洞口，穿过牢门　↗ 4 格"
+      },
+      {
+        "label": "walk 5.5,18,10.5 arrived",
+        "step": 14168,
+        "open": false,
+        "pos": [
+          5.479987380672239,
+          18,
+          10.500167450282405
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 3,
+        "flag": 0,
+        "hover": [
+          8,
+          18,
+          10,
+          -1,
+          0,
+          0
+        ],
+        "prompt": "对准牢门向前走，或按 E 开门　← 4 格"
+      },
+      {
+        "label": "walk 5.5,18,7.5 scene",
+        "step": 14168,
+        "scene": 14168,
+        "open": true,
+        "pos": [
+          5.492216360043925,
+          18,
+          8.666874903203603
+        ],
+        "mode": "walk",
+        "hp": 30,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 3,
+        "flag": 0,
+        "hover": [
+          5,
+          17,
+          5,
+          0,
+          1,
+          0
+        ],
+        "prompt": ""
+      },
+      {
+        "label": "surface",
+        "step": 14201,
+        "scene": 14201,
+        "open": true,
+        "pos": [
+          16.5,
+          18,
+          4.5
+        ],
+        "mode": "walk",
+        "hp": 50,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 3,
+        "flag": 0,
+        "hover": null,
+        "prompt": ""
+      },
+      {
+        "label": "ready 0",
+        "step": 0,
+        "open": false,
+        "pos": [
+          16.5,
+          18,
+          4.5
+        ],
+        "mode": "walk",
+        "hp": 50,
+        "walk": 20.027691397950925,
+        "petals": 0,
+        "salve": 0,
+        "branch": 0,
+        "club": 1,
+        "tool": 310,
+        "soil": 3,
+        "flag": 1,
+        "hover": null,
+        "prompt": "E　带着希望旗帜前往麦尔基德据点"
+      }
+    ],
+    "edits": [
+      {
+        "button": "left",
+        "at": [
+          2,
+          5,
+          5
+        ],
+        "before": {
+          "id": 2,
+          "soil": 0,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 0,
+            "damage": 3
+          },
+          {
+            "id": 0,
+            "soil": 1,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 0,
+          "soil": 1,
+          "damage": 0
+        }
+      },
+      {
+        "button": "left",
+        "at": [
+          3,
+          5,
+          4
+        ],
+        "before": {
+          "id": 2,
+          "soil": 1,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 1,
+            "damage": 3
+          },
+          {
+            "id": 0,
+            "soil": 2,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 0,
+          "soil": 2,
+          "damage": 0
+        }
+      },
+      {
+        "button": "left",
+        "at": [
+          3,
+          5,
+          9
+        ],
+        "before": {
+          "id": 2,
+          "soil": 2,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 2,
+            "damage": 3
+          },
+          {
+            "id": 0,
+            "soil": 3,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 0,
+          "soil": 3,
+          "damage": 0
+        }
+      },
+      {
+        "button": "left",
+        "at": [
+          4,
+          5,
+          2
+        ],
+        "before": {
+          "id": 2,
+          "soil": 3,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 3,
+            "damage": 3
+          },
+          {
+            "id": 0,
+            "soil": 4,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 0,
+          "soil": 4,
+          "damage": 0
+        }
+      },
+      {
+        "button": "left",
+        "at": [
+          5,
+          5,
+          1
+        ],
+        "before": {
+          "id": 2,
+          "soil": 4,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 4,
+            "damage": 3
+          },
+          {
+            "id": 0,
+            "soil": 5,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 0,
+          "soil": 5,
+          "damage": 0
+        }
+      },
+      {
+        "button": "right",
+        "at": [
+          26,
+          3,
+          21
+        ],
+        "before": {
+          "id": 0,
+          "soil": 5,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 4,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 2,
+          "soil": 4,
+          "damage": 0
+        }
+      },
+      {
+        "button": "right",
+        "at": [
+          3,
+          12,
+          22
+        ],
+        "before": {
+          "id": 0,
+          "soil": 4,
+          "damage": 0
+        },
+        "hits": [
+          {
+            "id": 2,
+            "soil": 3,
+            "damage": 0
+          }
+        ],
+        "after": {
+          "id": 2,
+          "soil": 3,
+          "damage": 0
+        }
+      }
+    ]
+  },
+  "checkpoint": {
+    "scope": "Fixture mimics v4 save before the still-closed gate, then real inputs. Forward replay advances each line. E replay uses WebGL2.",
+    "forward": {
+      "input": "forward",
+      "steps": [
+        {
+          "label": "old checkpoint",
+          "step": 14168,
+          "open": false,
+          "lock": false,
+          "pos": [
+            5.5,
+            18,
+            10.35
+          ],
+          "mode": "walk",
+          "yaw": 0,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 30,
+          "marker": [
+            5.5,
+            18,
+            7.5
+          ],
+          "prompt": "对准牢门向前走，或按 E 开门　↑ 3 格",
+          "text": "牢门　向前走或按 E 开门",
+          "distance": 2.85
+        },
+        {
+          "label": "walked",
+          "step": 14168,
+          "scene": 14168,
+          "open": true,
+          "lock": false,
+          "pos": [
+            5.5,
+            18,
+            8.663333333333314
+          ],
+          "mode": "walk",
+          "yaw": 0,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 30,
+          "prompt": "",
+          "text": "",
+          "distance": 1.163
+        },
+        {
+          "label": "stage intro",
+          "step": 14201,
+          "scene": 14201,
+          "open": true,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 50,
+          "prompt": "",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "outside",
+          "step": 0,
+          "open": false,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "E　带着希望旗帜前往麦尔基德据点",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "reload",
+          "step": 0,
+          "open": false,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "E　带着希望旗帜前往麦尔基德据点",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "town",
+          "step": 0,
+          "pos": [
+            17.5,
+            1,
+            6.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "跟随光柱到台座插下希望旗帜　↑ 10 格 上方",
+          "text": "土 · 可得 ×1　持有 4 @ 17,1,10　工具等级 30",
+          "distance": 20.833
+        }
+      ],
+      "scene14168": [
+        14171,
+        14172,
+        14173,
+        14174,
+        14175,
+        14177,
+        14178,
+        14179,
+        14180,
+        14182,
+        14183,
+        14184,
+        14185,
+        14186,
+        14188,
+        14189,
+        14190
+      ],
+      "scene14201": [
+        14201,
+        14202,
+        14203,
+        14205,
+        14206,
+        14208,
+        14221,
+        14222,
+        14223,
+        14224
+      ],
+      "attachment": {
+        "id": 205,
+        "kind": "model",
+        "label": "旗手持ち用",
+        "approximated": false
+      }
+    },
+    "manual": {
+      "input": "e",
+      "steps": [
+        {
+          "label": "old checkpoint",
+          "step": 14168,
+          "open": false,
+          "lock": false,
+          "pos": [
+            5.5,
+            18,
+            10.35
+          ],
+          "mode": "walk",
+          "yaw": 0,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 30,
+          "marker": [
+            5.5,
+            18,
+            7.5
+          ],
+          "prompt": "对准牢门向前走，或按 E 开门　↑ 3 格",
+          "text": "牢门　向前走或按 E 开门",
+          "distance": 2.85
+        },
+        {
+          "label": "manual",
+          "step": 14168,
+          "open": true,
+          "lock": false,
+          "pos": [
+            5.5,
+            18,
+            10.35
+          ],
+          "mode": "walk",
+          "yaw": 0,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 30,
+          "marker": [
+            5.5,
+            18,
+            7.5
+          ],
+          "prompt": "穿过牢门，走出洞穴　↑ 3 格",
+          "text": "草原的土 · 可得 土×1　持有 4 @ 5,17,6　工具等级 30",
+          "distance": 2.85
+        },
+        {
+          "label": "walked",
+          "step": 14168,
+          "scene": 14168,
+          "open": true,
+          "lock": false,
+          "pos": [
+            5.5,
+            18,
+            8.663333333333314
+          ],
+          "mode": "walk",
+          "yaw": 0,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 30,
+          "prompt": "",
+          "text": "",
+          "distance": 1.163
+        },
+        {
+          "label": "stage intro",
+          "step": 14201,
+          "scene": 14201,
+          "open": true,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 0,
+          "hp": 50,
+          "prompt": "",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "outside",
+          "step": 0,
+          "open": false,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "E　带着希望旗帜前往麦尔基德据点",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "reload",
+          "step": 0,
+          "open": false,
+          "lock": false,
+          "pos": [
+            16.5,
+            18,
+            4.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "E　带着希望旗帜前往麦尔基德据点",
+          "text": "",
+          "distance": 11.402
+        },
+        {
+          "label": "town",
+          "step": 0,
+          "pos": [
+            17.5,
+            1,
+            6.5
+          ],
+          "mode": "walk",
+          "yaw": 3.141592653589793,
+          "auto": true,
+          "soil": 4,
+          "flag": 1,
+          "hp": 50,
+          "prompt": "跟随光柱到台座插下希望旗帜　↑ 10 格 上方",
+          "text": "土 · 可得 ×1　持有 4 @ 17,1,10　工具等级 30",
+          "distance": 20.833
+        }
+      ]
+    }
+  },
+  "town": {
+    "scope": "K skips the tutorial in these separate tests. Both use normal W from the entrance. Second run uses the selected banner, right click and reloads before/after founding.",
+    "watch": {
+      "input": "watch",
+      "steps": [
+        {
+          "label": "arrival",
+          "pos": [
+            17.5,
+            1,
+            6.5
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 1,
+          "prompt": "跟随光柱到台座插下希望旗帜　↑ 10 格 上方",
+          "meshes": [
+            2316
+          ],
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": false,
+          "claimed": [],
+          "pose": null
+        },
+        {
+          "label": "pedestal",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 1,
+          "prompt": "E　插下希望旗帜",
+          "meshes": [
+            2316
+          ],
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": false,
+          "claimed": [],
+          "pose": null
+        },
+        {
+          "label": "ceremony",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            2316
+          ],
+          "phase": "pillar",
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-pending"
+          ],
+          "pose": {
+            "x": 20.611389969483636,
+            "y": 8.45053898456801,
+            "z": 12.740914864125191,
+            "yaw": 1.5116480734253341,
+            "pitch": -0.9208592693426983,
+            "fov": 57.72337319306075
+          }
+        },
+        {
+          "label": "founded",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "phase": "reveal",
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-founded"
+          ],
+          "pose": {
+            "x": 37.806770929790254,
+            "y": 22.838320669729725,
+            "z": 35.74153590270602,
+            "yaw": 0.719318613474305,
+            "pitch": -0.5403245850367817,
+            "fov": 45.14138712454371
+          }
+        },
+        {
+          "label": "light",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "phase": "dialogue",
+          "step": 5000,
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-founded"
+          ],
+          "pose": {
+            "x": 38,
+            "y": 23,
+            "z": 36,
+            "yaw": 0.718517858342518,
+            "pitch": -0.5395844072935825,
+            "fov": 45
+          }
+        },
+        {
+          "label": "arrival-dialogue",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "line": 0,
+          "npc": 10005,
+          "pippas": 1,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving"
+          ],
+          "pose": null
+        },
+        {
+          "label": "saved",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "有新委托　E　交谈 · 匹玲",
+          "meshes": [
+            732,
+            2514
+          ],
+          "pippas": 1,
+          "quest": "available",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": false,
+          "claimed": [
+            "town:1:banner"
+          ],
+          "pose": null
+        }
+      ]
+    },
+    "restore": {
+      "input": "restore",
+      "steps": [
+        {
+          "label": "arrival",
+          "pos": [
+            17.5,
+            1,
+            6.5
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 1,
+          "prompt": "跟随光柱到台座插下希望旗帜　↑ 10 格 上方",
+          "meshes": [
+            2316
+          ],
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": false,
+          "claimed": [],
+          "pose": null
+        },
+        {
+          "label": "pedestal",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 1,
+          "prompt": "E　插下希望旗帜",
+          "meshes": [
+            2316
+          ],
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": false,
+          "claimed": [],
+          "pose": null
+        },
+        {
+          "label": "restart",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            2316
+          ],
+          "phase": "pillar",
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-pending"
+          ],
+          "pose": {
+            "x": 0.30533781662603654,
+            "y": 0.18480973111575894,
+            "z": 0.28926740522466615,
+            "yaw": -2.1904871100697143,
+            "pitch": 0.19469729756273077,
+            "fov": 59.87947191448972
+          }
+        },
+        {
+          "label": "ceremony",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            2316
+          ],
+          "phase": "pillar",
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": true,
+          "music": "BGM_DQ1_05_kouyawoyuku",
+          "role": "_FieldDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-pending"
+          ],
+          "pose": {
+            "x": 7.265137758697248,
+            "y": 4.3973202223693875,
+            "z": 6.882762087186867,
+            "yaw": -2.0769887307014425,
+            "pitch": -0.004043620326086306,
+            "fov": 57.13218246367214
+          }
+        },
+        {
+          "label": "founded",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "phase": "reveal",
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-founded"
+          ],
+          "pose": {
+            "x": 37.64181928448925,
+            "y": 22.783206409032967,
+            "z": 35.66067090109508,
+            "yaw": 0.7170085459892761,
+            "pitch": -0.5414400062762972,
+            "fov": 45.14138712454371
+          }
+        },
+        {
+          "label": "light",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "phase": "dialogue",
+          "step": 5000,
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-founded"
+          ],
+          "pose": {
+            "x": 38,
+            "y": 23,
+            "z": 36,
+            "yaw": 0.718517858342518,
+            "pitch": -0.5395844072935825,
+            "fov": 45
+          }
+        },
+        {
+          "label": "resume",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "phase": "dialogue",
+          "step": 5000,
+          "pippas": 0,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving",
+            "town:1:ceremony-founded"
+          ],
+          "pose": null
+        },
+        {
+          "label": "arrival-dialogue",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "",
+          "meshes": [
+            732,
+            2514
+          ],
+          "line": 0,
+          "npc": 10005,
+          "pippas": 1,
+          "quest": "locked",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": true,
+          "claimed": [
+            "town:1:banner",
+            "town:1:pippa-arriving"
+          ],
+          "pose": null
+        },
+        {
+          "label": "saved",
+          "pos": [
+            17.5,
+            3,
+            12.556666666666676
+          ],
+          "yaw": 3.141592653589793,
+          "flag": 0,
+          "prompt": "有新委托　E　交谈 · 匹玲",
+          "meshes": [
+            732,
+            2514
+          ],
+          "pippas": 1,
+          "quest": "available",
+          "pillar": false,
+          "music": "BGM_DQ4_11_machi_yoru",
+          "role": "_TownDaytimeBGM",
+          "input": false,
+          "claimed": [
+            "town:1:banner"
+          ],
+          "pose": null
+        }
+      ]
+    }
+  },
+  "journey": {
+    "mobile": false,
+    "errors": [],
+    "opening": [
+      "来得好！\n　我正是王中之王，龙王。",
+      "你醒来了吗，创造师。",
+      "这里是过去被称作麦尔基德的地方。"
+    ],
+    "banner": {
+      "interaction": "E　插下希望旗帜",
+      "intro": [
+        "这究竟是什么旗子呢……",
+        "不只是旗子，这个地方给人一种不可思议的感觉。\n既充满光明，又非常温暖……",
+        "我是匹玲！你是……"
+      ]
+    },
+    "quest": "1",
+    "phase": "quest-row active",
+    "recipes": 91
+  },
+  "quests": {
+    "scope": "Separate runs. QA positions for NPC and repair interactions. J board and crafting routes checked separately from walking.",
+    "npc": [
+      "匹玲",
+      28,
+      10005,
+      19.5,
+      3,
+      15.5
+    ],
+    "pages": [
+      "1/12",
+      "2/12",
+      "3/12",
+      "4/12",
+      "5/12",
+      "6/12",
+      "7/12",
+      "8/12",
+      "9/12",
+      "10/12",
+      "11/12",
+      "12/12",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6",
+      "6/6"
+    ],
+    "start": {
+      "q1": "available",
+      "soil": 0
+    },
+    "accepted": {
+      "q1": "active",
+      "soil": 5
+    },
+    "reloaded": {
+      "q1": "active",
+      "soil": 5
+    },
+    "gaps": [
+      {
+        "target": [
+          4,
+          2,
+          7
+        ],
+        "hit": {
+          "x": 4,
+          "y": 1,
+          "z": 7,
+          "nx": 0,
+          "ny": 1,
+          "nz": 0,
+          "distance": 2.412985702402731
+        },
+        "was": 0,
+        "before": 5,
+        "now": 2,
+        "soilUsed": 1,
+        "phase": "active"
+      },
+      {
+        "target": [
+          4,
+          3,
+          7
+        ],
+        "hit": {
+          "x": 4,
+          "y": 2,
+          "z": 7,
+          "nx": 0,
+          "ny": 1,
+          "nz": 0,
+          "distance": 2.0303940504246953
+        },
+        "was": 0,
+        "before": 4,
+        "now": 2,
+        "soilUsed": 1,
+        "phase": "active"
+      },
+      {
+        "target": [
+          9,
+          3,
+          3
+        ],
+        "hit": {
+          "x": 9,
+          "y": 2,
+          "z": 3,
+          "nx": 0,
+          "ny": 1,
+          "nz": 0,
+          "distance": 2.0303940504246953
+        },
+        "was": 0,
+        "before": 3,
+        "now": 2,
+        "soilUsed": 1,
+        "phase": "active"
+      },
+      {
+        "target": [
+          11,
+          3,
+          5
+        ],
+        "hit": {
+          "x": 11,
+          "y": 2,
+          "z": 5,
+          "nx": 0,
+          "ny": 1,
+          "nz": 0,
+          "distance": 2.0303940504246953
+        },
+        "was": 0,
+        "before": 2,
+        "now": 2,
+        "soilUsed": 1,
+        "phase": "active"
+      },
+      {
+        "target": [
+          6,
+          3,
+          10
+        ],
+        "hit": {
+          "x": 6,
+          "y": 2,
+          "z": 10,
+          "nx": 0,
+          "ny": 1,
+          "nz": 0,
+          "distance": 3.0203476621077905
+        },
+        "was": 0,
+        "before": 1,
+        "now": 2,
+        "soilUsed": 1,
+        "phase": "ready"
+      }
+    ],
+    "afterRepair": {
+      "id": 1,
+      "name": "请修理好房子！",
+      "phase": "ready"
+    },
+    "turnIn": {
+      "id": 1,
+      "name": "请修理好房子！",
+      "phase": "completed"
+    },
+    "resumed": {
+      "id": 1,
+      "name": "请修理好房子！",
+      "phase": "completed"
+    },
+    "cells": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "room": {
+      "x": 8,
+      "y": 2,
+      "z": 9,
+      "dir": 1,
+      "width": 2,
+      "side": -1,
+      "progress": 7,
+      "ok": true,
+      "reason": "matched 铺干草的寝室 (row 5, score 100)",
+      "size": {
+        "x": 6,
+        "z": 6
+      },
+      "area": 27
+    },
+    "phases": [
+      {
+        "id": 1,
+        "phase": "completed"
+      },
+      {
+        "id": 2,
+        "phase": "completed"
+      },
+      {
+        "id": 3,
+        "phase": "completed"
+      },
+      {
+        "id": 5,
+        "phase": "completed"
+      }
+    ],
+    "torchesRemaining": 4
+  },
+  "regression": {
+    "access": [
+      "01-closed",
+      "02-open",
+      "03-return",
+      "04-through",
+      "ladder",
+      "no key",
+      "wrong key",
+      "blocked",
+      "key used once",
+      "unlock persists",
+      "through"
+    ],
+    "objects": [
+      "01-branch",
+      "02-tree",
+      "03-stump-resumed",
+      "04-harvested",
+      "05-workbench",
+      "06-shadow-branch",
+      "07-support",
+      "08-switch-save",
+      "09-floor-switch"
+    ]
+  },
+  "sound": {
+    "opus": {
+      "scenes": [
+        {
+          "label": "title",
+          "music": [
+            "bgm_2.opus"
+          ]
+        },
+        {
+          "label": "throne",
+          "current": "BGM_DQ1_08_ryuou",
+          "music": [
+            "bgm_6.opus"
+          ]
+        },
+        {
+          "label": "tomb",
+          "current": "BGM_DQ3_15_dangeon",
+          "music": [
+            "bgm_6.opus",
+            "bgm_18.opus"
+          ]
+        },
+        {
+          "label": "outside",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_6.opus",
+            "bgm_18.opus",
+            "bgm_3.opus"
+          ]
+        },
+        {
+          "label": "before-banner",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_3.opus"
+          ]
+        }
+      ],
+      "errors": [],
+      "jumpTiming": [
+        {
+          "keyToTakeoff": 10.7,
+          "keyToSource": 11.9,
+          "jumpSourceMinusPose": 0.7,
+          "landingSourceMinusPose": 0.7,
+          "takeoffToSource": 1.2,
+          "landingToSource": 0.9,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        },
+        {
+          "keyToTakeoff": 12.6,
+          "keyToSource": 13.7,
+          "jumpSourceMinusPose": 0.9,
+          "landingSourceMinusPose": 0.6,
+          "takeoffToSource": 1.1,
+          "landingToSource": 0.9,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        },
+        {
+          "keyToTakeoff": 12.5,
+          "keyToSource": 13.4,
+          "jumpSourceMinusPose": 0.6,
+          "landingSourceMinusPose": 0.6,
+          "takeoffToSource": 0.9,
+          "landingToSource": 0.9,
+          "jumpPcmLead": 0.020833333333333332,
+          "landingPcmLead": 0.4375
+        }
+      ],
+      "stepTiming": [
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0.08333333333333333
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0.08333333333333333
+        },
+        {
+          "file": "se_256.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0.4375
+        },
+        {
+          "file": "se_257.opus",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0.08333333333333333
+        }
+      ]
+    },
+    "aac": {
+      "scenes": [
+        {
+          "label": "title",
+          "music": [
+            "bgm_2.m4a"
+          ]
+        },
+        {
+          "label": "throne",
+          "current": "BGM_DQ1_08_ryuou",
+          "music": [
+            "bgm_6.m4a"
+          ]
+        },
+        {
+          "label": "tomb",
+          "current": "BGM_DQ3_15_dangeon",
+          "music": [
+            "bgm_6.m4a",
+            "bgm_18.m4a"
+          ]
+        },
+        {
+          "label": "outside",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_6.m4a",
+            "bgm_18.m4a",
+            "bgm_3.m4a"
+          ]
+        },
+        {
+          "label": "before-banner",
+          "current": "BGM_DQ1_05_kouyawoyuku",
+          "music": [
+            "bgm_3.m4a"
+          ]
+        }
+      ],
+      "errors": [],
+      "jumpTiming": [
+        {
+          "keyToTakeoff": 6,
+          "keyToSource": 7.2,
+          "jumpSourceMinusPose": 0.8,
+          "landingSourceMinusPose": 1,
+          "takeoffToSource": 1.2,
+          "landingToSource": 1.3,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        },
+        {
+          "keyToTakeoff": 10.4,
+          "keyToSource": 11.3,
+          "jumpSourceMinusPose": 0.6,
+          "landingSourceMinusPose": 0.9,
+          "takeoffToSource": 0.9,
+          "landingToSource": 1.1,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        },
+        {
+          "keyToTakeoff": 13,
+          "keyToSource": 14.1,
+          "jumpSourceMinusPose": 1,
+          "landingSourceMinusPose": 0.8,
+          "takeoffToSource": 1.1,
+          "landingToSource": 1.1,
+          "jumpPcmLead": 0,
+          "landingPcmLead": 0.20833333333333334
+        }
+      ],
+      "stepTiming": [
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_walk",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.7,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0
+        },
+        {
+          "file": "se_256.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.8,
+          "pcmLead": 0.020833333333333332
+        },
+        {
+          "file": "se_257.m4a",
+          "clip": "cbnm_run",
+          "sourceMinusFrame": 0.6,
+          "pcmLead": 0
+        }
+      ]
+    }
+  },
+  "cold": {
+    "base": "http://127.0.0.1:4188/",
+    "engine": "159.0.4402.55",
+    "errors": [],
+    "loadingHidden": {
+      "ms": 591,
+      "bytes": 4563272,
+      "mib": 4.35,
+      "requests": 64
+    },
+    "fcp": 44,
+    "bootPlus1200": {
+      "ms": 1797,
+      "bytes": 5509276,
+      "mib": 5.25,
+      "requests": 64
+    },
+    "heaviest": [
+      [
+        "assets/real/characters/monster_m503_e001_seated.glb.gz",
+        1435351
+      ],
+      [
+        "assets/real/blocks/atlas.webp",
+        1175762
+      ],
+      [
+        "assets/real/bgp/fire.png",
+        632452
+      ],
+      [
+        "assets/index-DEQdD9Q6.js",
+        422056
+      ],
+      [
+        "assets/real/tables/quests_all.json.gz",
+        394870
+      ],
+      [
+        "assets/real/bgp/textures/b33906cd9f435f35.webp",
+        313552
+      ],
+      [
+        "assets/real/bgp/textures/7a2eff493798531a.webp",
+        129966
+      ],
+      [
+        "assets/real/bgp/textures/6afbf9d007f39957.webp",
+        112870
+      ],
+      [
+        "assets/real/manifest.json.gz",
+        78350
+      ],
+      [
+        "assets/real/tables/cutscene_scenes.json",
+        52512
+      ],
+      [
+        "assets/real/audio/cue_map.json",
+        51649
+      ],
+      [
+        "assets/real/bgp/132.glb.gz",
+        48411
+      ]
+    ],
+    "firstLine": {
+      "ms": 8127,
+      "bytes": 7142667,
+      "mib": 6.81,
+      "requests": 114
+    },
+    "bundle": "index-DEQdD9Q6.js"
+  },
+  "timing": {
+    "scope": "Timed submissions, 300 frames each. Physical scanout unmeasured.",
+    "cave": [
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60.008,
+        "frames": 300,
+        "targetHz": 90,
+        "measuredLoopHz": 89.998,
+        "measuredTickHz": 59.999,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 1.948,
+          "p50": 1.7,
+          "p95": 3.3,
+          "p99": 3.4,
+          "max": 4.2
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60.008,
+        "frames": 300,
+        "targetHz": 120,
+        "measuredLoopHz": 120,
+        "measuredTickHz": 60,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 1.924,
+          "p50": 1.7,
+          "p95": 2.9,
+          "p99": 3.1,
+          "max": 3.5
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          2880,
+          1800
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60.008,
+        "frames": 300,
+        "targetHz": 90,
+        "measuredLoopHz": 89.998,
+        "measuredTickHz": 59.999,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 2.537,
+          "p50": 2.2,
+          "p95": 3.6,
+          "p99": 3.7,
+          "max": 3.8
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          2880,
+          1800
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60.008,
+        "frames": 300,
+        "targetHz": 120,
+        "measuredLoopHz": 120,
+        "measuredTickHz": 60,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 2.833,
+          "p50": 2.4,
+          "p95": 4,
+          "p99": 4.2,
+          "max": 4.4
+        },
+        "skippedSlots": 0
+      }
+    ],
+    "town": [
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60,
+        "frames": 300,
+        "targetHz": 90,
+        "measuredLoopHz": 89.998,
+        "measuredTickHz": 59.999,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 1.73,
+          "p50": 1.6,
+          "p95": 2.5,
+          "p99": 3.1,
+          "max": 3.5
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60,
+        "frames": 300,
+        "targetHz": 120,
+        "measuredLoopHz": 119.995,
+        "measuredTickHz": 59.998,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 1.803,
+          "p50": 1.6,
+          "p95": 2.8,
+          "p99": 3.1,
+          "max": 3.2
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          2880,
+          1800
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60,
+        "frames": 300,
+        "targetHz": 90,
+        "measuredLoopHz": 89.998,
+        "measuredTickHz": 59.999,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 2.677,
+          "p50": 2.1,
+          "p95": 5,
+          "p99": 5.6,
+          "max": 5.8
+        },
+        "skippedSlots": 0
+      },
+      {
+        "size": [
+          2880,
+          1800
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "description": "",
+          "fallback": false
+        },
+        "headlessRafHz": 60,
+        "frames": 300,
+        "targetHz": 120,
+        "measuredLoopHz": 119.995,
+        "measuredTickHz": 59.998,
+        "workOverBudget": 0,
+        "missedDeadlines": 0,
+        "workMs": {
+          "mean": 2.061,
+          "p50": 2,
+          "p95": 2.6,
+          "p99": 2.7,
+          "max": 2.8
+        },
+        "skippedSlots": 0
+      }
+    ]
+  }
+}

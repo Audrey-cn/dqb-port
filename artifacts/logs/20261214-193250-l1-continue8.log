@@ -1,0 +1,498 @@
+step {"name":"resume","level":"stage01_01_town","world":"real:field:v1:1","pos":[1145.574869448079,7,847.5826565746789],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"","phases":{"1":"completed","2":"completed","3":"completed","5":"completed","6":"completed","7":"locked","9":"completed","10":"completed","11":"available","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":1,"blueOil":0,"torch":4,"straw":0,"bed":0,"berry":3,"soil":0,"workbench":0,"storage":0,"campfire":0,"door":0,"feather":0,"wing":0},"selected":{"item":438,"count":1},"equipped":310,"items":[[355,1],[310,1],[714,1],[406,5],[1278,4],null,[13,1],[124,3],[438,1]],"npc":[1139.5,8,847.5],"room":"","bgpPlaced":7,"at":"2026-12-14T12:50:49.710Z"}
+step {"name":"accepted-q11","level":"stage01_01_town","world":"real:field:v1:1","pos":[1141.4999999875306,7,847.4366993987876],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"按 E　交谈 · 匹玲","phases":{"1":"completed","2":"completed","3":"completed","5":"completed","6":"completed","7":"locked","9":"completed","10":"completed","11":"active","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":1,"blueOil":0,"torch":4,"straw":0,"bed":0,"berry":3,"soil":0,"workbench":0,"storage":0,"campfire":0,"door":0,"feather":0,"wing":0},"selected":{"item":438,"count":1},"equipped":310,"items":[[355,1],[310,1],[714,1],[406,5],[1278,4],null,[13,1],[124,3],[438,1]],"npc":[1139.5,8,847.5],"room":"room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved","bgpPlaced":7,"at":"2026-12-14T12:51:03.632Z"}
+{
+  savePath: '/tmp/dqb-w29-l1f/after-q10final3.json',
+  saveKeys: [ 'dqb.save.v4.qa:real:field:v1:1', 'dqb.save.v4.qa:last-area:1' ],
+  headless: true,
+  errors: [],
+  steps: [ 'resume', 'accepted-q11' ],
+  initial: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  afterQ2: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  afterQ3deliver: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q5Already: true,
+  afterQ5: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q6Already: true,
+  afterQ6: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  q9Already: true,
+  afterQ9: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.574869448079, 7, 847.5826565746789 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'available',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 7
+  },
+  walkToPippa: [
+    { at: [Array], status: 'arrived', distance: 0.0870768862736002 },
+    { at: [Array], status: 'arrived', distance: 0.08350598720564624 },
+    {
+      at: [Array],
+      status: 'blocked',
+      cells: undefined,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: 'goal not standable'
+    },
+    {
+      at: [Array],
+      status: 'arrived',
+      cells: 17,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: undefined
+    }
+  ],
+  offer11: [
+    '工作室也完成了，\n　接着应该会想要为城镇做出更多不同的东西吧？',
+    '不过我觉得只有两个人，\n　人手有点不够。',
+    '创造师，其实我来这里的时候，\n　有看到一个怪怪的人。',
+    '那个人看起来有点怪，\n　所以我没有跟他攀谈就直接往这里来了。',
+    '但我想说如果找他一起建造城镇，\n　他应该会愿意加入我们成为这座城镇的伙伴吧？',
+    '那个人就在越过石头山后的那一带。\n　创造师，拜托你了！去找人到城镇来吧！',
+    '顺着右上方的罗盘走，\n就可以抵达目的地。',
+    '来吧。轻按【地图】查看周围地形，\n找出她要找的人。'
+  ],
+  q11Accepted: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.4999999875306, 7, 847.4366993987876 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved',
+    bgpPlaced: 7
+  },
+  q11NpcScan: [],
+  failure: 'AssertionError [ERR_ASSERTION]: 罗隆多 NPC not found in cast.npcs',
+  last: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.4999999875306, 7, 847.4366993987876 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'completed',
+      '11': 'active',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 1,
+      blueOil: 0,
+      torch: 4,
+      straw: 0,
+      bed: 0,
+      berry: 3,
+      soil: 0,
+      workbench: 0,
+      storage: 0,
+      campfire: 0,
+      door: 0,
+      feather: 0,
+      wing: 0
+    },
+    selected: { item: 438, count: 1 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], null,
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved',
+    bgpPlaced: 7
+  },
+  screen: 'WebGPU  |  60 fps  16.67 ms\n' +
+    'draws 92  tris 72544\n' +
+    'chunks 98 loaded / 50 meshed  q0 a0  mesh 0.0 ms  · load 0 chunks 0.1 ms · queued 0\n' +
+    'walk  x 1141.5 y 7.0 z 847.4  day 2 06:15\n' +
+    'assets 78/2608\n' +
+    'chapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 84/84 bgPart models (9 part keys)  · audio opus\n' +
+    'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n' +
+    'ポインタモード：ＯＮ\n' +
+    '草原的土 · 可得 土×1　持有 0 @ 1141,7,848　工具等级 30\n' +
+    'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 2 door record(s), 2 resolved\n' +
+    '接受委托　请寻找镇上的人们！\n' +
+    '47/50\n' +
+    '饱食 71%\n'
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 罗隆多 NPC not found in cast.npcs
+    at file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:1603:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.12.1

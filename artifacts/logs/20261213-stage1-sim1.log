@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+ ❯ tests/chapter-one-simulation.test.ts (1 test | 1 failed) 84ms
+   ❯ chapter one no-mock simulation #1 → #203 boss → #204 (1)
+     × runs the main path through real rooms, blueprint, defence, boss and saves 83ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/chapter-one-simulation.test.ts > chapter one no-mock simulation #1 → #203 boss → #204 > runs the main path through real rooms, blueprint, defence, boss and saves
+AssertionError: craft #4: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/chapter-one-simulation.test.ts:454:106
+    452|           } else if (condition.kind === 'craft' && condition.recipeId)…
+    453|             const recipe = recipes.get(condition.recipeId)!;
+    454|             for (let i = 0; i < (condition.need ?? 1); i++) expect(cra…
+       |                                                                                                          ^
+    455|             condition = book.condition(q, ctx, phases);
+    456|           } else if (condition.kind === 'wave') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:54:11
+   Duration  686ms (transform 45%, import 35%, tests 19%, worker 1%)
+

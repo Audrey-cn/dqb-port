@@ -1,0 +1,49 @@
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+ ❯ tests/campaign-simulation.test.ts (4 tests | 2 failed) 267ms
+   ❯ campaign simulation chapters 2–4 and cross-chapter saves (4)
+     ✓ runs the all-chapter offline audit to each endQuest 244ms
+     × runs every authored defence wave through the real Defence state machine 7ms
+     × runs the chapter 2/3/4 boss forms through BossFight 2ms
+     ✓ keeps all four chapter saves and the system save across a full campaign 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/campaign-simulation.test.ts > campaign simulation chapters 2–4 and cross-chapter saves > runs every authored defence wave through the real Defence state machine
+AssertionError: expected 30 to be greater than 40
+ ❯ tests/campaign-simulation.test.ts:43:26
+     41|     const rows = table('monsters').waves;
+     42|     const waves = rows.map((row: { id: number }) => monsters.wave(row.…
+     43|     expect(waves.length).toBeGreaterThan(40);
+       |                          ^
+     44|     for (const wave of waves) {
+     45|       const defence = new Defence(wave);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/campaign-simulation.test.ts > campaign simulation chapters 2–4 and cross-chapter saves > runs the chapter 2/3/4 boss forms through BossFight
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/campaign-simulation.test.ts:71:30
+     69|       }
+     70|       expect(hp).toBe(0);
+     71|       expect(fight.complete).toBe(true);
+       |                              ^
+     72|     }
+     73|     // Chapter 3: majin 102 — hands then head for three heads.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  20:41:16
+   Duration  414ms (tests 84%, transform 10%, import 5%, worker 1%)
+

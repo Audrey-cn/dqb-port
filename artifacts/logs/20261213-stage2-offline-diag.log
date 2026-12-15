@@ -1,0 +1,60 @@
+
+ RUN  v5.1.2 /Users/audrey/项目/dqb-port/engine
+
+stdout | tests/qa-edge-diagnostic.test.ts > diagnoses the #5 house exit against the real chapter-1 field
+DIAGNOSE start { x: 1125.5, y: 7, z: 837.57 } station { key: 147, x: 1143, y: 8, z: 853, dir: 2 } spots [
+  [ 1145, 853 ],
+  [ 1142, 853 ],
+  [ 1143, 855 ],
+  [ 1143, 852 ],
+  [ 1145, 854 ],
+  [ 1142, 852 ]
+]
+ goal 1145 853 y 8 cell ok
+ goal 1142 853 y null cell block
+ goal 1143 855 y 8 cell ok
+ goal 1143 852 y 8 cell ok
+ goal 1145 854 y 8 cell ok
+ goal 1142 852 y 9 cell ok
+BFS no path seen 1
+start cells [
+  '1124.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1125.5,7,837.57:block 837.57,7,837.57:no-floor',
+  '1126.5,7,837.57:block 837.57,7,837.57:no-floor'
+]
+cell 1124 6 836 block block 3 below 2
+cell 1124 6 837 block block 2 below 2
+cell 1124 6 838 block block 2 below 2
+cell 1125 6 836 block block 3 below 2
+cell 1125 6 837 block block 2 below 2
+cell 1125 6 838 block block 3 below 2
+cell 1126 6 836 block block 3 below 2
+cell 1126 6 837 block block 2 below 2
+cell 1126 6 838 block block 3 below 2
+cell 1124 7 836 block block 37 below 3
+cell 1124 7 837 block block 37 below 2
+cell 1124 7 838 block block 8 below 2
+cell 1125 7 836 block block 255 below 3
+cell 1125 7 837 block block 255 below 2
+cell 1126 7 836 block block 255 below 3
+cell 1124 8 836 block block 37 below 37
+cell 1124 8 837 block block 8 below 37
+cell 1124 8 838 block block 8 below 8
+cell 1125 8 838 no-floor block 0 below 0
+cell 1126 8 837 no-floor block 0 below 0
+cell 1126 8 838 no-floor block 0 below 0
+cell 1125 9 836 no-floor block 0 below 0
+cell 1125 9 837 no-floor block 0 below 0
+cell 1125 9 838 no-floor block 0 below 0
+cell 1126 9 836 no-floor block 0 below 0
+cell 1126 9 837 no-floor block 0 below 0
+cell 1126 9 838 no-floor block 0 below 0
+
+ ✓ tests/qa-edge-diagnostic.test.ts (1 test) 333ms
+   ✓ diagnoses the #5 house exit against the real chapter-1 field 331ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:28:34
+   Duration  608ms (tests 66%, import 20%, transform 13%, worker 1%)
+

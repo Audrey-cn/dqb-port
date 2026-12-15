@@ -1,0 +1,23 @@
+=== v15-stage1 ===
+    "gamepadBClosesMenu": true,
+    "gamepadViewPages": true,
+    "gamepadBumpersCycleHotbar": true,
+    "gamepadJump": true
+  }
+}
+=== v15-touch ===
+    "realDig": true,
+    "realPlace": true,
+    "realAttack": true
+  },
+  "errors": []
+}
+=== v15-final-visual ===
+    "modalOpen": 48,
+    "capsules": 2,
+    "stick": 1,
+    "hud": 6,
+    "overflow": 54
+  },
+  "errors": []
+}

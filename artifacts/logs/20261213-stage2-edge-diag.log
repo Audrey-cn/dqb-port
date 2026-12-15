@@ -1,0 +1,68 @@
+npm warn exec The following package was not found and will be installed: tsx@4.23.16
+save    : dqb.save.v4.qa:real:field:v1:1 player {"x":1139.4164547144896,"y":8,"z":847.4387334572924,"yaw":-2.2035451617968036,"pitch":-0.25,"mode":"walk"} edits 13 parts 1
+y=5   : 1130,5,837:no-floor  1130,5,838:no-floor  1130,5,839:no-floor  1131,5,837:no-floor  1131,5,838:no-floor  1131,5,839:no-floor  1132,5,837:no-floor  1132,5,838:no-floor  1132,5,839:no-floor
+y=6   : 1130,6,837:no-floor  1130,6,838:no-floor  1130,6,839:no-floor  1131,6,837:no-floor  1131,6,838:no-floor  1131,6,839:no-floor  1132,6,837:no-floor  1132,6,838:no-floor  1132,6,839:no-floor
+y=7   : 1130,7,837:no-floor  1130,7,838:no-floor  1130,7,839:no-floor  1131,7,837:no-floor  1131,7,838:no-floor  1131,7,839:no-floor  1132,7,837:no-floor  1132,7,838:no-floor  1132,7,839:no-floor
+y=8   : 1130,8,837:no-floor  1130,8,838:no-floor  1130,8,839:no-floor  1131,8,837:block  1131,8,838:no-floor  1131,8,839:no-floor  1132,8,837:no-floor  1132,8,838:no-floor  1132,8,839:no-floor
+y=9   : 1130,9,837:no-floor  1130,9,838:no-floor  1130,9,839:no-floor  1131,9,837:ok  1131,9,838:no-floor  1131,9,839:no-floor  1132,9,837:no-floor  1132,9,838:no-floor  1132,9,839:no-floor
+y=10   : 1130,10,837:no-floor  1130,10,838:no-floor  1130,10,839:no-floor  1131,10,837:no-floor  1131,10,838:no-floor  1131,10,839:no-floor  1132,10,837:no-floor  1132,10,838:no-floor  1132,10,839:no-floor
+cell    : 1131,5,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,6,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,7,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,8,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,9,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,10,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,5,837 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,6,837 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,7,837 block=0 below=0 head=2 reason=no-floor
+parts   : none
+cell    : 1131,8,837 block=2 below=0 head=0 reason=block
+parts   : none
+cell    : 1131,10,837 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,5,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,6,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,7,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,8,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,9,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1132,10,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,5,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,6,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,7,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,8,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,9,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1131,10,839 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,5,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,6,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,7,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,8,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,9,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+cell    : 1130,10,838 block=0 below=0 head=0 reason=no-floor
+parts   : none
+player  : {"x":1139.4164547144896,"y":8,"z":847.4387334572924} near 
+solid9  : 

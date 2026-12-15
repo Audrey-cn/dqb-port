@@ -1,0 +1,204 @@
+/* HUD panels, helper overlays and gameplay controls are siblings of the
+   cinematic dialogue in both HUD implementations. Remove them together. */
+body:has(.cinematic-skip:not([hidden]), .choice-overlay, .credits-overlay)
+  :is(#game-hud, #touch-ui, #stats, #hint),
+.chapter-curtain[hidden],
+body.layout-ui .dialogue-btn[hidden] {
+  display: none;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-box {
+  box-sizing: border-box;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(92vw, 780px);
+  max-height: 50dvh;
+  gap: 4px;
+  padding: 8px 16px;
+  font-size: clamp(15px, 1.55vw, 19px);
+  line-height: 1.4;
+  text-shadow: 0 1px 3px #000;
+  background-color: rgba(8, 11, 21, .64);
+  border-radius: 22px;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-speaker {
+  font-size: 1.03em;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-speaker:empty,
+body:has(.cinematic-skip:not([hidden])) .dialogue-buttons .dialogue-btn:last-child {
+  display: none;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-text {
+  min-height: 1.4em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-btn {
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 110px;
+  touch-action: manipulation;
+}
+body:has(.cinematic-skip:not([hidden])) .dialogue-meta {
+  position: absolute;
+  bottom: 20px;
+  font-size: 13px;
+  color: #f3e8c8;
+}
+@media (max-height: 500px) {
+  body:has(.cinematic-skip:not([hidden])) .dialogue-box {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    max-height: 47dvh;
+    padding: 0 10px;
+    gap: 0;
+    font-size: 14px;
+  }
+  body:has(.cinematic-skip:not([hidden])) .dialogue-arrow { display: none }
+}
+
+/* ==========================================================================
+   Stage 3B — 对白框主机化（深蓝金边 / 羊皮纸 / 独立名牌 / 跳动继续光标）
+   精灵与切片 = A 原数据（console-sprites.json）：BS_HUD_Window 26、
+   BS_RoomName_Plate 22/49/23/49、SP_Button70 0/89/0/89、HUD_NextArrow；
+   排版宽度/间距/动画 = B 网页适配。紧凑克制：宽度上限 620px，禁止整屏拉伸。
+   ========================================================================== */
+
+/* v2.1：皇家深蓝双金线矢量壳（console-vector 令牌）取代 BS_HUD_Window 边图 */
+body .dialogue-box {
+  box-sizing: border-box;
+  width: min(88vw, 620px);
+  max-height: min(46dvh, 320px);
+  gap: calc(4px * var(--dq-ui-scale, 1));
+  padding: calc(12px * var(--dq-ui-scale, 1)) calc(16px * var(--dq-ui-scale, 1));
+  border: 2px solid var(--dq-shell-border, #d9b85c);
+  border-radius: 12px;
+  background: var(--dq-shell-bg,
+    radial-gradient(ellipse at 20% 0%, rgba(44, 86, 152, 0.34), transparent 58%),
+    radial-gradient(ellipse at 85% 100%, rgba(28, 56, 108, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(16, 29, 52, 0.96) 0%, rgba(10, 19, 36, 0.98) 100%));
+  color: #f4ecd8;
+  font-size: clamp(13px, 1.35vw, 16px);
+  line-height: 1.5;
+  text-align: left;
+  box-shadow:
+    inset 0 0 0 3px #14223c,
+    inset 0 0 0 4.5px rgba(233, 205, 118, 0.52),
+    0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* 独立角色名牌：Build_NameWin / BS_RoomName_Plate 22/49/23/49 切片 */
+body .dialogue-speaker {
+  align-self: flex-start;
+  min-height: calc(30px * var(--dq-ui-scale, 1));
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 calc(2px * var(--dq-ui-scale, 1)) calc(4px * var(--dq-ui-scale, 1));
+  padding: 0 calc(20px * var(--dq-ui-scale, 1));
+  /* v2.1：矢量金纹章名牌（取代 BS_RoomName_Plate 边图） */
+  border: 1px solid rgba(235, 209, 128, 0.55);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(226, 199, 106, 0.22), rgba(226, 199, 106, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 245, 200, 0.35);
+  color: var(--dq-gold-text, #fff6d6);
+  font-weight: 700;
+  font-size: 1.02em;
+}
+body .dialogue-speaker[hidden] { display: none; }
+
+body .dialogue-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 26dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+/* v2.1：轻呼吸向下箭头（矢量 SVG，取代 HUD_NextArrow 大白三角；上移避开胶囊行） */
+body .dialogue-action-rail {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+  border-top: 1px solid rgba(226, 199, 106, .25);
+}
+body .dialogue-action-rail .dialogue-buttons {
+  grid-column: 2;
+  flex-wrap: wrap;
+}
+body .dialogue-cursor {
+  grid-column: 1;
+  grid-row: 1;
+  position: static;
+  pointer-events: none;
+  animation: dq-dialogue-breathe 2.2s ease-in-out infinite;
+}
+body .dialogue-cursor[hidden] { display: none; }
+@keyframes dq-dialogue-breathe {
+  0%, 100% { opacity: 0.55; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(2px) scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .dialogue-cursor { animation: none; opacity: 0.85; }
+}
+
+/* v2.1：克制深蓝金边胶囊（矢量，取代 SP_Button70 压扁金属胶囊） */
+body .dialogue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(36px * var(--dq-ui-scale, 1));
+  min-width: calc(88px * var(--dq-ui-scale, 1));
+  padding: 0 calc(16px * var(--dq-ui-scale, 1));
+  border-radius: 999px;
+  background: var(--dq-navy-btn, linear-gradient(180deg, #273e66 0%, #172744 100%));
+  border: 1.5px solid rgba(230, 200, 114, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color: #fff6dc;
+  font-weight: 700;
+  font-size: 0.92em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  touch-action: manipulation;
+}
+body .dialogue-btn .dq-keycap {
+  background: rgba(255, 246, 214, 0.16);
+  color: #ffe599;
+  border-color: rgba(255, 229, 153, 0.45);
+}
+body .dialogue-btn:is(:hover, :focus-visible):enabled {
+  outline: none;
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 2px rgba(226, 199, 106, 0.7);
+}
+/* 高光选择框：动作按钮金圈聚焦（is-ready 时默认项更醒目） */
+body .dialogue-box.is-ready .dialogue-btn.action:enabled {
+  border-color: var(--dq-gold-bright, #f7df8c);
+  color: var(--dq-gold-bright, #ffe08a);
+}
+body .dialogue-btn.action { color: var(--dq-color-gold-bright, #ffe08a); }
+body .dialogue-btn:disabled { opacity: 0.45; cursor: default; }
+body .dialogue-meta {
+  position: absolute;
+  right: calc(14px * var(--dq-ui-scale, 1));
+  top: calc(8px * var(--dq-ui-scale, 1));
+  font-size: 11px;
+  color: #c9b98e;
+}
+
+/* 手机横屏 852x393：更矮更紧凑，名牌与光标让位 */
+@media (max-height: 430px) {
+  body .dialogue-box {
+    width: min(86vw, 560px);
+    max-height: 44dvh;
+    padding: calc(6px * var(--dq-ui-scale, 1)) calc(12px * var(--dq-ui-scale, 1));
+    gap: 2px;
+  }
+  body .dialogue-text { max-height: 24dvh; }
+  body .dialogue-btn { min-height: 32px; min-width: 76px; }
+}
+

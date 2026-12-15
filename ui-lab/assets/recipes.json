@@ -1,0 +1,248 @@
+{
+ "schema": "ui-lab/recipes/1",
+ "generated_by": "ui-lab/scripts/ingest.py",
+ "source": {
+  "recipes": "pipeline/out/data/joined/craft_recipe.jsonl",
+  "items": "pipeline/out/data/joined/item.jsonl"
+ },
+ "selection": "first 8 craft_recipe rows by _key with _StageLevels[0] < 99 (stage-1 slot 0 = メルキド編), product name.ja non-null, >=1 material with name.ja",
+ "skippedForMissingJaName": 0,
+ "stage1": {
+  "index": 0,
+  "name": "メルキド編"
+ },
+ "recipes": [
+  {
+   "key": 1,
+   "jlabel": "レシピ：黄金のメダル",
+   "category": 1,
+   "stageLevels": [
+    0,
+    99,
+    99,
+    99
+   ],
+   "product": {
+    "id": 519,
+    "ja": "いにしえのメダル",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[伝説のアイテム]</color> 勇者のあかしを　示す　聖なる守り<br><color(0xFFCCEEFF)>魔物に封じられし大地に　光を与える</color>"
+   },
+   "materials": [
+    {
+     "id": 39,
+     "ja": "さびたメダル",
+     "count": 1
+    },
+    {
+     "id": 507,
+     "ja": "オリハルコン",
+     "count": 5
+    },
+    {
+     "id": 433,
+     "ja": "はがねインゴット",
+     "count": 3
+    },
+    {
+     "id": 425,
+     "ja": "石炭",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": 4,
+   "jlabel": "レシピ：たいまつ",
+   "category": 3,
+   "stageLevels": [
+    0,
+    0,
+    99,
+    0
+   ],
+   "product": {
+    "id": 1278,
+    "ja": "たいまつ",
+    "count": 5,
+    "description": "<color(0xFF00EEFF)>[機能家具]</color> 木の枝に　魔物の油をしみこませたもの<br><color(0xFFCCEEFF)>あかり</color>"
+   },
+   "materials": [
+    {
+     "id": 438,
+     "ja": "ふとい枝",
+     "count": 1
+    },
+    {
+     "id": 701,
+     "ja": "あおい油",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": 6,
+   "jlabel": "レシピ：きずぐすり",
+   "category": 1,
+   "stageLevels": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "product": {
+    "id": 1,
+    "ja": "きずぐすり",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[回復アイテム]</color> 白い花びらをねった　クリーム状の薬<br><color(0xFFCCEEFF)>HPが　15　かいふく</color>"
+   },
+   "materials": [
+    {
+     "id": 406,
+     "ja": "白い花びら",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": 7,
+   "jlabel": "レシピ：キメラのつばさ：初",
+   "category": 1,
+   "stageLevels": [
+    0,
+    99,
+    99,
+    99
+   ],
+   "product": {
+    "id": 11,
+    "ja": "キメラのつばさ",
+    "count": 3,
+    "description": "<color(0xFF00EEFF)>[特殊アイテム]</color> 空を飛ぶキメラの羽根を　束ねたもの<br><color(0xFFCCEEFF)>拠点まで　ワープする</color>"
+   },
+   "materials": [
+    {
+     "id": 711,
+     "ja": "キメラのはね",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "key": 9,
+   "jlabel": "レシピ：やくそう：初",
+   "category": 1,
+   "stageLevels": [
+    0,
+    99,
+    99,
+    99
+   ],
+   "product": {
+    "id": 2,
+    "ja": "やくそう",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[回復アイテム]</color> キズに　よく効く成分が含まれた　植物<br><color(0xFFCCEEFF)>HPが　30　かいふく</color>"
+   },
+   "materials": [
+    {
+     "id": 565,
+     "ja": "くすりの葉",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": 12,
+   "jlabel": "レシピ：旅の扉レベル２",
+   "category": 1,
+   "stageLevels": [
+    0,
+    99,
+    99,
+    99
+   ],
+   "product": {
+    "id": 1400,
+    "ja": "旅のとびら・青",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[ワープ]</color> 未知の世界への入り口となる　旅のとびら<br><color(0xFFCCEEFF)>置くと　対応している　旅のとびらに　ワープ</color>"
+   },
+   "materials": [
+    {
+     "id": 469,
+     "ja": "青の石版",
+     "count": 1
+    },
+    {
+     "id": 1001,
+     "ja": "土",
+     "count": 3
+    },
+    {
+     "id": 701,
+     "ja": "あおい油",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": 15,
+   "jlabel": "レシピ：キャンプファイア",
+   "category": 3,
+   "stageLevels": [
+    0,
+    0,
+    99,
+    0
+   ],
+   "product": {
+    "id": 1280,
+    "ja": "たき火",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[機能家具]</color> 枝を組んで作った　明るく　あたたかい照明<br><color(0xFFCCEEFF)>あかり</color>"
+   },
+   "materials": [
+    {
+     "id": 438,
+     "ja": "ふとい枝",
+     "count": 2
+    },
+    {
+     "id": 701,
+     "ja": "あおい油",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": 17,
+   "jlabel": "レシピ：壁松明：初",
+   "category": 3,
+   "stageLevels": [
+    0,
+    99,
+    99,
+    99
+   ],
+   "product": {
+    "id": 1279,
+    "ja": "カベかけ松明",
+    "count": 1,
+    "description": "<color(0xFF00EEFF)>[機能家具]</color> 壁にかざれるよう　加工した　たいまつ<br><color(0xFFCCEEFF)>あかり</color>"
+   },
+   "materials": [
+    {
+     "id": 1278,
+     "ja": "たいまつ",
+     "count": 1
+    },
+    {
+     "id": 431,
+     "ja": "銅のインゴット",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

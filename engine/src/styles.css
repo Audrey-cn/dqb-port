@@ -1,0 +1,1366 @@
+:root {
+  color-scheme: dark;
+  --panel: rgba(8, 12, 18, 0.64);
+  --text: #dbe6f1;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e13;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+.stats {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(4px);
+  z-index: 3;
+}
+
+/* W10b mobile: one-line strip, tap to expand. < 640 px keeps the debug text
+ * off the HUD toolbar/hotbar and leaves the canvas unobstructed. */
+.stats.compact {
+  max-width: calc(100vw - 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 6;
+}
+.stats.compact.expanded {
+  white-space: pre-wrap;
+  max-height: min(60vh, 340px);
+  overflow: auto;
+}
+
+.hint {
+  position: fixed;
+  left: 50%;
+  /* v1.5: sits above the 9-slot hotbar and its selected-item name; the old
+   * 10px offset used to cut through the item label on desktop. */
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px);
+  transform: translateX(-50%);
+  max-width: min(92vw, 900px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: #c9d6e3;
+  font: 12px/1.4 system-ui, -apple-system, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+/* Touch has its own on-screen hints; keyboard debug text never shows there. */
+body[data-input-mode="touch"] .hint { display: none; }
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 9, 14, 0.88);
+  z-index: 10;
+}
+
+.loading.hidden {
+  display: none;
+}
+
+#loading-text {
+  color: #e7eff8;
+  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.error {
+  position: fixed;
+  inset: auto 12px 12px 12px;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid #ff8a8a;
+  border-radius: 10px;
+  background: rgba(48, 10, 10, 0.94);
+  color: #ffdede;
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  z-index: 11;
+}
+
+/* Touch controls: hidden unless TouchControls marks the container active. */
+.touch-ui {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.touch-ui.active {
+  display: block;
+}
+
+/* v1.5: the left half is a floating joystick zone. Pressing anywhere sets the
+ * centre; releasing fades the ring. The fixed mode anchors it from the layout. */
+.stick-zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+}
+.stick-zone.disabled { pointer-events: none; }
+
+.stick {
+  position: fixed;
+  width: 124px;
+  height: 124px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e8d9a855;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff14 0 55%, #ffffff08 56% 100%),
+    #0b1520a6;
+  box-shadow: inset 0 0 0 2px #ffffff14, 0 0 14px #00000055;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+  pointer-events: none;
+  touch-action: none;
+}
+.stick.active { opacity: 1; }
+.stick.fixed { opacity: 0.55; }
+.stick.fixed.active { opacity: 0.9; }
+
+.stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #f6eccb88;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #ffffffb0 0 16%, transparent 17%),
+    radial-gradient(circle at 50% 50%, #4a6d8a 0 60%, #1e3448 100%);
+  box-shadow: inset 0 0 0 3px #9f8352, 0 3px 8px #0007;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Console-style metal balls. The primary attack button is the large anchor;
+ * the rest use the same ring at a smaller size. Stage 3 swaps in the original
+ * BS_HUD_Btn_* webp textures through `.has-sprite` background images. */
+.touch-btn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid #e8d9a8;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff7d266 0 14%, transparent 15%),
+    radial-gradient(circle at 50% 42%, #355a78 0 58%, #16293c 100%);
+  box-shadow: 0 0 0 2px #6d5732, inset 0 0 0 3px #b99a5f, 0 4px 12px #00000080;
+  color: #fff7d8;
+  text-shadow: 0 2px 2px #000;
+  font: 600 14px/1.1 system-ui, -apple-system, sans-serif;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-btn.primary {
+  border-color: #ffe08a;
+  box-shadow: 0 0 0 3px #7d5f2d, inset 0 0 0 4px #e2c47a, 0 6px 18px #000000a6;
+  background:
+    radial-gradient(circle at 32% 26%, #fffbe0aa 0 13%, transparent 14%),
+    radial-gradient(circle at 50% 45%, #4d7396 0 56%, #1a3146 100%);
+}
+
+.touch-btn.mode { font-size: 12px; }
+.touch-btn.customize,
+.touch-btn.expand {
+  position: absolute;
+  transform: none;
+  border-radius: 14px;
+  border-color: #cdb98a;
+  background: #14243cee;
+  box-shadow: inset 0 0 0 2px #6c5836, 0 2px 6px #0007;
+  font-size: 11px;
+  min-width: 52px;
+  min-height: 30px;
+  top: max(8px, env(safe-area-inset-top));
+  color: #f4e6c4;
+}
+/* v1.5 Pre-Step: the utility pair used to sit top-left and landed on top of
+ * the chapter badge / quest line / HP stack. Dock it top-right instead; the
+ * menu toolbar slides under it while the touch layer is active, so nothing in
+ * the top row can collide (qa/v15-touch.mjs asserts the geometry). */
+.touch-btn.expand { left: auto; right: max(8px, env(safe-area-inset-right)); }
+.touch-btn.customize { left: auto; right: max(68px, calc(env(safe-area-inset-right) + 60px)); }
+body:has(.touch-ui.active) .hud-buttons {
+  top: calc(max(8px, env(safe-area-inset-top)) + 38px);
+}
+
+/* Editor mode: balls keep their visual size but expose a drag affordance. */
+.touch-ui.editing .touch-btn {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 3px;
+  cursor: move;
+}
+.touch-ui.editing .touch-btn.primary {
+  outline-color: #7cffb0;
+}
+.touch-ui.editing .touch-btn.editor-selected {
+  outline: 3px solid #ff9f5a;
+  box-shadow: 0 0 0 4px #ff9f5a55, inset 0 0 0 3px #b99a5f;
+}
+
+.stick-ghost {
+  position: fixed;
+  width: 122px;
+  height: 122px;
+  border: 2px dashed #7cffb0;
+  border-radius: 50%;
+  background: #7cffb01a;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 7;
+}
+.stick-ghost[hidden] { display: none; }
+
+.touch-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.touch-editor[hidden] { display: none; }
+.te-panel {
+  position: absolute;
+  left: max(8px, env(safe-area-inset-left));
+  top: max(8px, env(safe-area-inset-top));
+  width: 244px;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  pointer-events: auto;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #fae9ba;
+  background: linear-gradient(160deg, #10284bee, #08182af7);
+  color: #f6e9c8;
+  font: 12px/1.35 system-ui, sans-serif;
+  box-shadow: 0 0 0 3px #4d3624, 0 8px 22px #0009;
+}
+.te-panel h2 { margin: 0 0 8px; font-size: 14px; color: #ffe08a; }
+.te-presets { display: flex; gap: 4px; margin-bottom: 8px; }
+.te-presets button, .te-actions button, [data-te="stick"] {
+  flex: 1 1 auto;
+  border: 1px solid #cdb98a;
+  border-radius: 7px;
+  background: #17324f;
+  color: #f6e9c8;
+  font: 600 11px system-ui, sans-serif;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.te-actions { display: flex; gap: 6px; margin-top: 8px; }
+.te-actions .primary { background: #1b6a4a; border-color: #7cffb0; }
+.te-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.te-row input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.te-row output { width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+.te-row > span { min-width: 32px; }
+.te-hint { margin: 8px 0 0; color: #cddcea; font-size: 11px; }
+
+
+/* ------------------------------------------------------------------------- */
+/* W10 optional opening cutscene (streamed; never bundled)                    */
+/* ------------------------------------------------------------------------- */
+
+.opening-video {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: #05070a;
+}
+
+.opening-video-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05070a;
+}
+
+.opening-video-top {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.opening-video-label {
+  font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.18em;
+  color: rgba(219, 230, 241, 0.72);
+}
+
+.opening-video-skip {
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(8, 12, 18, 0.7);
+  color: #fff;
+  font: 600 12px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.opening-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 16px 28px;
+  background: rgba(8, 12, 18, 0.72);
+  color: #fff;
+  font: 600 14px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.opening-video-play[hidden] {
+  display: none;
+}
+
+.opening-video-note {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(219, 230, 241, 0.6);
+  font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+
+.opening-video-note[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Wave-3 HUD (plain DOM; uGUI-faithful HUD comes later from pipeline/out/ui) */
+/* ------------------------------------------------------------------------- */
+
+.game-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  color: #e8f0f8;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}
+.crosshair .crosshair-bar {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+.crosshair .crosshair-bar:nth-child(1) {
+  left: 8px;
+  top: 0;
+  width: 2px;
+  height: 18px;
+}
+.crosshair .crosshair-bar:nth-child(2) {
+  left: 0;
+  top: 8px;
+  width: 18px;
+  height: 2px;
+}
+
+.target-line {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 18px);
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-status {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 46px);
+  transform: translateX(-50%);
+  max-width: 92vw;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.45);
+  color: #cfe2f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(10, 16, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  max-width: 80vw;
+  text-align: center;
+  font-size: 13px;
+}
+.toast.good { border-color: #6fdc8c; }
+.toast.warn { border-color: #ffb36b; }
+
+.save-status {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.6);
+  color: #b9cddf;
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.hud-buttons {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right));
+  top: calc(max(10px, env(safe-area-inset-top)) + 32px);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(12, 20, 30, 0.75);
+  color: #e8f0f8;
+  font: 600 11px system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.hud-btn.active { border-color: #6fdc8c; color: #b8ffca; }
+
+.hotbar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.hotbar-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 62px;
+  padding: 4px 5px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.66);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hotbar-slot.selected {
+  border-color: #ffe08a;
+  background: rgba(60, 48, 18, 0.78);
+  box-shadow: 0 0 0 1px #ffe08a inset;
+}
+.slot-key {
+  font: 600 9px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #9fb4c7;
+  align-self: flex-start;
+}
+.slot-icon {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.slot-name {
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.slot-count {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #ffe08a;
+}
+.hotbar-overflow {
+  white-space: nowrap;
+  margin-left: 6px;
+  align-self: center;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(8, 12, 18, 0.66);
+  color: #ffb36b;
+  font-size: 11px;
+}
+
+.craft-panel {
+  position: fixed;
+  inset: 6vh 50% auto 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 860px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(10, 15, 23, 0.95);
+  color: #e8f0f8;
+  font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  pointer-events: auto;
+  z-index: 20;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Author display:flex above would otherwise override the hidden attribute. */
+.craft-panel[hidden] {
+  display: none;
+}
+
+.craft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.craft-header h2 { margin: 0; font-size: 14px; letter-spacing: 0.02em; }
+.craft-close {
+  /* v2.1：视觉由 .dq-btn（矢量主机钮）承担；仅保留布局约束 */
+  cursor: pointer;
+  line-height: 1;
+}
+
+.craft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+}
+#craft-search {
+  flex: 1 1 220px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+#craft-category {
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: rgba(20, 28, 38, 0.9);
+  color: #eaf2fa;
+}
+.craft-stationless { font-size: 11px; color: #ffb36b; }
+
+.craft-count {
+  padding: 0 14px 6px;
+  color: #9fb4c7;
+  font-size: 11px;
+}
+
+.craft-list {
+  overflow: auto;
+  padding: 0 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.craft-row {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(0, 1.2fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(16, 23, 33, 0.7);
+}
+.craft-row.ok { border-color: rgba(111, 220, 140, 0.55); }
+.craft-row.missing-materials { opacity: 0.75; }
+.craft-row.locked-stage { opacity: 0.55; }
+.craft-row.missing-station { border-color: rgba(255, 179, 107, 0.4); opacity: 0.8; }
+
+.craft-icon {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.craft-main { min-width: 0; }
+.craft-title { font-weight: 600; }
+.craft-stock { font-size: 12px; color: #f3dfb0; overflow-wrap: anywhere; }
+.craft-row.ok .craft-stock { color: #d1fbd4; }
+.craft-meta {
+  color: #9fb4c7;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.craft-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: #cfe2f5;
+  font-size: 11px;
+  overflow: hidden;
+}
+.craft-material {
+  display: inline-flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 3px;
+}
+.craft-material-icon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.craft-btn {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  background: rgba(30, 46, 64, 0.9);
+  color: #e8f0f8;
+  font: 600 11px system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.craft-btn:disabled { opacity: 0.4; cursor: default; }
+
+.craft-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 14px;
+  color: #8fa5b8;
+  font-size: 10.5px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Wave-4 HUD: HP, interaction prompt, quests, dialogue                      */
+/* ------------------------------------------------------------------------- */
+
+.player-hp {
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 96px);
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.66);
+}
+.player-hp-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.player-hp-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  background: #6fdc8c;
+  transition: width 0.15s linear;
+}
+.player-hp-fill.low { background: #ff6b6b; }
+.player-hp-text {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #d8e6f2;
+}
+
+.interact-prompt {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 74px);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 224, 138, 0.65);
+  border-radius: 6px;
+  background: rgba(34, 28, 10, 0.82);
+  color: #ffe08a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.quest-line {
+  position: absolute;
+  left: 50%;
+  top: max(8px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  max-width: 60vw;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.6);
+  color: #ffe08a;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* v2.3：非调试态已由下文 :not(.diagnostics) 规则隐藏 pointer-banner（实拍核查
+ * 无重叠）；诊断态（?qa=1 桌面）二者同驻顶栏会叠字，这里把教学横幅下移错开，
+ * 保持 QA 取证截图可读。 */
+body.diagnostics .quest-line { top: 64px; }
+
+/* Wave 7: persistent chapter label + full-screen chapter-clear curtain. */
+.chapter-label {
+  position: absolute;
+  left: max(8px, env(safe-area-inset-left));
+  top: max(8px, env(safe-area-inset-top));
+  max-width: 42vw;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.55);
+  color: #aee3ff;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chapter-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.chapter-curtain-caption {
+  color: #ffe08a;
+  font: 600 clamp(20px, 4vw, 40px)/1.25 system-ui, -apple-system, sans-serif;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 0 8vw;
+}
+
+.quest-panel {
+  position: fixed;
+  inset: 6vh 50% auto 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 760px);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(10, 15, 23, 0.95);
+  color: #e8f0f8;
+  font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  pointer-events: auto;
+  z-index: 20;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+.quest-panel[hidden] { display: none; }
+.quest-list {
+  overflow: auto;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.quest-row {
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(16, 23, 33, 0.7);
+}
+.quest-row.active { border-color: rgba(255, 224, 138, 0.6); }
+.quest-row.ready { border-color: #6fdc8c; }
+.quest-row.completed { opacity: 0.55; }
+.quest-row.locked { opacity: 0.45; }
+.quest-title { font-weight: 600; }
+.quest-meta { color: #9fb4c7; font-size: 11px; }
+.quest-empty { color: #9fb4c7; padding: 8px; }
+
+.dialogue-box {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(92vw, 760px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(8, 13, 20, 0.96);
+  color: #eaf2fa;
+  font: 13px/1.45 system-ui, -apple-system, sans-serif;
+  pointer-events: auto;
+  /* W15: above the chapter curtain (z 40) so EventScene text stays readable
+     over a full-black chapter-start fade. */
+  z-index: 45;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+.dialogue-box[hidden] { display: none; }
+.dialogue-speaker {
+  color: #ffe08a;
+  font-weight: 700;
+  font-size: 13px;
+}
+.dialogue-text {
+  min-height: 3em;
+  white-space: pre-wrap;
+}
+.dialogue-meta {
+  color: #8fa5b8;
+  font-size: 10.5px;
+}
+.dialogue-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.dialogue-btn {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  background: rgba(30, 46, 64, 0.9);
+  color: #e8f0f8;
+  font: 600 11px system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.dialogue-btn.action { border-color: #ffe08a; color: #ffe08a; }
+.dialogue-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ------------------------------------------------------------------------- */
+/* Wave 6-C: layout-driven HUD (real uGUI chrome from real/ui/ui.json)       */
+/* Base styles above stay as-is so `?ui=plain` keeps the wave-3 look; the     */
+/* body.layout-ui scope below restyles only the layout presentation.         */
+/* ------------------------------------------------------------------------- */
+
+/* 9-slice contract consumed by UguiRenderer.applyNineSlice.
+   box-sizing must be border-box: the slice widths are the border area. */
+.uig-frame {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--uig-widths, 0px);
+  border-image-source: var(--uig-sprite);
+  border-image-slice: var(--uig-slice, 0);
+  border-image-width: var(--uig-widths, 0px);
+  border-image-repeat: stretch;
+}
+
+/* uGUI node layers (nodes rendered straight from the layout trees). */
+.ug-node {
+  position: absolute;
+  box-sizing: border-box;
+}
+.ug-sprite {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+}
+.ug-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: visible;
+  line-height: 1.25;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+    "YuGothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+}
+
+/* Reference sheet: layout-derived graphics at hud.json coordinates,
+   scaled like Unity's CanvasScaler and centred on the viewport. */
+.hud-sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Pointer-mode banner: BS_Build_NameWin pill + authored ja notice text. */
+.pointer-banner {
+  position: absolute;
+  left: 50%;
+  top: max(10px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  min-height: 40px;
+  color: #f6ecd2;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+    "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+  font-size: clamp(11px, 1.5vw, 16px);
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.pointer-banner-fallback {
+  border-radius: 8px;
+  background: rgba(8, 12, 18, 0.72);
+}
+.pointer-banner[hidden] { display: none; }
+
+/* Layout hotbar: slot frames + selection cursor are real chrome. */
+body.layout-ui .hotbar-slot {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
+  gap: 3px;
+}
+body.layout-ui .hotbar-slot.selected { box-shadow: none; }
+.slot-frame {
+  position: relative;
+  background: rgba(12, 12, 18, 0.35);
+}
+.slot-frame .slot-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56%;
+  height: 56%;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.slot-cursor {
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+}
+.hotbar-selected-name {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.66);
+  color: #ffe08a;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hotbar-selected-name[hidden] { display: none; }
+body.layout-ui .hotbar.compact .slot-name { display: none; }
+
+/* Layout buttons: SP_Button70 chrome; labels on top.
+   NOTE: never set `border` on elements carrying .uig-frame — a scoped
+   `border: 0` outranks the .uig-frame rule and kills the 9-slice chrome. */
+body.layout-ui .hud-btn {
+  background: transparent;
+  color: #f6ecd2;
+  min-width: 132px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+body.layout-ui .hud-btn.active { color: #b8ffca; }
+body.layout-ui .dialogue-btn {
+  background: transparent;
+  color: #f6ecd2;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+body.layout-ui .dialogue-btn.action { color: #ffe08a; }
+
+/* Craft/quest rows: BS_PB_itemBtn pill chrome with white labels. The pill fill
+   is translucent, so it needs a dark backing (as in the game's dark window)
+   for white text to stay readable on the parchment panel. */
+body.layout-ui .craft-row {
+  background: rgba(22, 30, 22, 0.55);
+  color: #ffffff;
+}
+body.layout-ui .craft-btn {
+  background: transparent;
+  color: #f6ecd2;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Craft/quest panels: Craft_Frame_material parchment + ink text. */
+body.layout-ui .craft-panel,
+body.layout-ui .quest-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #2c2213;
+}
+body.layout-ui .craft-header {
+  min-height: 48px;
+}
+/* v2.1：制作工坊换皇家深蓝矢量壳（console-vector.css），旧羊皮纸配色覆盖
+ * （纯白 input / 深字关闭钮根因）一并废除。 */
+body.layout-ui .quest-empty { color: #4a3a20; }
+body.layout-ui .quest-row {
+  border-color: rgba(60, 42, 18, 0.3);
+  background: rgba(28, 20, 10, 0.82);
+  color: #f2e8d2;
+}
+body.layout-ui .quest-meta { color: #cbb98f; }
+
+/* Dialogue: v2.1 矢量壳（cutscene.css）统一；仅保留 fixed 定位。 */
+body.layout-ui .dialogue-box {
+  position: fixed;
+}
+.dialogue-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  transform: translateX(-50%);
+  width: 33px;
+  height: 18px;
+  background-size: 100% 100% !important;
+  pointer-events: none;
+}
+
+/* v1.5: non-blocking landscape guidance strip. It never covers the game, and
+ * portrait is no longer a hard lock. Hidden on desktop/fine pointer via JS. */
+.rotate-notice {
+  position: fixed;
+  left: 50%;
+  top: max(8px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 6px;
+  width: min(92vw, 380px);
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid #fae9ba66;
+  background: #0d2034f2;
+  color: #f9edc6;
+  font: 12px/1.4 system-ui, sans-serif;
+  box-shadow: 0 4px 14px #050d18a8;
+}
+.rotate-notice[hidden] { display: none; }
+.rotate-notice span { font-size: 20px; line-height: 1; grid-row: 1; grid-column: 1; }
+.rotate-notice strong { font-size: 14px; grid-row: 1; grid-column: 2; }
+.rotate-notice p { margin: 0; color: #ccdcec; grid-row: 2; grid-column: 1 / -1; }
+.rotate-actions { display: flex; gap: 6px; grid-row: 3; grid-column: 1 / -1; justify-content: flex-end; }
+.rotate-actions button {
+  border: 1px solid #fae9ba; border-radius: 8px;
+  background: #183e61; color: #fff3c2;
+  font: 600 12px system-ui, sans-serif; padding: 6px 10px; cursor: pointer;
+}
+.rotate-actions .secondary { background: #12284080; color: #dfe9f2; border-color: #6f8aa6; }
+
+/* Desktop title and travel screens. The local title sheet has a separate
+   copyright strip at its upper left. */
+body:not(.diagnostics) :is(.stats,.hint) { display:none }
+.title-page {
+  position:fixed; inset:0; z-index:7; color:#fff; display:flex; align-items:center;
+  flex-direction:column; justify-content:center; gap:2dvh;
+  background:#65c7ec url(/assets/real/ui/title-bg.webp) center center/cover;
+}
+.title-art {
+  width:min(70vw,88dvh,960px); aspect-ratio:1110/502;
+  background:url(/assets/real/ui/title.webp) 18% 100%/123.6% auto no-repeat;
+  filter:drop-shadow(0 4px 6px #153b6866);
+}
+.title-copyright {
+  width:min(44vw,35dvh,390px); aspect-ratio:635/98;
+  background:url(/assets/real/ui/title.webp) 0 0/216% auto no-repeat;
+  filter:drop-shadow(1px 1px 2px #0009);
+}
+/* v2.1：标题/旅途壳统一消费 --dq-shell-* 皇家深蓝双金线令牌 */
+.title-menu,.journey {
+  background:var(--dq-shell-bg,linear-gradient(160deg,#102c4df2,#0a1628f7));
+  border:2px solid var(--dq-shell-border,#d9b85c);
+  box-shadow:inset 0 0 0 3px #14223c, inset 0 0 0 4.5px rgba(233,205,118,.52), 0 8px 20px #0a192a83;
+  border-radius:14px; padding:clamp(9px,1.6dvh,22px); color:#fff;
+  font-family:system-ui,sans-serif;
+}
+.title-menu {width:min(82vw,410px);max-height:41dvh;overflow:auto}
+.title-menu[hidden] {display:none}
+.title-enter {
+  margin:3dvh 0; padding:.62em 2.2em; color:#fff3c2; cursor:pointer;
+  font:700 clamp(17px,2.9dvh,26px)/1.5 system-ui,sans-serif;
+  background:linear-gradient(165deg,#183e61f5,#091a30f7);
+  border:2px solid #fae9ba; border-radius:14px; letter-spacing:.08em;
+  box-shadow:0 0 0 3px #4d3624, 0 6px 14px #08182c73, inset 0 0 0 3px #8c7450;
+  text-shadow:0 2px 3px #050a21;
+}
+.title-enter:focus {outline:none}
+.title-enter:hover,.title-enter:focus-visible {color:white;background:#163759}
+.title-enter::before,.title-enter::after {content:'◆';font-size:.6em;vertical-align:.15em;color:#ffda70}
+.title-enter::before {margin-right:1.4em}
+.title-enter::after {margin-left:1.4em}
+.title-menu button,.journey button {
+  color:#fff;background:none; border:0; cursor:pointer; border-radius:6px;
+  font:600 clamp(15px,2.5dvh,23px)/1.4 system-ui,sans-serif;
+  display:flex;align-items:center;gap:.4em; width:100%; padding:.36em .85em; text-align:left;
+  text-shadow:0 2px 3px #050a21;
+}
+.title-menu button:before {content:'◆';font-size:.68em;visibility:hidden;margin-right:.4em}
+.title-menu button:focus:before {visibility:visible}
+.title-menu small,.journey small {margin-left:auto;font-size:.65em;color:#f3ddb0;font-weight:500}
+.title-menu button:focus,.journey button:is(:focus-visible,:hover):enabled {
+  color:#ffeb8f; background:#446a907d; outline:none;
+}
+.journey {width:min(90vw,660px);max-height:86dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.journey::backdrop {background:#030f2160}
+.journey header,.journey section {display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.journey header {justify-content:space-between}
+.journey button,.quest-row button {font-size:15px;min-height:40px}
+.journey header button,.journey section button,.quest-row button {
+  border:1px solid #ad9464;padding:6px 12px;width:auto;background:#224567;color:white;
+  border-radius:6px;cursor:pointer
+}
+.journey input {background:rgba(8,15,29,.78);border:1px solid rgba(154,182,222,.28);width:100%;box-sizing:border-box;padding:10px;margin:14px 0;border-radius:999px;font-size:16px;color:#e8f0fb}
+.journey h2 {font-size:19px;margin:6px 0}
+.journey p {font-size:14px;line-height:1.5;color:#cbe2ef}
+.journey small {font-size:12px;max-width:50%;overflow-wrap:anywhere}
+.journey button:disabled {opacity:.65;cursor:default}
+.journey nav button {border-bottom:1px solid #f3ddb022;min-height:46px;overflow-wrap:anywhere}
+.quest-row {display:flow-root}
+.quest-row button {float:right;margin-left:10px}
+.quest-hint {font-size:13px;padding-top:5px}
+.quest-list,.craft-list {overscroll-behavior:contain}
+@media (max-height:520px) {
+  .title-menu {max-height:47dvh}
+  .title-art {width:65dvh}
+  .title-menu button {padding:.21em .9em}
+}
+
+body:not(.diagnostics) :is(.save-status,.pointer-banner,.room-status),
+.target-line:empty {display:none}
+body:not(.diagnostics) .target-line {
+  top:auto;left:14px;bottom:53px;transform:none;max-width:30vw;
+}
+body:not(.diagnostics) .interact-prompt {top:auto;bottom:28px}
+body:not(.diagnostics) .player-hp {bottom:92px}
+body:not(.diagnostics) .hud-buttons {top:max(10px,env(safe-area-inset-top))}
+body.layout-ui .hud-btn {min-width:102px;min-height:40px;font-size:14px;text-shadow:0 1px 3px #151216}
+body:not(.diagnostics) .quest-line {top:44px;left:8px;transform:none;max-width:44vw}
+body.layout-ui .hotbar {bottom:max(18px,env(safe-area-inset-bottom))}
+body.layout-ui .slot-name {font-weight:600;text-shadow:0 1px 4px black}
+body.layout-ui :is(.quest-panel,.craft-panel) {
+  background-color:#dfcba5;box-shadow:0 0 0 100vmax #090e196e;
+  overflow:hidden;border-radius:18px;
+}
+body.layout-ui .quest-row {background:#2c2925;flex-shrink:0;padding:10px 14px;font-size:15px}
+body.layout-ui .quest-row.locked {opacity:1;background:#544e44}
+body.layout-ui .quest-meta {font-size:13px;color:#e6d2a9}
+body.layout-ui .quest-row:is(.active,.ready) {background:#16374b}
+.quest-row summary {cursor:pointer;color:#ffdf95;margin-top:4px;font-size:13px}
+.quest-row details p {margin:4px 0;font-size:13px}
+/* v2.0：模态集维持 craft/quest/dialogue/journey（equipment/uilab 由
+ * equipment.css 各自规则覆盖）。注意：.touch-editor 不能进本条——触控编辑器
+ * 要在原位拖动 .touch-ui 的触控球，隐藏会吞掉指针事件
+ * （2026-12-14 v15-touch editorDragPersistsBall 回归实测）。 */
+body:has(:is(.craft-panel,.quest-panel,.dialogue-box):not([hidden]),.journey[open]) :is(.game-hud,.touch-ui) {visibility:hidden}
+/* v2.0 微瑕 #2b：全屏模态面板打开时隐藏底层教学/过场「跳过」悬浮钮
+ * （.cinematic-skip 在 cinematic-overlay z42 > craft/quest z20，会盖在模态上；
+ * 2026-12-14 v2.0-before 手机实拍穿透复现）。对话盒不在此列——过场对白与
+ * 跳过钮共存是设计态。 */
+body:has(:is(.craft-panel,.quest-panel,.touch-editor):not([hidden]),.journey[open],.equipment-menu[open]) .cinematic-skip {visibility:hidden;pointer-events:none}
+/* 教学「点击跳过」quest-line 浮条单独对触控编辑器防穿透（编辑器保持
+ * .touch-ui 可交互，但底层教学浮条不再压在其面板上）。 */
+body:has(.touch-editor:not([hidden])) .quest-line {visibility:hidden}
+/* v2.1：craft-row 行卡已由 .dq-slot 方格阵取代；craft-close 视觉走 .dq-btn */
+#uilab-screens .screen-close {
+  position:absolute;right:max(12px,env(safe-area-inset-right));top:12px;cursor:pointer;
+  background:#14243c;color:#fff;border:1px solid #e6d39a;border-radius:8px;padding:10px 16px
+}
+.lab-inv-cell {cursor:pointer}
+body:not(.diagnostics):has(.touch-ui.active) .target-line {display:none}
+@media (orientation:landscape) and (max-height:620px), (orientation:landscape) and (max-width:1000px) {
+  body.layout-ui .hud-btn {min-width:clamp(68px,10vw,95px);font-size:12px;min-height:35px;padding:3px 5px}
+  body.layout-ui .hud-buttons {right:max(8px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));gap:3px}
+  .pointer-banner,.hint,.save-status,.slot-key,.room-status {display:none}
+  body.layout-ui .chapter-label {top:5px;max-width:29vw}
+  body.layout-ui .quest-line {top:31px;max-width:38vw}
+  body.layout-ui .hotbar {bottom:max(7px,env(safe-area-inset-bottom));gap:3px}
+  body.layout-ui .player-hp,.game-hud .player-hp {
+    /* v2.0：移除旧基线 width:98px/height:26px/padding:5px（把 v1.5 三行状态簇
+     * 压成 26px 高小条，HP 数字被截成 `1·`/`5·`，复核微瑕 #1 手机侧根因）。
+     * 仅保留横屏紧凑档的 top/left 位移；尺寸回归 console 皮肤定宽 272s。 */
+    left:max(9px,env(safe-area-inset-left));top:61px;bottom:auto
+  }
+  .interact-prompt,body:not(.diagnostics) .interact-prompt {top:16%;bottom:auto;max-width:42vw}
+  /* Touch ball positions come from the persisted layout (Style now only
+   * controls chrome size). Keep the stick ring readable on short screens. */
+  .stick {width:104px;height:104px}
+  .stick-knob {width:44%;height:44%}
+  body.layout-ui :is(.craft-panel,.quest-panel) {top:3dvh;width:min(96vw,820px);max-height:94dvh}
+  body.layout-ui .craft-header {padding:0 14px;min-height:40px}
+  .craft-controls {padding:5px 14px}
+  .craft-foot {display:none}
+  .toast {top:27%}
+  .journey {max-height:90dvh;width:88vw}
+  .journey p {margin:6px 0}
+  .journey input {margin:6px 0}
+}
+@media (orientation:landscape) and (max-height:420px) {
+  .title-page {flex-direction:row;gap:4vw;box-sizing:border-box;padding-bottom:8dvh}
+  .title-art {width:48vw}
+  .title-menu {width:34vw;max-height:78dvh}
+  .title-copyright {position:absolute;bottom:3dvh;width:28vw}
+  .title-menu button {padding:.46em .35em;font-size:clamp(13px,2vw,18px)}
+  .title-menu small {display:none}
+}
+
+.touch-btn.expand {
+  left:auto;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));
+  min-width:56px;min-height:30px;border-radius:14px;font-size:11px
+}
+@media (orientation:landscape) and (max-height:318px) {
+  .stick {width:88px;height:88px}
+  body.layout-ui .player-hp {top:57px;width:90px}
+  body.layout-ui .hotbar {bottom:3px}
+  .hotbar-selected-name {display:none}
+  .title-menu button {padding:.22em .25em}
+  .craft-controls {padding:2px 8px}
+  .craft-count {display:none}
+  body.layout-ui .hud-btn {min-width:64px}
+  .dialogue-box {max-height:62dvh;overflow:auto}
+}
+@media (orientation:landscape) and (max-width:720px) {
+  body.layout-ui .hud-btn {min-width:55px;font-size:11px}
+  body.layout-ui .hud-buttons {gap:1px}
+  .stick {width:82px;height:82px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (min-height:621px) {
+  body.layout-ui .hotbar {transform:translateX(-50%) scale(.79);transform-origin:bottom center}
+  body.layout-ui .player-hp {top:66px;bottom:auto}
+}
+
+/* In the playable view leave room for the hotbar, including the name
+   underneath a selected item. Keep the debug panels on the QA route. */
+body:not(.diagnostics) .craft-stationless {display:none}
+@media (min-height:521px) {
+  body:not(.diagnostics) .interact-prompt {
+    bottom:auto;top:11%;font-size:clamp(14px,1.85dvh,20px);
+    padding:8px 18px;border-radius:18px;background:#17121be6;
+    max-width:84vw;white-space:normal;text-align:center;
+  }
+  body:not(.diagnostics) .target-line {
+    bottom:16px; max-width:min(19vw,230px); left:12px; white-space:pre-wrap;
+    line-height:1.4; font-variant-numeric:tabular-nums;
+  }
+  body:not(.diagnostics) .player-hp {bottom:82px;max-width:16vw}
+  body:not(.diagnostics) .hud-sheet {opacity:.7}
+  body:not(.diagnostics) .toast {top:21%;font-size:15px}
+  body:not(.diagnostics) .chapter-label {font-size:14px}
+  body:not(.diagnostics) .quest-line {font-size:14px}
+}
+
+.audio-resume {
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:70;
+  cursor:pointer;background:#0c1a30eb;color:#ffe499;line-height:1.4;
+  border-radius:24px;padding:7px 17px;border:1px solid #ffe499;
+  font:600 15px system-ui,sans-serif;box-shadow:0 3px 10px #1114;
+}
+body:has(.title-page) .audio-resume {left:auto;right:18px;transform:none}
+body:has(.opening-video,.loading:not(.hidden)) .audio-resume {display:none}
+
+.map-fade {
+  position:fixed;
+  inset:0;
+  background:#000;
+  z-index:9998;
+  touch-action:none;
+}
+body:has(.map-fade) .error {z-index:9999}
+.dialogue-text[aria-busy] {overflow-wrap:anywhere}
+.dialogue-box:has([aria-busy=true]) .dialogue-arrow {visibility:hidden}
+.dialogue-box button[hidden] {display:none}
+.dialogue-box .dialogue-btn:first-child {min-width:7em}
+
+.player-hp[data-fullness] {height:auto!important;min-height:26px}
+.player-hp[data-fullness]::after {content:attr(data-fullness);font:600 11px/1.25 system-ui,sans-serif;color:#ffda86}
+.player-hp.hungry::after {color:#ff9879}

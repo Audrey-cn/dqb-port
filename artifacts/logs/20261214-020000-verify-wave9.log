@@ -1,0 +1,18 @@
+chapter  startLevel                 quests endQuest owners bodyResolved/shipped placedInStart firstQuest
+1      stage01_01_tutorial01          44     204      6 6/6 cat · 6/6 ship               0          1
+2      stage02_01_startpoint          38      53      6 6/6 cat · 6/6 ship               0         46
+3      stage03_01_startpoint          43     177      6 6/6 cat · 6/6 ship               0         80
+4      stage04_01_startpoint          21     125      7 7/7 cat · 7/7 ship               0        119
+
+ch1 shipped owner bodies: ピリン=character:npc_c004_e008, ロロンド=character:npc_c003_e301, ロッシ=character:npc_c003_e008, ケッパー=character:npc_c003_e008, ゆきのへ=character:npc_c003_e302, ショーター=character:npc_c003_e010
+ch1 owners: 10005:ピリン, 10003:ロロンド, 10007:ロッシ, 10006:ケッパー, 10004:ゆきのへ, 10008:ショーター
+ch2 shipped owner bodies: エル=character:npc_c004_e301, ゲンローワ=character:npc_c003_e303, ミノリ=character:npc_c004_e008, ノリン=character:npc_c003_e008, ケーシー=character:npc_c004_e008, ヘイザン=character:npc_c004_e008
+ch2 owners: 10014:エル, 10019:ゲンローワ, 10022:ミノリ, 10015:ノリン, 10018:ケーシー, 10025:ヘイザン
+ch3 shipped owner bodies: ガロン=character:npc_c003_e006, ベイパー=character:npc_c003_e006, ギエラ=character:npc_c003_e006, アメルダ=character:npc_c004_e302, コルト=character:npc_c003_e008, シェネリ=character:npc_c004_e008
+ch3 owners: 10027:ガロン, 10028:ベイパー, 10030:ギエラ, 10029:アメルダ, 10032:コルト, 10033:シェネリ
+ch4 shipped owner bodies: ムツヘタ=character:npc_c003_e305, 姫=character:npc_c004_e303, ラスタン=character:npc_c003_e005, オーレン=character:npc_c003_e005, ロロンド=character:npc_c003_e301, アメルダ=character:npc_c004_e302, エル=character:npc_c004_e301
+ch4 owners: 10040:ムツヘタ, 10041:姫, 10045:ラスタン, 10046:オーレン, 10042:ロロンド, 10043:アメルダ, 10044:エル
+
+(* = placed in the chapter start level header)
+payload: 3255 entries, 341.10 MiB
+W9 MATRIX PASSED (every chapter: quests > 0, start level set, catalog body resolved, one fresh root)

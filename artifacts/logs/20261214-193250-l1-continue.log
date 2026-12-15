@@ -1,0 +1,558 @@
+step {"name":"resume","level":"stage01_01_town","world":"real:field:v1:1","pos":[1141.498063001469,7,846.9638738663524],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"按 E　交谈 · 匹玲","phases":{"1":"completed","2":"completed","3":"completed","5":"completed","6":"completed","7":"locked","9":"completed","10":"active","11":"locked","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":2,"blueOil":1,"torch":4,"straw":1,"bed":0,"berry":3,"soil":3,"workbench":0,"storage":1,"campfire":0,"door":0},"selected":{"item":438,"count":2},"equipped":310,"items":[[355,1],[310,1],[1001,3],[406,5],[1278,4],[1408,1],[13,1],[124,3],[438,2]],"npc":[1139.5,8,847.5],"room":"","bgpPlaced":3,"at":"2026-12-14T12:25:11.322Z"}
+mine {"n":0,"target":"1138,9,853","before":6,"after":9,"broken":true}
+mine {"n":1,"target":"1139,9,852","before":9,"after":13,"broken":true}
+mine {"n":2,"target":"1138,7,853","before":13,"after":13,"broken":false}
+mine {"n":3,"target":"1138,7,854","before":13,"after":13,"broken":false}
+mine {"n":4,"target":"1137,7,855","before":13,"after":13,"broken":false}
+mine {"n":5,"target":"1137,7,856","before":13,"after":13,"broken":false}
+mine {"n":6,"target":"1137,7,857","before":13,"after":13,"broken":false}
+mine {"n":7,"target":"1137,7,858","before":13,"after":13,"broken":false}
+mine {"n":8,"target":"1136,7,858","before":13,"after":13,"broken":false}
+mine {"n":9,"target":"1136,9,861","before":13,"after":16,"broken":true}
+mine {"n":10,"target":"1136,9,861","before":16,"after":18,"broken":true}
+mine {"n":11,"target":"1136,7,861","before":18,"after":21,"broken":true}
+mine {"n":12,"target":"1136,6,862","before":21,"after":21,"broken":false}
+mine {"n":13,"target":"1136,6,863","before":21,"after":21,"broken":false}
+mine {"n":14,"target":"1136,6,864","before":21,"after":21,"broken":false}
+mine {"n":15,"target":"1136,6,865","before":21,"after":21,"broken":false}
+mine {"n":16,"target":"1136,6,866","before":21,"after":21,"broken":false}
+mine {"n":17,"target":"1136,6,867","before":21,"after":21,"broken":false}
+mine {"n":18,"target":"1136,6,868","before":21,"after":21,"broken":false}
+mine {"n":19,"target":"1136,6,869","before":21,"after":21,"broken":false}
+mine {"n":20,"target":"1136,6,870","before":21,"after":21,"broken":false}
+mine {"n":21,"target":"1136,6,871","before":21,"after":21,"broken":false}
+mine {"n":22,"target":"1136,6,872","before":21,"after":21,"broken":false}
+mine {"n":23,"target":"1136,6,873","before":21,"after":21,"broken":false}
+mine {"n":24,"target":"1136,6,874","before":21,"after":21,"broken":false}
+mine {"n":25,"target":"1136,6,875","before":21,"after":21,"broken":false}
+mine {"n":26,"target":"1136,6,876","before":21,"after":21,"broken":false}
+mine {"n":27,"target":"1136,6,877","before":21,"after":21,"broken":false}
+mine {"n":28,"target":"1136,6,878","before":21,"after":21,"broken":false}
+mine {"n":29,"target":"1136,6,879","before":21,"after":21,"broken":false}
+mine {"n":30,"target":"1136,6,880","before":21,"after":21,"broken":false}
+mine {"n":31,"target":"1136,6,881","before":21,"after":21,"broken":false}
+mine {"n":32,"target":"1136,6,882","before":21,"after":21,"broken":false}
+mine {"n":33,"target":"1136,6,883","before":21,"after":21,"broken":false}
+mine {"n":34,"target":"1136,6,884","before":21,"after":21,"broken":false}
+mine {"n":35,"target":"1136,6,885","before":21,"after":21,"broken":false}
+mine {"n":36,"target":"1136,6,886","before":21,"after":21,"broken":false}
+mine {"n":37,"target":"1136,6,887","before":21,"after":21,"broken":false}
+mine {"n":38,"target":"1136,6,888","before":21,"after":21,"broken":false}
+mine {"n":39,"target":"1136,6,889","before":21,"after":21,"broken":false}
+mine {"n":40,"target":"1136,6,890","before":21,"after":24,"broken":true}
+mine {"n":41,"target":"1136,5,891","before":24,"after":27,"broken":true}
+mine {"n":42,"target":"1136,4,892","before":27,"after":30,"broken":true}
+mine {"n":43,"target":"1136,3,893","before":30,"after":30,"broken":false}
+mine {"n":44,"target":"1135,3,893","before":30,"after":30,"broken":false}
+mine {"n":45,"target":"1134,3,893","before":30,"after":30,"broken":false}
+mine {"n":46,"target":"1133,3,893","before":30,"after":30,"broken":false}
+mine {"n":47,"target":"1132,3,893","before":30,"after":30,"broken":false}
+mine {"n":48,"target":"1131,3,893","before":30,"after":30,"broken":false}
+mine {"n":49,"target":"1130,3,893","before":30,"after":30,"broken":false}
+mine {"n":50,"target":"1129,3,893","before":30,"after":30,"broken":false}
+mine {"n":51,"target":"1128,3,893","before":30,"after":30,"broken":false}
+mine {"n":52,"target":"1127,3,893","before":30,"after":31,"broken":true}
+mine {"n":53,"target":"1126,3,894","before":31,"after":32,"broken":true}
+mine {"n":54,"target":"1126,3,894","before":32,"after":32,"broken":false}
+mine {"n":55,"target":"1125,3,894","before":32,"after":33,"broken":true}
+mine {"n":56,"target":"1125,3,894","before":33,"after":33,"broken":false}
+mine {"n":57,"target":"1124,3,894","before":33,"after":33,"broken":false}
+mine {"n":58,"target":"1124,5,893","before":33,"after":36,"broken":true}
+mine {"n":59,"target":"1124,5,893","before":36,"after":38,"broken":true}
+mine {"n":60,"target":"1124,3,893","before":38,"after":38,"broken":false}
+mine {"n":61,"target":"1125,3,893","before":38,"after":38,"broken":false}
+mine {"n":62,"target":"1126,3,893","before":38,"after":38,"broken":false}
+mine {"n":63,"target":"1127,3,893","before":38,"after":38,"broken":false}
+mine {"n":64,"target":"1127,5,892","before":38,"after":41,"broken":true}
+mine {"n":65,"target":"1127,5,892","before":41,"after":44,"broken":true}
+mine {"n":66,"target":"1127,3,892","before":44,"after":44,"broken":false}
+mine {"n":67,"target":"1126,3,892","before":44,"after":44,"broken":false}
+mine {"n":68,"target":"1128,3,892","before":44,"after":45,"broken":true}
+mine {"n":69,"target":"1128,3,892","before":45,"after":45,"broken":false}
+mine {"n":70,"target":"1129,3,892","before":45,"after":46,"broken":true}
+mine {"n":71,"target":"1129,3,892","before":46,"after":46,"broken":false}
+mine {"n":72,"target":"1130,3,892","before":46,"after":47,"broken":true}
+mine {"n":73,"target":"1130,3,892","before":47,"after":47,"broken":false}
+mine {"n":74,"target":"1131,3,892","before":47,"after":48,"broken":true}
+EDGE-DIAG cell=1128.5,842.5 y=7 player=1128.50,7.50,843.25
+  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true
+  parts: 122@1128,7,843/d2
+  edges: E=false W=false S=false N=false
+  step: blocked {"status":"blocked","distance":0.75000000002045,"prompt":""}
+{
+  savePath: '/tmp/dqb-w27/v1-after-q10.json',
+  saveKeys: [ 'dqb.save.v4.qa:real:field:v1:1', 'dqb.save.v4.qa:last-area:1' ],
+  headless: true,
+  errors: [],
+  steps: [ 'resume' ],
+  initial: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  afterQ2: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  afterQ3deliver: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q5Already: true,
+  afterQ5: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q6Already: true,
+  afterQ6: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q9Already: true,
+  afterQ9: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1141.498063001469, 7, 846.9638738663524 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '按 E　交谈 · 匹玲',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 2,
+      blueOil: 1,
+      torch: 4,
+      straw: 1,
+      bed: 0,
+      berry: 3,
+      soil: 3,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 2 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  branchHarvest: 3,
+  soilWalk: [
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 2.4748737341529163,
+      prompt: ''
+    },
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 1.7500034534868223,
+      prompt: ''
+    },
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 4.750000074953789,
+      prompt: ''
+    },
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 5.750403087606212,
+      prompt: ''
+    },
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 5.798706752371601,
+      prompt: ''
+    },
+    {
+      at: [Array],
+      status: 'blocked',
+      distance: 8.223442101699264,
+      prompt: ''
+    }
+  ],
+  soilMine: 48,
+  edgeDiag: {
+    cell: [ 1128.5, 842.5 ],
+    lines: [
+      'EDGE-DIAG cell=1128.5,842.5 y=7 player=1128.50,7.50,843.25',
+      '  blocks: block=undefined below=undefined head=undefined fluidBelow=false bodyBlocked=true',
+      '  parts: 122@1128,7,843/d2',
+      '  edges: E=false W=false S=false N=false',
+      '  step: blocked {"status":"blocked","distance":0.75000000002045,"prompt":""}'
+    ],
+    info: {
+      cell: [Array],
+      block: undefined,
+      below: undefined,
+      head: undefined,
+      fluidBelow: false,
+      bodyBlocked: true,
+      parts: [Array],
+      player: [Object]
+    },
+    edges: [ [Array], [Array], [Array], [Array] ]
+  },
+  strawHarvest2: 2,
+  strawHarvest2b: 3,
+  stationRoute: [
+    {
+      at: [Array],
+      status: 'arrived',
+      cells: 37,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: undefined
+    }
+  ],
+  stationWalk: {
+    status: 'arrived',
+    route: { path: [Array], cells: 37 },
+    points: 37
+  },
+  failure: 'TimeoutError: locator.click: Timeout 12000ms exceeded.\n' +
+    'Call log:\n' +
+    "  - waiting for getByRole('button', { name: '制作 C' }).first()\n",
+  last: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 1 door record(s), 1 resolved',
+    bgpPlaced: 3
+  },
+  screen: 'WebGPU  |  60 fps  16.66 ms\n' +
+    'draws 115  tris 84235\n' +
+    'chunks 98 loaded / 50 meshed  q0 a0  mesh 0.1 ms  · load 0 chunks 0.0 ms · queued 0\n' +
+    'walk  x 1145.5 y 8.0 z 853.4  day 2 05:22\n' +
+    'assets 78/2608\n' +
+    'chapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 91/91 bgPart models (11 part keys)  · audio opus\n' +
+    'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n' +
+    'ポインタモード：ＯＮ\n' +
+    '土 · 可得 ×1　持有 48 @ 1145,8,857　工具等级 30\n' +
+    'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 1 door record(s), 1 resolved\n' +
+    '47/50\n' +
+    '饱食 72%\n' +
+    '房间：铺干草的寝室\n' +
+    '第一章　麦尔'
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: '制作 C' }).first()
+
+    at craft (/Users/audrey/项目/dqb-port/engine/qa/w27-mainline.mjs:398:60)
+    at async file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:1458:68 {
+  name: 'TimeoutError'
+}
+
+Node.js v26.12.1

@@ -1,0 +1,53 @@
+
+[overlay] /Users/audrey/项目/dqb-port/pipeline/out/web-opt
+[overlay] 覆盖 586 个同名文件，新增 54 个（root=/Users/audrey/项目/dqb-port/engine/dist）
+
+=== dist-three-lever+overlay(../pipeline/out/web-opt) · 3638 files · audio-profile=dual ===
+类别                        文件数  apparent MiB  allocated MiB      占比
+GLB (gzip)                475    104.54    105.43   33.9%
+音频 M4A (AAC 镜像)           702     64.92     72.49   21.0%
+音频 Opus                   702     61.31     70.69   19.9%
+WebP 贴图                   599     35.04     40.65   11.4%
+GLB                       115     30.41     30.65    9.9%
+JSON 表                    378      5.48      6.90    1.8%
+世界 .bin                   342      2.71      3.95    0.9%
+PNG 贴图                    304      1.83      2.49    0.6%
+JS                          3      1.62      1.63    0.5%
+JSON (gzip)                13      0.70      0.74    0.2%
+CSS                         1      0.07      0.07    0.0%
+世界 .dqbworld                1      0.01      0.01    0.0%
+其它 (.html)                  3      0.00      0.01    0.0%
+合计                       3638    308.64    335.71  100.0%
+
+可压缩空间估算（B 外推，非承诺）：
+  glb内嵌PNG→WebP (q90+质量地板)                     ≈   43.8 MiB   [A 实测（batch-report.json：169.53→约 128 MiB）]
+  独立 PNG→WebP (q90, manifest 内 ≥16 KiB)        ≈   2.63 MiB   [A 实测（standalone-png-report.json：3.76→1.12 MiB）]
+  音频 m4a 镜像（DQB_AUDIO_PROFILE=opus-only）       ≈ 64.9212 MiB   [A 实测（清单字节，可直接不打包）]
+  已内嵌 WebP 贴图重编码 (q80)                         ≈ 10.5119 MiB   [B 未验证（本轮不改已有 WebP，仅登记杠杆）]
+[audio-profile=opus-only] 剔除 702 个 .m4a 镜像
+
+=== dist-three-lever+overlay(../pipeline/out/web-opt) [opus-only] · 2936 files · audio-profile=opus-only ===
+类别                        文件数  apparent MiB  allocated MiB      占比
+GLB (gzip)                475    104.54    105.43   42.9%
+音频 Opus                   702     61.31     70.69   25.2%
+WebP 贴图                   599     35.04     40.65   14.4%
+GLB                       115     30.41     30.65   12.5%
+JSON 表                    378      5.48      6.90    2.2%
+世界 .bin                   342      2.71      3.95    1.1%
+PNG 贴图                    304      1.83      2.49    0.8%
+JS                          3      1.62      1.63    0.7%
+JSON (gzip)                13      0.70      0.74    0.3%
+CSS                         1      0.07      0.07    0.0%
+世界 .dqbworld                1      0.01      0.01    0.0%
+其它 (.html)                  3      0.00      0.01    0.0%
+合计                       2936    243.72    263.21  100.0%
+
+可压缩空间估算（B 外推，非承诺）：
+  glb内嵌PNG→WebP (q90+质量地板)                     ≈   43.8 MiB   [A 实测（batch-report.json：169.53→约 128 MiB）]
+  独立 PNG→WebP (q90, manifest 内 ≥16 KiB)        ≈   2.63 MiB   [A 实测（standalone-png-report.json：3.76→1.12 MiB）]
+  音频 m4a 镜像（DQB_AUDIO_PROFILE=opus-only）       ≈      0 MiB   [A 实测（清单字节，可直接不打包）]
+  已内嵌 WebP 贴图重编码 (q80)                         ≈ 10.5119 MiB   [B 未验证（本轮不改已有 WebP，仅登记杠杆）]
+
+[dual -> opus-only] apparent 64.92 MiB / allocated 72.49 MiB saved (m4a mirrors dropped)
+
+JSON → /Users/audrey/项目/dqb-port/artifacts/logs/20261214-compress-apply-audit-three-lever.json

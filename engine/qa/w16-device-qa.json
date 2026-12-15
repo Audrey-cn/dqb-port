@@ -1,0 +1,333 @@
+{
+  "when": "2026-12-12T10:32:24.779Z",
+  "engine": "Edge 159.0.4402.55 headless, mobile 393x852 hasTouch, SwiftShader WebGL2, fresh profile + cache disabled",
+  "coldLocal": {
+    "label": "cold-local",
+    "readyMs": 882,
+    "playMs": 882,
+    "wireBytes": 6286310,
+    "wireMiB": 6,
+    "requestEntries": 107,
+    "bytesByUrl": [
+      [
+        "/assets/real/blocks/atlas.png",
+        1846131
+      ],
+      [
+        "/assets/real/characters/npc_c003_e008.glb",
+        1564750
+      ],
+      [
+        "/assets/real/bgp/textures/83deb97e5eb658c8.webp",
+        625095
+      ],
+      [
+        "/assets/index-DYQByBkZ.js",
+        341227
+      ],
+      [
+        "/assets/real/bgp/textures/3ae9d0d58ec89172.webp",
+        167988
+      ],
+      [
+        "/assets/real/bgp/textures/928763b0225e792d.webp",
+        120588
+      ],
+      [
+        "/assets/real/bgp/textures/2115962bf581c5b5.webp",
+        117593
+      ],
+      [
+        "/assets/real/bgp/textures/2c823da5b3e2f295.webp",
+        112264
+      ],
+      [
+        "/assets/real/bgp/textures/315c4db5bbabb297.webp",
+        80670
+      ],
+      [
+        "/assets/real/bgp/126.glb",
+        59711
+      ]
+    ],
+    "completedRequests": 103,
+    "uniqueUrls": 96,
+    "paint": {
+      "domContentLoaded": 76,
+      "paints": [
+        {
+          "name": "first-paint",
+          "t": 48
+        },
+        {
+          "name": "first-contentful-paint",
+          "t": 48
+        }
+      ]
+    },
+    "stats": "WebGPU · 60 fps · fly x 11.1 y 7.3 z -21.0",
+    "errorVisible": false,
+    "boot": {
+      "ch": 1,
+      "scene": {
+        "kind": "start",
+        "running": true,
+        "line": 1,
+        "total": 10,
+        "text": "The land you see before you was once known as Cantlin.",
+        "skippable": true,
+        "durationHintSec": 32
+      },
+      "renderer": "WebGPU"
+    }
+  },
+  "coldFast3g": {
+    "label": "cold-fast3g",
+    "readyMs": 39662,
+    "playMs": 39662,
+    "wireBytes": 6283784,
+    "wireMiB": 5.99,
+    "requestEntries": 107,
+    "bytesByUrl": [
+      [
+        "/assets/real/blocks/atlas.png",
+        1846131
+      ],
+      [
+        "/assets/real/characters/npc_c003_e008.glb",
+        1564750
+      ],
+      [
+        "/assets/real/bgp/textures/83deb97e5eb658c8.webp",
+        625095
+      ],
+      [
+        "/assets/index-DYQByBkZ.js",
+        341227
+      ],
+      [
+        "/assets/real/bgp/textures/3ae9d0d58ec89172.webp",
+        167988
+      ],
+      [
+        "/assets/real/bgp/textures/928763b0225e792d.webp",
+        120588
+      ],
+      [
+        "/assets/real/bgp/textures/2115962bf581c5b5.webp",
+        117593
+      ],
+      [
+        "/assets/real/bgp/textures/2c823da5b3e2f295.webp",
+        112264
+      ],
+      [
+        "/assets/real/bgp/textures/315c4db5bbabb297.webp",
+        80670
+      ],
+      [
+        "/assets/real/bgp/126.glb",
+        59711
+      ]
+    ],
+    "completedRequests": 101,
+    "uniqueUrls": 96,
+    "paint": {
+      "domContentLoaded": 2897,
+      "paints": [
+        {
+          "name": "first-paint",
+          "t": 1212
+        },
+        {
+          "name": "first-contentful-paint",
+          "t": 1212
+        }
+      ]
+    },
+    "stats": "WebGPU · 60 fps · fly x 13.5 y 7.3 z -21.0",
+    "errorVisible": false,
+    "boot": {
+      "ch": 1,
+      "scene": {
+        "kind": "start",
+        "running": true,
+        "line": 1,
+        "total": 10,
+        "text": "The land you see before you was once known as Cantlin.",
+        "skippable": true,
+        "durationHintSec": 32
+      },
+      "renderer": "WebGPU"
+    }
+  },
+  "touch": {
+    "t1": {
+      "statsClass": "stats compact",
+      "singleLine": true,
+      "touchActive": true,
+      "actionButtons": [
+        "Attack",
+        "Dig",
+        "Place block",
+        "Interact"
+      ],
+      "audioBeforeTap": {
+        "ready": true,
+        "codec": "opus",
+        "probed": "ok",
+        "unlocked": false,
+        "bgmCue": null,
+        "bgmBindingRole": null,
+        "bgmSilent": false,
+        "chapterBgmChapters": 3,
+        "voices": 0,
+        "voiceCap": 24,
+        "stepTravelled": 0,
+        "stepsTriggered": 0,
+        "missingStreams": []
+      }
+    },
+    "t5": {
+      "x": 16,
+      "y": 18,
+      "z": 4,
+      "id": 8,
+      "nearestBefore": {
+        "actorId": 8,
+        "name": "汎用座標7",
+        "label": "汎用座標7",
+        "townNpcKey": null
+      },
+      "dialogue": {
+        "visible": true,
+        "text": "汎用座標7[quest board (start) — Pippa is not placed in this level] ...What's that? You're the one who planted that flag here?1/1NEXT (E)ACCEPT QUESTCLOSE",
+        "state": {
+          "speaker": "汎用座標7",
+          "lines": [
+            "[quest board (start) — Pippa is not placed in this level] ...What's that? You're the one who planted that flag here?"
+          ],
+          "action": "ACCEPT QUEST",
+          "kind": "baloon"
+        }
+      }
+    },
+    "t2": {
+      "ground": {
+        "x": 16,
+        "z": 4,
+        "y": 17,
+        "block": 2
+      },
+      "before": 2,
+      "after": 0,
+      "toasts": "黒よう岩 2/18 · hit 2",
+      "digRef": 23
+    },
+    "t3": {
+      "ground": {
+        "x": 16,
+        "z": 4,
+        "y": 16,
+        "block": 23
+      },
+      "before": 23,
+      "countBefore": "×45",
+      "after": 0,
+      "toasts": "nothing in reach to dig",
+      "countAfter": "×45"
+    },
+    "t4": {
+      "ground": {
+        "x": 24,
+        "z": 10,
+        "y": 19,
+        "block": 3
+      },
+      "countBefore": "×45",
+      "countAfter": "×44",
+      "toasts": "placed 土"
+    },
+    "t6": {
+      "start": {
+        "x": 24.5,
+        "y": 20,
+        "z": 10.5
+      },
+      "end": {
+        "x": 24.5,
+        "y": 19,
+        "z": 9.3001
+      },
+      "moved": 1.1998999999999995,
+      "mode": {
+        "mode": "fly",
+        "label": "FLY"
+      },
+      "jump": {
+        "y": 19,
+        "grounded": false,
+        "mode": "fly"
+      }
+    },
+    "t6b": {
+      "yawBefore": 0,
+      "yawAfter": -0.19799434641395927
+    },
+    "t7": {
+      "blockBefore": 3,
+      "countBefore": "×44",
+      "blockAfter": 3,
+      "countAfter": "×44",
+      "holeBelow": 3
+    },
+    "t10": {
+      "ready": true,
+      "codec": "opus",
+      "probed": "ok",
+      "unlocked": true,
+      "bgmCue": "BGM_DQ4_11_machi_yoru",
+      "bgmBindingRole": "_TownDaytimeBGM",
+      "bgmSilent": false,
+      "chapterBgmChapters": 3,
+      "voices": 0,
+      "voiceCap": 24,
+      "stepTravelled": 0,
+      "stepsTriggered": 0,
+      "missingStreams": []
+    },
+    "t8": {
+      "viewport": {
+        "w": 852,
+        "h": 393
+      },
+      "attack": {
+        "x": 784,
+        "y": 59,
+        "w": 48,
+        "h": 48
+      },
+      "dig": {
+        "x": 720,
+        "y": 59,
+        "w": 48,
+        "h": 48
+      },
+      "hotbar": {
+        "x": 114,
+        "y": 210,
+        "w": 624,
+        "h": 111
+      },
+      "stick": {
+        "x": 18,
+        "y": 241,
+        "w": 134,
+        "h": 134
+      },
+      "actionVsHotbarOverlap": false,
+      "actionVsStickOverlap": false
+    }
+  },
+  "url": "http://127.0.0.1:4173/?chapter=1&qa=1&fresh=1"
+}

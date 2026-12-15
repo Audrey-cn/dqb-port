@@ -1,0 +1,38 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+# 归档证据例外：artifacts 下的原始日志保留（内部研究，不发布）
+!artifacts/logs/*.log
+
+# 原版构建与源包（版权材料，永不入库）
+DRAGON QUEST BUILDERS/
+DRAGON QUEST BUILDERS.rar
+original/
+
+# 提取产物：由 pipeline/ 从本地原版构建生成，可随时重建
+pipeline/out/
+# Stage 4B 优化缓存（压缩 GLB/WebP 转换产物；已被上一行覆盖，此行显式保留意图）
+pipeline/out/web-opt/
+
+# 第三方工具二进制（按 pipeline/README 下载）
+pipeline/.tools/
+
+# 项目级工具链：JDK / Ghidra / Il2CppDumper，可整体 rm -rf 清理
+.tools/
+
+# 运行时的提取资产副本（由 pipeline/out 同步而来）
+engine/public/assets/
+engine/dist/
+
+# 内部视觉证据与反编译产物：本地留存，不随仓库分发
+artifacts/screenshots/
+artifacts/ghidra/
+# IP 红线：原版图集裁剪像素的留档副本（如 v2.2 排除的 72 件 9-slice）不得入库，
+# 只留 sha256 清单（removed-sprites.json）；像素件按清单可由 pipeline/out 重导。
+artifacts/qa/*/removed-sprites/
+engine/qa/*.png
+ui-lab/assets/icons/
+ui-lab/assets/sprites/

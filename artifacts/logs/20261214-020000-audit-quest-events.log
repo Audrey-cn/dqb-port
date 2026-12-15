@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "quests": 146,
+    "entries": 402,
+    "lines": 3228,
+    "questions": 77,
+    "trades": 15,
+    "waits": 618,
+    "grants": 8,
+    "designs": 14,
+    "anchors": 843,
+    "rotations": 56,
+    "rescues": 12,
+    "cures": 9,
+    "doses": 17,
+    "empty": 1
+  },
+  "chapters": [
+    {
+      "stage": 1,
+      "quests": 44,
+      "entries": 123,
+      "lines": 934,
+      "questions": 18,
+      "trades": 5,
+      "blueprints": 4,
+      "sites": [
+        12,
+        17,
+        24
+      ],
+      "renewable": 14
+    },
+    {
+      "stage": 2,
+      "quests": 38,
+      "entries": 103,
+      "lines": 764,
+      "questions": 19,
+      "trades": 5,
+      "blueprints": 4,
+      "sites": [
+        206,
+        204,
+        237,
+        222,
+        207,
+        208,
+        209
+      ],
+      "renewable": 32
+    },
+    {
+      "stage": 3,
+      "quests": 43,
+      "entries": 117,
+      "lines": 961,
+      "questions": 29,
+      "trades": 5,
+      "blueprints": 3,
+      "sites": [
+        529,
+        403,
+        405,
+        406
+      ],
+      "renewable": 14
+    },
+    {
+      "stage": 4,
+      "quests": 21,
+      "entries": 59,
+      "lines": 569,
+      "questions": 11,
+      "trades": 0,
+      "blueprints": 3,
+      "sites": [
+        633,
+        635,
+        634
+      ],
+      "renewable": 19
+    }
+  ],
+  "operators": {
+    "1": 618,
+    "2": 2318,
+    "3": 171,
+    "5": 1,
+    "6": 834,
+    "7": 15,
+    "14": 8,
+    "15": 233,
+    "16": 55,
+    "17": 17,
+    "19": 77,
+    "20": 3,
+    "22": 1,
+    "23": 3,
+    "25": 15,
+    "29": 9,
+    "30": 9,
+    "34": 4,
+    "37": 45
+  }
+}

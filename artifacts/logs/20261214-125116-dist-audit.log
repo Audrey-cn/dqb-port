@@ -1,0 +1,212 @@
+
+==== engine/dist（构建产物） (engine/dist) ====
+文件数 3738 · 总计 307.66 MiB
+-- Top15 目录 --
+   126.91 MiB  1407 文件  assets/real/audio
+      ·   3.69 MiB  assets/real/audio/bgm_7.m4a
+      ·   3.67 MiB  assets/real/audio/bgm_7.opus
+      ·   2.75 MiB  assets/real/audio/bgm_27.m4a
+   107.28 MiB  142 文件  assets/real/characters
+      ·   2.25 MiB  assets/real/characters/monster_m014_e001.glb.gz
+      ·   2.22 MiB  assets/real/characters/monster_m508_e001.glb.gz
+      ·   2.06 MiB  assets/real/characters/monster_m508_e003.glb.gz
+    32.90 MiB  572 文件  assets/real/bgp/textures
+      ·  661.1 KiB  assets/real/bgp/textures/604a3ecaaf67621a.webp
+      ·  643.6 KiB  assets/real/bgp/textures/05155f4b573587a2.webp
+      ·  640.2 KiB  assets/real/bgp/textures/64ec62ec4e93fbdb.webp
+    19.34 MiB  66 文件  assets/real/equipment
+      ·  714.8 KiB  assets/real/equipment/body_72.glb
+      ·  711.3 KiB  assets/real/equipment/body_93.glb
+      ·  694.6 KiB  assets/real/equipment/body_92.glb
+     5.09 MiB  381 文件  assets/real/bgp
+      ·  617.3 KiB  assets/real/bgp/fire.png
+      ·  160.2 KiB  assets/real/bgp/191.glb.gz
+      ·  159.2 KiB  assets/real/bgp/189.glb.gz
+     4.31 MiB  685 文件  assets/real/world
+      ·  125.4 KiB  assets/real/world/index.json
+      ·  122.4 KiB  assets/real/world/stage04_04_boss01.blocks.bin
+      ·  122.4 KiB  assets/real/world/stage04_04_dragonlordcastle.blocks.bin
+     2.17 MiB  30 文件  assets/real/tables
+      ·  419.6 KiB  assets/real/tables/quests_all.json.gz
+      ·  346.8 KiB  assets/real/tables/cutscene_scenes.json
+      ·  326.6 KiB  assets/real/tables/npc_heads.json
+     1.93 MiB  3 文件  assets/real/ui
+      ·   1.29 MiB  assets/real/ui/title-bg.png
+      ·  626.9 KiB  assets/real/ui/title.png
+      ·   30.7 KiB  assets/real/ui/ui.json.gz
+     1.72 MiB  6 文件  assets
+      ·  881.6 KiB  assets/three-B4mwuI1K.js
+      ·  799.9 KiB  assets/index-DUlylEfJ.js
+      ·   71.8 KiB  assets/index-nrZE91WV.css
+     1.51 MiB  142 文件  assets/real/ui/sprites
+      ·  240.5 KiB  assets/real/ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png
+      ·  110.4 KiB  assets/real/ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png
+      ·  104.3 KiB  assets/real/ui/sprites/hu_tim002__89c0b763_hu_tim000.png
+     1.25 MiB  165 文件  assets/real/icons
+      ·  116.9 KiB  assets/real/icons/index.json
+      ·   12.5 KiB  assets/real/icons/379.png
+      ·   12.4 KiB  assets/real/icons/243.png
+     1.12 MiB  1 文件  assets/real/blocks
+      ·   1.12 MiB  assets/real/blocks/atlas.webp
+   1018.1 KiB  2 文件  assets/real
+      ·  936.7 KiB  assets/real/manifest.json
+      ·   81.4 KiB  assets/real/manifest.json.gz
+    944.2 KiB  127 文件  assets/real/ui/console
+      ·  228.3 KiB  assets/real/ui/console/console-sprites.json
+      ·  205.3 KiB  assets/real/ui/console/Craft_Frame_material.webp
+      ·   48.5 KiB  assets/real/ui/console/BC_BGFrame.webp
+    193.5 KiB  2 文件  assets/real/vfx
+      ·  153.8 KiB  assets/real/vfx/fire_hit.png
+      ·   39.6 KiB  assets/real/vfx/fire_orb.png
+-- Top15 文件 --
+     3.69 MiB  [audio] assets/real/audio/bgm_7.m4a
+     3.67 MiB  [audio] assets/real/audio/bgm_7.opus
+     2.75 MiB  [audio] assets/real/audio/bgm_27.m4a
+     2.73 MiB  [audio] assets/real/audio/bgm_27.opus
+     2.33 MiB  [audio] assets/real/audio/bgm_5.m4a
+     2.31 MiB  [audio] assets/real/audio/bgm_5.opus
+     2.25 MiB  [model_glb] assets/real/characters/monster_m014_e001.glb.gz
+     2.22 MiB  [model_glb] assets/real/characters/monster_m508_e001.glb.gz
+     2.06 MiB  [model_glb] assets/real/characters/monster_m508_e003.glb.gz
+     1.92 MiB  [model_glb] assets/real/characters/monster_m501_e001.glb.gz
+     1.92 MiB  [audio] assets/real/audio/bgm_6.m4a
+     1.91 MiB  [audio] assets/real/audio/bgm_6.opus
+     1.85 MiB  [audio] assets/real/audio/bgm_1.m4a
+     1.84 MiB  [audio] assets/real/audio/bgm_1.opus
+     1.83 MiB  [model_glb] assets/real/characters/monster_m508_e002.glb.gz
+-- 类型聚合 --
+   130.95 MiB   42.56%    587 文件  GLB 模型（含 .glb.gz）
+   126.23 MiB   41.03%   1404 文件  音频（opus/m4a/ogg/wav…）
+    39.97 MiB   12.99%   1011 文件  纹理（webp/png/ktx2/jpg）
+     6.07 MiB    1.97%    387 文件  JSON
+     4.44 MiB    1.44%    349 文件  其他
+-- png 纹理候选 Top15 --
+     1.29 MiB  assets/real/ui/title-bg.png
+    626.9 KiB  assets/real/ui/title.png
+    617.3 KiB  assets/real/bgp/fire.png
+    240.5 KiB  assets/real/ui/sprites/Craft_Frame_material__02266384_-2828521058789545446.png
+    153.8 KiB  assets/real/vfx/fire_hit.png
+    110.4 KiB  assets/real/ui/sprites/PB_MonsList__e702d63a_-4022043070393242979.png
+    104.3 KiB  assets/real/ui/sprites/hu_tim002__89c0b763_hu_tim000.png
+     67.3 KiB  assets/real/ui/sprites/HUD_MoveCircle_t1__cecb2cd7_HUD_MoveCircle_test.png
+     64.8 KiB  assets/real/ui/sprites/HUD_MoveCircle_t2__cecb2cd7_HUD_MoveCircle_test.png
+     60.3 KiB  assets/real/ui/sprites/HUD_MoveCircle_t__cecb2cd7_HUD_MoveCircle_test.png
+     48.6 KiB  assets/real/ui/sprites/Craft_Frame_item__0a6e49e5_3589550373944890844.png
+     39.6 KiB  assets/real/vfx/fire_orb.png
+     38.3 KiB  assets/real/ui/sprites/HUD_Btn_Jump__dd183556_3036833173035245675.png
+     35.0 KiB  assets/real/ui/sprites/HUD_MoveCarpet_2__f2185b2f_HUD_MoveCarpet.png
+     35.0 KiB  assets/real/ui/sprites/HUD_MoveCarpet_0__f2185b2f_HUD_MoveCarpet.png
+
+==== engine/public/assets/real（运行时真实资产） (engine/public/assets/real) ====
+文件数 5848 · 总计 575.60 MiB
+-- Top15 目录 --
+   269.16 MiB  249 文件  characters
+      ·   3.33 MiB  characters/monster_m014_e001.glb
+      ·   3.16 MiB  characters/monster_m508_e001.glb
+      ·   3.12 MiB  characters/monster_m032_e001.glb
+   126.91 MiB  1407 文件  audio
+      ·   3.69 MiB  audio/bgm_7.m4a
+      ·   3.67 MiB  audio/bgm_7.opus
+      ·   2.75 MiB  audio/bgm_27.m4a
+    71.43 MiB  861 文件  bgp/textures
+      ·   1.04 MiB  bgp/textures/afa4d359d223b6b2.png
+      ·   1.01 MiB  bgp/textures/f86297d117dbb94f.png
+      · 1001.7 KiB  bgp/textures/7fd44a73da6c2f69.png
+    19.34 MiB  66 文件  equipment
+      ·  714.8 KiB  equipment/body_72.glb
+      ·  711.3 KiB  equipment/body_93.glb
+      ·  694.6 KiB  equipment/body_92.glb
+    18.40 MiB  758 文件  bgp
+      ·  617.3 KiB  bgp/fire.png
+      ·  528.5 KiB  bgp/189.glb
+      ·  526.2 KiB  bgp/191.glb
+    13.77 MiB  114 文件  real/bgp/textures
+      ·   1.04 MiB  real/bgp/textures/afa4d359d223b6b2.png
+      ·  937.2 KiB  real/bgp/textures/604a3ecaaf67621a.png
+      ·  910.7 KiB  real/bgp/textures/83deb97e5eb658c8.png
+    12.80 MiB  54 文件  real/audio
+      ·   2.36 MiB  real/audio/bgm_5.m4a
+      ·   2.31 MiB  real/audio/bgm_5.opus
+      ·   1.61 MiB  real/audio/bgm_3.m4a
+     9.57 MiB  8 文件  real/characters
+      ·   1.49 MiB  real/characters/npc_c004_e008.glb
+      ·   1.49 MiB  real/characters/npc_c003_e008.glb
+      ·   1.41 MiB  real/characters/npc_c003_e204.glb
+     6.07 MiB  851 文件  icons
+      ·  116.9 KiB  icons/index.json
+      ·   18.3 KiB  icons/1084.png
+      ·   14.8 KiB  icons/922.png
+     5.49 MiB  42 文件  tables
+      ·   1.47 MiB  tables/quests_all.json
+      ·  419.6 KiB  tables/quests_all.json.gz
+      ·  346.8 KiB  tables/cutscene_scenes.json
+     4.43 MiB  689 文件  world
+      ·  125.4 KiB  world/index.json
+      ·  122.4 KiB  world/stage04_04_boss01.blocks.bin
+      ·  122.4 KiB  world/stage04_04_dragonlordcastle.blocks.bin
+     3.25 MiB  3 文件  blocks
+      ·   1.76 MiB  blocks/atlas.png
+      ·   1.12 MiB  blocks/atlas.webp
+      ·  379.0 KiB  blocks/atlas.json
+     2.83 MiB  5 文件  ui
+      ·   1.29 MiB  ui/title-bg.png
+      ·  899.8 KiB  ui/ui.json
+      ·  626.9 KiB  ui/title.png
+     2.06 MiB  19 文件  real/tables
+      ·  352.8 KiB  real/tables/quests_all.json
+      ·  300.5 KiB  real/tables/blocks.json
+      ·  291.2 KiB  real/tables/biomemaps.json
+     1.76 MiB  1 文件  real/blocks
+      ·   1.76 MiB  real/blocks/atlas.png
+-- Top15 文件 --
+     3.69 MiB  [audio] audio/bgm_7.m4a
+     3.67 MiB  [audio] audio/bgm_7.opus
+     3.33 MiB  [model_glb] characters/monster_m014_e001.glb
+     3.16 MiB  [model_glb] characters/monster_m508_e001.glb
+     3.12 MiB  [model_glb] characters/monster_m032_e001.glb
+     3.07 MiB  [model_glb] characters/monster_m501_e001.glb
+     3.02 MiB  [model_glb] characters/monster_m508_e003.glb
+     2.75 MiB  [audio] audio/bgm_27.m4a
+     2.74 MiB  [model_glb] characters/monster_m508_e002.glb
+     2.73 MiB  [audio] audio/bgm_27.opus
+     2.69 MiB  [model_glb] characters/monster_m504_e001.glb
+     2.59 MiB  [model_glb] characters/monster_m503_e001.glb
+     2.56 MiB  [model_glb] characters/monster_m013_e001.glb
+     2.40 MiB  [model_glb] characters/monster_m509_e001.glb
+     2.38 MiB  [model_glb] characters/monster_m018_e001.glb
+-- 类型聚合 --
+   316.83 MiB   55.04%   1128 文件  GLB 模型（含 .glb.gz）
+   138.40 MiB   24.04%   1456 文件  音频（opus/m4a/ogg/wav…）
+   102.67 MiB   17.84%   2320 文件  纹理（webp/png/ktx2/jpg）
+    14.41 MiB     2.5%    516 文件  JSON
+     3.29 MiB    0.57%    428 文件  其他
+-- png 纹理候选 Top15 --
+     1.76 MiB  real/blocks/atlas.png
+     1.76 MiB  blocks/atlas.png
+     1.29 MiB  ui/title-bg.png
+     1.04 MiB  real/bgp/textures/afa4d359d223b6b2.png
+     1.04 MiB  bgp/textures/afa4d359d223b6b2.png
+     1.01 MiB  bgp/textures/f86297d117dbb94f.png
+   1001.7 KiB  bgp/textures/7fd44a73da6c2f69.png
+    937.2 KiB  real/bgp/textures/604a3ecaaf67621a.png
+    937.2 KiB  bgp/textures/604a3ecaaf67621a.png
+    910.7 KiB  real/bgp/textures/83deb97e5eb658c8.png
+    910.7 KiB  bgp/textures/83deb97e5eb658c8.png
+    797.3 KiB  real/bgp/textures/2115962bf581c5b5.png
+    797.3 KiB  bgp/textures/2115962bf581c5b5.png
+    786.4 KiB  bgp/textures/8df9f659890e7604.png
+    660.1 KiB  bgp/textures/f732ea6a2aab8239.png
+
+==== dist vs real 重叠 ==== {"real_files":5848,"dist_real_files":3726,"same_name_same_bytes":394,"same_name_bytes":3150950}
+
+==== 附加命令记录（尝试路径全记录）====
+# manifest chapter/priority/loadedBy 统计 (python3 -I) → ch1 153/8.70MiB, ch2 2/1.97, ch3 2/1.96, ch4 3/2.92; priority cast 78/76.87MiB first 18/2.01 hud 127/0.90
+# png/webp 同干双份实测 → 290 对, png=42244705 webp=17368020 ratio=0.411
+# sips -s format webp atlas.png --out atlas.webp → FAIL: "Error: Can't write format: org.webmproject.webp" exit=13 (macOS sips 不支持 webp 写出)
+# which cwebp → not found
+# ktx2/basis 检索 docs+pipeline/tools → 仅文档估算 (docs/03-mobile.md:12, docs/01-data-and-assets.md:32: KTX2/S3TC≈51.5MB)；仓内无 .ktx2 文件
+# pipeline/out/web-opt/batch-report.json 引用 → 586 GLB 177760762→137309715 (-22.76%, q90+aq100 method=6, 2026-12-14T08:17)
+# pipeline/out/web-opt/standalone-png-report.json 引用 → 27 png 3939150→1174442 (-70.2%, PSNR 逐张, alpha_exact=true)
+# pipeline/out/web-opt/audio-profiles.json 引用 → opus 64290756 + m4a 68074766; opus-only 省 68074766 (-51.43%)
+# engine/public/assets/real/real/ 嵌套重复子树 → 46MiB（real/real/bgp/textures 13.77 + real/real/audio 12.80 + real/real/characters 9.57 ...）
+# node pipeline/tools/v2-dist-audit.mjs --json --out artifacts/qa/v2.0-dist-audit/result.json → exit 0

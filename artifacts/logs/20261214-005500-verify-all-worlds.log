@@ -1,0 +1,6 @@
+PASS 1 stage01_01_town: tris=81205 npcs=10 parts=3652 moved=3.69 drift=0.00
+PASS 2 stage02_01_town: tris=98953 npcs=0 parts=4652 moved=3.35 drift=0.00
+PASS 3 stage03_01_town: tris=61507 npcs=5 parts=2197 moved=3.67 drift=0.00
+PASS 4 stage04_02_town: tris=77587 npcs=13 parts=3860 moved=3.96 drift=0.00
+PASS 5 freecraft_town_center: tris=82265 npcs=5 parts=1745 moved=3.96 drift=0.00
+verify-all-worlds PASS: 5 worlds, receipt /Users/audrey/项目/dqb-port/artifacts/qa/v1-worlds/verify-all-worlds.json

@@ -1,0 +1,450 @@
+step {"name":"resume","level":"stage01_01_town","world":"real:field:v1:1","pos":[1145.5,8,853.4366666666677],"mode":"walk","inFilm":false,"dialogue":false,"menuOpen":false,"prompt":"","phases":{"1":"completed","2":"completed","3":"completed","5":"completed","6":"completed","7":"locked","9":"completed","10":"active","11":"locked","13":"locked","14":"locked","15":"locked","36":"locked","181":"locked"},"counts":{"branch":4,"blueOil":1,"torch":4,"straw":3,"bed":0,"berry":3,"soil":48,"workbench":0,"storage":1,"campfire":0,"door":0},"selected":{"item":438,"count":4},"equipped":310,"items":[[355,1],[310,1],[1001,48],[406,5],[1278,4],[1408,1],[13,1],[124,3],[438,4]],"npc":[1139.5,8,847.5],"room":"","bgpPlaced":3,"at":"2026-12-14T12:36:23.677Z"}
+{
+  savePath: '/tmp/dqb-w29-l1/after-q10done.json',
+  saveKeys: [ 'dqb.save.v4.qa:real:field:v1:1', 'dqb.save.v4.qa:last-area:1' ],
+  headless: true,
+  errors: [],
+  steps: [ 'resume' ],
+  initial: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  afterQ2: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  afterQ3deliver: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q5Already: true,
+  afterQ5: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q6Already: true,
+  afterQ6: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  q9Already: true,
+  afterQ9: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: false,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: '',
+    bgpPlaced: 3
+  },
+  stationRoute: [
+    {
+      at: [Array],
+      status: 'arrived',
+      cells: 0,
+      index: undefined,
+      cell: undefined,
+      step: undefined,
+      error: undefined
+    }
+  ],
+  stationWalk: { status: 'arrived', route: { path: [], cells: 0 }, points: 0 },
+  failure: 'TimeoutError: locator.waitFor: Timeout 12000ms exceeded.\n' +
+    'Call log:\n' +
+    `  - waiting for locator('.craft-row[data-recipe="15"]') to be visible\n`,
+  last: {
+    level: 'stage01_01_town',
+    world: 'real:field:v1:1',
+    pos: [ 1145.5, 8, 853.4366666666677 ],
+    mode: 'walk',
+    inFilm: false,
+    dialogue: false,
+    menuOpen: true,
+    prompt: '',
+    phases: {
+      '1': 'completed',
+      '2': 'completed',
+      '3': 'completed',
+      '5': 'completed',
+      '6': 'completed',
+      '7': 'locked',
+      '9': 'completed',
+      '10': 'active',
+      '11': 'locked',
+      '13': 'locked',
+      '14': 'locked',
+      '15': 'locked',
+      '36': 'locked',
+      '181': 'locked'
+    },
+    counts: {
+      branch: 4,
+      blueOil: 1,
+      torch: 4,
+      straw: 3,
+      bed: 0,
+      berry: 3,
+      soil: 48,
+      workbench: 0,
+      storage: 1,
+      campfire: 0,
+      door: 0
+    },
+    selected: { item: 438, count: 4 },
+    equipped: 310,
+    items: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array]
+    ],
+    npc: [ 1139.5, 8, 847.5 ],
+    room: 'room: 铺干草的寝室 (row 5, score 100) · 27 cells (6×6) · door side -1 · 247×2 151×2 228×1 · 1 door record(s), 1 resolved',
+    bgpPlaced: 3
+  },
+  screen: 'WebGPU  |  60 fps  16.67 ms\n' +
+    'draws 104  tris 82607\n' +
+    'chunks 98 loaded / 50 meshed  q0 a0  mesh 0.2 ms  · load 0 chunks 0.0 ms · queued 0\n' +
+    'walk  x 1145.5 y 8.0 z 853.4  day 2 05:26\n' +
+    'assets 78/2608\n' +
+    'chapter 1 · stage01_01_town — 1536×1536 · 48 dioramas · seed 12345 · chapter 1  [APPROXIMATE]  · 86/86 bgPart models (10 part keys)  · audio opus\n' +
+    'Click to lock mouse · WASD move · Space up / Q down (fly) · Shift boost · Space jump · F fly/walk · LMB attack · Q down · MMB/N harvest · RMB place · wheel / 1-9 hotbar · E talk · J quests · I inventory · M map/time · C craft · R room scan · Ctrl+S save · Esc release · ?webgl=1 forces WebGL2 · ?fresh=1 clears this world save · chapter 1 · stage01_01_town (approximate)\n' +
+    '制作工坊\n' +
+    '工作台\n' +
+    '便携制作\n' +
+    'Esc\n' +
+    '关闭\n' +
+    'Q\n' +
+    '全部\n' +
+    '91\n' +
+    '道具\n' +
+    '7\n' +
+    '照明\n' +
+    '5\n' +
+    '材料\n' +
+    '7\n' +
+    '武器\n' +
+    '9\n' +
+    '防具\n' +
+    '8\n' +
+    '建材\n' +
+    '18\n' +
+    '家具\n' +
+    '20\n' +
+    '工作台\n' +
+    '7\n' +
+    '食物\n' +
+    '10\n' +
+    'E\n' +
+    '配方列表 · 共 91 份（可制作 10 份）\n' +
+    '按可制作优先排序\n' +
+    '持有 4\n' +
+    '可作\n' +
+    '火把 ×5\n' +
+    '持有 0\n' +
+    '可作\n' +
+    '疗伤药膏 ×1\n' +
+    '持有 0\n' +
+    '可作\n' +
+    '柴火 ×1\n' +
+    '持有 1\n' +
+    '可作\n' +
+    '柏木棍 ×1\n' +
+    '持有 0\n' +
+    '可作\n' +
+    '棍棒 ×1\n' +
+    '持有 0\n' +
+    '可'
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('.craft-row[data-recipe="15"]') to be visible
+
+    at craft (/Users/audrey/项目/dqb-port/engine/qa/w27-mainline.mjs:406:13)
+    at async file:///Users/audrey/%E9%A1%B9%E7%9B%AE/dqb-port/engine/qa/w27-mainline.mjs:1464:68 {
+  name: 'TimeoutError'
+}
+
+Node.js v26.12.1

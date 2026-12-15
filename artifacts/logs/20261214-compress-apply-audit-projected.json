@@ -1,0 +1,235 @@
+{
+  "at": "2026-12-14T01:46:52.797Z",
+  "root": "/Users/audrey/项目/dqb-port/engine/dist",
+  "overlay": "/Users/audrey/项目/dqb-port/pipeline/out/web-opt",
+  "overlayReplaced": 586,
+  "overlayAdded": 54,
+  "overlayDroppedSwappedExt": 0,
+  "label": "dist-projected+overlay(../pipeline/out/web-opt)",
+  "audioProfile": "dual",
+  "fileCount": 3665,
+  "totalBytes": 327572589,
+  "totalAllocated": 357023744,
+  "totalMiB": 312.3976,
+  "totalAllocatedMiB": 340.4844,
+  "categories": [
+    {
+      "key": "model-glb-gz",
+      "label": "GLB (gzip)",
+      "files": 475,
+      "bytes": 109614792,
+      "allocated": 110546944
+    },
+    {
+      "key": "audio-m4a",
+      "label": "音频 M4A (AAC 镜像)",
+      "files": 702,
+      "bytes": 68074766,
+      "allocated": 76013568
+    },
+    {
+      "key": "audio-opus",
+      "label": "音频 Opus",
+      "files": 702,
+      "bytes": 64290756,
+      "allocated": 74121216
+    },
+    {
+      "key": "texture-webp",
+      "label": "WebP 贴图",
+      "files": 599,
+      "bytes": 36741768,
+      "allocated": 42622976
+    },
+    {
+      "key": "model-glb",
+      "label": "GLB",
+      "files": 115,
+      "bytes": 31886008,
+      "allocated": 32141312
+    },
+    {
+      "key": "texture-png",
+      "label": "PNG 贴图",
+      "files": 331,
+      "bytes": 5857867,
+      "allocated": 7622656
+    },
+    {
+      "key": "table-json",
+      "label": "JSON 表",
+      "files": 378,
+      "bytes": 5745105,
+      "allocated": 7233536
+    },
+    {
+      "key": "world-bin",
+      "label": "世界 .bin",
+      "files": 342,
+      "bytes": 2846361,
+      "allocated": 4141056
+    },
+    {
+      "key": "code-js",
+      "label": "JS",
+      "files": 3,
+      "bytes": 1700074,
+      "allocated": 1708032
+    },
+    {
+      "key": "table-gz",
+      "label": "JSON (gzip)",
+      "files": 13,
+      "bytes": 729610,
+      "allocated": 778240
+    },
+    {
+      "key": "code-css",
+      "label": "CSS",
+      "files": 1,
+      "bytes": 73334,
+      "allocated": 73728
+    },
+    {
+      "key": "world-dqb",
+      "label": "世界 .dqbworld",
+      "files": 1,
+      "bytes": 8212,
+      "allocated": 12288
+    },
+    {
+      "key": "other",
+      "label": "其它 (.html)",
+      "files": 3,
+      "bytes": 3936,
+      "allocated": 8192
+    }
+  ],
+  "reclaimable": {
+    "glb内嵌PNG→WebP (q90+质量地板)": {
+      "base": "(GLB 内嵌 PNG 55.36 MiB，见 compress_web_assets.py --analyze)",
+      "estimated_saving_mib": 43.8,
+      "evidence": "A 实测（batch-report.json：169.53→约 128 MiB）"
+    },
+    "独立 PNG→WebP (q90, manifest 内 ≥16 KiB)": {
+      "base": "5.59 MiB",
+      "estimated_saving_mib": 2.63,
+      "evidence": "A 实测（standalone-png-report.json：3.76→1.12 MiB）"
+    },
+    "音频 m4a 镜像（DQB_AUDIO_PROFILE=opus-only）": {
+      "base": "64.92 MiB",
+      "estimated_saving_mib": 64.9212,
+      "evidence": "A 实测（清单字节，可直接不打包）"
+    },
+    "已内嵌 WebP 贴图重编码 (q80)": {
+      "base": "35.04 MiB",
+      "estimated_saving_mib": 10.5119,
+      "evidence": "B 未验证（本轮不改已有 WebP，仅登记杠杆）"
+    }
+  },
+  "filesByCategory": [
+    {
+      "key": "model-glb-gz",
+      "label": "GLB (gzip)",
+      "files": 475,
+      "bytes": 109614792,
+      "allocated": 110546944
+    },
+    {
+      "key": "audio-m4a",
+      "label": "音频 M4A (AAC 镜像)",
+      "files": 702,
+      "bytes": 68074766,
+      "allocated": 76013568
+    },
+    {
+      "key": "audio-opus",
+      "label": "音频 Opus",
+      "files": 702,
+      "bytes": 64290756,
+      "allocated": 74121216
+    },
+    {
+      "key": "texture-webp",
+      "label": "WebP 贴图",
+      "files": 599,
+      "bytes": 36741768,
+      "allocated": 42622976
+    },
+    {
+      "key": "model-glb",
+      "label": "GLB",
+      "files": 115,
+      "bytes": 31886008,
+      "allocated": 32141312
+    },
+    {
+      "key": "texture-png",
+      "label": "PNG 贴图",
+      "files": 331,
+      "bytes": 5857867,
+      "allocated": 7622656
+    },
+    {
+      "key": "table-json",
+      "label": "JSON 表",
+      "files": 378,
+      "bytes": 5745105,
+      "allocated": 7233536
+    },
+    {
+      "key": "world-bin",
+      "label": "世界 .bin",
+      "files": 342,
+      "bytes": 2846361,
+      "allocated": 4141056
+    },
+    {
+      "key": "code-js",
+      "label": "JS",
+      "files": 3,
+      "bytes": 1700074,
+      "allocated": 1708032
+    },
+    {
+      "key": "table-gz",
+      "label": "JSON (gzip)",
+      "files": 13,
+      "bytes": 729610,
+      "allocated": 778240
+    },
+    {
+      "key": "code-css",
+      "label": "CSS",
+      "files": 1,
+      "bytes": 73334,
+      "allocated": 73728
+    },
+    {
+      "key": "world-dqb",
+      "label": "世界 .dqbworld",
+      "files": 1,
+      "bytes": 8212,
+      "allocated": 12288
+    },
+    {
+      "key": "other",
+      "label": "其它 (.html)",
+      "files": 3,
+      "bytes": 3936,
+      "allocated": 8192
+    }
+  ],
+  "profiles": {
+    "dual": {
+      "totalMiB": 312.3976,
+      "totalAllocatedMiB": 340.4844,
+      "fileCount": 3665
+    },
+    "opus-only": {
+      "totalMiB": 247.4764,
+      "totalAllocatedMiB": 267.9922,
+      "fileCount": 2963
+    }
+  }
+}

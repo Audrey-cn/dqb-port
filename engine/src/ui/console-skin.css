@@ -1,0 +1,990 @@
+/*
+ * console-skin.css — DQB 主机级 9-Slice 皮肤基础层（Stage 3A）
+ *
+ * 精灵来源：engine/public/assets/real/ui/console/*.webp
+ *   由 pipeline/ui/export_console_ui.py 从 pipeline/out/art/sprites/index.json
+ *   按 Unity Sprite.border [left,bottom,right,top] 精确裁剪导出。
+ *   元数据见 console-sprites.json（含 png_rect / border / cssSlice / sha256）。
+ *
+ * 切片约定（与 console-sprites.json 的 cssSlice 完全一致，勿手改）：
+ *   CSS border-image-slice 顺序 = [top, right, bottom, left]
+ *   Unity border            顺序 = [left, bottom, right, top]
+ *
+ * 反拉伸 / 反平铺原则（消除 PC 简陋感的根因）：
+ *   1. 窗框一律走 border-image；角块厚度用 border-image-width 显式钉住
+ *      （等于 cssSlice × --dq-ui-scale），绝不用 background-size: 100% 100% 整图拉伸。
+ *   2. 边条用 border-image-repeat: stretch（连续渐变边），不做 repeat 平铺接缝。
+ *   3. 大面积填充只用真正可平铺的 32x32 素材（BC_BGTile / Background）。
+ *   4. 无 border 的条状素材（BS_BG_HP 等，Unity border = [0,0,0,0]）与原版
+ *      Image 组件一致走整体拉伸 —— 这是有据的拉伸，不是偷懒平铺。
+ *   5. border-image-width 不写 inherit（inherit 取父级值，是错的），
+ *      一律与本规则 border-width 用同一表达式。
+ *
+ * 证据分层：精灵像素 / border 切片 = A 原数据证实（index.json border 字段）；
+ *           颜色令牌、间距、阴影、响应式缩放 = B 网页适配（非原版数值）。
+ *
+ * 用法：本文件不被 main.ts import。经 console-theme.ts 的 installConsoleTheme()
+ *      注入 <link>，或直接 <link rel="stylesheet" href=".../console-skin.css">。
+ */
+
+/* ==========================================================================
+   0. 资源与令牌
+   ========================================================================== */
+
+:root {
+  /* ---- 资源基址（部署在子路径时由 console-theme.ts 覆盖）---- */
+  --dq-console-asset-base: "/assets/";
+  --dq-console-sprite-dir: "real/ui/console/";
+
+  /* ---- 9-slice 精灵 URL（默认根相对；installConsoleTheme() 可整体重算）---- */
+  --dq-img-window-base: url("/assets/real/ui/console/BS_HUD_Window.webp");
+  --dq-img-window-alias: url("/assets/real/ui/console/BS_HUD_Window_Alias.webp");
+  --dq-img-window-dark: url("/assets/real/ui/console/BS_HUD_Window-2.webp");
+  --dq-img-window-fill: url("/assets/real/ui/console/HUD_window_BK2.webp");
+  --dq-img-panel-tile: url("/assets/real/ui/console/BC_BGTile.webp");
+  --dq-img-panel-parchment: url("/assets/real/ui/console/Craft_Frame_item.webp");
+  --dq-img-parchment-frame: url("/assets/real/ui/console/BC_BGFrame.webp");
+  --dq-img-parchment-inner: url("/assets/real/ui/console/BC_PrayerFrame.webp");
+  --dq-img-gold-line: url("/assets/real/ui/console/HUD_window_Line.webp");
+  --dq-img-title-plate: url("/assets/real/ui/console/BS_Craft_TitleWindow.webp");
+  --dq-img-name-plate: url("/assets/real/ui/console/BS_RoomName_Plate.webp");
+  --dq-img-badge-camp: url("/assets/real/ui/console/BS_HUD_CAMP.webp");
+  --dq-img-badge-star: url("/assets/real/ui/console/BS_HUD_Star.webp");
+  --dq-img-badge-lv: url("/assets/real/ui/console/BS_HUD_LV.webp");
+  --dq-img-badge-pts: url("/assets/real/ui/console/BS_HUD_pts.webp");
+  --dq-img-badge-new: url("/assets/real/ui/console/BS_HUD_NEW_s.webp");
+  --dq-img-badge-new-lg: url("/assets/real/ui/console/BS_HUD_NEW_l.webp");
+  --dq-img-badge-check: url("/assets/real/ui/console/BS_HUD_check.webp");
+  --dq-img-btn: url("/assets/real/ui/console/SP_Button70.webp");
+  --dq-img-btn-glow: url("/assets/real/ui/console/SP_Btn70_Hamon.webp");
+  --dq-img-btn-round: url("/assets/real/ui/console/BS_HUD_Btn.webp");
+  --dq-img-btn-round-push: url("/assets/real/ui/console/BS_HUD_Btn_Push.webp");
+  --dq-img-btn-menu: url("/assets/real/ui/console/BS_Btn_Menu.webp");
+  --dq-img-btn-menu-push: url("/assets/real/ui/console/BS_Btn_Menu_Push.webp");
+  --dq-img-btn-make: url("/assets/real/ui/console/BS_Craft_Make_Button.webp");
+  --dq-img-btn-make-push: url("/assets/real/ui/console/BS_Craft_Make_ButtonPush.webp");
+  --dq-img-btn-return: url("/assets/real/ui/console/BS_Return_Btn.webp");
+  --dq-img-btn-return-eff: url("/assets/real/ui/console/BS_Return_Btn_Eff.webp");
+  --dq-img-select: url("/assets/real/ui/console/Select_Win.webp");
+  --dq-img-select-eff: url("/assets/real/ui/console/Select_Win_Eff.webp");
+  --dq-img-select-push: url("/assets/real/ui/console/Select_Win_Push.webp");
+  --dq-img-select-gray: url("/assets/real/ui/console/Select_Win_Gray.webp");
+  --dq-img-item-selected: url("/assets/real/ui/console/BS_Item_Selected.webp");
+  --dq-img-arrow: url("/assets/real/ui/console/Select_Arrow.webp");
+  --dq-img-arrow-next: url("/assets/real/ui/console/HUD_NextArrow.webp");
+  --dq-img-arrow-lr: url("/assets/real/ui/console/HUD_LRArrow.webp");
+  --dq-img-arrow-l: url("/assets/real/ui/console/BS_Config_ArrowL.webp");
+  --dq-img-arrow-r: url("/assets/real/ui/console/BS_Config_ArrowR.webp");
+  --dq-img-scroll-up: url("/assets/real/ui/console/Scroll_Center_Up.webp");
+  --dq-img-scroll-mid: url("/assets/real/ui/console/Scroll_Center_C.webp");
+  --dq-img-scroll-down: url("/assets/real/ui/console/Scroll_Center_Down.webp");
+  --dq-img-scroll-track: url("/assets/real/ui/console/ScrollBar_Under.webp");
+  --dq-img-tab-now: url("/assets/real/ui/console/BS_TypeColumn_Now.webp");
+  --dq-img-tab-around: url("/assets/real/ui/console/BS_TypeColumn_around.webp");
+  --dq-img-craft-window: url("/assets/real/ui/console/BS_Craft_Window.webp");
+  --dq-img-blueprint-pop: url("/assets/real/ui/console/Blueprint_PopUp_window.webp");
+  --dq-img-action-win: url("/assets/real/ui/console/Hud_ActionWin.webp");
+  --dq-img-action-win-frame: url("/assets/real/ui/console/Hud_ActionWin_Frame.webp");
+  --dq-img-hp-heart: url("/assets/real/ui/console/BS_Icon_HP.webp");
+  --dq-img-hp-gauge: url("/assets/real/ui/console/BS_Gauge_HP.webp");
+  --dq-img-hp-bg: url("/assets/real/ui/console/BS_BG_HP.webp");
+  --dq-img-bread: url("/assets/real/ui/console/BS_Icon_Bread.webp");
+  --dq-img-bread-gauge: url("/assets/real/ui/console/BS_Gauge_Bread.webp");
+  --dq-img-bread-bg: url("/assets/real/ui/console/BS_BG_Bread.webp");
+
+  /* ---- 颜色令牌（B 网页适配；体色取自精灵 avgColor 采样，见 console-sprites.json）---- */
+  --dq-color-parchment: #ecdabd;          /* Craft_Frame_item 采样 rgba(236,218,189) */
+  --dq-color-parchment-deep: #a08e74;     /* BC_PrayerFrame 采样 rgba(160,146,116) */
+  --dq-color-parchment-tile: #ececec;     /* BC_BGTile 采样 rgba(236,236,236) */
+  --dq-color-navy: #22262e;               /* BS_HUD_Window 体色偏深蓝调（B 适配） */
+  --dq-color-navy-deep: #15181e;
+  --dq-color-navy-veil: rgba(34, 38, 46, 0.78);
+  --dq-color-gold: #a89544;               /* BC_GoldFrame 采样 rgba(168,149,68) */
+  --dq-color-gold-bright: #e2c76a;
+  --dq-color-gold-deep: #6b5a1f;
+  --dq-color-ink: #2a2118;
+  --dq-color-ink-soft: #4a3c2c;
+  --dq-color-text: #fdf6e3;
+  --dq-color-text-dim: #cfc3a4;
+  --dq-color-focus: #fff2c4;
+  --dq-color-danger: #c20404;             /* BS_HUD_check 采样 rgba(194,4,4) */
+  --dq-color-hp: #dff06a;
+  --dq-color-bread: #eb836b;              /* BS_Gauge_Bread 采样 rgba(235,131,107) */
+
+  /* ---- 排版 / 圆角 / 阴影（B 适配）---- */
+  --dq-font-console:
+    "DFYuanMXBold", "FOT-AbolonSDF", "Hiragino Maru Gothic ProN",
+    "Yuanti SC", "YouYuan", "Malgun Gothic", system-ui, sans-serif;
+  --dq-radius-sm: 4px;
+  --dq-radius-md: 8px;
+  --dq-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.34);
+  --dq-shadow-2: 0 3px 10px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --dq-shadow-3: 0 10px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.38);
+  --dq-shadow-gold: 0 0 0 1px rgba(168, 149, 68, 0.55), 0 2px 12px rgba(168, 149, 68, 0.28);
+  --dq-shadow-focus: 0 0 0 2px var(--dq-color-focus), 0 6px 18px rgba(0, 0, 0, 0.45);
+
+  /* ---- 响应式缩放令牌：桌面 16:9 默认 1；移动横屏按高度收敛 ---- */
+  --dq-ui-scale: 1;
+  --dq-ui-gap: calc(12px * var(--dq-ui-scale));
+  --dq-ui-pad: calc(16px * var(--dq-ui-scale));
+  --dq-ui-font: calc(15px * var(--dq-ui-scale));
+  --dq-ui-font-lg: calc(19px * var(--dq-ui-scale));
+
+  /* ---- 9-slice 角块基准厚度（等于 console-sprites.json 的 cssSlice，勿手改）---- */
+  --dq-slice-window: 26;          /* BS_HUD_Window / BS_HUD_Window-2 */
+  --dq-slice-alias: 28;           /* BS_HUD_Window_Alias / BS_Item_Selected */
+  --dq-slice-craft-l: 16;
+  --dq-slice-craft-b: 184;
+  --dq-slice-craft-r: 15;
+  --dq-slice-craft-t: 178;
+  --dq-slice-select: 25;          /* Select_Win / _Push / _Gray */
+  --dq-slice-select-eff: 37;      /* Select_Win_Eff */
+  --dq-slice-btn: 89;             /* SP_Button70 */
+  --dq-slice-btn-make: 59;        /* BS_Craft_Make_Button(_Push) / SP_Btn70_Hamon */
+  --dq-slice-tab-l: 32;           /* BS_TypeColumn_Now / _around */
+  --dq-slice-tab-r: 182;
+  --dq-slice-title-l: 122;        /* BS_Craft_TitleWindow */
+  --dq-slice-action-l: 56;        /* Hud_ActionWin(_Frame) */
+  --dq-slice-parchment-l: 509;    /* Craft_Frame_item */
+  --dq-slice-parchment-b: 128;
+  --dq-slice-parchment-r: 598;
+  --dq-slice-parchment-t: 101;
+  --dq-slice-scroll-frame-l: 185; /* BC_BGFrame */
+  --dq-slice-scroll-frame-b: 183;
+  --dq-slice-scroll-frame-r: 43;
+  --dq-slice-scroll-frame-t: 193;
+  --dq-slice-parchment-inner-l: 62; /* BC_PrayerFrame */
+  --dq-slice-parchment-inner-b: 48;
+  --dq-slice-parchment-inner-r: 62;
+  --dq-slice-parchment-inner-t: 48;
+  --dq-slice-name-l: 49;          /* Build_NameWin */
+  --dq-slice-name-b: 23;
+  --dq-slice-name-r: 49;
+  --dq-slice-name-t: 22;
+  --dq-slice-fill: 15;            /* HUD_window_BK2 */
+  --dq-slice-scroll-track: 6;     /* ScrollBar_Under */
+  --dq-slice-scroll-thumb: 2;     /* Scroll_Center_C */
+}
+
+/* ==========================================================================
+   1. 响应式缩放：桌面 16:9 + 手机横屏 852x393 / 915x412
+   ========================================================================== */
+
+/* 桌面宽屏（1280x720 及以上）：保持 1:1 原像素角块 */
+@media (min-width: 1280px) and (min-height: 640px) {
+  :root {
+    --dq-ui-scale: 1;
+  }
+}
+
+/* 小笔记本 / 窗口化 16:9 */
+@media (max-width: 1279px) and (min-height: 560px) {
+  :root {
+    --dq-ui-scale: 0.92;
+  }
+}
+
+/* 平板横屏 */
+@media (max-height: 559px) and (min-height: 460px) {
+  :root {
+    --dq-ui-scale: 0.84;
+  }
+}
+
+/* 手机横屏 915x412（iPhone 15 Pro Max 等） */
+@media (max-height: 430px) and (min-height: 400px) {
+  :root {
+    --dq-ui-scale: 0.78;
+    --dq-ui-font: 13px;
+    --dq-ui-font-lg: 16px;
+  }
+}
+
+/* 手机横屏 852x393（iPhone 13/14/15 常见逻辑分辨率） */
+@media (max-height: 399px) {
+  :root {
+    --dq-ui-scale: 0.72;
+    --dq-ui-font: 12px;
+    --dq-ui-font-lg: 15px;
+    --dq-ui-gap: 8px;
+    --dq-ui-pad: 11px;
+  }
+}
+
+/* ==========================================================================
+   2. 9-Slice 基元：精确 border-image，杜绝整图拉伸
+   ========================================================================== */
+
+/* 通用盒模型：9-slice 元素一律 border-box + transparent border-color */
+.dq-slice,
+.dq-panel,
+.dq-plate,
+.dq-badge,
+.dq-btn-console,
+.dq-inset,
+.dq-scrollbar,
+.dq-scrollbar__thumb,
+.dq-btn-console__glow,
+.dq-tab {
+  box-sizing: border-box;
+  border-color: transparent;
+  border-style: solid;
+  border-image-repeat: stretch;
+}
+
+/* --- 主窗口底框 BS_HUD_Window (54x54, cssSlice 26) --- */
+.dq-slice-window {
+  border-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-window-base);
+  border-image-slice: var(--dq-slice-window) fill;
+  border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 高光别名层 BS_HUD_Window_Alias (58x58, cssSlice 28)：叠在底框之上 --- */
+.dq-slice-window-alias {
+  border-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-window-alias);
+  border-image-slice: var(--dq-slice-alias) fill;
+  border-image-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 深色窗 BS_HUD_Window@BS_SYS_Win (54x54, cssSlice 26) --- */
+.dq-slice-window-dark {
+  border-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-window-dark);
+  border-image-slice: var(--dq-slice-window) fill;
+  border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 制作窗竖长 BS_Craft_Window (38x369, cssSlice 178/15/184/16) --- */
+.dq-slice-craft-window {
+  border-width:
+    calc(var(--dq-slice-craft-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-craft-window);
+  border-image-slice: var(--dq-slice-craft-t) var(--dq-slice-craft-r)
+    var(--dq-slice-craft-b) var(--dq-slice-craft-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-craft-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-craft-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 动作窗 Hud_ActionWin (114x74, cssSlice 0/56/0/56) --- */
+.dq-slice-action-win {
+  border-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-action-win);
+  border-image-slice: 0 var(--dq-slice-action-l) 0 var(--dq-slice-action-l) fill;
+  border-image-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 动作窗外框 Hud_ActionWin_Frame (114x74, cssSlice 0/56/0/56，不填充中心) --- */
+.dq-slice-action-win-frame {
+  border-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-action-win-frame);
+  border-image-slice: 0 var(--dq-slice-action-l) 0 var(--dq-slice-action-l);
+  border-image-width: 0 calc(var(--dq-slice-action-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 选中框 Select_Win (52x52, cssSlice 25) --- */
+.dq-slice-select {
+  border-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-select);
+  border-image-slice: var(--dq-slice-select);
+  border-image-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 选中辉光 Select_Win_Eff (76x76, cssSlice 37) --- */
+.dq-slice-select-eff {
+  border-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-select-eff);
+  border-image-slice: var(--dq-slice-select-eff);
+  border-image-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 物品选中框 BS_Item_Selected (58x58, cssSlice 28) --- */
+.dq-slice-item-selected {
+  border-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-item-selected);
+  border-image-slice: var(--dq-slice-alias);
+  border-image-width: calc(var(--dq-slice-alias) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 系统按钮 SP_Button70 (180x70, cssSlice 0/89/0/89) --- */
+.dq-slice-btn {
+  border-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-btn);
+  border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;
+  border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 制作执行钮 BS_Craft_Make_Button (120x100, cssSlice 0/59/0/59) --- */
+.dq-slice-btn-make {
+  border-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-btn-make);
+  border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;
+  border-image-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 标题牌 BS_Craft_TitleWindow (247x77, cssSlice 0/122/0/122) --- */
+.dq-slice-title-plate {
+  border-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-title-plate);
+  border-image-slice: 0 var(--dq-slice-title-l) 0 var(--dq-slice-title-l) fill;
+  border-image-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 分页标签 BS_TypeColumn_Now (218x60, cssSlice 0/182/0/32) --- */
+.dq-slice-tab-now {
+  border-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))
+    0 calc(var(--dq-slice-tab-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-tab-now);
+  border-image-slice: 0 var(--dq-slice-tab-r) 0 var(--dq-slice-tab-l) fill;
+  border-image-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))
+    0 calc(var(--dq-slice-tab-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 相邻分页标签 BS_TypeColumn_around (218x60, cssSlice 0/182/0/32) --- */
+.dq-slice-tab-around {
+  border-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))
+    0 calc(var(--dq-slice-tab-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-tab-around);
+  border-image-slice: 0 var(--dq-slice-tab-r) 0 var(--dq-slice-tab-l) fill;
+  border-image-width: 0 calc(var(--dq-slice-tab-r) * 1px * var(--dq-ui-scale))
+    0 calc(var(--dq-slice-tab-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 羊皮纸整幅框 Craft_Frame_item (1112x231, cssSlice 101/598/128/509) --- */
+.dq-slice-parchment {
+  border-width:
+    calc(var(--dq-slice-parchment-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-panel-parchment);
+  border-image-slice: var(--dq-slice-parchment-t) var(--dq-slice-parchment-r)
+    var(--dq-slice-parchment-b) var(--dq-slice-parchment-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-parchment-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 卷轴边框 BC_BGFrame (231x386, cssSlice 193/43/183/185) --- */
+.dq-slice-scroll-frame {
+  border-width:
+    calc(var(--dq-slice-scroll-frame-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-parchment-frame);
+  border-image-slice: var(--dq-slice-scroll-frame-t) var(--dq-slice-scroll-frame-r)
+    var(--dq-slice-scroll-frame-b) var(--dq-slice-scroll-frame-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-scroll-frame-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-scroll-frame-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 羊皮纸内框 BC_PrayerFrame (126x98, cssSlice 48/62/48/62) --- */
+.dq-slice-parchment-inner {
+  border-width:
+    calc(var(--dq-slice-parchment-inner-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-parchment-inner);
+  border-image-slice: var(--dq-slice-parchment-inner-t) var(--dq-slice-parchment-inner-r)
+    var(--dq-slice-parchment-inner-b) var(--dq-slice-parchment-inner-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-parchment-inner-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-inner-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 据点名牌 Build_NameWin (100x46, cssSlice 22/49/23/49) --- */
+.dq-slice-name-plate {
+  border-width:
+    calc(var(--dq-slice-name-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-name-plate);
+  border-image-slice: var(--dq-slice-name-t) var(--dq-slice-name-r)
+    var(--dq-slice-name-b) var(--dq-slice-name-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-name-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-l) * 1px * var(--dq-ui-scale));
+}
+
+/* --- 蓝图弹窗 Blueprint_PopUp_window (66x66, cssSlice 32) --- */
+.dq-slice-blueprint-pop {
+  border-width: calc(32 * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-blueprint-pop);
+  border-image-slice: 32 fill;
+  border-image-width: calc(32 * 1px * var(--dq-ui-scale));
+}
+
+/* --- 内衬 HUD_window_BK2 (32x32, cssSlice 15) --- */
+.dq-inset {
+  border-width: calc(var(--dq-slice-fill) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-window-fill);
+  border-image-slice: var(--dq-slice-fill) fill;
+  border-image-width: calc(var(--dq-slice-fill) * 1px * var(--dq-ui-scale));
+  background-color: rgba(21, 24, 30, 0.55);
+}
+
+/* ==========================================================================
+   3. 两套经典面板：羊皮纸 / 深蓝金边
+   ========================================================================== */
+
+.dq-panel {
+  position: relative;
+  color: var(--dq-color-text);
+  font-family: var(--dq-font-console);
+  font-size: var(--dq-ui-font);
+  letter-spacing: 0.02em;
+}
+
+/* --- 羊皮纸面板：真 32x32 平铺底 + 9-slice 金褐边 --- */
+.dq-panel--parchment {
+  background-color: var(--dq-color-parchment);
+  /* 只用真正可平铺的 BC_BGTile（32x32, 无 border），绝不对大图做 repeat */
+  background-image: var(--dq-img-panel-tile);
+  background-repeat: repeat;
+  background-size: calc(32px * var(--dq-ui-scale)) calc(32px * var(--dq-ui-scale));
+  color: var(--dq-color-ink);
+  border-width:
+    calc(var(--dq-slice-parchment-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-panel-parchment);
+  border-image-slice: var(--dq-slice-parchment-t) var(--dq-slice-parchment-r)
+    var(--dq-slice-parchment-b) var(--dq-slice-parchment-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-parchment-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-parchment-l) * 1px * var(--dq-ui-scale));
+  box-shadow: var(--dq-shadow-2);
+}
+
+.dq-panel--parchment .dq-panel__title {
+  color: var(--dq-color-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* --- 深蓝金边面板：9-slice 深色窗体 + 金色描边层 --- */
+.dq-panel--navy {
+  background-color: var(--dq-color-navy-veil);
+  border-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-window-base);
+  border-image-slice: var(--dq-slice-window) fill;
+  border-image-width: calc(var(--dq-slice-window) * 1px * var(--dq-ui-scale));
+  box-shadow: var(--dq-shadow-3), var(--dq-shadow-gold);
+  color: var(--dq-color-text);
+}
+
+.dq-panel--navy .dq-panel__title {
+  color: var(--dq-color-gold-bright);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 10px rgba(226, 199, 106, 0.35);
+}
+
+/* 金边描边层（叠加在 navy 面板内缘，模拟原版金线） */
+.dq-panel--navy::after {
+  content: "";
+  position: absolute;
+  inset: calc(6px * var(--dq-ui-scale));
+  border: calc(1px * var(--dq-ui-scale)) solid rgba(168, 149, 68, 0.62);
+  border-radius: var(--dq-radius-md);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(226, 199, 106, 0.18);
+}
+
+.dq-panel__title {
+  margin: 0 0 var(--dq-ui-gap);
+  font-size: var(--dq-ui-font-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dq-panel__body {
+  line-height: 1.65;
+}
+
+/* 平铺羊皮纸区（长列表 / 大面积背景） */
+.dq-tile-parchment {
+  background-color: var(--dq-color-parchment-tile);
+  background-image: var(--dq-img-panel-tile);
+  background-repeat: repeat;
+  background-size: calc(32px * var(--dq-ui-scale)) calc(32px * var(--dq-ui-scale));
+  color: var(--dq-color-ink);
+}
+
+/* 金色分隔线 HUD_window_Line (64x8, border 0)：横向真平铺，不做拉伸 */
+.dq-gold-line {
+  height: calc(8px * var(--dq-ui-scale));
+  background-image: var(--dq-img-gold-line);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  border: 0;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   4. 主机风标题牌 / 徽章 / 按钮聚焦态 / 阴影层级
+   ========================================================================== */
+
+/* --- 标题牌（BS_Craft_TitleWindow 0/122/0/122）--- */
+.dq-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(56px * var(--dq-ui-scale));
+  padding: 0 calc(28px * var(--dq-ui-scale));
+  border-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-title-plate);
+  border-image-slice: 0 var(--dq-slice-title-l) 0 var(--dq-slice-title-l) fill;
+  border-image-width: 0 calc(var(--dq-slice-title-l) * 1px * var(--dq-ui-scale));
+  font-size: var(--dq-ui-font-lg);
+  font-weight: 700;
+  color: var(--dq-color-text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  box-shadow: var(--dq-shadow-1);
+}
+
+/* --- 据点/房间铭牌（Build_NameWin 22/49/23/49）--- */
+.dq-plate--name {
+  min-height: calc(42px * var(--dq-ui-scale));
+  padding: 0 calc(22px * var(--dq-ui-scale));
+  border-width:
+    calc(var(--dq-slice-name-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-l) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-name-plate);
+  border-image-slice: var(--dq-slice-name-t) var(--dq-slice-name-r)
+    var(--dq-slice-name-b) var(--dq-slice-name-l) fill;
+  border-image-width:
+    calc(var(--dq-slice-name-t) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-r) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-b) * 1px * var(--dq-ui-scale))
+    calc(var(--dq-slice-name-l) * 1px * var(--dq-ui-scale));
+  color: var(--dq-color-gold-bright);
+}
+
+/* --- 徽章：原图直贴，禁止拉伸 --- */
+.dq-badge {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;   /* contain = 等比，不拉伸；图标类绝不用 100% 100% */
+  border: 0;
+  vertical-align: middle;
+}
+
+.dq-badge--camp {
+  width: calc(140px * var(--dq-ui-scale));
+  height: calc(45px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-camp);
+}
+
+.dq-badge--star {
+  width: calc(52px * var(--dq-ui-scale));
+  height: calc(51px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-star);
+}
+
+.dq-badge--lv {
+  width: calc(79px * var(--dq-ui-scale));
+  height: calc(42px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-lv);
+}
+
+.dq-badge--pts {
+  width: calc(90px * var(--dq-ui-scale));
+  height: calc(47px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-pts);
+}
+
+.dq-badge--new {
+  width: calc(117px * var(--dq-ui-scale));
+  height: calc(46px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-new);
+}
+
+.dq-badge--new-lg {
+  width: calc(323px * var(--dq-ui-scale));
+  height: calc(116px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-new-lg);
+}
+
+.dq-badge--check {
+  width: calc(67px * var(--dq-ui-scale));
+  height: calc(48px * var(--dq-ui-scale));
+  background-image: var(--dq-img-badge-check);
+}
+
+/* HP / 饱腹度条：槽底 + 填充条
+   BS_BG_HP / BS_Gauge_HP 的 Unity border = [0,0,0,0]（无角块），
+   故与原版 Image 组件一致走整体拉伸；这是有据的拉伸，不是偷懒平铺。 */
+.dq-gauge {
+  position: relative;
+  height: calc(22px * var(--dq-ui-scale));
+  background-image: var(--dq-img-hp-bg);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  overflow: hidden;
+}
+
+.dq-gauge__fill {
+  height: 100%;
+  background-image: var(--dq-img-hp-gauge);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform-origin: left center;
+}
+
+.dq-gauge--bread {
+  height: calc(16px * var(--dq-ui-scale));
+  background-image: var(--dq-img-bread-bg);
+}
+
+.dq-gauge--bread .dq-gauge__fill {
+  background-image: var(--dq-img-bread-gauge);
+}
+
+.dq-gauge__icon {
+  position: absolute;
+  left: calc(-30px * var(--dq-ui-scale));
+  top: 50%;
+  width: calc(47px * var(--dq-ui-scale));
+  height: calc(28px * var(--dq-ui-scale));
+  transform: translateY(-50%);
+  background-image: var(--dq-img-hp-heart);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.dq-gauge--bread .dq-gauge__icon {
+  width: calc(42px * var(--dq-ui-scale));
+  height: calc(27px * var(--dq-ui-scale));
+  background-image: var(--dq-img-bread);
+}
+
+/* --- 按钮：常态 / 聚焦 / 按下 三态，辉光层叠在下方 --- */
+.dq-btn-console {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(52px * var(--dq-ui-scale));
+  padding: 0 calc(26px * var(--dq-ui-scale));
+  border-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-btn);
+  border-image-slice: 0 var(--dq-slice-btn) 0 var(--dq-slice-btn) fill;
+  border-image-width: 0 calc(var(--dq-slice-btn) * 1px * var(--dq-ui-scale));
+  font: inherit;
+  font-size: var(--dq-ui-font);
+  font-weight: 700;
+  color: var(--dq-color-text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  background: none;
+  cursor: pointer;
+  box-shadow: var(--dq-shadow-1);
+  transition: filter 120ms ease, transform 90ms ease, box-shadow 120ms ease;
+}
+
+/* 聚焦态：金环 + 提升阴影（主机手柄焦点手感） */
+.dq-btn-console:hover,
+.dq-btn-console:focus-visible {
+  filter: brightness(1.12) saturate(1.05);
+  box-shadow: var(--dq-shadow-focus);
+  outline: none;
+}
+
+.dq-btn-console:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: calc(-4px * var(--dq-ui-scale));
+  border-radius: var(--dq-radius-md);
+  border: calc(2px * var(--dq-ui-scale)) solid var(--dq-color-focus);
+  box-shadow: 0 0 0 calc(3px * var(--dq-ui-scale)) rgba(226, 199, 106, 0.35);
+  pointer-events: none;
+}
+
+.dq-btn-console:active,
+.dq-btn-console.is-push {
+  border-image-source: var(--dq-img-btn-make-push);
+  border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;
+  transform: translateY(calc(1px * var(--dq-ui-scale)));
+  filter: brightness(0.94);
+  box-shadow: var(--dq-shadow-1);
+}
+
+/* 按钮辉光（SP_Btn70_Hamon 120x70, cssSlice 0/59/0/59） */
+.dq-btn-console__glow {
+  position: absolute;
+  inset: calc(-6px * var(--dq-ui-scale));
+  border-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-btn-glow);
+  border-image-slice: 0 var(--dq-slice-btn-make) 0 var(--dq-slice-btn-make) fill;
+  border-image-width: 0 calc(var(--dq-slice-btn-make) * 1px * var(--dq-ui-scale));
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+}
+
+.dq-btn-console:hover .dq-btn-console__glow,
+.dq-btn-console:focus-visible .dq-btn-console__glow,
+.dq-btn-console.is-push .dq-btn-console__glow {
+  opacity: 0.85;
+}
+
+/* 圆钮（HUD 攻击/挖掘等）：BS_HUD_Btn 158x173，border 0，等比直贴 */
+.dq-btn-round {
+  width: calc(158px * var(--dq-ui-scale));
+  height: calc(173px * var(--dq-ui-scale));
+  padding: 0;
+  border: 0;
+  background-image: var(--dq-img-btn-round);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 90ms ease;
+}
+
+.dq-btn-round:active,
+.dq-btn-round.is-push {
+  background-image: var(--dq-img-btn-round-push);
+  transform: scale(0.97);
+}
+
+.dq-btn-round:focus-visible {
+  outline: none;
+  filter: brightness(1.12);
+  box-shadow: var(--dq-shadow-focus);
+  border-radius: 50%;
+}
+
+/* 菜单钮（BS_Btn_Menu 164x50） */
+.dq-btn-menu {
+  width: calc(164px * var(--dq-ui-scale));
+  height: calc(50px * var(--dq-ui-scale));
+  border: 0;
+  background-image: var(--dq-img-btn-menu);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+}
+
+.dq-btn-menu:active,
+.dq-btn-menu.is-push {
+  background-image: var(--dq-img-btn-menu-push);
+}
+
+/* 返回钮 */
+.dq-btn-return {
+  position: relative;
+  width: calc(100px * var(--dq-ui-scale));
+  height: calc(100px * var(--dq-ui-scale));
+  border: 0;
+  background-image: var(--dq-img-btn-return);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+}
+
+.dq-btn-return:hover .dq-btn-return__eff,
+.dq-btn-return:focus-visible .dq-btn-return__eff {
+  opacity: 0.9;
+}
+
+.dq-btn-return__eff {
+  position: absolute;
+  inset: calc(-15px * var(--dq-ui-scale));
+  background-image: var(--dq-img-btn-return-eff);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+}
+
+/* --- 选中框浮层：贴在任意格子上，居中不拉伸 --- */
+.dq-select-frame {
+  position: absolute;
+  inset: calc(-4px * var(--dq-ui-scale));
+  border-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));
+  border-image-source: var(--dq-img-select);
+  border-image-slice: var(--dq-slice-select);
+  border-image-width: calc(var(--dq-slice-select) * 1px * var(--dq-ui-scale));
+  pointer-events: none;
+}
+
+.dq-select-frame--eff {
+  border-image-source: var(--dq-img-select-eff);
+  border-image-slice: var(--dq-slice-select-eff);
+  border-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));
+  border-image-width: calc(var(--dq-slice-select-eff) * 1px * var(--dq-ui-scale));
+}
+
+.dq-select-frame--gray {
+  border-image-source: var(--dq-img-select-gray);
+  border-image-slice: var(--dq-slice-select);
+}
+
+.dq-select-frame--push {
+  border-image-source: var(--dq-img-select-push);
+  border-image-slice: var(--dq-slice-select);
+}
+
+/* --- 箭头光标：原图直贴 --- */
+.dq-cursor-arrow {
+  width: calc(25px * var(--dq-ui-scale));
+  height: calc(38px * var(--dq-ui-scale));
+  background-image: var(--dq-img-arrow);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.dq-cursor-next {
+  width: calc(42px * var(--dq-ui-scale));
+  height: calc(32px * var(--dq-ui-scale));
+  background-image: var(--dq-img-arrow-next);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.dq-cursor-lr {
+  width: calc(26px * var(--dq-ui-scale));
+  height: calc(40px * var(--dq-ui-scale));
+  background-image: var(--dq-img-arrow-lr);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.dq-cursor-prev,
+.dq-cursor-nextstep {
+  width: calc(17px * var(--dq-ui-scale));
+  height: calc(23px * var(--dq-ui-scale));
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
+.dq-cursor-prev {
+  background-image: var(--dq-img-arrow-l);
+}
+
+.dq-cursor-nextstep {
+  background-image: var(--dq-img-arrow-r);
+}
+
+/* --- 卷轴边框（滚动条三段 + 按钮）---
+   ScrollBar_Under 12x14 cssSlice 6/0/6/0；Scroll_Center_C 44x6 cssSlice 2/0/2/0
+   → 均走 9-slice，上下角块钉死，中段纵向伸展，杜绝整图拉伸。 */
+.dq-scrollbar {
+  display: flex;
+  flex-direction: column;
+  width: calc(44px * var(--dq-ui-scale));
+  border-width: calc(var(--dq-slice-scroll-track) * 1px * var(--dq-ui-scale)) 0;
+  border-image-source: var(--dq-img-scroll-track);
+  border-image-slice: var(--dq-slice-scroll-track) 0 var(--dq-slice-scroll-track) 0 fill;
+  border-image-width: calc(var(--dq-slice-scroll-track) * 1px * var(--dq-ui-scale)) 0;
+}
+
+.dq-scrollbar__cap {
+  width: calc(44px * var(--dq-ui-scale));
+  height: calc(38px * var(--dq-ui-scale));
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dq-scrollbar__cap--up {
+  background-image: var(--dq-img-scroll-up);
+}
+
+.dq-scrollbar__cap--down {
+  background-image: var(--dq-img-scroll-down);
+}
+
+.dq-scrollbar__thumb {
+  height: calc(6px * var(--dq-ui-scale));
+  min-height: calc(6px * var(--dq-ui-scale));
+  border-width: calc(var(--dq-slice-scroll-thumb) * 1px * var(--dq-ui-scale)) 0;
+  border-image-source: var(--dq-img-scroll-mid);
+  border-image-slice: var(--dq-slice-scroll-thumb) 0 var(--dq-slice-scroll-thumb) 0 fill;
+  border-image-width: calc(var(--dq-slice-scroll-thumb) * 1px * var(--dq-ui-scale)) 0;
+}
+
+/* --- 分页标签（当前 / 相邻）---
+ * v2.1：BS_TypeColumn_Now/_around 边图废除（灰边黑尖条/竖椭圆根因）→
+ * 单行矢量页签（暗底 + 选中金渐变），与 console-vector .dq-tabs 一致。 */
+.dq-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: calc(32px * var(--dq-ui-scale));
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: var(--dq-ui-font);
+  font-weight: 600;
+  color: var(--dq-color-text-dim, #9db4d6);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dq-tab.is-current {
+  color: #1c1304;
+  font-weight: 800;
+  background: var(--dq-gold-tab, linear-gradient(180deg, #f5db87 0%, #d4a946 100%));
+  box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.85), 0 2px 10px rgba(217, 174, 70, 0.45);
+}
+
+/* ==========================================================================
+   5. 阴影层级（统一层深，别再各写各的）
+   ========================================================================== */
+
+.dq-elev-1 { box-shadow: var(--dq-shadow-1); }
+.dq-elev-2 { box-shadow: var(--dq-shadow-2); }
+.dq-elev-3 { box-shadow: var(--dq-shadow-3); }
+.dq-elev-gold { box-shadow: var(--dq-shadow-gold); }
+
+/* 叠层容器：金边描边叠在窗体之上时的定位基准 */
+.dq-stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.dq-stack > .dq-stack__over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
