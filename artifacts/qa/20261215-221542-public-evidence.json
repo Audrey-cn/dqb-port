@@ -1,0 +1,23 @@
+{
+  "scope": "L3 offline review of published records only",
+  "revision": "a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954",
+  "file_sha256": {
+    "artifacts/logs/20261214-193250-v23-ui-fixes.log": "1b3c777165b28605b00359871d9ac517713f486ddc5d34dc145a4c941beb8ead",
+    "engine/qa/v23-ui-fixes.mjs": "b4306f61e0e77c6d9abc5b71952539ba572d854cff4812e8074bc4f1661e064d",
+    "logs/active/20261214-193250.md": "4b6b731b1688995a7b62b507a00bffc5cf4f77034232b5f8231847db1c902168",
+    "logs/STATUS.md": "5c226aa4e6b24dd666bcb425635b4fd01dd9e0f4925ae532ca61687ef1472d82"
+  },
+  "earlier_log": {
+    "menuTitle": false,
+    "badgeTexts": true,
+    "journeyDetail": false,
+    "journeyMask": true,
+    "journeyBottom": true,
+    "tutorialNonDiag": true,
+    "tutorialDiag": true,
+    "audio": true
+  },
+  "later_summary": "8/8",
+  "later_per_check_json_in_tree": false,
+  "runtime_retested": false
+}

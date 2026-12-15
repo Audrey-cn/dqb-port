@@ -149,3 +149,7 @@
 | 蓝图落点可用 findPlot 手推足迹判定 | 引擎 `previewBlueprint` 边界比手推盒大一格（障碍(1153,7,852) 在盒外）；正确真值=「按图施工」对话框 enabled，用对话框自证候选循环 | `engine/qa/w27-mainline.mjs` buildBlueprintSmart、D25 |
 | NPC 名字扫描可定位任务主 | diorama NPC name 字段为空；须按 `actorId`（罗隆多=201 / ActorNameAssetCH `_jlabel`）扫，且 NPC 随流式 cast roster 生成 | run7–13 回执 |
 | v2.1 银条「制作 C」/`.craft-row` 仍在 harness | 旧构建断言超时；真实键 KeyC/KeyJ/KeyT + `.dq-slot[data-recipe]` + `.craft-detail .craft-btn` | `engine/qa/w27-mainline.mjs` craft() |
+
+## 2026-12-15 · 公开验收记录
+
+[核对早期 6/8 日志和后续 8/8 摘要](logs/active/20261215-221542.md)。本次只更新证据索引。

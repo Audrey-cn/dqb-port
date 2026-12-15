@@ -1,0 +1,6 @@
+2026-12-15T22:18:26+08:00  macOS  Python 3.9.6
+Document review against a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954
+Earlier log: 6/8, failed menuTitle and journeyDetail
+Check names: exact match with expectedChecks
+Later notes: 8/8, individual results not in the public tree
+Game, Vitest and browser checks were not run.

@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Engine-Three.js%20r187%20%2F%20TSL-2b4c7e?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
   <img src="https://img.shields.io/badge/Input-Touch%20%7C%20Gamepad%20%7C%20Keyboard-5a4b81?style=flat-square" alt="3-Mode Input" />
-  <img src="https://img.shields.io/badge/Vitest-122%20Files%20%2F%201018%20PASS-2e7d32?style=flat-square" alt="Tests" />
+  <a href="https://github.com/Audrey-cn/dqb-port/blob/a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954/logs/STATUS.md#L6"><img src="https://img.shields.io/badge/Vitest-122%20Files%20%2F%201018%20PASS-2e7d32?style=flat-square" alt="v2.4 本机 Vitest 摘要" /></a>
   <img src="https://img.shields.io/badge/Asset%20Model-Strict%20BYOG-1f6f54?style=flat-square" alt="BYOG" />
 </p>
 
@@ -67,7 +67,9 @@
 | **主机级原生 UI（PR #2）** | 单层木纹羊皮纸制作工坊（桌面 4 列 / 手机 2 列真实重排 + 动态列数方向导航 + 触屏零 PC 键帽泄露）；经典 DQ 深蓝金框 290px 紧凑命令窗与全套古金线稿 SVG 图标；对白独立操作轨；顶层弹窗焦点栈精确还原 |
 | **体素建造与三态操控（PR #3）** | 绿预览/落块/精准挖掘统一只读落块计划（含旋转占地、雪草替换与空腔防前景抢命中）；键盘 / Xbox 手柄 / 触屏三态单一设备所有权（绝不跨设备叠加移动轴）；合并攻击/挖掘与浮动摇杆 |
 | **渲染画质与帧时间（PR #4）** | Three.js r187 + TSL `v2fx` 后处理动态热切挂卸载与 `Pass / Bloom / Blur` 显式释放（20 轮零泄漏）；斜面光照衰减修复；未截顶原始 RAF `p95 / p99` 真实帧时间遥测 |
-| **存档安全与发版门禁（PR #1）** | 正式版隔离 URL 清档入口；坏档/无档/异常三态区分防静默覆盖；通关双重落盘校验；Opus-only 默认构建与反假绿 QA 门禁（122 文件 **1,018/1,018 Vitest PASS** + `qa/v23-ui-fixes.mjs` **8/8 PASS**） |
+| **存档安全与发版门禁（PR #1）** | 正式版隔离 URL 清档入口，区分坏档、无档与读档异常，通关后复核写入结果。[v2.4 本机验收摘要](https://github.com/Audrey-cn/dqb-port/blob/a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954/logs/STATUS.md#L6)记录 122 个文件、1,018 项 Vitest 通过。 |
+
+**为什么有的日志只通过了 6 项？** [较早的逐项日志](https://github.com/Audrey-cn/dqb-port/blob/a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954/artifacts/logs/20261214-193250-v23-ui-fixes.log#L2-L11)中，菜单标题 `menuTitle` 和旅程详情 `journeyDetail` 未通过。[后续复测摘要](https://github.com/Audrey-cn/dqb-port/blob/a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954/logs/active/20261214-193250.md#L48-L53)记录 UI 与音频断言 8/8 通过。读者可核对[八项判定条件](https://github.com/Audrey-cn/dqb-port/blob/a06a9b7f89cdb0d41c2ee170e80e1c447e3d7954/engine/qa/v23-ui-fixes.mjs#L258-L267)。最后一轮的逐项 JSON 未随仓公开，无法从早期日志复算这次 8/8。
 
 ---
 
